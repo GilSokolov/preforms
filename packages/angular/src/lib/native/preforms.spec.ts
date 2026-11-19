@@ -10,7 +10,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, SubmitButton, TextField } from "@preforms/ts";
+import { FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -157,6 +157,52 @@ describe("<preforms> (native)", () => {
       await submit();
 
       expect(host.submissions).toHaveLength(2);
+    });
+  });
+
+  // TEST-5
+  describe("reset", () => {
+    const fields = () => [
+      new TextField({ key: "name", label: "Name", required: true, value: "Ann" }),
+      new TextField({ key: "note" }),
+      new ResetButton(),
+    ];
+    const reset = async (
+      el: HTMLElement,
+      fixture: { detectChanges(): void; whenStable(): Promise<unknown> },
+    ) => {
+      el.querySelector<HTMLButtonElement>('button[type="reset"]')!.click();
+      await settle(fixture);
+    };
+
+    it("restores edited values to their initial values", async () => {
+      const { el, fixture, host, input, type } = await render(fields());
+
+      const initial = { ...host.preforms.form.value };
+      expect(initial.name).toBe("Ann");
+
+      await type("name", "Bob");
+      await type("note", "hello");
+      expect(host.preforms.form.value).toEqual({ name: "Bob", note: "hello" });
+
+      await reset(el, fixture);
+
+      expect(host.preforms.form.value.name).toBe("Ann");
+      expect(host.preforms.form.value.note || "").toBe("");
+      expect(input("name").value).toBe("Ann");
+      expect(input("note").value).toBe("");
+    });
+
+    it("clears validation errors", async () => {
+      const { el, fixture, errors, type, blur } = await render(fields());
+
+      await type("name", "");
+      await blur("name");
+      expect(errors()).toHaveLength(1);
+
+      await reset(el, fixture);
+
+      expect(errors()).toEqual([]);
     });
   });
 });

@@ -191,7 +191,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 | TEST-2 | ~~Typing updates form value~~ **Done** | - | - |
 | TEST-3 | ~~`required` shows an error after blur~~ **Done** (also: no error before touch, cleared once filled) | - | - |
 | TEST-4 | ~~Submit emits value only when valid~~ **Done** (also: invalid submit reveals errors, emits once per submit). Mutation-checked: with `required` off, the validation specs fail | - | - |
-| TEST-5 | Test: reset restores initial values | S | Passing |
+| TEST-5 | ~~Test: reset restores initial values~~ **Done** (`native/preforms.spec.ts`: edited values return to the initial ones, validation errors clear; the `[value]` case is in `readme-recipes.spec.ts`) | - | - |
 | TEST-6 | Test: FieldArray add / remove / reorder | M | Passing |
 | TEST-7 | Test: OutputField recalculates on dependency change | S | Passing |
 | TEST-8 | Test: async validate trigger (mock HttpClient) | M | Passing |
