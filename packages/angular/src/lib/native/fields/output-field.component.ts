@@ -5,6 +5,7 @@ import { FieldEventData, FormFieldEventType, OutputField } from "@preforms/ts";
 import { DynamicFormElement, FormFieldEvent } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { FormService } from "@preforms/angular/core";
+import { evaluateExpression } from "@preforms/angular/core";
 
 function matchesFieldPattern(pattern: string, id: string): boolean {
   // exact match
@@ -63,14 +64,8 @@ export class OutputFieldComponent
     if (!this.field.calculation) return;
 
     try {
-      // create function with keys as arguments
-      const fn = new Function(
-        "data", // single argument
-        `with(data){ return (${this.field.calculation}); }`,
-      );
-
-      // call function passing values
-      const result = fn(formValue);
+      // the calculation is untrusted: interpreted, never compiled
+      const result = evaluateExpression(this.field.calculation, formValue);
 
       // update control and reactive output
       this.control.setValue(result, { emitEvent: false });

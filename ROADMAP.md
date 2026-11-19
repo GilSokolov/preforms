@@ -102,6 +102,15 @@ in `rowSize`, but not in `getControl`.
 | BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
 
 ### SAFE: security first (found in the audit, highest priority)
+
+**Status (2026-11-19):** SAFE-1 to SAFE-4 are done. `new Function` is gone from `packages/`;
+`calculation` and icon expressions run through `evaluateExpression`
+([expression.ts](packages/angular/src/lib/core/utils/expression.ts)), a tokenizer, parser and
+interpreter with an allowlist, an own-property rule, blocked `__proto__`/`constructor`/`prototype`,
+and limits on length, depth, steps and string size. Specs: `expression.spec.ts` and
+`output-field.component.spec.ts`. Open: SAFE-5 to SAFE-8. The language is a breaking change
+(unknown names throw; no template literals); it is in the angular changelog.
+
 | Id | Step | Size | Done when |
 |---|---|---|---|
 | SAFE-1 | Write a failing test showing `calculation: "fetch('//x')"` / `window` access runs today | XS | Test documents the hole |

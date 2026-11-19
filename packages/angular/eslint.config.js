@@ -33,6 +33,10 @@ export default [
       "@angular-eslint/no-input-rename": "off",
       "@angular-eslint/prefer-inject": "off",
       "no-undef": "off",
+      // Form definitions are untrusted: never compile strings to code (see expression.ts).
+      "no-new-func": "error",
+      "no-eval": "error",
+      "no-implied-eval": "error",
     },
   },
 ];

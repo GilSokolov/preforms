@@ -25,6 +25,10 @@ export default [
       "@typescript-eslint/no-unused-vars": "warn",
       "@typescript-eslint/explicit-function-return-type": "off",
       "no-undef": "off",
+      // Form definitions are untrusted: never compile strings to code (see expression.ts).
+      "no-new-func": "error",
+      "no-eval": "error",
+      "no-implied-eval": "error",
     },
   },
 ];
