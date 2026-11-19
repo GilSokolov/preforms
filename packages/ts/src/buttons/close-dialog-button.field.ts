@@ -16,7 +16,7 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
 export class CloseDialogButton extends FieldButton {
   target: string;
 
-  constructor(target: string, labelOrConfig?: string | FieldButtonConfig) {
+  constructor(target: string, labelOrConfig?: string | Partial<FieldButtonConfig>) {
     const config =
       typeof labelOrConfig === "string"
         ? { label: labelOrConfig }

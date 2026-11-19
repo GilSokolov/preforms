@@ -1,5 +1,10 @@
 # @preforms/angular
 
+[![npm](https://img.shields.io/npm/v/@preforms/angular?label=%40preforms%2Fangular)](https://www.npmjs.com/package/@preforms/angular)
+[![CI](https://img.shields.io/github/actions/workflow/status/GilSokolov/preforms/ci.yml?branch=main&label=CI)](https://github.com/GilSokolov/preforms/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@preforms/angular)](https://github.com/GilSokolov/preforms/blob/main/LICENSE)
+[![@preforms/ts size](https://img.shields.io/bundlejs/size/@preforms/ts?label=%40preforms%2Fts%20gzip)](https://bundlejs.com/?q=@preforms/ts)
+
 **Define fields. Attach triggers. Let the form handle the rest.**
 
 Angular renderer and field components for Preforms, a TypeScript-first form
@@ -27,7 +32,7 @@ fields.
 import { Component } from "@angular/core";
 import { Preforms } from "@preforms/angular/core";
 import { NATIVE_FORM_ELEMENTS } from "@preforms/angular/native";
-import { EmailField, PasswordField, SubmitButton } from "@preforms/ts";
+import { Email, Password, SubmitButton } from "@preforms/ts";
 
 @Component({
   selector: "app-login",
@@ -36,9 +41,54 @@ import { EmailField, PasswordField, SubmitButton } from "@preforms/ts";
   template: `<preforms [fields]="fields" />`,
 })
 export class LoginComponent {
-  fields = [new EmailField(), new PasswordField(), new SubmitButton("Sign in")];
+  fields = [new Email(), new Password(), new SubmitButton("Sign in")];
 }
 ```
+
+## Read the Value
+
+Listen to `(submittedData)`. It emits the form value, keyed by each field's `key`,
+only when the form is valid.
+
+```ts
+@Component({
+  selector: "app-login",
+  imports: [Preforms],
+  providers: [NATIVE_FORM_ELEMENTS],
+  template: `<preforms [fields]="fields" (submittedData)="signIn($event)" />`,
+})
+export class LoginComponent {
+  fields = [new Email(), new Password(), new SubmitButton("Sign in")];
+
+  signIn(value: Record<string, unknown>) {
+    console.log(value); // { email: "...", password: "..." }
+  }
+}
+```
+
+`(submitted)` emits the same payload plus a `FormData` copy and the form's
+`action` and `method`. `(fieldChange)` fires on every field event.
+
+## Set Initial Values
+
+Give a field its own `value`, or patch several at once with `[value]`:
+
+```ts
+import { Email, SubmitButton, TextField } from "@preforms/ts";
+
+fields = [
+  new Email("ann@example.com"), // a field's own initial value
+  new TextField({ key: "city" }),
+  new SubmitButton("Save"),
+];
+```
+
+```html
+<preforms [fields]="fields" [value]="{ city: 'Paris' }" />
+```
+
+Bind `[fields]` before `[value]`. Reset restores each field's own `value`, not
+values passed through `[value]`.
 
 ## Why It Feels Different
 

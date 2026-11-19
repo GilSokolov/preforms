@@ -77,3 +77,12 @@ describe("CloseDialogButton", () => {
     expect(field.commandfor).toBe("settingsDialog");
   });
 });
+
+// Types only: every button builds its own `type`, so config must not require it.
+describe("button constructors accept a config without `type`", () => {
+  it("compiles and keeps each button's own type", () => {
+    expect(new ResetButton({ label: "Reset" }).type).toBe("reset");
+    expect(new ConfirmButton({ label: "OK" }).type).toBe("submit");
+    expect(new CloseDialogButton("dlg", { className: "danger" }).type).toBe("button");
+  });
+});

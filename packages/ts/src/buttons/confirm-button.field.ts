@@ -14,8 +14,8 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  * ```
  */
 export class ConfirmButton extends FieldButton {
-  constructor(labelOrConfig: string | FieldButtonConfig = "Confirm") {
-    const config: FieldButtonConfig =
+  constructor(labelOrConfig: string | Partial<FieldButtonConfig> = "Confirm") {
+    const config: Partial<FieldButtonConfig> =
       typeof labelOrConfig === "string"
         ? { label: labelOrConfig, type: "submit" }
         : labelOrConfig;

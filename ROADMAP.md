@@ -101,6 +101,16 @@ in `rowSize`, but not in `getControl`.
 | BUG-B5 | Spec: a button `key` does not appear in the form value | XS | Value has no button key |
 | BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
 
+**BUG-C: `[value]` input gaps (found while testing the README recipes, 2026-11-19)**
+
+Both are pinned by `it.fails` specs in `packages/angular/src/lib/native/readme-recipes.spec.ts`;
+flip them to `it` when fixed.
+
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| BUG-C1 | `[value]` bound before `[fields]` throws `Cannot read properties of undefined (reading 'patchValue')`: the setter in `dynamic-form.component.ts` patches a form that does not exist yet. Store the value and apply it after init | XS | `it.fails` spec passes as a plain `it` |
+| BUG-C2 | Reset ignores `[value]`: `FormService.init` snapshots `defaultValues` before `[value]` patches the form, so reset drops those values. Update the snapshot when `[value]` is applied | XS | `it.fails` spec passes as a plain `it`; then remove the README note |
+
 ### SAFE: security first (found in the audit, highest priority)
 
 **Status (2026-11-19):** SAFE-1 to SAFE-4 are done. `new Function` is gone from `packages/`;
@@ -139,11 +149,11 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 ### DX: first five minutes
 | Id | Step | Size | Done when |
 |---|---|---|---|
-| DX-1 | Add badges (npm, CI, license, bundle size) to README | XS | Visible at top |
+| DX-1 | ~~Add badges to README~~ **Done** in the root and angular READMEs: npm version, CI, license, and `@preforms/ts` gzip size (bundlejs; the angular root entry reads 20 B, which misleads, so QUAL-4 should add a real number) | - | - |
 | DX-2 | Put a 10-line "login form" StackBlitz link at the top of README | S | One-click runnable demo |
 | DX-3 | README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest | S | Reader can decide in 30 s |
-| DX-4 | README: document how to read form value (`valueChanges`/output) in the Quick Start | XS | Quick Start ends with a submit handler |
-| DX-5 | README: document how to set initial values | XS | Snippet exists |
+| DX-4 | ~~README: document how to read the form value~~ **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
+| DX-5 | ~~README: document how to set initial values~~ **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
 | DX-6 | Add `CONTRIBUTING.md` (setup, test, lint, commit style) | S | New contributor can run tests from it |
 | DX-7 | Add issue and PR templates | XS | Templates appear on GitHub |
 | DX-8 | Add `SECURITY.md` (note `fetchUrl` and expression-string risks) | XS | File exists |

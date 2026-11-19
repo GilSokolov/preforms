@@ -34,7 +34,7 @@ export interface FormGridConfig extends Omit<FieldWrapperConfig, "component"> {
  *   fields: [
  *     new FirstNameField(),
  *     new LastNameField(),
- *     new EmailField(),
+ *     new Email(),
  *   ],
  *   columns: "1fr 2fr",
  *   gap: "1.5rem",
