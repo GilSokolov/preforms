@@ -22,7 +22,8 @@ import {
 import { DynamicFormSubmitEvent } from "../models/submit-payload.model";
 
 import { SubmitMetadata } from "../models/submit-metadata";
-import { DYNAMIC_FORM_FETCHER } from "../tokens";
+import { DYNAMIC_FORM_FETCHER, FETCH_POLICY } from "../tokens";
+import { isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
 import { untilDestroyed } from "../utils";
 import { convertToNestedObject } from "../utils/convertToNestedObject.util";
 import { deepMerge } from "../utils/deep-merge";
@@ -54,6 +55,7 @@ export class FormService implements TriggerContext {
 
   private triggerEngine = new TriggerEngine(this);
   private readonly fetcher = inject(DYNAMIC_FORM_FETCHER, { optional: true });
+  private readonly fetchPolicy = inject(FETCH_POLICY, { optional: true });
   private cd = inject(ChangeDetectorRef);
 
   constructor() {
@@ -126,6 +128,7 @@ export class FormService implements TriggerContext {
     id?: string,
   ): void {
     if (!this.fetcher) return;
+    if (!this.isAllowed(url)) return;
 
     this.fetcher(url)
       .pipe(this.untilDestroyed())
@@ -135,7 +138,29 @@ export class FormService implements TriggerContext {
       });
   }
 
+  /** Applies the optional fetch policy. A blocked URL is reported and never requested. */
+  private isAllowed(url: string, schemes?: readonly string[]): boolean {
+    if (!this.fetchPolicy || isFetchAllowed(url, this.fetchPolicy, schemes)) {
+      return true;
+    }
+
+    console.error(
+      `Preforms blocked a request to "${url}": its host is not in the fetch policy's allowedHosts.`,
+    );
+    return false;
+  }
+
   load(trigger: LoadTrigger, id?: string) {
+    if (
+      "url" in trigger &&
+      !this.isAllowed(
+        trigger.url,
+        trigger.protocol === "websocket" ? WEBSOCKET_SCHEMES : undefined,
+      )
+    ) {
+      return;
+    }
+
     const adapter = this.adapterRegistry.get(trigger.protocol);
 
     adapter

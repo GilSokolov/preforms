@@ -101,6 +101,11 @@ in `rowSize`, but not in `getControl`.
 | BUG-B5 | Spec: a button `key` does not appear in the form value | XS | Value has no button key |
 | BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
 
+**BUG-D: LOAD trigger pinned its first `$value` (fixed 2026-11-19).** The engine wrote the substituted
+URL back onto the shared trigger, so every later event reused the first value (`/api/users/one` twice
+for `one` then `two`). `FETCH` was not affected. It now builds a copy; specs in
+`trigger-engine.url.spec.ts`.
+
 **BUG-C: `[value]` input gaps (found while testing the README recipes, 2026-11-19)**
 
 Both are pinned by `it.fails` specs in `packages/angular/src/lib/native/readme-recipes.spec.ts`;
@@ -118,7 +123,7 @@ flip them to `it` when fixed.
 ([expression.ts](packages/angular/src/lib/core/utils/expression.ts)), a tokenizer, parser and
 interpreter with an allowlist, an own-property rule, blocked `__proto__`/`constructor`/`prototype`,
 and limits on length, depth, steps and string size. Specs: `expression.spec.ts` and
-`output-field.component.spec.ts`. Open: SAFE-5 to SAFE-8. The language is a breaking change
+`output-field.component.spec.ts`. All of SAFE-1 to SAFE-8 are done. The language is a breaking change
 (unknown names throw; no template literals); it is in the angular changelog.
 
 | Id | Step | Size | Done when |
@@ -127,10 +132,10 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | SAFE-2 | Replace `new Function`/`with()` in output-field with a small expression parser (arithmetic, comparison, property paths, a few helpers like `Number`, `Math`) | M | Test from SAFE-1 now fails closed |
 | SAFE-3 | Replace `safeEval` in safe-fn.ts with the same parser | M | No `new Function` in `packages/` |
 | SAFE-4 | Add an eslint `no-new-func` rule so it can't come back | XS | Lint fails on `new Function` |
-| SAFE-5 | Document the expression language and what it forbids | XS | Docs section |
-| SAFE-6 | Encode `$value` placeholder substitution in fetch URLs | XS | Test with `a/b?c` |
-| SAFE-7 | Ship a default `HttpClient`-based `DYNAMIC_FORM_FETCHER` provider (the token already exists) so interceptors, auth and SSR apply | S | Interceptor sees the request |
-| SAFE-8 | Optional fetch allowlist hook (`provideFetchPolicy`) | S | Can block unknown hosts |
+| SAFE-5 | ~~Document the expression language and what it forbids~~ **Done**: [docs/security.md](docs/security.md) (supported, forbidden, limits, URL placeholders, fetcher, policy, what is still your job), linked from the README | - | - |
+| SAFE-6 | ~~Encode `$value` placeholder substitution in fetch URLs~~ **Done** (`trigger-engine.ts` `normalizeUrl`). Embedded values and `{field}` values are percent-encoded; a URL that is only a placeholder (`"$value"`, as in the Pokémon examples) passes through. One pass, so substituted text is never re-expanded (a typed `{password}` used to pull in another field); every occurrence is replaced. 23 specs, plus an end-to-end one | - | - |
+| SAFE-7 | ~~Ship a default `HttpClient`-based fetcher~~ **Done**: `provideHttpFetcher()`; an interceptor sees the request and its added header | - | - |
+| SAFE-8 | ~~Optional fetch allowlist (`provideFetchPolicy`)~~ **Done**: `provideFetchPolicy({ allowedHosts, allowRelative })`, enforced in `FormService.fetch` and network `LOAD`; blocked requests are not sent and are reported. Host tricks (userinfo, `//`, backslash, tab, encoded hosts, non-http schemes) are judged the way a browser parses them. Websocket `LOAD` triggers may also use `ws:`/`wss:` (host still checked); other triggers cannot. Opt-in: no provider means no limit (AISAFE-2 makes it the default for untrusted forms). Mutation-checked | - | - |
 
 ### SHIP: get it installable (already on npm: ts 0.1.1, angular 0.1.4)
 | Id | Step | Size | Done when |

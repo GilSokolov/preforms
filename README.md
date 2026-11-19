@@ -99,7 +99,7 @@ new UserName({
   triggers: [
     {
       on: FormFieldEventType.CHANGE,
-      action: TriggerAction.VALIDATE_ASYNC,
+      do: TriggerAction.VALIDATE_ASYNC,
       fetchUrl: "/api/check-username/$value",
     },
   ],
@@ -115,7 +115,7 @@ no custom validator class, no state glue.
 triggers: [
   {
     on: FormFieldEventType.INIT,
-    action: TriggerAction.FETCH,
+    do: TriggerAction.FETCH,
     fetchUrl: "https://pokeapi.co/api/v2/type/", // yes, really
     mode: "patch",
     projection: {
@@ -227,6 +227,12 @@ npm i @angular/material
 pnpm build
 pnpm lint
 ```
+
+## Security
+
+Form definitions can come from a server or a model, so expressions run in a sandbox,
+URL placeholders are encoded, and `provideFetchPolicy` limits which hosts a form can
+reach. See [docs/security.md](docs/security.md).
 
 ## Releasing
 

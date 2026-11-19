@@ -3,3 +3,4 @@ export * from "./dynamic-form-fetcher.token";
 export * from "./lazy-fields.token";
 export * from "./field-icon.tokens";
 export * from "./field-icon-action.tokens";
+export * from "./fetch-policy.token";

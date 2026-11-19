@@ -1,5 +1,4 @@
 import { getValue } from "../utils";
-import { replacePlaceholders } from "../utils/replace-placeholders.util";
 import { shouldTrigger } from "../utils/run-triggers";
 import { FieldEventData } from "./events/field-event-data";
 import { TriggerContext } from "./interfaces/trigger-context";
@@ -145,11 +144,14 @@ export class TriggerEngine {
         break;
 
       case TriggerAction.LOAD:
-        if ("url" in trigger) {
-          trigger.url = this.normalizeUrl(trigger.url, event);
-        }
-
-        this.context.load(trigger, event.id);
+        // Never write the substituted URL back: the trigger is shared by every event,
+        // and overwriting `$value` would pin the first value it ever saw.
+        this.context.load(
+          "url" in trigger
+            ? { ...trigger, url: this.normalizeUrl(trigger.url, event) }
+            : trigger,
+          event.id,
+        );
         break;
     }
 
@@ -158,11 +160,30 @@ export class TriggerEngine {
     }
   }
 
+  /**
+   * Fills `$value` and `{field}` placeholders in a trigger URL.
+   *
+   * Values are URL components, so they are percent-encoded: a value of `a/b?c` must
+   * not be able to add a path segment or a query. The exception is a URL that is
+   * nothing but a placeholder (`"$value"`, `"{typeUrl}"`): there the value is the whole
+   * URL (for example an option whose value is an API link), so it passes through.
+   * Which hosts such a URL may reach is the fetch policy's job, not this method's.
+   *
+   * One pass over the template, so substituted text is never scanned again: a typed
+   * `{password}` cannot pull in another field.
+   */
   private normalizeUrl(url: string, event: FieldEventData) {
-    return replacePlaceholders(
-      url.replace("$value", event.value),
-      this.context.values(),
-    );
+    const wholeUrl = url === "$value" || /^\{[\w.]+\}$/.test(url);
+    const encode = (value: string) =>
+      wholeUrl ? value : encodeURIComponent(value);
+    const values = this.context.values();
+
+    return url.replace(/\$value|\{([\w.]+)\}/g, (match, path?: string) => {
+      const value = path === undefined ? event.value : getValue(values, path);
+
+      if (path !== undefined && value === undefined) return match; // unknown: leave as written
+      return encode(value === null || value === undefined ? "" : String(value));
+    });
   }
 
   private replaceIndexPlaceholders(obj: any, value: any): any {

@@ -100,7 +100,7 @@ new UserName({
   triggers: [
     {
       on: FormFieldEventType.CHANGE,
-      action: TriggerAction.VALIDATE_ASYNC,
+      do: TriggerAction.VALIDATE_ASYNC,
       fetchUrl: "/api/check-username/$value",
     },
   ],
@@ -116,7 +116,7 @@ no custom validator class, no state glue.
 triggers: [
   {
     on: FormFieldEventType.INIT,
-    action: TriggerAction.FETCH,
+    do: TriggerAction.FETCH,
     fetchUrl: "https://pokeapi.co/api/v2/type/", // yes, really
     mode: "patch",
     projection: {

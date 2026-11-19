@@ -1,0 +1,17 @@
+import { Provider } from "@angular/core";
+import { FETCH_POLICY } from "../tokens/fetch-policy.token";
+import { FetchPolicyOptions } from "../utils/fetch-policy";
+
+/**
+ * Limits which hosts form `FETCH`, `VALIDATE_ASYNC` and network `LOAD` triggers can
+ * reach. A blocked request is not sent and is reported with `console.error`.
+ *
+ * Without this provider there is no limit. Add it whenever a form definition can come
+ * from a server, a user or a model.
+ *
+ * @example
+ * provideFetchPolicy({ allowedHosts: ["api.example.com", "*.cdn.example.com"] })
+ */
+export function provideFetchPolicy(options: FetchPolicyOptions): Provider {
+  return { provide: FETCH_POLICY, useValue: options };
+}
