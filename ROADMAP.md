@@ -193,7 +193,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 | TEST-4 | ~~Submit emits value only when valid~~ **Done** (also: invalid submit reveals errors, emits once per submit). Mutation-checked: with `required` off, the validation specs fail | - | - |
 | TEST-5 | ~~Test: reset restores initial values~~ **Done** (`native/preforms.spec.ts`: edited values return to the initial ones, validation errors clear; the `[value]` case is in `readme-recipes.spec.ts`) | - | - |
 | TEST-6 | ~~Test: FieldArray add / remove / reorder~~ **Done** (`native/field-array.spec.ts`, 10 specs: seeded rows, add, `maxItems`, remove, `minItems`, reorder. cdk drag cannot run in jsdom, so reorder calls `drop()` directly. Needed `inlineFieldArrayTemplate()` in `testing-utils.ts`: the array's `templateUrl` is not loadable under JIT. Mutation-checked: dropping `removeAt` or the controls move fails the specs) | - | - |
-| TEST-7 | Test: OutputField recalculates on dependency change | S | Passing |
+| TEST-7 | ~~Test: OutputField recalculates on dependency change~~ **Done** (`native/preforms.spec.ts`: initial calculation, recalculation as dependencies are typed, no recalculation for an unrelated field, result stored in the form value. Mutation-checked: disabling the dependency check fails two specs. The `type` helper now dispatches a bubbling `input`, like a browser) | - | - |
 | TEST-8 | Test: async validate trigger (mock HttpClient) | M | Passing |
 | TEST-9 | Test: FETCH + projection patches options | M | Passing |
 | TEST-10 | Test: lazy field loads on demand | S | Passing |

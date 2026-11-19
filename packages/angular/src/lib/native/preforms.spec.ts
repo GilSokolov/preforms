@@ -10,7 +10,13 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import {
+  FormElement,
+  OutputField,
+  ResetButton,
+  SubmitButton,
+  TextField,
+} from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -50,7 +56,7 @@ async function render(fields: FormElement[]) {
     type: async (id: string, text: string) => {
       const input = el.querySelector<HTMLInputElement>(`input[name="${id}"]`)!;
       input.value = text;
-      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("input", { bubbles: true }));
       await settle(fixture);
     },
     blur: async (id: string) => {
@@ -59,6 +65,7 @@ async function render(fields: FormElement[]) {
       );
       await settle(fixture);
     },
+    output: () => el.querySelector("output")?.textContent?.trim(),
     submit: async () => {
       el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
       await settle(fixture);
@@ -203,6 +210,48 @@ describe("<preforms> (native)", () => {
       await reset(el, fixture);
 
       expect(errors()).toEqual([]);
+    });
+  });
+  // TEST-7
+  describe("OutputField", () => {
+    const fields = () => [
+      new TextField({ key: "a", value: "2" }),
+      new TextField({ key: "b", value: "3" }),
+      new TextField({ key: "unrelated" }),
+      new OutputField({ key: "sum", for: ["a", "b"], calculation: "Number(a) + Number(b)" }),
+    ];
+
+    it("calculates from the initial values", async () => {
+      const { output } = await render(fields());
+
+      expect(output()).toBe("5");
+    });
+
+    it("recalculates when a dependency changes", async () => {
+      const { output, type } = await render(fields());
+
+      await type("a", "10");
+      expect(output()).toBe("13");
+
+      await type("b", "1");
+      expect(output()).toBe("11");
+    });
+
+    it("does not recalculate for a field it does not depend on", async () => {
+      const { output, type, host } = await render(fields());
+
+      await type("unrelated", "x");
+
+      expect(output()).toBe("5");
+      expect(host.preforms.form.value["sum"]).toBe(5);
+    });
+
+    it("stores the result in the form value", async () => {
+      const { host, type } = await render(fields());
+
+      await type("a", "7");
+
+      expect(host.preforms.form.value["sum"]).toBe(10);
     });
   });
 });
