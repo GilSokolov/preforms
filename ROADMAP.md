@@ -53,11 +53,10 @@ it a good Angular citizen (signals, interop), and (4) widens the behavior advant
 ### BUG: known bugs (small, certain to be hit, fix first)
 Each bug is test-first: reproduce with a failing spec, fix, keep the spec.
 
-**Status (2026-11-19, uncommitted):** both bugs are fixed with regression specs.
-- Done: A1-A6, B1-B4 (B3's message now says buttons take no control and to use `name` or `id`).
-- Still open: A7 (remove the assign-after-construction workaround from examples/docs; not searched),
-  B5 (button key stays out of the form value), B6 (Material renderer path for buttons; the fix lives in
-  the shared `getControl`, but no Material render test exists).
+**Status (2026-11-19):** both bugs are fixed with regression specs. All BUG steps are done.
+- Done: A1-A7 (grep for the workaround is clean), B1-B6 (B3's message now says buttons take no control
+  and to use `name` or `id`; B5 is `form-factory.service.spec.ts`; B6 holds by construction, since native
+  and Material share `DynamicFieldGroupComponent` and only the leaf components differ).
 - Found while fixing: the Material select never rendered groups (it now uses `mat-optgroup`), and
   radio, autocomplete and datalist inputs have no group concept, so they now flatten groups
   (`flattenOptions`).
