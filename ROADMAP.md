@@ -10,9 +10,9 @@ Size: **XS** under 30 min, **S** about 1-2 h, **M** about half a day.
 
 Checked with `npm view` and by reading the source. Steps below are adjusted to match.
 
-- **npm:** `@preforms/ts` 0.1.1 and `@preforms/angular` 0.1.4 are published as `latest`.
-  Local `@preforms/angular` is 0.2.0 (unpublished, has breaking theming changes).
-  An unrelated-looking unscoped `preforms` 0.1.0 also exists on npm; confirm you own it.
+- **npm (re-checked 2026-11-19):** `@preforms/ts` 0.1.2 and `@preforms/angular` 0.2.0 are published.
+  Everything after that (security fix, package metadata, LICENSE) is unreleased. The unscoped
+  `preforms` 0.1.0 on npm is yours.
 - **Already done:** PR CI with lint, test and an Angular 20/21 matrix; `sideEffects: false`;
   Material as an optional peer; cross-field validation (`CrossFieldValidation` with
   `compareTo`); `hidden`/`disabled`/`required`/`readonly`/`autofocus` field config;
@@ -125,16 +125,16 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 ### SHIP: get it installable (already on npm: ts 0.1.1, angular 0.1.4)
 | Id | Step | Size | Done when |
 |---|---|---|---|
-| SHIP-1 | Confirm you own the unscoped `preforms` package on npm; decide whether to deprecate or reuse it | XS | Decision noted |
-| SHIP-2 | Add `repository`, `bugs`, `homepage` to every package.json (all three are missing) | XS | `npm pack --dry-run` shows full metadata |
-| SHIP-3 | Check the angular tarball (`dist/angular`) contains only dist, README, LICENSE; ts already has `files` | XS | Verified |
+| SHIP-1 | ~~Confirm you own the unscoped `preforms` package~~ **Confirmed 2026-11-19** (maintainer `gilsokolov`, matches `npm whoami`, 0.1.0 created 2026-06-12). Still to decide: deprecate it pointing at `@preforms/angular`, or reuse the name | XS | Decision noted |
+| SHIP-2 | ~~Add `repository`, `bugs`, `homepage`~~ **Done** for `@preforms/ts` and `@preforms/angular` (repo root is not published, so left alone). Ships with the next release | XS | `npm pack --dry-run` shows full metadata |
+| SHIP-3 | ~~Check the angular tarball~~ **Verified 2026-11-19**: 15 files, only `LICENSE`, `README.md`, `package.json`, `fesm2022/`, `types/` (source maps included) | - | - |
 | SHIP-4 | Decide whether `@angular/cdk` stays a required peer (array drag) or becomes optional | XS | Decision plus README line |
-| SHIP-5 | Align `@preforms/ts` peer range with the release you publish | XS | Install in a clean app has no peer warnings |
-| SHIP-6 | Add LICENSE copy into each published package | XS | License visible on npm page |
+| SHIP-5 | ~~Align `@preforms/ts` peer range~~ Range `^0.1.2` matches the published `@preforms/ts` 0.1.2. Clean-app install check still to do after the next release | XS | Install in a clean app has no peer warnings |
+| SHIP-6 | ~~Add LICENSE copy into each published package~~ **Done** (`packages/ts/LICENSE`, listed in `files`; `packages/angular/LICENSE`, copied by ng-packagr). Visible on npm after the next release | XS | License visible on npm page |
 | SHIP-7 | Add Changesets (or release-please) config | S | `pnpm changeset` works |
 | SHIP-8 | Add a tag-triggered publish workflow with npm provenance | S | A tag publishes both packages |
 | SHIP-9 | Add a `CHANGELOG.md` to `@preforms/ts` (angular already has one) | XS | Both packages have changelogs |
-| SHIP-10 | Publish angular 0.2.0 (breaking theming changes are already in the changelog) | XS | `npm view @preforms/angular version` shows 0.2.0 |
+| SHIP-10 | ~~Publish angular 0.2.0~~ **Done** (already on npm as `latest`). The security fix, metadata and LICENSE are not in it, so the next release needs a version bump (the expression language change is breaking) | - | - |
 
 ### DX: first five minutes
 | Id | Step | Size | Done when |
@@ -153,7 +153,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 |---|---|---|---|
 | QUAL-1 | ~~Run CI on PRs for lint, test and an Angular 20/21 matrix~~ **Done** (`.github/workflows/ci.yml`) | - | - |
 | QUAL-2 | Add coverage report to `packages/ts` and show % in README | S | Badge shows number |
-| QUAL-3 | Commit the untracked `packages/angular/experiments/json-roundtrip.spec.ts` or delete it | XS | `git status` clean |
+| QUAL-3 | ~~Commit or delete the untracked `json-roundtrip.spec.ts`~~ **Done** (file is gone, tree is clean; AIJSON-7 will bring it back as a real spec) | - | - |
 | QUAL-4 | Add a size-limit check for `@preforms/angular/core` | S | CI fails on regression |
 | QUAL-5 | Add an `exports` map sanity test (publint + attw in CI) | S | Both tools pass |
 

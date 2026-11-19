@@ -36,7 +36,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
@@ -48,6 +49,15 @@
     "schema",
     "typescript"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GilSokolov/preforms.git",
+    "directory": "packages/ts"
+  },
+  "bugs": {
+    "url": "https://github.com/GilSokolov/preforms/issues"
+  },
+  "homepage": "https://github.com/GilSokolov/preforms#readme",
   "author": "Gil Sokolov",
   "license": "MIT",
   "scripts": {
