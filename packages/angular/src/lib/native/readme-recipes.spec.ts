@@ -137,9 +137,7 @@ describe("README recipes", () => {
     expect(input("name").value).toBe("Ann");
   });
 
-  // Known gap: the reset snapshot is taken at init, before [value] patches the form,
-  // so reset drops values given through [value]. Remove `.fails` once it is fixed.
-  it.fails("reset also restores values given through [value]", async () => {
+  it("reset also restores values given through [value]", async () => {
     const { fixture, input, click } = await setup(HostComponent);
 
     click("reset");
@@ -148,9 +146,7 @@ describe("README recipes", () => {
     expect(input("city").value).toBe("Paris");
   });
 
-  // Known gap: the [value] setter patches a form that does not exist yet when it runs
-  // before [fields]. Remove `.fails` once it is fixed.
-  it.fails("[value] works when it is bound before [fields]", async () => {
+  it("[value] works when it is bound before [fields]", async () => {
     const { input } = await setup(ValueFirstHostComponent);
 
     expect(input("city").value).toBe("Paris");

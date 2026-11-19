@@ -106,15 +106,16 @@ URL back onto the shared trigger, so every later event reused the first value (`
 for `one` then `two`). `FETCH` was not affected. It now builds a copy; specs in
 `trigger-engine.url.spec.ts`.
 
-**BUG-C: `[value]` input gaps (found while testing the README recipes, 2026-11-19)**
+**BUG-C: `[value]` input gaps (found while testing the README recipes, 2026-11-19). Both fixed.**
 
-Both are pinned by `it.fails` specs in `packages/angular/src/lib/native/readme-recipes.spec.ts`;
-flip them to `it` when fixed.
+`Preforms` now keeps the `[value]` it was given and applies it through `FormService.setInitialValue`
+(patch, then refresh the reset snapshot), either when `[value]` arrives with a form in place or after
+`init()`. Specs in `readme-recipes.spec.ts` are plain `it` now; the README note is updated.
 
 | Id | Step | Size | Done when |
 |---|---|---|---|
-| BUG-C1 | `[value]` bound before `[fields]` throws `Cannot read properties of undefined (reading 'patchValue')`: the setter in `dynamic-form.component.ts` patches a form that does not exist yet. Store the value and apply it after init | XS | `it.fails` spec passes as a plain `it` |
-| BUG-C2 | Reset ignores `[value]`: `FormService.init` snapshots `defaultValues` before `[value]` patches the form, so reset drops those values. Update the snapshot when `[value]` is applied | XS | `it.fails` spec passes as a plain `it`; then remove the README note |
+| BUG-C1 | ~~`[value]` bound before `[fields]` throws~~ **Done** | - | - |
+| BUG-C2 | ~~Reset ignores `[value]`~~ **Done** | - | - |
 
 ### SAFE: security first (found in the audit, highest priority)
 

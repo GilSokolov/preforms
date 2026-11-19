@@ -42,6 +42,7 @@ export class Preforms<
   T = Record<string, unknown>,
 > extends FormHost {
   private formSchema: FormSchema = { fields: [] };
+  private initialValue: unknown;
 
   @Input() formId = `dynamic-form-${crypto.randomUUID()}`;
   @Input() className = "";
@@ -62,8 +63,9 @@ export class Preforms<
 
   @Input()
   set value(value: unknown) {
-    if (!value) return;
-    this.form.patchValue(value);
+    this.initialValue = value;
+    // [value] may be bound before [fields]; init() applies it once the form exists.
+    if (value && this.formService.form) this.formService.setInitialValue(value);
   }
 
   @Output() submitted = new EventEmitter<DynamicFormSubmitEvent<T>>();
@@ -129,5 +131,6 @@ export class Preforms<
     const fields = this.formSchema.fields;
 
     this.formService.init(fields);
+    if (this.initialValue) this.formService.setInitialValue(this.initialValue);
   }
 }

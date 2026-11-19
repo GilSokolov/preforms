@@ -212,6 +212,12 @@ export class FormService implements TriggerContext {
     return form;
   }
 
+  /** Patches the form and makes the result the state that `reset()` returns to. */
+  setInitialValue(value: unknown) {
+    this.form.patchValue(value as object);
+    this.defaultValues = this.values();
+  }
+
   reset() {
     this.form.reset(this.defaultValues);
     this.files.clear();

@@ -86,8 +86,8 @@ fields = [
 <preforms [fields]="fields" [value]="{ city: 'Paris' }" />
 ```
 
-Bind `[fields]` before `[value]`. Reset restores each field's own `value`, not
-values passed through `[value]`.
+`[value]` and `[fields]` can be bound in either order. Reset restores the values
+passed through `[value]`, on top of each field's own `value`.
 
 ## Why It Feels Different
 
