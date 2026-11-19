@@ -172,15 +172,19 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 ## Tier 2: Core quality (what serious users hit in week one)
 
 ### TEST: Angular package coverage (largest known gap)
+Harness: `packages/angular/src/lib/testing-utils.ts` (`stripExternalStyles`) plus the host-component
+pattern in `native/preforms.spec.ts`. `<preforms-field>` resolves its component in an async
+`ngOnInit`, so specs flush a macrotask before asserting.
+
 Existing specs cover description, theming tokens, checkbox groups, form-row, array-row
 state, validators and utils. None renders `<preforms>` end to end, which these steps add.
 
 | Id | Step | Size | Done when |
 |---|---|---|---|
-| TEST-1 | Smoke test: `<preforms>` renders a TextField with NATIVE_FORM_ELEMENTS | S | Passing spec |
-| TEST-2 | Test: typing in a field updates form value | S | Passing |
-| TEST-3 | Test: `required` shows an error after blur | S | Passing |
-| TEST-4 | Test: submit emits value only when valid | S | Passing |
+| TEST-1 | ~~Smoke test: `<preforms>` renders a TextField~~ **Done** (`native/preforms.spec.ts`) | - | - |
+| TEST-2 | ~~Typing updates form value~~ **Done** | - | - |
+| TEST-3 | ~~`required` shows an error after blur~~ **Done** (also: no error before touch, cleared once filled) | - | - |
+| TEST-4 | ~~Submit emits value only when valid~~ **Done** (also: invalid submit reveals errors, emits once per submit). Mutation-checked: with `required` off, the validation specs fail | - | - |
 | TEST-5 | Test: reset restores initial values | S | Passing |
 | TEST-6 | Test: FieldArray add / remove / reorder | M | Passing |
 | TEST-7 | Test: OutputField recalculates on dependency change | S | Passing |
