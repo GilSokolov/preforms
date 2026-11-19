@@ -141,9 +141,9 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | SHIP-4 | Decide whether `@angular/cdk` stays a required peer (array drag) or becomes optional | XS | Decision plus README line |
 | SHIP-5 | ~~Align `@preforms/ts` peer range~~ Range `^0.1.2` matches the published `@preforms/ts` 0.1.2. Clean-app install check still to do after the next release | XS | Install in a clean app has no peer warnings |
 | SHIP-6 | ~~Add LICENSE copy into each published package~~ **Done** (`packages/ts/LICENSE`, listed in `files`; `packages/angular/LICENSE`, copied by ng-packagr). Visible on npm after the next release | XS | License visible on npm page |
-| SHIP-7 | Add Changesets (or release-please) config | S | `pnpm changeset` works |
-| SHIP-8 | Add a tag-triggered publish workflow with npm provenance | S | A tag publishes both packages |
-| SHIP-9 | Add a `CHANGELOG.md` to `@preforms/ts` (angular already has one) | XS | Both packages have changelogs |
+| SHIP-7 | ~~Add Changesets config~~ **Done**: `.changeset/config.json` (ignores `example-app`; `onlyUpdatePeerDependentsWhenOutOfRange` so a 0.x ts bump does not force an angular major). Scripts: `pnpm changeset`, `pnpm version-packages`, `pnpm release:tag`. Exercised end to end in a scratch run: ts patch bumped 0.1.2 to 0.1.3, changelog format matched, angular untouched. Note `changeset publish` is not used (angular publishes from `dist/angular`), and `changeset tag` creates real local tags | - | - |
+| SHIP-8 | ~~Add a tag-triggered publish workflow with npm provenance~~ **Written** (`.github/workflows/publish.yml`): one tag per package (`@preforms/ts@x.y.z`), checks tag vs `package.json`, validates the version as semver, skips versions already on npm, runs lint/test/build, then `--provenance` publish. Not run yet: it needs the `NPM_TOKEN` secret (or trusted publishing), and the first real run is the proof | S | A tag publishes the package |
+| SHIP-9 | ~~Add a `CHANGELOG.md` to `@preforms/ts`~~ **Done** (exists, Changesets will prepend to it) | - | - |
 | SHIP-10 | ~~Publish angular 0.2.0~~ **Done** (already on npm as `latest`). The security fix, metadata and LICENSE are not in it, so the next release needs a version bump (the expression language change is breaking) | - | - |
 
 ### DX: first five minutes

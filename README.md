@@ -228,6 +228,25 @@ pnpm build
 pnpm lint
 ```
 
+## Releasing
+
+Versions and changelogs come from [Changesets](https://github.com/changesets/changesets);
+publishing happens in CI when a tag is pushed.
+
+1. In each PR that changes a published package, run `pnpm changeset`, pick the bump, and
+   commit the generated file.
+2. To release, run `pnpm version-packages`. It bumps versions, writes the changelogs and
+   refreshes the lockfile. Review, commit and merge that.
+3. On `main`, run `pnpm release:tag` and `git push --tags`.
+
+Each tag (`@preforms/ts@x.y.z`, `@preforms/angular@x.y.z`) runs
+[publish.yml](.github/workflows/publish.yml): it checks the tag against `package.json`,
+skips versions already on npm, runs lint, tests and the build, then publishes with npm
+provenance. `@preforms/angular` is published from `dist/angular`, not its source folder.
+
+One-time setup: add an `NPM_TOKEN` repository secret (an npm automation token with publish
+rights to the `@preforms` scope).
+
 ## License
 
 MIT
