@@ -343,6 +343,89 @@ components in native and/or Material (native has no date-range component).
 
 ---
 
+## Tier 7: AI adoption (LLMs and agents generating and using forms)
+
+Preforms is *behavior as data*: a form is a JSON document. That is exactly what an LLM
+can emit with structured output, and what an agent can validate and repair. Two things
+stand in the way today, both measured in the JSON round-trip experiment (2026-11-19):
+a JSON form renders identically to a class-built one **only if it is already normalised**,
+and anything an LLM writes by hand is not. The tier makes the JSON path first-class, safe
+with untrusted output, and easy for agents to discover. It builds on SCHEMA-1/2 and SAFE-*.
+
+What the experiment found (so the steps below are not guesses):
+- A form that went through `JSON.parse(JSON.stringify(...))` rendered and behaved the same
+  in all 9 cases tested (validation, submit, triggers, arrays, dialogs, `schema`).
+- Hand-written JSON broke in three places: no `id` (triggers target by id, so a toggle
+  silently never fired), no `name`/`label` (the constructor derives them from `key`), and
+  string options such as `options: ["red"]` rendered as `value="undefined"` with an empty label.
+- Not expressible in JSON: function `condition`s, `Date` values (become strings), `Map`/`Set`.
+- `FormSchema` `title`, `action`, `method` and `target` are accepted but not read by `<preforms>`.
+
+### AIJSON: a JSON form format an LLM can reliably produce
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| AIJSON-1 | Add `normalizeForm(json)` to `@preforms/ts`: fills `id`, `name`, `label`, `autocomplete`, wraps string/number options (and group members) into `{ value, label }`, builds checkbox-group `fields` from `options`. Pure, no classes needed | M | Hand-written JSON from the experiment renders the same as the class-built form |
+| AIJSON-2 | `<preforms>` runs `normalizeForm` on `fields` and `schema` input (cheap, idempotent) so server JSON needs no client step | S | Raw-string options, missing `id`/`label` render correctly with no manual call |
+| AIJSON-3 | Publish a strict JSON Schema for a form (extends SCHEMA-1): a discriminated union on `kind`/`component`, `additionalProperties: false`, no function-valued keys | M | Passes OpenAI/Anthropic structured-output strict mode; invalid forms rejected with a path |
+| AIJSON-4 | Export the schema as a type-safe helper: `FORM_JSON_SCHEMA` constant plus a `Form` TypeScript type inferred from it | S | A model call can import it directly |
+| AIJSON-5 | A JSON-only trigger condition: replace function `condition` with `{ operator, value }` everywhere and document that functions are code-only | S | Docs section; spec rejects a function in JSON mode |
+| AIJSON-6 | Make `FormSchema` `action`, `method`, `target` and `title` take effect in `<preforms>` (or remove them from the schema so the model is not misled) | S | Case 9 of the experiment has the attributes in the DOM, or the fields are gone |
+| AIJSON-7 | Turn the deleted round-trip experiment into a permanent spec: class form vs JSON form render and behave the same | M | Spec in CI; fails if a constructor default stops being reproducible |
+
+### AIVAL: validate and repair loop (the agent's feedback signal)
+Models get forms wrong. They are good at fixing them when the error says exactly where.
+
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| AIVAL-1 | `validateForm(json)` returns a list of `{ path, code, message, fix }` (unknown component, duplicate key/id, trigger `target` or `source` that does not exist, `$value` placeholder with no field, option group with no options) | M | One error per mistake, path like `fields[2].triggers[0].target` |
+| AIVAL-2 | Catch the silent failures the experiment found: trigger targeting an id that no field has, `validate_async`/`fetch` URL placeholders with no matching key | S | Both reported by `validateForm` |
+| AIVAL-3 | Human-readable and machine-readable output (`--json`) in a tiny CLI: `npx @preforms/cli validate form.json` | S | Exit code 1 on error; usable as a pre-commit or CI check |
+| AIVAL-4 | Dev-mode console warnings in `<preforms>` using the same checks (off in production builds) | S | A broken JSON form warns instead of silently doing nothing |
+| AIVAL-5 | Document the repair loop: generate, `validateForm`, feed errors back, retry (with a 20-line example) | XS | Docs page |
+
+### AISAFE: model output is untrusted input
+A generated form can carry anything. This is the same hole as SAFE-1 to SAFE-3, now with
+a much more realistic attacker (prompt injection into the model).
+
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| AISAFE-1 | Make SAFE-1 to SAFE-3 a hard prerequisite for any AI feature: no `new Function`, no `with()` on form-supplied strings | - | Linked; SAFE steps done first |
+| AISAFE-2 | `fetchUrl` allowlist is the default in "untrusted form" mode (SAFE-8, but on by default for AI-generated forms) | S | Unknown host is blocked and reported |
+| AISAFE-3 | Opt-in `trusted: false` input on `<preforms>`: disables `iframe`, `image` and `link` field URLs unless allowlisted, strips custom (lazy) components | M | Test with a form that tries each |
+| AISAFE-4 | Escape rule: text a model supplies (`label`, `description`, `hint`) is always rendered as text, never as HTML (verify the markdown/description components) | S | Spec with `<img onerror>` in a label |
+| AISAFE-5 | Limits: max field count, nesting depth and array rows for untrusted forms, to bound render cost | S | Over-limit form is rejected with a clear error |
+| AISAFE-6 | Document the trust model: what an LLM-built form can and cannot do, and what the host app must still decide | XS | Docs section, linked from SECURITY.md (DX-8) |
+
+### AIDOC: be easy for agents to find and use
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| AIDOC-1 | Publish `llms.txt` and `llms-full.txt` at the docs root: concepts, every field type with a minimal JSON example, every trigger kind | M | Files served; an agent can build a working form from them alone |
+| AIDOC-2 | Ship the JSON Schema and a one-page "field and trigger cheatsheet" inside the npm packages | S | `node_modules/@preforms/ts/...` has it |
+| AIDOC-3 | Add `AGENTS.md` (also read as `CLAUDE.md`) to the repo and the example app: where fields live, how to add one, how to run the tests | S | A fresh agent can run tests and add a field from it |
+| AIDOC-4 | Make every public export's TSDoc include a runnable example (DOCS-1 prerequisite) | M | Examples compile in a doc-test step |
+| AIDOC-5 | Publish a Claude Code skill / Cursor rule: "build a preforms form" with the schema, normalizer and validator workflow | S | Installable from the repo |
+| AIDOC-6 | Keep the cookbook (DOCS-3) in JSON as well as TypeScript, one recipe each | S | Each recipe copy-pasteable into a model prompt |
+
+### AITOOL: let agents act, not just read
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| AITOOL-1 | An MCP server (`@preforms/mcp`): tools `list_fields`, `get_field_schema`, `validate_form`, `normalize_form`, `render_preview` (static HTML or screenshot) | M | Works in Claude Desktop and Claude Code |
+| AITOOL-2 | `generate_form` recipe: prompt plus strict schema plus repair loop, with a worked example in the example app | M | "Describe a form" produces a rendered, valid form |
+| AITOOL-3 | Submit-side tool: given a form and its values, return typed values and validation errors (so an agent can fill a form and check its own answer) | M | Test with an agent-style call |
+| AITOOL-4 | Server helper that emits forms from an OpenAPI/JSON Schema (builds on SCHEMA-3), so an LLM edits a schema instead of writing a form | M | Round trip: schema to form to submit |
+| AITOOL-5 | Debug panel (TOOL-2) can export the current form as JSON to paste back to a model | S | Button in the example |
+
+### AIEVAL: prove it works and keep it working
+| Id | Step | Size | Done when |
+|---|---|---|---|
+| AIEVAL-1 | A corpus of 30 real prompts ("signup with password confirm", "checkout with address", "survey with conditional questions") plus an expected-behaviour checklist | M | Checked into the repo |
+| AIEVAL-2 | Eval harness: run each prompt through the schema + repair loop, score on (valid, renders, submit works, triggers fire) | M | `pnpm eval` prints a score |
+| AIEVAL-3 | Track the score per model and per release; fail CI on a regression beyond a set margin | S | Score recorded in the repo |
+| AIEVAL-4 | Fuzz `normalizeForm` and `validateForm` with malformed JSON (wrong types, huge arrays, prototype pollution keys like `__proto__`) | S | No crash, no pollution |
+| AIEVAL-5 | Use failed evals as the source for new `validateForm` rules and docs | XS | Process written down |
+
+---
+
 ## 1.0.0 gate
 
 Do not tag 1.0.0 until all of these hold:
