@@ -36,6 +36,7 @@ import {
         [pfAria]="field.aria"
         [attr.step]="field.step"
         [formControl]="control"
+        [attr.aria-busy]="busy || null"
         [attr.placeholder]="field.placeholder"
         [attr.autocomplete]="field.autocomplete"
       />

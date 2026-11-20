@@ -13,6 +13,7 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
       <mat-label>{{ field.label }}</mat-label>
       <mat-select
         [formControl]="control"
+        [attr.aria-busy]="busy || null"
         [multiple]="!!field.multiple"
         (selectionChange)="emit('change')"
       >

@@ -3,7 +3,7 @@ import { AbstractControl } from "@angular/forms";
 
 import { FormField } from "@preforms/ts";
 
-import { FieldIconComponent } from "@preforms/angular/core";
+import { FieldIconComponent, FormService } from "@preforms/angular/core";
 import { FORM_FIELD_STYLES } from "./native-styles";
 
 @Component({
@@ -67,6 +67,13 @@ export class FormFieldComponent {
   @Input() control!: AbstractControl;
   @Input() error?: string;
 
+  private readonly forms = inject(FormService, { optional: true });
+
+  /** True while a `FETCH` or `load` that fills this field is in flight. */
+  get busy(): boolean {
+    return this.forms?.isBusy(this.field.id) ?? false;
+  }
+
   get descriptionId() {
     return `${this.field.id}-description`;
   }
@@ -103,6 +110,7 @@ export class FormFieldComponent {
   host: {
     "[attr.aria-invalid]": "invalid",
     "[attr.aria-describedby]": "describedBy",
+    "[attr.aria-busy]": "busy",
   },
 })
 export class FieldAriaDirective {
@@ -112,6 +120,10 @@ export class FieldAriaDirective {
     const aria = this.wrapper?.field.aria;
     if (aria && "aria-invalid" in aria) return aria["aria-invalid"] || null;
     return this.wrapper?.error ? "true" : null;
+  }
+
+  get busy(): "true" | null {
+    return this.wrapper?.busy ? "true" : null;
   }
 
   get describedBy(): string | null {

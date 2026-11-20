@@ -10,7 +10,7 @@ import { CHOICE_STYLES } from "./native-styles";
   selector: "preforms-radio-field",
   styles: CHOICE_STYLES,
   template: `
-    <fieldset class="preforms-choice-group">
+    <fieldset class="preforms-choice-group" [attr.aria-busy]="busy || null">
     <legend class="preforms-radio-field-header">
       {{ field.label }}
     </legend>

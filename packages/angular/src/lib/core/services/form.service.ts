@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, computed, inject, Injectable, signal } from "@angular/core";
-import { finalize } from "rxjs";
+import { defer, finalize, Observable } from "rxjs";
 import { FormGroup } from "@angular/forms";
 import {
   CrossFieldValidation,
@@ -55,6 +55,30 @@ export class FormService implements TriggerContext {
 
   /** When fields start showing errors; set by `<preforms errorTiming>`. */
   readonly errorTiming = signal<ErrorTiming>("touched");
+  /** In-flight `FETCH` and one-shot `load` requests per field id (see `isBusy`). */
+  private readonly busyCounts = signal<Readonly<Record<string, number>>>({});
+
+  /** True while a request that will fill or change this field is in flight. */
+  isBusy(id: string | undefined): boolean {
+    return !!id && (this.busyCounts()[id] ?? 0) > 0;
+  }
+
+  /** Marks `ids` busy until `request` answers, fails or is torn down. */
+  private trackBusy<T>(ids: (string | undefined)[], request: Observable<T>): Observable<T> {
+    const held = ids.filter((id): id is string => !!id);
+    if (!held.length) return request;
+    const bump = (by: number) =>
+      this.busyCounts.update((counts) => {
+        const next = { ...counts };
+        for (const id of held) next[id] = (next[id] ?? 0) + by;
+        return next;
+      });
+    return defer(() => {
+      bump(1);
+      return request.pipe(finalize(() => bump(-1)));
+    });
+  }
+
   /** In-flight `validate_async` requests. */
   readonly validating = signal(0);
   /** Opt-in (`<preforms disableSubmitWhilePending>`): hold submit while validating. */
@@ -172,7 +196,7 @@ export class FormService implements TriggerContext {
     if (!this.isAllowed(url)) return;
 
     if (validating) this.validating.update((n) => n + 1);
-    this.fetcher(url)
+    this.trackBusy([id], this.fetcher(url))
       .pipe(
         // Runs on response, error, and teardown, so a failed request never locks submit.
         finalize(() => {
@@ -214,8 +238,11 @@ export class FormService implements TriggerContext {
 
     const adapter = this.adapterRegistry.get(trigger.protocol);
 
-    adapter
-      .execute(trigger, this.values())
+    const request = adapter.execute(trigger, this.values());
+    // A websocket stays open, so it never "finishes loading": only one-shot loads are busy.
+    const tracked = trigger.protocol === "websocket" ? request : this.trackBusy([id], request);
+
+    tracked
       .pipe(this.untilDestroyed())
       .subscribe((res: unknown) => {
         const mapFn = trigger.transform ? (r: unknown) => transform(trigger.transform!, r) : undefined;

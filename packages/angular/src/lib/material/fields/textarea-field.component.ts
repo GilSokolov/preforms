@@ -18,6 +18,7 @@ import { TextareaField } from "@preforms/ts";
         [id]="field.key"
         [attr.rows]="field.rows"
         [formControl]="control"
+        [attr.aria-busy]="busy || null"
         [attr.placeholder]="field.placeholder"
       ></textarea>
       @if (field.hint) {

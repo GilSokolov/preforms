@@ -27,6 +27,14 @@ export const CONTROL_STYLES = `
   border-color: var(--preforms-danger, #dc2626);
 }
 
+/* A field a FETCH or load is still filling: a quiet cue, no animation. */
+.preforms-input[aria-busy="true"],
+.preforms-select-field[aria-busy="true"],
+.preforms-textarea[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
 /* Forced colors (Windows high contrast) replace border colors, so the red above
    disappears: mark an invalid control by thickness instead. */
 @media (forced-colors: active) {

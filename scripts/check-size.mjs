@@ -12,9 +12,9 @@ import { fileURLToPath } from "node:url";
 const dist = fileURLToPath(new URL("../dist/angular/fesm2022/", import.meta.url));
 
 const budgets = {
-  "preforms-angular-core.mjs": 30 * 1024, // 29.6 kB (UX-2 submit hold)
-  "preforms-angular-native.mjs": 9 * 1024, // 8.7 kB
-  "preforms-angular-material.mjs": 8.5 * 1024, // 8.0 kB
+  "preforms-angular-core.mjs": 30.5 * 1024, // 30.0 kB (UX-5 busy fields)
+  "preforms-angular-native.mjs": 9.5 * 1024, // 8.9 kB
+  "preforms-angular-material.mjs": 9 * 1024, // 8.4 kB
 };
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;

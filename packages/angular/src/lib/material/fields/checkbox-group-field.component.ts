@@ -14,7 +14,7 @@ const CHOICE_GROUP_STYLES = `
 @Component({
   selector: "preforms-mat-checkbox-group",
   template: `
-    <fieldset class="preforms-checkbox-group preforms-choice-group">
+    <fieldset class="preforms-checkbox-group preforms-choice-group" [attr.aria-busy]="busy || null">
       <legend class="preforms-checkbox-group-header">
         {{ field.label }}
       </legend>

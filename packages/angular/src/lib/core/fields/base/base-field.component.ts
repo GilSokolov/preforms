@@ -29,15 +29,20 @@ export class BaseFieldComponent<
   @Input() field!: F;
   @Input() control!: T;
 
-  private readonly errorTimingSource = inject(FormService, { optional: true });
+  private readonly formState = inject(FormService, { optional: true });
 
   get error(): string {
     return describeErrors(
       this.field,
       this.control,
-      this.errorTimingSource?.errorTiming(),
-      this.errorTimingSource?.submitted(),
+      this.formState?.errorTiming(),
+      this.formState?.submitted(),
     );
+  }
+
+  /** True while a `FETCH` or `load` that fills this field is in flight. */
+  get busy(): boolean {
+    return this.formState?.isBusy(this.field.id) ?? false;
   }
 
   get hintId() {

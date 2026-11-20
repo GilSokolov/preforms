@@ -11,7 +11,7 @@ import { CHOICE_STYLES } from "./native-styles";
   selector: "preforms-checkbox-group",
   styles: CHOICE_STYLES,
   template: `
-    <fieldset class="preforms-checkbox-group preforms-choice-group">
+    <fieldset class="preforms-checkbox-group preforms-choice-group" [attr.aria-busy]="busy || null">
       <legend class="preforms-checkbox-group-header">
         {{ field.label }}
       </legend>

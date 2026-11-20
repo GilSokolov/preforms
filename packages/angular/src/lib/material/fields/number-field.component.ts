@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, inject, Input } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
 import { InputField } from "@preforms/ts";
@@ -10,6 +10,7 @@ import {
   DynamicFormElement,
   FieldIconComponent,
   AriaAttributesDirective,
+  FormService,
 } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "preforms-number" })
@@ -36,6 +37,7 @@ import {
         [id]="field.id"
         [pfAria]="field.aria"
         [formControl]="control"
+        [attr.aria-busy]="busy || null"
         [attr.step]="field.step"
         [attr.placeholder]="field.placeholder"
         [attr.autocomplete]="field.autocomplete"
@@ -70,6 +72,13 @@ export class NumberFieldComponent {
   @Input() field!: InputField;
   @Input() control!: FormControl;
   @Input() error?: string;
+
+  private readonly forms = inject(FormService, { optional: true });
+
+  /** True while a `FETCH` or `load` that fills this field is in flight. */
+  get busy(): boolean {
+    return this.forms?.isBusy(this.field.id) ?? false;
+  }
 
   get listName() {
     return `${this.field.id}-list`;
