@@ -206,11 +206,12 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 |---|---|---|---|
 | API-1 | ~~Audit and list every public export~~ **Done**: [docs/api-surface.md](docs/api-surface.md) lists all 8 entry points' exports (166 in `@preforms/ts`, 71 in angular core, 16 native, 18 Material) with a proposed tier (Public, Extension, Internal candidate: 13 in ts, 27 in core) and findings (9 class names collide between native and Material, an unused `DYNAMIC_FORM_ELEMENTS` token, TSDoc at 13%/6%/0% for core/native/Material). **Not done: tagging `@internal` or removing exports**, which waits for your decision on the tiers; that decision feeds API-2 to API-4 | - | - |
 | API-2 | ~~Add a single `provideNativeForms()` / `provideMaterialForms()`~~ **Done** (each returns its `*_FORM_ELEMENTS`, the constants still work; the Quick Start and Entry Points in both READMEs use them; one spec per renderer in `native/` and `material/provide-forms.spec.ts`). Found while testing: field components register in a process-wide registry when their entry point is imported, so importing both renderers makes the last import win and the provide function cannot pick between them; the READMEs now say to use one renderer per app. Making the renderer a real DI choice is a larger change, not done | - | - |
-| API-3 | Typed form value: `Preforms<T>` infers value type from the fields array | M | `(submit)` payload is typed |
-| API-4 | Typed `key` autocomplete in triggers and `for:` lists | M | Typos fail at compile time |
+| API-3 | ~~Typed form value inferred from the fields array~~ **Dropped (2026-11-20)**: forms are built on a server and sent as data, so the field list is not known when the app is compiled and no compile-time inference can see it. `defineForm()` would only help hardcoded forms. The explicit `Preforms<T>` generic stays for apps that know their shape. The need is covered at runtime by API-8 | - | - |
+| API-4 | ~~Typed `key` autocomplete in triggers and `for:` lists~~ **Dropped (2026-11-20)**: same reason as API-3. Typos in server-built forms are caught at runtime by AIVAL-1 and AIVAL-4 | - | - |
 | API-5 | Replace string expressions (`calculation`) with an optional typed function form | M | `calculation: (v) => v.a * v.b` works |
-| API-6 | Add a `defineForm()` helper that returns fields plus inferred value type | S | Example uses it |
+| API-6 | ~~Add a `defineForm()` helper~~ **Dropped (2026-11-20)**: it only types hardcoded forms, which is not what a dynamic form library is for | - | - |
 | API-7 | Consistent naming pass (`FormFieldEventType`, `TriggerAction`) and deprecation aliases | S | Old names still work with a warning |
+| API-8 | **After 1.0.0.** Validate a submitted value against the form definition that produced it: `validateValue(fields, value)` in `@preforms/ts` returns `{ valid, value, errors }`, checking types, required fields, the field's own rules (pattern, min/max, options) and unknown keys, so a server holding the same `new TextField(...)` list can trust or reject a payload. Replaces the compile-time typing of API-3; shares ground with AITOOL-3 and SCHEMA-5 (a Standard Schema or JSON Schema derived from the same definition) | M | The server checks a payload against the fields it rendered, with a path for each error |
 
 (Security steps moved to Tier 1 as SAFE-1 to SAFE-8.)
 
@@ -462,7 +463,7 @@ Do not tag 1.0.0 until all of these hold:
 - SAFE-1 to SAFE-8
 - SHIP-1 to SHIP-10, QUAL-2 to QUAL-5
 - TEST-1 to TEST-12
-- API-1 to API-4 (public surface frozen)
+- API-1 and API-2 (public surface frozen; API-3, API-4 and API-6 were dropped, API-8 is after 1.0.0)
 - A11Y-1 to A11Y-5
 - DOCS-1 to DOCS-4
 
