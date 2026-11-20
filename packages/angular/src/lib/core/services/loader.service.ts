@@ -6,6 +6,8 @@ import { DYNAMIC_FORM_LAZY_FIELDS } from "../tokens";
 @Injectable({ providedIn: "root" })
 export class LoaderService {
   private cache = new Map<string, ResolvedDynamicFormField>();
+  /** Loads in flight, so fields resolving at the same time share one loader call. */
+  private pending = new Map<string, Promise<ResolvedDynamicFormField>>();
   private readonly lazy = inject(DYNAMIC_FORM_LAZY_FIELDS, {
     optional: true,
   });
@@ -16,10 +18,19 @@ export class LoaderService {
     });
   }
 
-  async resolve(type: string): Promise<ResolvedDynamicFormField> {
-    if (this.cache.has(type))
-      return this.cache.get(type) as ResolvedDynamicFormField;
+  resolve(type: string): Promise<ResolvedDynamicFormField> {
+    const cached = this.cache.get(type);
+    if (cached) return Promise.resolve(cached);
 
+    let load = this.pending.get(type);
+    if (!load) {
+      load = this.load(type).finally(() => this.pending.delete(type));
+      this.pending.set(type, load);
+    }
+    return load;
+  }
+
+  private async load(type: string): Promise<ResolvedDynamicFormField> {
     const metadata = DynamicFormRegistry.resolve(type);
 
     if (!metadata) return { type, component: null };
@@ -33,12 +44,13 @@ export class LoaderService {
       return { type, component: null };
     }
 
-    this.cache.set(type, {
+    const resolved: ResolvedDynamicFormField = {
       component,
       type,
       validators: metadata.validators ?? [],
       asyncValidators: metadata.asyncValidators ?? [],
-    });
-    return this.cache.get(type) as ResolvedDynamicFormField;
+    };
+    this.cache.set(type, resolved);
+    return resolved;
   }
 }
