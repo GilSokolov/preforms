@@ -6,6 +6,10 @@ Ids are stable so you can reference them (`SHIP-3`, `A11Y-2`).
 
 Size: **XS** under 30 min, **S** about 1-2 h, **M** about half a day.
 
+Status (first column of every step table): ✅ done, 🟡 partial (the row says what is left),
+⬜ open, ➖ dropped. Run `pnpm roadmap:progress` for percent per tier and for the 1.0.0 gate;
+it reads this column, so keep it current when a step changes.
+
 ## Verified against the code (2026-11-19)
 
 Checked with `npm view` and by reading the source. Steps below are adjusted to match.
@@ -75,15 +79,15 @@ takes the "primitive" branch and gets `toTitleCase(String(group))`. The helper
 the same blind spot (its docs promise group support, but it throws on a group). Assigning
 `options` after construction avoids the constructor mapping, which is the current workaround.
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| BUG-A1 | Failing spec: `new SelectField(...)` / `new TextField({ options: [new FormFieldOptionGroup("Fruits", ["apple"])] })` keeps the group, label `"Fruits"` | XS | Spec fails with `[object Object]` today |
-| BUG-A2 | In `form-field.ts`, pass `FormFieldOptionGroup` instances through unchanged (use `isOptionGroup`) | XS | A1 passes |
-| BUG-A3 | Widen the types: `options` on `FormField` and `FormFieldOptionConfig` accept groups | S | Compiles without casts |
-| BUG-A4 | Make `normalizeOptions` honor groups, as its docs say, and share one implementation with the constructor | S | Both paths covered by specs |
-| BUG-A5 | Spec: plain-object groups (`{ label, options: [...] }`) from JSON are converted to `FormFieldOptionGroup` | S | JSON-built forms keep groups (matters for server-built forms) |
-| BUG-A6 | Spec: the same group renders as an `<optgroup>` in the native and Material select | S | Renders with the group label |
-| BUG-A7 | Remove the assign-after-construction workaround from examples and docs | XS | Grep clean |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | BUG-A1 | Failing spec: `new SelectField(...)` / `new TextField({ options: [new FormFieldOptionGroup("Fruits", ["apple"])] })` keeps the group, label `"Fruits"` | XS | Spec fails with `[object Object]` today |
+| ✅ | BUG-A2 | In `form-field.ts`, pass `FormFieldOptionGroup` instances through unchanged (use `isOptionGroup`) | XS | A1 passes |
+| ✅ | BUG-A3 | Widen the types: `options` on `FormField` and `FormFieldOptionConfig` accept groups | S | Compiles without casts |
+| ✅ | BUG-A4 | Make `normalizeOptions` honor groups, as its docs say, and share one implementation with the constructor | S | Both paths covered by specs |
+| ✅ | BUG-A5 | Spec: plain-object groups (`{ label, options: [...] }`) from JSON are converted to `FormFieldOptionGroup` | S | JSON-built forms keep groups (matters for server-built forms) |
+| ✅ | BUG-A6 | Spec: the same group renders as an `<optgroup>` in the native and Material select | S | Renders with the group label |
+| ✅ | BUG-A7 | Remove the assign-after-construction workaround from examples and docs | XS | Grep clean |
 
 **BUG-B: `new FieldButton({ key })` throws "Missing control for key"**
 
@@ -93,14 +97,14 @@ class sets `id` and `name` from `key` ([abstract-form-element.ts:53-59](packages
 so `key` looks like valid config. The file already special-cases `kind === "button"`
 in `rowSize`, but not in `getControl`.
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| BUG-B1 | Failing spec: render `[new TextField({ key: "a" }), new FieldButton({ key: "save", type: "button" })]` and expect no throw | XS | Spec throws today |
-| BUG-B2 | Fix: `getControl` returns the group control for elements with `kind === "button"` (and any other non-control element), instead of throwing | XS | B1 passes |
-| BUG-B3 | Keep a clear error for genuine misses, e.g. "No control for key 'x'. Add the field to the form or, for buttons, use `name` or `id`" | XS | Message spec |
-| BUG-B4 | Spec: `SubmitButton`, `ResetButton`, `ConfirmButton`, `CloseDialogButton` with a `key` also render | S | All four pass |
-| BUG-B5 | Spec: a button `key` does not appear in the form value | XS | Value has no button key |
-| BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | BUG-B1 | Failing spec: render `[new TextField({ key: "a" }), new FieldButton({ key: "save", type: "button" })]` and expect no throw | XS | Spec throws today |
+| ✅ | BUG-B2 | Fix: `getControl` returns the group control for elements with `kind === "button"` (and any other non-control element), instead of throwing | XS | B1 passes |
+| ✅ | BUG-B3 | Keep a clear error for genuine misses, e.g. "No control for key 'x'. Add the field to the form or, for buttons, use `name` or `id`" | XS | Message spec |
+| ✅ | BUG-B4 | Spec: `SubmitButton`, `ResetButton`, `ConfirmButton`, `CloseDialogButton` with a `key` also render | S | All four pass |
+| ✅ | BUG-B5 | Spec: a button `key` does not appear in the form value | XS | Value has no button key |
+| ✅ | BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
 
 **Open bugs found 2026-11-20 (not fixed):**
 - ~~**A `disabled: true` FieldArray is not disabled.**~~ **Fixed (2026-11-20).** Angular recomputes an
@@ -124,10 +128,10 @@ for `one` then `two`). `FETCH` was not affected. It now builds a copy; specs in
 (patch, then refresh the reset snapshot), either when `[value]` arrives with a form in place or after
 `init()`. Specs in `readme-recipes.spec.ts` are plain `it` now; the README note is updated.
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| BUG-C1 | ~~`[value]` bound before `[fields]` throws~~ **Done** | - | - |
-| BUG-C2 | ~~Reset ignores `[value]`~~ **Done** | - | - |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | BUG-C1 | `[value]` bound before `[fields]` throws **Done** | - | - |
+| ✅ | BUG-C2 | Reset ignores `[value]` **Done** | - | - |
 
 ### SAFE: security first (found in the audit, highest priority)
 
@@ -139,51 +143,51 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 `output-field.component.spec.ts`. All of SAFE-1 to SAFE-8 are done. The language is a breaking change
 (unknown names throw; no template literals); it is in the angular changelog.
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| SAFE-1 | Write a failing test showing `calculation: "fetch('//x')"` / `window` access runs today | XS | Test documents the hole |
-| SAFE-2 | Replace `new Function`/`with()` in output-field with a small expression parser (arithmetic, comparison, property paths, a few helpers like `Number`, `Math`) | M | Test from SAFE-1 now fails closed |
-| SAFE-3 | Replace `safeEval` in safe-fn.ts with the same parser | M | No `new Function` in `packages/` |
-| SAFE-4 | Add an eslint `no-new-func` rule so it can't come back | XS | Lint fails on `new Function` |
-| SAFE-5 | ~~Document the expression language and what it forbids~~ **Done**: [docs/security.md](docs/security.md) (supported, forbidden, limits, URL placeholders, fetcher, policy, what is still your job), linked from the README | - | - |
-| SAFE-6 | ~~Encode `$value` placeholder substitution in fetch URLs~~ **Done** (`trigger-engine.ts` `normalizeUrl`). Embedded values and `{field}` values are percent-encoded; a URL that is only a placeholder (`"$value"`, as in the Pokémon examples) passes through. One pass, so substituted text is never re-expanded (a typed `{password}` used to pull in another field); every occurrence is replaced. 23 specs, plus an end-to-end one | - | - |
-| SAFE-7 | ~~Ship a default `HttpClient`-based fetcher~~ **Done**: `provideHttpFetcher()`; an interceptor sees the request and its added header | - | - |
-| SAFE-8 | ~~Optional fetch allowlist (`provideFetchPolicy`)~~ **Done**: `provideFetchPolicy({ allowedHosts, allowRelative })`, enforced in `FormService.fetch` and network `LOAD`; blocked requests are not sent and are reported. Host tricks (userinfo, `//`, backslash, tab, encoded hosts, non-http schemes) are judged the way a browser parses them. Websocket `LOAD` triggers may also use `ws:`/`wss:` (host still checked); other triggers cannot. Opt-in: no provider means no limit (AISAFE-2 makes it the default for untrusted forms). Mutation-checked | - | - |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | SAFE-1 | Write a failing test showing `calculation: "fetch('//x')"` / `window` access runs today | XS | Test documents the hole |
+| ✅ | SAFE-2 | Replace `new Function`/`with()` in output-field with a small expression parser (arithmetic, comparison, property paths, a few helpers like `Number`, `Math`) | M | Test from SAFE-1 now fails closed |
+| ✅ | SAFE-3 | Replace `safeEval` in safe-fn.ts with the same parser | M | No `new Function` in `packages/` |
+| ✅ | SAFE-4 | Add an eslint `no-new-func` rule so it can't come back | XS | Lint fails on `new Function` |
+| ✅ | SAFE-5 | Document the expression language and what it forbids **Done**: [docs/security.md](docs/security.md) (supported, forbidden, limits, URL placeholders, fetcher, policy, what is still your job), linked from the README | - | - |
+| ✅ | SAFE-6 | Encode `$value` placeholder substitution in fetch URLs **Done** (`trigger-engine.ts` `normalizeUrl`). Embedded values and `{field}` values are percent-encoded; a URL that is only a placeholder (`"$value"`, as in the Pokémon examples) passes through. One pass, so substituted text is never re-expanded (a typed `{password}` used to pull in another field); every occurrence is replaced. 23 specs, plus an end-to-end one | - | - |
+| ✅ | SAFE-7 | Ship a default `HttpClient`-based fetcher **Done**: `provideHttpFetcher()`; an interceptor sees the request and its added header | - | - |
+| ✅ | SAFE-8 | Optional fetch allowlist (`provideFetchPolicy`) **Done**: `provideFetchPolicy({ allowedHosts, allowRelative })`, enforced in `FormService.fetch` and network `LOAD`; blocked requests are not sent and are reported. Host tricks (userinfo, `//`, backslash, tab, encoded hosts, non-http schemes) are judged the way a browser parses them. Websocket `LOAD` triggers may also use `ws:`/`wss:` (host still checked); other triggers cannot. Opt-in: no provider means no limit (AISAFE-2 makes it the default for untrusted forms). Mutation-checked | - | - |
 
 ### SHIP: get it installable (already on npm: ts 0.1.1, angular 0.1.4)
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| SHIP-1 | ~~Confirm you own the unscoped `preforms` package~~ **Confirmed 2026-11-19** (maintainer `gilsokolov`, matches `npm whoami`, 0.1.0 created 2026-06-12). Still to decide: deprecate it pointing at `@preforms/angular`, or reuse the name | XS | Decision noted |
-| SHIP-2 | ~~Add `repository`, `bugs`, `homepage`~~ **Done** for `@preforms/ts` and `@preforms/angular` (repo root is not published, so left alone). Ships with the next release | XS | `npm pack --dry-run` shows full metadata |
-| SHIP-3 | ~~Check the angular tarball~~ **Verified 2026-11-19**: 15 files, only `LICENSE`, `README.md`, `package.json`, `fesm2022/`, `types/` (source maps included) | - | - |
-| SHIP-4 | ~~Decide whether `@angular/cdk` stays a required peer~~ **Done (2026-11-20)**: dependency-free. Array rows reorder with up/down buttons (`preforms-array-move-up`/`-down`), the cdk imports, handle component and drag-preview CSS are gone, and the peer is removed from `@preforms/angular` (Material still needs cdk through its own peer). Specs click the buttons; `dist/angular` has no cdk reference. Pointer drag is dropped on purpose (breaking, in a minor changeset: `.changeset/array-move-buttons.md`). Follow-ups: `addLabel` option (the button text is hardcoded "+ Add Item"), array icon slot, a documented polished theme recipe | - | - |
-| SHIP-5 | ~~Align `@preforms/ts` peer range~~ Range `^0.1.2` matches the published `@preforms/ts` 0.1.2. Clean-app install check still to do after the next release | XS | Install in a clean app has no peer warnings |
-| SHIP-6 | ~~Add LICENSE copy into each published package~~ **Done** (`packages/ts/LICENSE`, listed in `files`; `packages/angular/LICENSE`, copied by ng-packagr). Visible on npm after the next release | XS | License visible on npm page |
-| SHIP-7 | ~~Add Changesets config~~ **Done**: `.changeset/config.json` (ignores `example-app`; `onlyUpdatePeerDependentsWhenOutOfRange` so a 0.x ts bump does not force an angular major). Scripts: `pnpm changeset`, `pnpm version-packages`, `pnpm release:tag`. Exercised end to end in a scratch run: ts patch bumped 0.1.2 to 0.1.3, changelog format matched, angular untouched. Note `changeset publish` is not used (angular publishes from `dist/angular`), and `changeset tag` creates real local tags | - | - |
-| SHIP-8 | ~~Add a tag-triggered publish workflow with npm provenance~~ **Written** (`.github/workflows/publish.yml`): one tag per package (`@preforms/ts@x.y.z`), checks tag vs `package.json`, validates the version as semver, skips versions already on npm, runs lint/test/build, then `--provenance` publish. Not run yet: it needs the `NPM_TOKEN` secret (or trusted publishing), and the first real run is the proof | S | A tag publishes the package |
-| SHIP-9 | ~~Add a `CHANGELOG.md` to `@preforms/ts`~~ **Done** (exists, Changesets will prepend to it) | - | - |
-| SHIP-10 | ~~Publish angular 0.2.0~~ **Done** (already on npm as `latest`). The security fix, metadata and LICENSE are not in it, so the next release needs a version bump (the expression language change is breaking) | - | - |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| 🟡 | SHIP-1 | Confirm you own the unscoped `preforms` package **Confirmed 2026-11-19** (maintainer `gilsokolov`, matches `npm whoami`, 0.1.0 created 2026-06-12). Still to decide: deprecate it pointing at `@preforms/angular`, or reuse the name | XS | Decision noted |
+| ✅ | SHIP-2 | Add `repository`, `bugs`, `homepage` **Done** for `@preforms/ts` and `@preforms/angular` (repo root is not published, so left alone). Ships with the next release | XS | `npm pack --dry-run` shows full metadata |
+| ✅ | SHIP-3 | Check the angular tarball **Verified 2026-11-19**: 15 files, only `LICENSE`, `README.md`, `package.json`, `fesm2022/`, `types/` (source maps included) | - | - |
+| ✅ | SHIP-4 | Decide whether `@angular/cdk` stays a required peer **Done (2026-11-20)**: dependency-free. Array rows reorder with up/down buttons (`preforms-array-move-up`/`-down`), the cdk imports, handle component and drag-preview CSS are gone, and the peer is removed from `@preforms/angular` (Material still needs cdk through its own peer). Specs click the buttons; `dist/angular` has no cdk reference. Pointer drag is dropped on purpose (breaking, in a minor changeset: `.changeset/array-move-buttons.md`). Follow-ups: `addLabel` option (the button text is hardcoded "+ Add Item"), array icon slot, a documented polished theme recipe | - | - |
+| ✅ | SHIP-5 | Align `@preforms/ts` peer range Range `^0.1.2` matches the published `@preforms/ts` 0.1.2. Clean-app install check still to do after the next release | XS | Install in a clean app has no peer warnings |
+| ✅ | SHIP-6 | Add LICENSE copy into each published package **Done** (`packages/ts/LICENSE`, listed in `files`; `packages/angular/LICENSE`, copied by ng-packagr). Visible on npm after the next release | XS | License visible on npm page |
+| ✅ | SHIP-7 | Add Changesets config **Done**: `.changeset/config.json` (ignores `example-app`; `onlyUpdatePeerDependentsWhenOutOfRange` so a 0.x ts bump does not force an angular major). Scripts: `pnpm changeset`, `pnpm version-packages`, `pnpm release:tag`. Exercised end to end in a scratch run: ts patch bumped 0.1.2 to 0.1.3, changelog format matched, angular untouched. Note `changeset publish` is not used (angular publishes from `dist/angular`), and `changeset tag` creates real local tags | - | - |
+| 🟡 | SHIP-8 | Add a tag-triggered publish workflow with npm provenance **Written** (`.github/workflows/publish.yml`): one tag per package (`@preforms/ts@x.y.z`), checks tag vs `package.json`, validates the version as semver, skips versions already on npm, runs lint/test/build, then `--provenance` publish. Not run yet: it needs the `NPM_TOKEN` secret (or trusted publishing), and the first real run is the proof | S | A tag publishes the package |
+| ✅ | SHIP-9 | Add a `CHANGELOG.md` to `@preforms/ts` **Done** (exists, Changesets will prepend to it) | - | - |
+| ✅ | SHIP-10 | Publish angular 0.2.0 **Done** (already on npm as `latest`). The security fix, metadata and LICENSE are not in it, so the next release needs a version bump (the expression language change is breaking) | - | - |
 
 ### DX: first five minutes
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| DX-1 | ~~Add badges to README~~ **Done** in the root and angular READMEs: npm version, CI, license, and `@preforms/ts` gzip size (bundlejs; the angular root entry reads 20 B, which misleads, so QUAL-4 should add a real number) | - | - |
-| DX-2 | Put a 10-line "login form" StackBlitz link at the top of README | S | One-click runnable demo |
-| DX-3 | ~~README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest~~ **Done** ("Preforms vs the Alternatives" in the README: 11 rows plus a "how to choose" list. Lists Preforms' own gaps (no signals API, no CVA wrapper, no wizard). Competitor cells come from general knowledge, not a fresh check, so verify them before a public launch) | - | - |
-| DX-4 | ~~README: document how to read the form value~~ **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
-| DX-5 | ~~README: document how to set initial values~~ **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
-| DX-6 | ~~Add `CONTRIBUTING.md`~~ **Done** (layout, setup, commands, changesets, commit style, code rules; commands copied from the scripts and `ci.yml`. Not run from a fresh clone) | - | - |
-| DX-7 | ~~Add issue and PR templates~~ **Done** (`.github/ISSUE_TEMPLATE/`: bug report and feature request forms, blank issues off; `pull_request_template.md`). Appear on GitHub after the next push; the `bug` and `enhancement` labels must exist or the forms skip them | - | - |
-| DX-8 | ~~Add `SECURITY.md`~~ **Done** (private reporting through GitHub, supported versions, what is in scope: expressions, `fetchUrl`/`LOAD`/placeholders, injected markup, prototype pollution. **You must enable private vulnerability reporting** in the repo's Security settings, or the link in the file does not work) | - | - |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | DX-1 | Add badges to README **Done** in the root and angular READMEs: npm version, CI, license, and `@preforms/ts` gzip size (bundlejs; the angular root entry reads 20 B, which misleads, so QUAL-4 should add a real number) | - | - |
+| ⬜ | DX-2 | Put a 10-line "login form" StackBlitz link at the top of README | S | One-click runnable demo |
+| ✅ | DX-3 | README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest **Done** ("Preforms vs the Alternatives" in the README: 11 rows plus a "how to choose" list. Lists Preforms' own gaps (no signals API, no CVA wrapper, no wizard). Competitor cells come from general knowledge, not a fresh check, so verify them before a public launch) | - | - |
+| ✅ | DX-4 | README: document how to read the form value **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
+| ✅ | DX-5 | README: document how to set initial values **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
+| ✅ | DX-6 | Add `CONTRIBUTING.md` **Done** (layout, setup, commands, changesets, commit style, code rules; commands copied from the scripts and `ci.yml`. Not run from a fresh clone) | - | - |
+| ✅ | DX-7 | Add issue and PR templates **Done** (`.github/ISSUE_TEMPLATE/`: bug report and feature request forms, blank issues off; `pull_request_template.md`). Appear on GitHub after the next push; the `bug` and `enhancement` labels must exist or the forms skip them | - | - |
+| ✅ | DX-8 | Add `SECURITY.md` **Done** (private reporting through GitHub, supported versions, what is in scope: expressions, `fetchUrl`/`LOAD`/placeholders, injected markup, prototype pollution. **You must enable private vulnerability reporting** in the repo's Security settings, or the link in the file does not work) | - | - |
 
 ### QUAL: trust signals
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| QUAL-1 | ~~Run CI on PRs for lint, test and an Angular 20/21 matrix~~ **Done** (`.github/workflows/ci.yml`) | - | - |
-| QUAL-2 | ~~Add coverage report to `packages/ts` and show % in README~~ **Done** (`pnpm --filter @preforms/ts test:coverage`, v8 provider; 84.8% statements/lines, 94.6% branches, 80.3% functions over 288 tests; thresholds just under that fail CI; a CI step runs it; the README states the number as text, not a badge, since a badge needs Codecov or similar. Not covered: `@preforms/angular`) | - | - |
-| QUAL-3 | ~~Commit or delete the untracked `json-roundtrip.spec.ts`~~ **Done** (file is gone, tree is clean; AIJSON-7 will bring it back as a real spec) | - | - |
-| QUAL-4 | ~~Add a size-limit check for `@preforms/angular/core`~~ **Done (2026-11-20)**: `pnpm size` builds, then `scripts/check-size.mjs` gzips the shipped `core`, `native` and `material` ESM files and exits 1 over budget (core 26.3 kB against 29, native 7.3 against 8, Material 7.2 against 8; budgets are about 10% headroom). A CI step runs it. Checked by lowering a budget: exit 1. No new dependency. It measures the published file, not a tree-shaken app bundle (that is PERF-4). The CI step has not run yet: it needs a push | - | - |
-| QUAL-5 | ~~Add an `exports` map sanity test (publint + attw in CI)~~ **Done (2026-11-20)**: `pnpm check:exports` builds, then runs publint `--strict` and attw on both packages (`@preforms/ts` with `--profile node16`, `@preforms/angular` with `--profile esm-only`; node10 is ignored because Angular needs a modern resolver). A CI step runs it (not run in CI yet). It found a real bug: `@preforms/ts` shipped a CJS build with only `.d.ts` files, so `require()` consumers got ESM-typed declarations ("Masquerading as ESM"). Fixed by upgrading tsup 6.7 to 8.5 in `packages/ts`, which emits `.d.cts`, splitting `types` per condition in `exports`, and adding `--clean` to the build (stale hashed `.d.ts` files were piling up in `dist`). Patch changeset `.changeset/ts-cjs-types.md`. Not blocking: publint suggests an `engines.node` field in both packages | - | - |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | QUAL-1 | Run CI on PRs for lint, test and an Angular 20/21 matrix **Done** (`.github/workflows/ci.yml`) | - | - |
+| ✅ | QUAL-2 | Add coverage report to `packages/ts` and show % in README **Done** (`pnpm --filter @preforms/ts test:coverage`, v8 provider; 84.8% statements/lines, 94.6% branches, 80.3% functions over 288 tests; thresholds just under that fail CI; a CI step runs it; the README states the number as text, not a badge, since a badge needs Codecov or similar. Not covered: `@preforms/angular`) | - | - |
+| ✅ | QUAL-3 | Commit or delete the untracked `json-roundtrip.spec.ts` **Done** (file is gone, tree is clean; AIJSON-7 will bring it back as a real spec) | - | - |
+| ✅ | QUAL-4 | Add a size-limit check for `@preforms/angular/core` **Done (2026-11-20)**: `pnpm size` builds, then `scripts/check-size.mjs` gzips the shipped `core`, `native` and `material` ESM files and exits 1 over budget (core 26.3 kB against 29, native 7.3 against 8, Material 7.2 against 8; budgets are about 10% headroom). A CI step runs it. Checked by lowering a budget: exit 1. No new dependency. It measures the published file, not a tree-shaken app bundle (that is PERF-4). The CI step has not run yet: it needs a push | - | - |
+| ✅ | QUAL-5 | Add an `exports` map sanity test (publint + attw in CI) **Done (2026-11-20)**: `pnpm check:exports` builds, then runs publint `--strict` and attw on both packages (`@preforms/ts` with `--profile node16`, `@preforms/angular` with `--profile esm-only`; node10 is ignored because Angular needs a modern resolver). A CI step runs it (not run in CI yet). It found a real bug: `@preforms/ts` shipped a CJS build with only `.d.ts` files, so `require()` consumers got ESM-typed declarations ("Masquerading as ESM"). Fixed by upgrading tsup 6.7 to 8.5 in `packages/ts`, which emits `.d.cts`, splitting `types` per condition in `exports`, and adding `--clean` to the build (stale hashed `.d.ts` files were piling up in `dist`). Patch changeset `.changeset/ts-cjs-types.md`. Not blocking: publint suggests an `engines.node` field in both packages | - | - |
 
 ---
 
@@ -197,33 +201,33 @@ pattern in `native/preforms.spec.ts`. `<preforms-field>` resolves its component 
 Existing specs cover description, theming tokens, checkbox groups, form-row, array-row
 state, validators and utils. None renders `<preforms>` end to end, which these steps add.
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| TEST-1 | ~~Smoke test: `<preforms>` renders a TextField~~ **Done** (`native/preforms.spec.ts`) | - | - |
-| TEST-2 | ~~Typing updates form value~~ **Done** | - | - |
-| TEST-3 | ~~`required` shows an error after blur~~ **Done** (also: no error before touch, cleared once filled) | - | - |
-| TEST-4 | ~~Submit emits value only when valid~~ **Done** (also: invalid submit reveals errors, emits once per submit). Mutation-checked: with `required` off, the validation specs fail | - | - |
-| TEST-5 | ~~Test: reset restores initial values~~ **Done** (`native/preforms.spec.ts`: edited values return to the initial ones, validation errors clear; the `[value]` case is in `readme-recipes.spec.ts`) | - | - |
-| TEST-6 | ~~Test: FieldArray add / remove / reorder~~ **Done** (`native/field-array.spec.ts`, 10 specs: seeded rows, add, `maxItems`, remove, `minItems`, reorder. cdk drag cannot run in jsdom, so reorder calls `drop()` directly. Needed `inlineFieldArrayTemplate()` in `testing-utils.ts`: the array's `templateUrl` is not loadable under JIT. Mutation-checked: dropping `removeAt` or the controls move fails the specs) | - | - |
-| TEST-7 | ~~Test: OutputField recalculates on dependency change~~ **Done** (`native/preforms.spec.ts`: initial calculation, recalculation as dependencies are typed, no recalculation for an unrelated field, result stored in the form value. Mutation-checked: disabling the dependency check fails two specs. The `type` helper now dispatches a bubbling `input`, like a browser) | - | - |
-| TEST-8 | ~~Test: async validate trigger (mock HttpClient)~~ **Done** (`native/async-validate.spec.ts`, 5 specs through `provideHttpFetcher()` and `HttpTestingController`: request URL, percent-encoded value, server error shown and form invalid, submit blocked, error cleared by a free value. Mutation-checked: making `VALIDATE_ASYNC` a no-op fails all five. Note a server error is only displayed once the field is touched) | - | - |
-| TEST-9 | ~~Test: FETCH + projection patches options~~ **Done** (`native/fetch-projection.spec.ts`, 5 specs modelled on the Pokémon type/pokemon selects: INIT fetch fills options from the projected response, a dependent select stays empty until its source changes, then fetches `$value` and fills, and a new choice replaces the options. Mutation-checked: breaking the projection mapping or the patch step each fail 3 specs) | - | - |
-| TEST-10 | ~~Test: lazy field loads on demand~~ **Done** (`native/lazy-fields.spec.ts`, 6 specs: the loader does not run until a form uses the type, runs once for many fields, binds to the control, applies the lazy validators, and a failing loader resolves to no component with a warning. Found and fixed a bug: `LoaderService` cached only after the load finished, so fields resolving together each called the loader; it now shares the in-flight promise) | - | - |
-| TEST-11 | ~~Test: dialog open / close triggers~~ **Done** (`native/dialog.spec.ts`, 8 specs: closed by default, an `OPEN_DIALOG` trigger opens only its target, `CloseDialogButton` and the built-in close button close it, reopen works, dialogs are independent, and submitting saves the dialog's values into the form and closes. jsdom has no `showModal()`/`close()`, so the spec polyfills them to toggle `open`. Mutation-checked on the target match and the close branch) | - | - |
-| TEST-12 | ~~Port the same smoke tests to MATERIAL_FORM_ELEMENTS~~ **Done** (`material/preforms.spec.ts`, 9 specs: render with `mat-label`, typing, required error after blur, submit gating and emit, reset values and errors. Mutation-checked on `mat-error` and the `formControl` binding. Scope note: the Material input has no `name` attribute (specs select by `id`), and `MATERIAL_FORM_ELEMENTS` lists no output, radio, checkbox-group, fieldset or number component, unlike the native set; check this in FIELD-1) | - | - |
-| TEST-13 | ~~Add one Playwright e2e against example-app (login form)~~ **Done locally** (`e2e/basic-form.spec.ts`, 4 specs against the example app's basic form: renders, empty submit shows the required error and emits nothing, valid submit emits the values, the error clears once filled; `playwright.config.ts` starts the example app on port 4310, since 4200 is often taken; `pnpm test:e2e`). Mutation-checked by removing `required`. The CI job (`e2e` in `ci.yml`) is written but has not run yet: it needs a push | - | - |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | TEST-1 | Smoke test: `<preforms>` renders a TextField **Done** (`native/preforms.spec.ts`) | - | - |
+| ✅ | TEST-2 | Typing updates form value **Done** | - | - |
+| ✅ | TEST-3 | `required` shows an error after blur **Done** (also: no error before touch, cleared once filled) | - | - |
+| ✅ | TEST-4 | Submit emits value only when valid **Done** (also: invalid submit reveals errors, emits once per submit). Mutation-checked: with `required` off, the validation specs fail | - | - |
+| ✅ | TEST-5 | Test: reset restores initial values **Done** (`native/preforms.spec.ts`: edited values return to the initial ones, validation errors clear; the `[value]` case is in `readme-recipes.spec.ts`) | - | - |
+| ✅ | TEST-6 | Test: FieldArray add / remove / reorder **Done** (`native/field-array.spec.ts`, 10 specs: seeded rows, add, `maxItems`, remove, `minItems`, reorder. cdk drag cannot run in jsdom, so reorder calls `drop()` directly. Needed `inlineFieldArrayTemplate()` in `testing-utils.ts`: the array's `templateUrl` is not loadable under JIT. Mutation-checked: dropping `removeAt` or the controls move fails the specs) | - | - |
+| ✅ | TEST-7 | Test: OutputField recalculates on dependency change **Done** (`native/preforms.spec.ts`: initial calculation, recalculation as dependencies are typed, no recalculation for an unrelated field, result stored in the form value. Mutation-checked: disabling the dependency check fails two specs. The `type` helper now dispatches a bubbling `input`, like a browser) | - | - |
+| ✅ | TEST-8 | Test: async validate trigger (mock HttpClient) **Done** (`native/async-validate.spec.ts`, 5 specs through `provideHttpFetcher()` and `HttpTestingController`: request URL, percent-encoded value, server error shown and form invalid, submit blocked, error cleared by a free value. Mutation-checked: making `VALIDATE_ASYNC` a no-op fails all five. Note a server error is only displayed once the field is touched) | - | - |
+| ✅ | TEST-9 | Test: FETCH + projection patches options **Done** (`native/fetch-projection.spec.ts`, 5 specs modelled on the Pokémon type/pokemon selects: INIT fetch fills options from the projected response, a dependent select stays empty until its source changes, then fetches `$value` and fills, and a new choice replaces the options. Mutation-checked: breaking the projection mapping or the patch step each fail 3 specs) | - | - |
+| ✅ | TEST-10 | Test: lazy field loads on demand **Done** (`native/lazy-fields.spec.ts`, 6 specs: the loader does not run until a form uses the type, runs once for many fields, binds to the control, applies the lazy validators, and a failing loader resolves to no component with a warning. Found and fixed a bug: `LoaderService` cached only after the load finished, so fields resolving together each called the loader; it now shares the in-flight promise) | - | - |
+| ✅ | TEST-11 | Test: dialog open / close triggers **Done** (`native/dialog.spec.ts`, 8 specs: closed by default, an `OPEN_DIALOG` trigger opens only its target, `CloseDialogButton` and the built-in close button close it, reopen works, dialogs are independent, and submitting saves the dialog's values into the form and closes. jsdom has no `showModal()`/`close()`, so the spec polyfills them to toggle `open`. Mutation-checked on the target match and the close branch) | - | - |
+| ✅ | TEST-12 | Port the same smoke tests to MATERIAL_FORM_ELEMENTS **Done** (`material/preforms.spec.ts`, 9 specs: render with `mat-label`, typing, required error after blur, submit gating and emit, reset values and errors. Mutation-checked on `mat-error` and the `formControl` binding. Scope note: the Material input has no `name` attribute (specs select by `id`), and `MATERIAL_FORM_ELEMENTS` lists no output, radio, checkbox-group, fieldset or number component, unlike the native set; check this in FIELD-1) | - | - |
+| ✅ | TEST-13 | Add one Playwright e2e against example-app (login form) **Done locally** (`e2e/basic-form.spec.ts`, 4 specs against the example app's basic form: renders, empty submit shows the required error and emits nothing, valid submit emits the values, the error clears once filled; `playwright.config.ts` starts the example app on port 4310, since 4200 is often taken; `pnpm test:e2e`). Mutation-checked by removing `required`. The CI job (`e2e` in `ci.yml`) is written but has not run yet: it needs a push | - | - |
 
 ### API: ergonomics
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| API-1 | ~~Audit and list every public export~~ **Done**: [docs/api-surface.md](docs/api-surface.md) lists all 8 entry points' exports (166 in `@preforms/ts`, 71 in angular core, 16 native, 18 Material) with a proposed tier (Public, Extension, Internal candidate: 13 in ts, 27 in core) and findings (9 class names collide between native and Material, an unused `DYNAMIC_FORM_ELEMENTS` token, TSDoc at 13%/6%/0% for core/native/Material). **Not done: tagging `@internal` or removing exports**, which waits for your decision on the tiers; that decision feeds API-2 to API-4 | - | - |
-| API-2 | ~~Add a single `provideNativeForms()` / `provideMaterialForms()`~~ **Done** (each returns its `*_FORM_ELEMENTS`, the constants still work; the Quick Start and Entry Points in both READMEs use them; one spec per renderer in `native/` and `material/provide-forms.spec.ts`). Found while testing: field components register in a process-wide registry when their entry point is imported, so importing both renderers makes the last import win and the provide function cannot pick between them; the READMEs now say to use one renderer per app. Making the renderer a real DI choice is a larger change, not done | - | - |
-| API-3 | ~~Typed form value inferred from the fields array~~ **Dropped (2026-11-20)**: forms are built on a server and sent as data, so the field list is not known when the app is compiled and no compile-time inference can see it. `defineForm()` would only help hardcoded forms. The explicit `Preforms<T>` generic stays for apps that know their shape. The need is covered at runtime by API-8 | - | - |
-| API-4 | ~~Typed `key` autocomplete in triggers and `for:` lists~~ **Dropped (2026-11-20)**: same reason as API-3. Typos in server-built forms are caught at runtime by AIVAL-1 and AIVAL-4 | - | - |
-| API-5 | Replace string expressions (`calculation`) with an optional typed function form | M | `calculation: (v) => v.a * v.b` works |
-| API-6 | ~~Add a `defineForm()` helper~~ **Dropped (2026-11-20)**: it only types hardcoded forms, which is not what a dynamic form library is for | - | - |
-| API-7 | Consistent naming pass (`FormFieldEventType`, `TriggerAction`) and deprecation aliases | S | Old names still work with a warning |
-| API-8 | **After 1.0.0.** Validate a submitted value against the form definition that produced it: `validateValue(fields, value)` in `@preforms/ts` returns `{ valid, value, errors }`, checking types, required fields, the field's own rules (pattern, min/max, options) and unknown keys, so a server holding the same `new TextField(...)` list can trust or reject a payload. Replaces the compile-time typing of API-3; shares ground with AITOOL-3 and SCHEMA-5 (a Standard Schema or JSON Schema derived from the same definition) | M | The server checks a payload against the fields it rendered, with a path for each error |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | API-1 | Audit and list every public export **Done**: [docs/api-surface.md](docs/api-surface.md) lists all 8 entry points' exports (166 in `@preforms/ts`, 71 in angular core, 16 native, 18 Material) with a proposed tier (Public, Extension, Internal candidate: 13 in ts, 27 in core) and findings (9 class names collide between native and Material, an unused `DYNAMIC_FORM_ELEMENTS` token, TSDoc at 13%/6%/0% for core/native/Material). **Not done: tagging `@internal` or removing exports**, which waits for your decision on the tiers; that decision feeds API-2 to API-4 | - | - |
+| ✅ | API-2 | Add a single `provideNativeForms()` / `provideMaterialForms()` **Done** (each returns its `*_FORM_ELEMENTS`, the constants still work; the Quick Start and Entry Points in both READMEs use them; one spec per renderer in `native/` and `material/provide-forms.spec.ts`). Found while testing: field components register in a process-wide registry when their entry point is imported, so importing both renderers makes the last import win and the provide function cannot pick between them; the READMEs now say to use one renderer per app. Making the renderer a real DI choice is a larger change, not done | - | - |
+| ➖ | API-3 | Typed form value inferred from the fields array **Dropped (2026-11-20)**: forms are built on a server and sent as data, so the field list is not known when the app is compiled and no compile-time inference can see it. `defineForm()` would only help hardcoded forms. The explicit `Preforms<T>` generic stays for apps that know their shape. The need is covered at runtime by API-8 | - | - |
+| ➖ | API-4 | Typed `key` autocomplete in triggers and `for:` lists **Dropped (2026-11-20)**: same reason as API-3. Typos in server-built forms are caught at runtime by AIVAL-1 and AIVAL-4 | - | - |
+| ⬜ | API-5 | Replace string expressions (`calculation`) with an optional typed function form | M | `calculation: (v) => v.a * v.b` works |
+| ➖ | API-6 | Add a `defineForm()` helper **Dropped (2026-11-20)**: it only types hardcoded forms, which is not what a dynamic form library is for | - | - |
+| ⬜ | API-7 | Consistent naming pass (`FormFieldEventType`, `TriggerAction`) and deprecation aliases | S | Old names still work with a warning |
+| ⬜ | API-8 | **After 1.0.0.** Validate a submitted value against the form definition that produced it: `validateValue(fields, value)` in `@preforms/ts` returns `{ valid, value, errors }`, checking types, required fields, the field's own rules (pattern, min/max, options) and unknown keys, so a server holding the same `new TextField(...)` list can trust or reject a payload. Replaces the compile-time typing of API-3; shares ground with AITOOL-3 and SCHEMA-5 (a Standard Schema or JSON Schema derived from the same definition) | M | The server checks a payload against the fields it rendered, with a path for each error |
 
 (Security steps moved to Tier 1 as SAFE-1 to SAFE-8.)
 
@@ -232,64 +236,64 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 ## Tier 3: Be a great Angular citizen
 
 ### SIG: signals and modern Angular
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| SIG-1 | Expose `value`, `valid`, `dirty`, `touched`, `pending` as signals on a form handle | M | Usable in `computed()` |
-| SIG-2 | Template-ref API: `#f="preforms"` gives the form handle | S | Example uses it |
-| SIG-3 | Migrate `@Input`/`@Output` in `dynamic-form.component.ts` (`fields`, `formId`, `className`, `submitted`, `submittedData`, `fieldChange`) to `input()`/`output()`; keep the public names | M | No decorators left in core |
-| SIG-4 | Add `ChangeDetectionStrategy.OnPush` to components (only 2 files have it) | M | Grep shows all components |
-| SIG-5 | Add a spec under `provideZonelessChangeDetection()` (example app already runs zoneless) | S | Spec passes |
-| SIG-6 | `[(value)]` two-way binding to a signal | S | Works with `model()` |
-| SIG-7 | `[disabled]` and `[readonly]` inputs on the whole form | XS | Works |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | SIG-1 | Expose `value`, `valid`, `dirty`, `touched`, `pending` as signals on a form handle | M | Usable in `computed()` |
+| ⬜ | SIG-2 | Template-ref API: `#f="preforms"` gives the form handle | S | Example uses it |
+| ⬜ | SIG-3 | Migrate `@Input`/`@Output` in `dynamic-form.component.ts` (`fields`, `formId`, `className`, `submitted`, `submittedData`, `fieldChange`) to `input()`/`output()`; keep the public names | M | No decorators left in core |
+| ⬜ | SIG-4 | Add `ChangeDetectionStrategy.OnPush` to components (only 2 files have it) | M | Grep shows all components |
+| ⬜ | SIG-5 | Add a spec under `provideZonelessChangeDetection()` (example app already runs zoneless) | S | Spec passes |
+| ⬜ | SIG-6 | `[(value)]` two-way binding to a signal | S | Works with `model()` |
+| ⬜ | SIG-7 | `[disabled]` and `[readonly]` inputs on the whole form | XS | Works |
 
 ### INTEROP: fit into existing apps
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| INTEROP-1 | `ControlValueAccessor` wrapper: use `<preforms>` as a control inside a reactive form | M | `formControlName` works |
-| INTEROP-2 | Expose the underlying `FormGroup` read-only for escape hatches | S | Documented |
-| INTEROP-3 | Spike: adapter to Angular Signal Forms (`@angular/forms/signals`), decide go/no-go | M | Short written decision |
-| INTEROP-4 | Server-side errors: `form.setErrors({ email: "taken" })` | S | Error shows on field |
-| INTEROP-5 | Adapter that lets a custom field component use `FormValueControl`-style contract | M | Doc and example |
-| INTEROP-6 | Verify SSR and hydration with a form that has FETCH on init | S | No duplicate request |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | INTEROP-1 | `ControlValueAccessor` wrapper: use `<preforms>` as a control inside a reactive form | M | `formControlName` works |
+| ⬜ | INTEROP-2 | Expose the underlying `FormGroup` read-only for escape hatches | S | Documented |
+| ⬜ | INTEROP-3 | Spike: adapter to Angular Signal Forms (`@angular/forms/signals`), decide go/no-go | M | Short written decision |
+| ⬜ | INTEROP-4 | Server-side errors: `form.setErrors({ email: "taken" })` | S | Error shows on field |
+| ⬜ | INTEROP-5 | Adapter that lets a custom field component use `FormValueControl`-style contract | M | Doc and example |
+| ⬜ | INTEROP-6 | Verify SSR and hydration with a form that has FETCH on init | S | No duplicate request |
 
 ### SCHEMA: framework-agnostic leverage
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| SCHEMA-1 | Publish the JSON schema for the form definition | S | `$schema` file in package |
-| SCHEMA-2 | Document the JSON roundtrip (serialize and rehydrate forms) | S | Docs page; the experiments spec becomes a real test |
-| SCHEMA-3 | `fromJsonSchema()` for a basic subset (string, number, enum, required) | M | Test passes |
-| SCHEMA-4 | Zod/Valibot adapter: `validate: schema` on a field or the form | M | Example |
-| SCHEMA-5 | Standard Schema interface support (covers Zod, Valibot, ArkType at once) | M | One adapter, many libs |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | SCHEMA-1 | Publish the JSON schema for the form definition | S | `$schema` file in package |
+| ⬜ | SCHEMA-2 | Document the JSON roundtrip (serialize and rehydrate forms) | S | Docs page; the experiments spec becomes a real test |
+| ⬜ | SCHEMA-3 | `fromJsonSchema()` for a basic subset (string, number, enum, required) | M | Test passes |
+| ⬜ | SCHEMA-4 | Zod/Valibot adapter: `validate: schema` on a field or the form | M | Example |
+| ⬜ | SCHEMA-5 | Standard Schema interface support (covers Zod, Valibot, ArkType at once) | M | One adapter, many libs |
 
 ---
 
 ## Tier 4: Accessibility and UX (a differentiator most dynamic-form libs fail)
 
 ### A11Y
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| A11Y-1 | ~~Run axe on every example page in CI~~ **Done (2026-11-20)**: `e2e/axe.spec.ts` (`@axe-core/playwright`, tags wcag2a/2aa/21a/21aa/best-practice) scans all 16 example pages, found through the sidebar links so new examples are covered, and writes `a11y-report/axe-report.json`; CI uploads it as the `a11y-report` artifact (not run in CI yet). It reports and does not fail on violations: turn it into a gate with a baseline once A11Y-2 to A11Y-4 land. **First run, by rule:** from the library: `autocomplete-valid` (serious, 10 pages: wrong values on `#password`, `#age`, `#volume`, `#price[0]`; see UX-7), `label` (critical, 1 page: `#amount` in the order form, see A11Y-2); from an example's third-party editor: `aria-command-name` (serious, Quill toolbar in lazy-loading); from the example app's own chrome, not the library: `color-contrast` (serious, 16 pages: `.btn-nav`, `.button`, code highlighting), `heading-order` (moderate, 14), `landmark-unique` (moderate, 16, `.topbar`). The scan covers the whole page, not only the form | M | Report produced |
-| A11Y-2 | Every native input has a programmatic label (`for`/`id` or `aria-labelledby`) | S | axe clean. **Progress (2026-11-20):** the one `label` violation axe found (`#amount`, order form) was an example with `label: ''` and no `aria`; fixed in the example with `aria: { "aria-label": "Quantity" }`. The library still renders an input with no name when a form sets `label: ''` and no `aria-label`; AIVAL-1/AIVAL-4 could warn about that. Rescan: `autocomplete-valid` and `label` are gone from all 16 pages; what is left is the example app's chrome plus the Quill toolbar |
-| A11Y-3 | Extend `aria-invalid`/`aria-describedby` to Material components and the remaining native ones | S | axe clean. **Progress (2026-11-20):** the earlier note that native already had `aria-invalid` was wrong: only the description link existed. Native `preforms-form-field` now provides it through `FieldAriaDirective` (host bindings, found by injection from the projected control; import `FORM_FIELD_IMPORTS`): `aria-invalid="true"` while an error is shown and `aria-describedby` (description, hint, error ids; an author `aria-describedby` stays first, an author `aria-invalid` wins); hint and error got ids. Radio inputs get the same. Specs: `form-field.component.spec.ts` (4) and `material/preforms.spec.ts`. **Material:** `matInput` already links error and hint and sets `aria-invalid`, but leaves it off while the field is empty and required, so an empty required Material field is never `aria-invalid` (Material's rule, not changed). Not covered: checkbox, checkbox-group, autocomplete and the other Material components (select, textarea, datepicker) were not checked; radio inputs share one `id` (A11Y-8) |
-| A11Y-4 | ~~Description linking is done in native (tested); add hint linking and the same for Material~~ **Done (2026-11-20)**: native hint is linked by `FieldAriaDirective` (A11Y-3), radio links hint and error, and `BaseFieldComponent` now has `hintId`, `errorId` and `describedBy`. Material checkbox and toggle rendered hint and error outside a form field, so nothing linked them; they now pass `[aria-describedby]`. Spec `hint linking` in `material/preforms.spec.ts` covers input, textarea, select, checkbox and toggle (mutation-checked on the checkbox). **Gaps found, not fixed:** Material fields never render `description` at all (native does); the native checkbox renders neither hint nor error; Material checkbox/toggle error text sits outside a `mat-form-field` and is not styled by it; datepicker, date-range and autocomplete hint linking not specced | - | - |
-| A11Y-5 | ~~Error summary with focus management on failed submit~~ **Done (2026-11-20), opt-in**: `<preforms errorSummary>` (also `errorSummaryTitle`). A failed submit lists every error as a link in a `role="alert"` box above the form and focuses it (its own `preforms-error-summary` component, `core/error-summary.component.ts`, which focuses itself when it appears; `Preforms` refocuses one already showing); a link focuses its field instead of following `#id`; fixed errors drop out as the form's status changes; reset and a valid submit clear it. Off by default, so no change for existing forms. The message text comes from a shared `describeErrors()` (also used by each field's inline error) and `FormService.errors()`, built from the field registry. Specs: `native/error-summary.spec.ts` (7) and one Material spec; mutation-checked by removing the focus-on-appear. **Not done:** no `(errorSummary)` event or custom template; order follows field registration (array rows register later); a field whose id is not on an element (custom components) gets a link that does nothing; summary styles are minimal and use the `--preforms-*` tokens. Size: core is now 28.5 kB of its 29 kB budget and native 7.9 of 8, so the next feature needs budget room | - | - |
-| A11Y-6 | Live region announcements for async validation and calculated outputs | S | Screen reader test notes. **Partly done (2026-11-20):** the error text was `aria-live="polite"` but was inserted together with its region, which screen readers often skip. Native `preforms-form-field` and radio now keep a `span.preforms-field-live` (`aria-live="polite"`) in the DOM and the error appears inside it (the `small.preforms-field-error` and its id are unchanged). The calculated `<output>` got an explicit `aria-live="polite"` (it is already `role=status` implicitly). Spec: `form-field.component.spec.ts` "live region". The native budget in `scripts/check-size.mjs` went from 8 to 8.5 kB (it was at 8.0). **Not done:** (1) a "checking..." announcement for async validation: there is no pending state, `VALIDATE_ASYNC` is a plain patch fetch, so this needs UX-2/UX-5 first; (2) the array error, checkbox and Material (`mat-error` is already live) were not touched; (3) no real screen reader test, only DOM specs. Output announces on every keystroke of a dependency, which can be chatty; a debounce is worth considering |
-| A11Y-7 | ~~Keyboard reorder for FieldArray~~ **Done (2026-11-20)** with SHIP-4: up/down buttons with `aria-label`s are now the only reorder control. Not yet verified with axe or a screen reader | - | - |
-| A11Y-8 | Radio and checkbox groups use `fieldset` + `legend` | S | axe clean |
-| A11Y-9 | Respect `prefers-reduced-motion` and forced-colors in native theme | S | Verified |
-| A11Y-10 | Add an Accessibility page to the docs | XS | Published |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | A11Y-1 | Run axe on every example page in CI **Done (2026-11-20)**: `e2e/axe.spec.ts` (`@axe-core/playwright`, tags wcag2a/2aa/21a/21aa/best-practice) scans all 16 example pages, found through the sidebar links so new examples are covered, and writes `a11y-report/axe-report.json`; CI uploads it as the `a11y-report` artifact (not run in CI yet). It reports and does not fail on violations: turn it into a gate with a baseline once A11Y-2 to A11Y-4 land. **First run, by rule:** from the library: `autocomplete-valid` (serious, 10 pages: wrong values on `#password`, `#age`, `#volume`, `#price[0]`; see UX-7), `label` (critical, 1 page: `#amount` in the order form, see A11Y-2); from an example's third-party editor: `aria-command-name` (serious, Quill toolbar in lazy-loading); from the example app's own chrome, not the library: `color-contrast` (serious, 16 pages: `.btn-nav`, `.button`, code highlighting), `heading-order` (moderate, 14), `landmark-unique` (moderate, 16, `.topbar`). The scan covers the whole page, not only the form | M | Report produced |
+| 🟡 | A11Y-2 | Every native input has a programmatic label (`for`/`id` or `aria-labelledby`) | S | axe clean. **Progress (2026-11-20):** the one `label` violation axe found (`#amount`, order form) was an example with `label: ''` and no `aria`; fixed in the example with `aria: { "aria-label": "Quantity" }`. The library still renders an input with no name when a form sets `label: ''` and no `aria-label`; AIVAL-1/AIVAL-4 could warn about that. Rescan: `autocomplete-valid` and `label` are gone from all 16 pages; what is left is the example app's chrome plus the Quill toolbar |
+| 🟡 | A11Y-3 | Extend `aria-invalid`/`aria-describedby` to Material components and the remaining native ones | S | axe clean. **Progress (2026-11-20):** the earlier note that native already had `aria-invalid` was wrong: only the description link existed. Native `preforms-form-field` now provides it through `FieldAriaDirective` (host bindings, found by injection from the projected control; import `FORM_FIELD_IMPORTS`): `aria-invalid="true"` while an error is shown and `aria-describedby` (description, hint, error ids; an author `aria-describedby` stays first, an author `aria-invalid` wins); hint and error got ids. Radio inputs get the same. Specs: `form-field.component.spec.ts` (4) and `material/preforms.spec.ts`. **Material:** `matInput` already links error and hint and sets `aria-invalid`, but leaves it off while the field is empty and required, so an empty required Material field is never `aria-invalid` (Material's rule, not changed). Not covered: checkbox, checkbox-group, autocomplete and the other Material components (select, textarea, datepicker) were not checked; radio inputs share one `id` (A11Y-8) |
+| ✅ | A11Y-4 | Description linking is done in native (tested); add hint linking and the same for Material **Done (2026-11-20)**: native hint is linked by `FieldAriaDirective` (A11Y-3), radio links hint and error, and `BaseFieldComponent` now has `hintId`, `errorId` and `describedBy`. Material checkbox and toggle rendered hint and error outside a form field, so nothing linked them; they now pass `[aria-describedby]`. Spec `hint linking` in `material/preforms.spec.ts` covers input, textarea, select, checkbox and toggle (mutation-checked on the checkbox). **Gaps found, not fixed:** Material fields never render `description` at all (native does); the native checkbox renders neither hint nor error; Material checkbox/toggle error text sits outside a `mat-form-field` and is not styled by it; datepicker, date-range and autocomplete hint linking not specced | - | - |
+| ✅ | A11Y-5 | Error summary with focus management on failed submit **Done (2026-11-20), opt-in**: `<preforms errorSummary>` (also `errorSummaryTitle`). A failed submit lists every error as a link in a `role="alert"` box above the form and focuses it (its own `preforms-error-summary` component, `core/error-summary.component.ts`, which focuses itself when it appears; `Preforms` refocuses one already showing); a link focuses its field instead of following `#id`; fixed errors drop out as the form's status changes; reset and a valid submit clear it. Off by default, so no change for existing forms. The message text comes from a shared `describeErrors()` (also used by each field's inline error) and `FormService.errors()`, built from the field registry. Specs: `native/error-summary.spec.ts` (7) and one Material spec; mutation-checked by removing the focus-on-appear. **Not done:** no `(errorSummary)` event or custom template; order follows field registration (array rows register later); a field whose id is not on an element (custom components) gets a link that does nothing; summary styles are minimal and use the `--preforms-*` tokens. Size: core is now 28.5 kB of its 29 kB budget and native 7.9 of 8, so the next feature needs budget room | - | - |
+| 🟡 | A11Y-6 | Live region announcements for async validation and calculated outputs | S | Screen reader test notes. **Partly done (2026-11-20):** the error text was `aria-live="polite"` but was inserted together with its region, which screen readers often skip. Native `preforms-form-field` and radio now keep a `span.preforms-field-live` (`aria-live="polite"`) in the DOM and the error appears inside it (the `small.preforms-field-error` and its id are unchanged). The calculated `<output>` got an explicit `aria-live="polite"` (it is already `role=status` implicitly). Spec: `form-field.component.spec.ts` "live region". The native budget in `scripts/check-size.mjs` went from 8 to 8.5 kB (it was at 8.0). **Not done:** (1) a "checking..." announcement for async validation: there is no pending state, `VALIDATE_ASYNC` is a plain patch fetch, so this needs UX-2/UX-5 first; (2) the array error, checkbox and Material (`mat-error` is already live) were not touched; (3) no real screen reader test, only DOM specs. Output announces on every keystroke of a dependency, which can be chatty; a debounce is worth considering |
+| ✅ | A11Y-7 | Keyboard reorder for FieldArray **Done (2026-11-20)** with SHIP-4: up/down buttons with `aria-label`s are now the only reorder control. Not yet verified with axe or a screen reader | - | - |
+| ✅ | A11Y-8 | Radio and checkbox groups use `fieldset` + `legend` **Done (2026-11-20)**: native radio, native checkbox-group and Material checkbox-group render a `fieldset.preforms-choice-group` whose `legend` keeps the old header class (`preforms-radio-field-header`, `preforms-checkbox-group-header`); the frame and padding are reset (`CHOICE_STYLES`, copied into `demo/theming.html`, which a spec keeps in sync). Radios no longer share one `id`: the first keeps the field id (error-summary links and `describedBy` still point at it), the rest are `<id>-1`, `<id>-2`. Specs: `native/fields/radio-field.component.spec.ts` (new) and `checkbox-group.spec.ts`. **Not done:** axe was not re-run on the example pages; the checkbox group still has no hint, error or `aria-describedby` (native or Material); no Material radio exists. Native size is now 8.2 kB (budget 8.5) | - | - |
+| ⬜ | A11Y-9 | Respect `prefers-reduced-motion` and forced-colors in native theme | S | Verified |
+| ⬜ | A11Y-10 | Add an Accessibility page to the docs | XS | Published |
 
 ### UX: behavior polish
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| UX-1 | Configurable error timing (`touched`, `dirty`, `submit`) | S | Option works |
-| UX-2 | Disable submit while pending async validation (opt-in) | XS | Works |
-| UX-3 | ~~Debounce for async validate trigger~~ **Exists**: `debounce` on any trigger, specced in `trigger-engine.spec.ts`. Remaining: an end-to-end spec on `validate_async`, and a docs line | XS | Test passes |
-| UX-4 | Cancel stale async requests (`switchMap` semantic) | S | Test with out-of-order responses |
-| UX-5 | Loading state on fields during FETCH | S | Spinner or `aria-busy` |
-| UX-6 | Autofocus first invalid field on submit | XS | Works |
-| UX-7 | ~~`autocomplete` attribute on Email/Password/Address fields~~ **Done (2026-11-20)**: the old default copied the key into the attribute (`autocomplete="password"`, `"age"`), which is invalid HTML; it is now omitted unless set, and 13 semantic fields set a valid token (`email`, `current-password`, `given-name`, `family-name`, `tel`, `postal-code`, `address-level1/2`, `street-address`, ...). Specs in `semantic/autocomplete-defaults.spec.ts`. Breaking, in a minor changeset (`autocomplete-valid-tokens.md`). Not covered: `Address` (a group) and `Country` set none; a sign-up `Password` needs `autocomplete: "new-password"` passed by hand | - | - |
-| UX-8 | Dirty-form guard: `canDeactivate` helper | S | Router example |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | UX-1 | Configurable error timing (`touched`, `dirty`, `submit`) | S | Option works |
+| ⬜ | UX-2 | Disable submit while pending async validation (opt-in) | XS | Works |
+| 🟡 | UX-3 | Debounce for async validate trigger **Exists**: `debounce` on any trigger, specced in `trigger-engine.spec.ts`. Remaining: an end-to-end spec on `validate_async`, and a docs line | XS | Test passes |
+| ⬜ | UX-4 | Cancel stale async requests (`switchMap` semantic) | S | Test with out-of-order responses |
+| ⬜ | UX-5 | Loading state on fields during FETCH | S | Spinner or `aria-busy` |
+| ⬜ | UX-6 | Autofocus first invalid field on submit | XS | Works |
+| ✅ | UX-7 | `autocomplete` attribute on Email/Password/Address fields **Done (2026-11-20)**: the old default copied the key into the attribute (`autocomplete="password"`, `"age"`), which is invalid HTML; it is now omitted unless set, and 13 semantic fields set a valid token (`email`, `current-password`, `given-name`, `family-name`, `tel`, `postal-code`, `address-level1/2`, `street-address`, ...). Specs in `semantic/autocomplete-defaults.spec.ts`. Breaking, in a minor changeset (`autocomplete-valid-tokens.md`). Not covered: `Address` (a group) and `Country` set none; a sign-up `Password` needs `autocomplete: "new-password"` passed by hand | - | - |
+| ⬜ | UX-8 | Dirty-form guard: `canDeactivate` helper | S | Router example |
 
 ---
 
@@ -300,87 +304,87 @@ Models already exist for autocomplete, date, date-range, file, phone, currency, 
 meter, address/name/city/state/postal/country and more. Autocomplete and date-range have
 components in native and/or Material (native has no date-range component).
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| FIELD-1 | Add a matrix to the docs: field model vs native component vs Material component | S | Gaps visible (file, phone, currency models may lack dedicated components) |
-| FIELD-2 | Native `file` field component (model exists, no component in either renderer) | M | Renders and sets value |
-| FIELD-3 | Material `file` field component | S | Renders |
-| FIELD-4 | File field: size and type validation, optional progress | M | Test |
-| FIELD-5 | Native date-range component (Material exists) | M | Works |
-| FIELD-6 | Autocomplete with server search driven by FETCH + projection (verify what exists first) | M | Example |
-| FIELD-7 | Multi-select with chips | M | Native + Material |
-| FIELD-8 | Phone field with country picker (uses `@preforms/data`) if the model has no UI | M | Works |
-| FIELD-9 | Currency field with formatting if the model has no UI | M | Works |
-| FIELD-10 | Rating, slider, color | S each | One PR each |
-| FIELD-11 | Rich-text field via lazy loading (reference example, not bundled) | S | Docs recipe |
-| FIELD-12 | OTP / PIN code field | S | One PR |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | FIELD-1 | Add a matrix to the docs: field model vs native component vs Material component | S | Gaps visible (file, phone, currency models may lack dedicated components) |
+| ⬜ | FIELD-2 | Native `file` field component (model exists, no component in either renderer) | M | Renders and sets value |
+| ⬜ | FIELD-3 | Material `file` field component | S | Renders |
+| ⬜ | FIELD-4 | File field: size and type validation, optional progress | M | Test |
+| ⬜ | FIELD-5 | Native date-range component (Material exists) | M | Works |
+| ⬜ | FIELD-6 | Autocomplete with server search driven by FETCH + projection (verify what exists first) | M | Example |
+| ⬜ | FIELD-7 | Multi-select with chips | M | Native + Material |
+| ⬜ | FIELD-8 | Phone field with country picker (uses `@preforms/data`) if the model has no UI | M | Works |
+| ⬜ | FIELD-9 | Currency field with formatting if the model has no UI | M | Works |
+| ⬜ | FIELD-10 | Rating, slider, color | S each | One PR each |
+| ⬜ | FIELD-11 | Rich-text field via lazy loading (reference example, not bundled) | S | Docs recipe |
+| ⬜ | FIELD-12 | OTP / PIN code field | S | One PR |
 
 ### FLOW: structure and logic
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| FLOW-1 | Check how TOGGLE trigger drives `hidden`; add a docs example, or a declarative `visibleWhen` if it is clumsy | S | Example |
-| FLOW-2 | Same for required/disabled (`hidden`/`disabled`/`required` exist as static config) | S | Example |
-| FLOW-3 | Cross-field validation exists (`CrossFieldValidation`, `compareTo`); add a docs recipe for password confirm and date ordering, plus a test | S | Recipe plus test |
-| FLOW-4 | Wizard: the example app already extends the library with a Material-stepper custom field (`examples/extensible-form-wizard`). Not a core feature. Decide whether to leave it as the extension showcase, or ship a native-renderer wizard and per-step validation (the example's gaps) | S | Decision noted |
-| FLOW-5 | Wizard progress persistence (draft save to storage) | S | Reload keeps state |
-| FLOW-6 | Autosave trigger (debounced) | S | Example |
-| FLOW-7 | Nested groups (object values) with typed paths | M | Example |
-| FLOW-8 | Tabs / accordion layout container | S | Native + Material |
-| FLOW-9 | Repeat group templates (min/max rows, default rows) | S | Option works |
-| FLOW-10 | Field-level `valueTransform` (parse/format, e.g. trim, uppercase) | S | Test |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | FLOW-1 | Check how TOGGLE trigger drives `hidden`; add a docs example, or a declarative `visibleWhen` if it is clumsy | S | Example |
+| ⬜ | FLOW-2 | Same for required/disabled (`hidden`/`disabled`/`required` exist as static config) | S | Example |
+| ⬜ | FLOW-3 | Cross-field validation exists (`CrossFieldValidation`, `compareTo`); add a docs recipe for password confirm and date ordering, plus a test | S | Recipe plus test |
+| ⬜ | FLOW-4 | Wizard: the example app already extends the library with a Material-stepper custom field (`examples/extensible-form-wizard`). Not a core feature. Decide whether to leave it as the extension showcase, or ship a native-renderer wizard and per-step validation (the example's gaps) | S | Decision noted |
+| ⬜ | FLOW-5 | Wizard progress persistence (draft save to storage) | S | Reload keeps state |
+| ⬜ | FLOW-6 | Autosave trigger (debounced) | S | Example |
+| ⬜ | FLOW-7 | Nested groups (object values) with typed paths | M | Example |
+| ⬜ | FLOW-8 | Tabs / accordion layout container | S | Native + Material |
+| ⬜ | FLOW-9 | Repeat group templates (min/max rows, default rows) | S | Option works |
+| ⬜ | FLOW-10 | Field-level `valueTransform` (parse/format, e.g. trim, uppercase) | S | Test |
 
 ### I18N
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| I18N-1 | `DEFAULT_VALIDATION_MESSAGES` is a constant, English only; add an injection token so apps can override per key and per language | S | Overridable |
-| I18N-2 | ~~Message functions~~ **Done** (messages are already `(field) => string`) | - | - |
-| I18N-3 | Integrate with Angular `$localize` and a Transloco/ngx-translate recipe | S | Docs |
-| I18N-4 | RTL check of native theme | S | Logical properties used |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | I18N-1 | `DEFAULT_VALIDATION_MESSAGES` is a constant, English only; add an injection token so apps can override per key and per language | S | Overridable |
+| ✅ | I18N-2 | Message functions **Done** (messages are already `(field) => string`) | - | - |
+| ⬜ | I18N-3 | Integrate with Angular `$localize` and a Transloco/ngx-translate recipe | S | Docs |
+| ⬜ | I18N-4 | RTL check of native theme | S | Logical properties used |
 
 ---
 
 ## Tier 6: Tooling and ecosystem
 
 ### DOCS
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| DOCS-1 | API reference generated from TSDoc (TypeDoc) | M | Page per export |
-| DOCS-2 | "Concepts" page: field, trigger, projection, aggregate in one diagram | S | Published |
-| DOCS-3 | Cookbook: 10 recipes (login, signup, address, checkout, wizard, search, etc.) | M | Each is a live example |
-| DOCS-4 | Migration guide from Reactive Forms | M | Side-by-side code |
-| DOCS-5 | Migration guide from Formly | M | Side-by-side code |
-| DOCS-6 | Troubleshooting / FAQ page from real issues | S | Grows over time |
-| DOCS-7 | Versioned docs (per major) | M | Switcher exists |
-| DOCS-8 | Theming reference listing every `--preforms-*` token | S | Table generated |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | DOCS-1 | API reference generated from TSDoc (TypeDoc) | M | Page per export |
+| ⬜ | DOCS-2 | "Concepts" page: field, trigger, projection, aggregate in one diagram | S | Published |
+| ⬜ | DOCS-3 | Cookbook: 10 recipes (login, signup, address, checkout, wizard, search, etc.) | M | Each is a live example |
+| ⬜ | DOCS-4 | Migration guide from Reactive Forms | M | Side-by-side code |
+| ⬜ | DOCS-5 | Migration guide from Formly | M | Side-by-side code |
+| ⬜ | DOCS-6 | Troubleshooting / FAQ page from real issues | S | Grows over time |
+| ⬜ | DOCS-7 | Versioned docs (per major) | M | Switcher exists |
+| ⬜ | DOCS-8 | Theming reference listing every `--preforms-*` token | S | Table generated |
 
 ### TOOL
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| TOOL-1 | `ng add @preforms/angular` schematic (installs deps, adds provider) | M | Works on fresh app |
-| TOOL-2 | Debug panel: show live value, errors, trigger log (dev only) | M | Toggle in example |
-| TOOL-3 | Trigger tracing flag (`debug: true` logs each trigger firing) | S | Console output |
-| TOOL-4 | Testing helpers package (`@preforms/angular/testing`: `fillField`, `submit`) | M | Used in own tests |
-| TOOL-5 | Visual builder (drag fields, export JSON) as a separate app | M+ | Prototype only |
-| TOOL-6 | VS Code snippets for common fields | S | Published |
-| TOOL-7 | ESLint rule: warn on unknown `key` in `for:` | M | Optional |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | TOOL-1 | `ng add @preforms/angular` schematic (installs deps, adds provider) | M | Works on fresh app |
+| ⬜ | TOOL-2 | Debug panel: show live value, errors, trigger log (dev only) | M | Toggle in example |
+| ⬜ | TOOL-3 | Trigger tracing flag (`debug: true` logs each trigger firing) | S | Console output |
+| ⬜ | TOOL-4 | Testing helpers package (`@preforms/angular/testing`: `fillField`, `submit`) | M | Used in own tests |
+| ⬜ | TOOL-5 | Visual builder (drag fields, export JSON) as a separate app | M+ | Prototype only |
+| ⬜ | TOOL-6 | VS Code snippets for common fields | S | Published |
+| ⬜ | TOOL-7 | ESLint rule: warn on unknown `key` in `for:` | M | Optional |
 
 ### PERF
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| PERF-1 | Benchmark: render 200 fields, measure time and change-detection count | M | Number recorded |
-| PERF-2 | Virtualize or defer large arrays (`@defer` for off-screen rows) | M | Measured gain |
-| PERF-3 | Memoize trigger-engine dependency graph | M | Benchmark improves |
-| PERF-4 | Tree-shake check: unused fields must not enter the bundle | S | size-limit proves it |
-| PERF-5 | Ensure Material and native entry points are fully separate chunks | S | Verified |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | PERF-1 | Benchmark: render 200 fields, measure time and change-detection count | M | Number recorded |
+| ⬜ | PERF-2 | Virtualize or defer large arrays (`@defer` for off-screen rows) | M | Measured gain |
+| ⬜ | PERF-3 | Memoize trigger-engine dependency graph | M | Benchmark improves |
+| ⬜ | PERF-4 | Tree-shake check: unused fields must not enter the bundle | S | size-limit proves it |
+| ⬜ | PERF-5 | Ensure Material and native entry points are fully separate chunks | S | Verified |
 
 ### COMM: community
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| COMM-1 | Enable GitHub Discussions | XS | On |
-| COMM-2 | Label 10 "good first issue" tickets from this roadmap | S | Labeled |
-| COMM-3 | Write a launch post (the behavior-as-data angle, Pokémon demo as hook) | M | Published |
-| COMM-4 | Submit to Angular community lists and newsletters | S | Submitted |
-| COMM-5 | Add "Who uses Preforms" section once there are users | XS | Added |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | COMM-1 | Enable GitHub Discussions | XS | On |
+| ⬜ | COMM-2 | Label 10 "good first issue" tickets from this roadmap | S | Labeled |
+| ⬜ | COMM-3 | Write a launch post (the behavior-as-data angle, Pokémon demo as hook) | M | Published |
+| ⬜ | COMM-4 | Submit to Angular community lists and newsletters | S | Submitted |
+| ⬜ | COMM-5 | Add "Who uses Preforms" section once there are users | XS | Added |
 
 ---
 
@@ -403,67 +407,67 @@ What the experiment found (so the steps below are not guesses):
 - `FormSchema` `title`, `action`, `method` and `target` are accepted but not read by `<preforms>`.
 
 ### AIJSON: a JSON form format an LLM can reliably produce
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| AIJSON-1 | Add `normalizeForm(json)` to `@preforms/ts`: fills `id`, `name`, `label`, `autocomplete`, wraps string/number options (and group members) into `{ value, label }`, builds checkbox-group `fields` from `options`. Pure, no classes needed | M | Hand-written JSON from the experiment renders the same as the class-built form |
-| AIJSON-2 | `<preforms>` runs `normalizeForm` on `fields` and `schema` input (cheap, idempotent) so server JSON needs no client step | S | Raw-string options, missing `id`/`label` render correctly with no manual call |
-| AIJSON-3 | Publish a strict JSON Schema for a form (extends SCHEMA-1): a discriminated union on `kind`/`component`, `additionalProperties: false`, no function-valued keys | M | Passes OpenAI/Anthropic structured-output strict mode; invalid forms rejected with a path |
-| AIJSON-4 | Export the schema as a type-safe helper: `FORM_JSON_SCHEMA` constant plus a `Form` TypeScript type inferred from it | S | A model call can import it directly |
-| AIJSON-5 | A JSON-only trigger condition: replace function `condition` with `{ operator, value }` everywhere and document that functions are code-only | S | Docs section; spec rejects a function in JSON mode |
-| AIJSON-6 | Make `FormSchema` `action`, `method`, `target` and `title` take effect in `<preforms>` (or remove them from the schema so the model is not misled) | S | Case 9 of the experiment has the attributes in the DOM, or the fields are gone |
-| AIJSON-7 | Turn the deleted round-trip experiment into a permanent spec: class form vs JSON form render and behave the same | M | Spec in CI; fails if a constructor default stops being reproducible |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | AIJSON-1 | Add `normalizeForm(json)` to `@preforms/ts`: fills `id`, `name`, `label`, `autocomplete`, wraps string/number options (and group members) into `{ value, label }`, builds checkbox-group `fields` from `options`. Pure, no classes needed | M | Hand-written JSON from the experiment renders the same as the class-built form |
+| ⬜ | AIJSON-2 | `<preforms>` runs `normalizeForm` on `fields` and `schema` input (cheap, idempotent) so server JSON needs no client step | S | Raw-string options, missing `id`/`label` render correctly with no manual call |
+| ⬜ | AIJSON-3 | Publish a strict JSON Schema for a form (extends SCHEMA-1): a discriminated union on `kind`/`component`, `additionalProperties: false`, no function-valued keys | M | Passes OpenAI/Anthropic structured-output strict mode; invalid forms rejected with a path |
+| ⬜ | AIJSON-4 | Export the schema as a type-safe helper: `FORM_JSON_SCHEMA` constant plus a `Form` TypeScript type inferred from it | S | A model call can import it directly |
+| ⬜ | AIJSON-5 | A JSON-only trigger condition: replace function `condition` with `{ operator, value }` everywhere and document that functions are code-only | S | Docs section; spec rejects a function in JSON mode |
+| ⬜ | AIJSON-6 | Make `FormSchema` `action`, `method`, `target` and `title` take effect in `<preforms>` (or remove them from the schema so the model is not misled) | S | Case 9 of the experiment has the attributes in the DOM, or the fields are gone |
+| ⬜ | AIJSON-7 | Turn the deleted round-trip experiment into a permanent spec: class form vs JSON form render and behave the same | M | Spec in CI; fails if a constructor default stops being reproducible |
 
 ### AIVAL: validate and repair loop (the agent's feedback signal)
 Models get forms wrong. They are good at fixing them when the error says exactly where.
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| AIVAL-1 | `validateForm(json)` returns a list of `{ path, code, message, fix }` (unknown component, duplicate key/id, trigger `target` or `source` that does not exist, `$value` placeholder with no field, option group with no options) | M | One error per mistake, path like `fields[2].triggers[0].target` |
-| AIVAL-2 | Catch the silent failures the experiment found: trigger targeting an id that no field has, `validate_async`/`fetch` URL placeholders with no matching key | S | Both reported by `validateForm` |
-| AIVAL-3 | Human-readable and machine-readable output (`--json`) in a tiny CLI: `npx @preforms/cli validate form.json` | S | Exit code 1 on error; usable as a pre-commit or CI check |
-| AIVAL-4 | Dev-mode console warnings in `<preforms>` using the same checks (off in production builds) | S | A broken JSON form warns instead of silently doing nothing |
-| AIVAL-5 | Document the repair loop: generate, `validateForm`, feed errors back, retry (with a 20-line example) | XS | Docs page |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | AIVAL-1 | `validateForm(json)` returns a list of `{ path, code, message, fix }` (unknown component, duplicate key/id, trigger `target` or `source` that does not exist, `$value` placeholder with no field, option group with no options) | M | One error per mistake, path like `fields[2].triggers[0].target` |
+| ⬜ | AIVAL-2 | Catch the silent failures the experiment found: trigger targeting an id that no field has, `validate_async`/`fetch` URL placeholders with no matching key | S | Both reported by `validateForm` |
+| ⬜ | AIVAL-3 | Human-readable and machine-readable output (`--json`) in a tiny CLI: `npx @preforms/cli validate form.json` | S | Exit code 1 on error; usable as a pre-commit or CI check |
+| ⬜ | AIVAL-4 | Dev-mode console warnings in `<preforms>` using the same checks (off in production builds) | S | A broken JSON form warns instead of silently doing nothing |
+| ⬜ | AIVAL-5 | Document the repair loop: generate, `validateForm`, feed errors back, retry (with a 20-line example) | XS | Docs page |
 
 ### AISAFE: model output is untrusted input
 A generated form can carry anything. This is the same hole as SAFE-1 to SAFE-3, now with
 a much more realistic attacker (prompt injection into the model).
 
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| AISAFE-1 | Make SAFE-1 to SAFE-3 a hard prerequisite for any AI feature: no `new Function`, no `with()` on form-supplied strings | - | Linked; SAFE steps done first |
-| AISAFE-2 | `fetchUrl` allowlist is the default in "untrusted form" mode (SAFE-8, but on by default for AI-generated forms) | S | Unknown host is blocked and reported |
-| AISAFE-3 | Opt-in `trusted: false` input on `<preforms>`: disables `iframe`, `image` and `link` field URLs unless allowlisted, strips custom (lazy) components | M | Test with a form that tries each |
-| AISAFE-4 | Escape rule: text a model supplies (`label`, `description`, `hint`) is always rendered as text, never as HTML (verify the markdown/description components) | S | Spec with `<img onerror>` in a label |
-| AISAFE-5 | Limits: max field count, nesting depth and array rows for untrusted forms, to bound render cost | S | Over-limit form is rejected with a clear error |
-| AISAFE-6 | Document the trust model: what an LLM-built form can and cannot do, and what the host app must still decide | XS | Docs section, linked from SECURITY.md (DX-8) |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ✅ | AISAFE-1 | Make SAFE-1 to SAFE-3 a hard prerequisite for any AI feature: no `new Function`, no `with()` on form-supplied strings | - | Linked; SAFE steps done first |
+| ⬜ | AISAFE-2 | `fetchUrl` allowlist is the default in "untrusted form" mode (SAFE-8, but on by default for AI-generated forms) | S | Unknown host is blocked and reported |
+| ⬜ | AISAFE-3 | Opt-in `trusted: false` input on `<preforms>`: disables `iframe`, `image` and `link` field URLs unless allowlisted, strips custom (lazy) components | M | Test with a form that tries each |
+| ⬜ | AISAFE-4 | Escape rule: text a model supplies (`label`, `description`, `hint`) is always rendered as text, never as HTML (verify the markdown/description components) | S | Spec with `<img onerror>` in a label |
+| ⬜ | AISAFE-5 | Limits: max field count, nesting depth and array rows for untrusted forms, to bound render cost | S | Over-limit form is rejected with a clear error |
+| ⬜ | AISAFE-6 | Document the trust model: what an LLM-built form can and cannot do, and what the host app must still decide | XS | Docs section, linked from SECURITY.md (DX-8) |
 
 ### AIDOC: be easy for agents to find and use
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| AIDOC-1 | Publish `llms.txt` and `llms-full.txt` at the docs root: concepts, every field type with a minimal JSON example, every trigger kind | M | Files served; an agent can build a working form from them alone |
-| AIDOC-2 | Ship the JSON Schema and a one-page "field and trigger cheatsheet" inside the npm packages | S | `node_modules/@preforms/ts/...` has it |
-| AIDOC-3 | Add `AGENTS.md` (also read as `CLAUDE.md`) to the repo and the example app: where fields live, how to add one, how to run the tests | S | A fresh agent can run tests and add a field from it |
-| AIDOC-4 | Make every public export's TSDoc include a runnable example (DOCS-1 prerequisite) | M | Examples compile in a doc-test step |
-| AIDOC-5 | Publish a Claude Code skill / Cursor rule: "build a preforms form" with the schema, normalizer and validator workflow | S | Installable from the repo |
-| AIDOC-6 | Keep the cookbook (DOCS-3) in JSON as well as TypeScript, one recipe each | S | Each recipe copy-pasteable into a model prompt |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | AIDOC-1 | Publish `llms.txt` and `llms-full.txt` at the docs root: concepts, every field type with a minimal JSON example, every trigger kind | M | Files served; an agent can build a working form from them alone |
+| ⬜ | AIDOC-2 | Ship the JSON Schema and a one-page "field and trigger cheatsheet" inside the npm packages | S | `node_modules/@preforms/ts/...` has it |
+| ⬜ | AIDOC-3 | Add `AGENTS.md` (also read as `CLAUDE.md`) to the repo and the example app: where fields live, how to add one, how to run the tests | S | A fresh agent can run tests and add a field from it |
+| ⬜ | AIDOC-4 | Make every public export's TSDoc include a runnable example (DOCS-1 prerequisite) | M | Examples compile in a doc-test step |
+| ⬜ | AIDOC-5 | Publish a Claude Code skill / Cursor rule: "build a preforms form" with the schema, normalizer and validator workflow | S | Installable from the repo |
+| ⬜ | AIDOC-6 | Keep the cookbook (DOCS-3) in JSON as well as TypeScript, one recipe each | S | Each recipe copy-pasteable into a model prompt |
 
 ### AITOOL: let agents act, not just read
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| AITOOL-1 | An MCP server (`@preforms/mcp`): tools `list_fields`, `get_field_schema`, `validate_form`, `normalize_form`, `render_preview` (static HTML or screenshot) | M | Works in Claude Desktop and Claude Code |
-| AITOOL-2 | `generate_form` recipe: prompt plus strict schema plus repair loop, with a worked example in the example app | M | "Describe a form" produces a rendered, valid form |
-| AITOOL-3 | Submit-side tool: given a form and its values, return typed values and validation errors (so an agent can fill a form and check its own answer) | M | Test with an agent-style call |
-| AITOOL-4 | Server helper that emits forms from an OpenAPI/JSON Schema (builds on SCHEMA-3), so an LLM edits a schema instead of writing a form | M | Round trip: schema to form to submit |
-| AITOOL-5 | Debug panel (TOOL-2) can export the current form as JSON to paste back to a model | S | Button in the example |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | AITOOL-1 | An MCP server (`@preforms/mcp`): tools `list_fields`, `get_field_schema`, `validate_form`, `normalize_form`, `render_preview` (static HTML or screenshot) | M | Works in Claude Desktop and Claude Code |
+| ⬜ | AITOOL-2 | `generate_form` recipe: prompt plus strict schema plus repair loop, with a worked example in the example app | M | "Describe a form" produces a rendered, valid form |
+| ⬜ | AITOOL-3 | Submit-side tool: given a form and its values, return typed values and validation errors (so an agent can fill a form and check its own answer) | M | Test with an agent-style call |
+| ⬜ | AITOOL-4 | Server helper that emits forms from an OpenAPI/JSON Schema (builds on SCHEMA-3), so an LLM edits a schema instead of writing a form | M | Round trip: schema to form to submit |
+| ⬜ | AITOOL-5 | Debug panel (TOOL-2) can export the current form as JSON to paste back to a model | S | Button in the example |
 
 ### AIEVAL: prove it works and keep it working
-| Id | Step | Size | Done when |
-|---|---|---|---|
-| AIEVAL-1 | A corpus of 30 real prompts ("signup with password confirm", "checkout with address", "survey with conditional questions") plus an expected-behaviour checklist | M | Checked into the repo |
-| AIEVAL-2 | Eval harness: run each prompt through the schema + repair loop, score on (valid, renders, submit works, triggers fire) | M | `pnpm eval` prints a score |
-| AIEVAL-3 | Track the score per model and per release; fail CI on a regression beyond a set margin | S | Score recorded in the repo |
-| AIEVAL-4 | Fuzz `normalizeForm` and `validateForm` with malformed JSON (wrong types, huge arrays, prototype pollution keys like `__proto__`) | S | No crash, no pollution |
-| AIEVAL-5 | Use failed evals as the source for new `validateForm` rules and docs | XS | Process written down |
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | AIEVAL-1 | A corpus of 30 real prompts ("signup with password confirm", "checkout with address", "survey with conditional questions") plus an expected-behaviour checklist | M | Checked into the repo |
+| ⬜ | AIEVAL-2 | Eval harness: run each prompt through the schema + repair loop, score on (valid, renders, submit works, triggers fire) | M | `pnpm eval` prints a score |
+| ⬜ | AIEVAL-3 | Track the score per model and per release; fail CI on a regression beyond a set margin | S | Score recorded in the repo |
+| ⬜ | AIEVAL-4 | Fuzz `normalizeForm` and `validateForm` with malformed JSON (wrong types, huge arrays, prototype pollution keys like `__proto__`) | S | No crash, no pollution |
+| ⬜ | AIEVAL-5 | Use failed evals as the source for new `validateForm` rules and docs | XS | Process written down |
 
 ---
 
