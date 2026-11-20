@@ -15,6 +15,7 @@ import {
   FormFieldEventType,
 } from "@preforms/ts";
 import { EventService } from "../../services";
+import { FormService } from "../../services/form.service";
 import { describeErrors } from "../../utils/validation-helpers";
 
 @Component({
@@ -28,8 +29,15 @@ export class BaseFieldComponent<
   @Input() field!: F;
   @Input() control!: T;
 
+  private readonly errorTimingSource = inject(FormService, { optional: true });
+
   get error(): string {
-    return describeErrors(this.field, this.control);
+    return describeErrors(
+      this.field,
+      this.control,
+      this.errorTimingSource?.errorTiming(),
+      this.errorTimingSource?.submitted(),
+    );
   }
 
   get hintId() {

@@ -286,7 +286,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 ### UX: behavior polish
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
-| ⬜ | UX-1 | Configurable error timing (`touched`, `dirty`, `submit`) | S | Option works |
+| ✅ | UX-1 | Configurable error timing (`touched`, `dirty`, `submit`) **Done (2026-11-20)**: `<preforms errorTiming="dirty">` (type `ErrorTiming`, default `touched`, so nothing changes for existing forms). `touched` shows once the field is left, `dirty` as soon as the value changes, `submit` only after a submit attempt; a submit always shows every error, and reset clears the attempt. One rule (`errorsDue` in `validation-helpers.ts`) feeds the inline error, `aria-invalid`/`aria-describedby` and the error summary. The red border of native inputs now follows `aria-invalid` instead of `ng-invalid.ng-touched`, so it agrees with the text under every timing (breaking only for a custom control that styled itself off those classes). Spec: `native/error-timing.spec.ts` (4). **Not covered:** Material (its `mat-error` shows on Material's own touched rule, so `errorTiming` does not change it); no per-field override. Core budget 29 to 29.5 kB | S | Option works |
 | ⬜ | UX-2 | Disable submit while pending async validation (opt-in) | XS | Works |
 | 🟡 | UX-3 | Debounce for async validate trigger **Exists**: `debounce` on any trigger, specced in `trigger-engine.spec.ts`. Remaining: an end-to-end spec on `validate_async`, and a docs line | XS | Test passes |
 | ⬜ | UX-4 | Cancel stale async requests (`switchMap` semantic) | S | Test with out-of-order responses |

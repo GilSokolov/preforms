@@ -33,7 +33,7 @@ import { LoadAdapterRegistry } from "./load-adapter-registry";
 import { FieldLookupResult, FormStateService } from "./state.service";
 import { FormValidationService } from "./validation.service";
 import { isFileList } from "../utils/isFileList";
-import { describeErrors } from "../utils/validation-helpers";
+import { describeErrors, ErrorTiming } from "../utils/validation-helpers";
 
 /** One line of the error summary: the field's id and its error text. */
 export interface FormError {
@@ -51,6 +51,11 @@ export class FormService implements TriggerContext {
   readonly summary = signal<FormError[]>([]);
   /** Bumped by a failed submit so a summary already on screen takes focus again. */
   readonly summaryFocus = signal(0);
+
+  /** When fields start showing errors; set by `<preforms errorTiming>`. */
+  readonly errorTiming = signal<ErrorTiming>("touched");
+  /** True once a submit has been attempted (validation ran); cleared by reset. */
+  readonly submitted = signal(false);
 
   private files = new Map<string, File[]>();
 
@@ -84,7 +89,12 @@ export class FormService implements TriggerContext {
    */
   errors(): FormError[] {
     return this.stateService.entries().flatMap(({ field, control }) => {
-      const message = describeErrors(field, control);
+      const message = describeErrors(
+        field,
+        control,
+        this.errorTiming(),
+        this.submitted(),
+      );
       return message ? [{ id: field.id, message }] : [];
     });
   }

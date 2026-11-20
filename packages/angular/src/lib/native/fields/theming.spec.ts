@@ -103,7 +103,7 @@ describe("theming tokens", () => {
 
     it("an invalid control is not marked by colour alone in forced colors", () => {
       expect(CONTROL_STYLES).toMatch(
-        /@media \(forced-colors: active\)\s*\{[^@]*\.preforms-input\.ng-invalid\.ng-touched[^}]*border-width:\s*3px/,
+        /@media \(forced-colors: active\)\s*\{[^@]*\.preforms-input\[aria-invalid="true"\][^}]*border-width:\s*3px/,
       );
     });
 

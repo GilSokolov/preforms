@@ -10,6 +10,7 @@ import {
   Output,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import type { ErrorTiming } from "./utils/validation-helpers";
 import { Subscription } from "rxjs";
 import { ReactiveFormsModule } from "@angular/forms";
 import {
@@ -79,6 +80,16 @@ export class Preforms<
     if (this.ready) this.init();
   }
 
+  /**
+   * When a field starts showing its error: `touched` (default, after the user
+   * leaves it), `dirty` (as soon as the value changes) or `submit` (only after a
+   * submit attempt). A submit always shows every error.
+   */
+  @Input()
+  set errorTiming(timing: ErrorTiming) {
+    this.formService.errorTiming.set(timing);
+  }
+
   /** Heading of the error summary added by `errorSummary`. */
   @Input()
   set errorSummaryTitle(title: string) {
@@ -136,6 +147,7 @@ export class Preforms<
   onReset(event?: Event): void {
     event?.preventDefault();
     this.formService.reset();
+    this.formService.submitted.set(false);
     this.summary.set([]);
   }
 
@@ -146,6 +158,7 @@ export class Preforms<
       submitter instanceof HTMLButtonElement && submitter.formNoValidate;
 
     if (!skipValidation) {
+      this.formService.submitted.set(true);
       this.form.markAllAsTouched();
       this.form.updateValueAndValidity();
       if (this.isInvalid) {
