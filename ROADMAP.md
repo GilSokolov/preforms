@@ -163,7 +163,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | DX-5 | ~~README: document how to set initial values~~ **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
 | DX-6 | ~~Add `CONTRIBUTING.md`~~ **Done** (layout, setup, commands, changesets, commit style, code rules; commands copied from the scripts and `ci.yml`. Not run from a fresh clone) | - | - |
 | DX-7 | ~~Add issue and PR templates~~ **Done** (`.github/ISSUE_TEMPLATE/`: bug report and feature request forms, blank issues off; `pull_request_template.md`). Appear on GitHub after the next push; the `bug` and `enhancement` labels must exist or the forms skip them | - | - |
-| DX-8 | Add `SECURITY.md` (note `fetchUrl` and expression-string risks) | XS | File exists |
+| DX-8 | ~~Add `SECURITY.md`~~ **Done** (private reporting through GitHub, supported versions, what is in scope: expressions, `fetchUrl`/`LOAD`/placeholders, injected markup, prototype pollution. **You must enable private vulnerability reporting** in the repo's Security settings, or the link in the file does not work) | - | - |
 
 ### QUAL: trust signals
 | Id | Step | Size | Done when |

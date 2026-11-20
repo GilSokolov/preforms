@@ -100,9 +100,8 @@ not what.
 
 ## Reporting a security problem
 
-Do not open a public issue for a vulnerability; contact the maintainer privately instead.
-A `SECURITY.md` with a proper reporting channel is still to come. For how the library
-treats untrusted form definitions, see [docs/security.md](docs/security.md).
+Do not open a public issue for a vulnerability. Follow [SECURITY.md](SECURITY.md). For how the
+library treats untrusted form definitions, see [docs/security.md](docs/security.md).
 
 ## License
 
