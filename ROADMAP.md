@@ -204,7 +204,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 ### API: ergonomics
 | Id | Step | Size | Done when |
 |---|---|---|---|
-| API-1 | Audit and list every public export; mark internal ones `@internal` | S | Doc table exists |
+| API-1 | ~~Audit and list every public export~~ **Done**: [docs/api-surface.md](docs/api-surface.md) lists all 8 entry points' exports (166 in `@preforms/ts`, 71 in angular core, 16 native, 18 Material) with a proposed tier (Public, Extension, Internal candidate: 13 in ts, 27 in core) and findings (9 class names collide between native and Material, an unused `DYNAMIC_FORM_ELEMENTS` token, TSDoc at 13%/6%/0% for core/native/Material). **Not done: tagging `@internal` or removing exports**, which waits for your decision on the tiers; that decision feeds API-2 to API-4 | - | - |
 | API-2 | Add a single `provideNativeForms()` / `provideMaterialForms()` alongside the `*_FORM_ELEMENTS` constants | S | One-line setup in README |
 | API-3 | Typed form value: `Preforms<T>` infers value type from the fields array | M | `(submit)` payload is typed |
 | API-4 | Typed `key` autocomplete in triggers and `for:` lists | M | Typos fail at compile time |
