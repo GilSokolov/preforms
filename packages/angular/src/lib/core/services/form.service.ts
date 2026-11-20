@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, computed, DestroyRef, inject, Injectable, signal } from "@angular/core";
-import { defer, finalize, Observable } from "rxjs";
+import { defer, finalize, Observable, Subscription } from "rxjs";
 import { FormGroup } from "@angular/forms";
 import {
   CrossFieldValidation,
@@ -89,6 +89,8 @@ export class FormService implements TriggerContext {
   readonly submitted = signal(false);
 
   private files = new Map<string, File[]>();
+  /** The request in flight per trigger key (see `fetch`). */
+  private inFlight = new Map<string, Subscription>();
 
   private untilDestroyed = untilDestroyed();
 
@@ -193,16 +195,23 @@ export class FormService implements TriggerContext {
     mapper?: FetchProjection,
     id?: string,
     validating = false,
+    key?: string,
   ): void {
     if (!this.fetcher) return;
     if (!this.isAllowed(url)) return;
 
+    // A newer request from the same trigger makes the one in flight stale: cancel it, so
+    // a slow old answer cannot land after a newer one (switchMap).
+    if (key) this.inFlight.get(key)?.unsubscribe();
+
     if (validating) this.validating.update((n) => n + 1);
-    this.trackBusy([id], this.fetcher(url))
+    let sub: Subscription | undefined;
+    sub = this.trackBusy([id], this.fetcher(url))
       .pipe(
-        // Runs on response, error, and teardown, so a failed request never locks submit.
+        // Runs on response, error, cancel and teardown, so a failed request never locks submit.
         finalize(() => {
           if (validating) this.validating.update((n) => n - 1);
+          if (key && this.inFlight.get(key) === sub) this.inFlight.delete(key);
         }),
         this.untilDestroyed(),
       )
@@ -213,6 +222,8 @@ export class FormService implements TriggerContext {
         },
         error: (err) => console.error(`Preforms request to "${url}" failed.`, err),
       });
+    // A synchronous fetcher has already finished (and run finalize) by here.
+    if (key && !sub.closed) this.inFlight.set(key, sub);
   }
 
   /** Applies the optional fetch policy. A blocked URL is reported and never requested. */

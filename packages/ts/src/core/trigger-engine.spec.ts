@@ -371,6 +371,8 @@ describe("TriggerEngine", () => {
         "replace",
         undefined,
         "field-1",
+        false,
+        expect.any(String),
       );
     });
 
@@ -396,6 +398,8 @@ describe("TriggerEngine", () => {
         "merge",
         projection,
         "field-1",
+        false,
+        expect.any(String),
       );
     });
 
@@ -419,7 +423,23 @@ describe("TriggerEngine", () => {
         undefined,
         undefined,
         true,
+        expect.any(String),
       );
+    });
+
+    it("names a request by its trigger, not by the value, so a newer one can replace it", () => {
+      const context = createContext();
+      const engine = new TriggerEngine(context);
+      const a: FormFieldTrigger = { on: FormFieldEventType.CHANGE, do: TriggerAction.FETCH, fetchUrl: "/api/a/$value" };
+      const b: FormFieldTrigger = { on: FormFieldEventType.CHANGE, do: TriggerAction.FETCH, fetchUrl: "/api/b/$value" };
+
+      engine.runFieldTriggers([a, b], createEvent({ value: "1" }));
+      engine.runFieldTriggers([a, b], createEvent({ value: "2" }));
+
+      const keys = (context.fetch as ReturnType<typeof vi.fn>).mock.calls.map((c) => c[5]);
+      expect(keys[0]).toBe(keys[2]);
+      expect(keys[1]).toBe(keys[3]);
+      expect(keys[0]).not.toBe(keys[1]);
     });
 
     it("VALIDATE calls validate with the first target id and the rule", () => {

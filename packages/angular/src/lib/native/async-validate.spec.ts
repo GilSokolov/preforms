@@ -163,6 +163,37 @@ describe("async validation (VALIDATE_ASYNC)", () => {
     expect(errors().join(" ")).not.toContain("already taken");
   });
 
+  // UX-4: a newer request from the same trigger cancels the one still in flight.
+  describe("stale requests", () => {
+    it("cancels the earlier request, so its slow answer cannot land after a newer one", async () => {
+      const { commit, http, errors, host } = await render();
+
+      await commit("admin");
+      const stale = http.expectOne("/api/check-username/admin");
+      await commit("ann");
+
+      expect(stale.cancelled).toBe(true);
+      http.expectOne("/api/check-username/ann").flush([{ id: "username", errors: null }]);
+      await new Promise((r) => setTimeout(r, 0));
+
+      expect(host.preforms.form.get("username")?.errors).toBeNull();
+      expect(errors().join(" ")).not.toContain("already taken");
+    });
+
+    it("does not leave submit held by a cancelled request", async () => {
+      const { commit, http, host } = await render();
+      host.preforms.formService.holdSubmit.set(true);
+
+      await commit("admin");
+      await commit("ann");
+      expect(host.preforms.formService.validating()).toBe(1);
+
+      http.expectOne("/api/check-username/ann").flush([]);
+      await new Promise((r) => setTimeout(r, 0));
+      expect(host.preforms.formService.validating()).toBe(0);
+    });
+  });
+
   // UX-3: `debounce` holds the request until the user stops changing the value.
   describe("with debounce", () => {
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

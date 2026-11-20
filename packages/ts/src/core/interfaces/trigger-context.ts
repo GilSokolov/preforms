@@ -14,6 +14,8 @@ export interface TriggerContext {
     id?: string,
     /** True for `validate_async`: the request is a validation, so a form can wait on it. */
     validating?: boolean,
+    /** Names the trigger making the request: a newer request with the same key cancels the one in flight. */
+    key?: string,
   ): void;
   update(
     ids: string | string[],

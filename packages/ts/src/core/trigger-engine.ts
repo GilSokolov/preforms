@@ -78,6 +78,16 @@ export class TriggerEngine {
     ].join("|");
   }
 
+  /**
+   * Names the request a trigger makes, so a newer one from the same trigger replaces
+   * the one still in flight. Built from the trigger's own text (the URL template,
+   * not the substituted URL), so different values of one field share a key.
+   */
+  private requestKey<T>(trigger: FormFieldTrigger<T>, event: FieldEventData) {
+    const target = Array.isArray(trigger.target) ? trigger.target.join(",") : (trigger.target ?? "");
+    return [event.id, trigger.do, (trigger as any).fetchUrl ?? "", target].join("|");
+  }
+
   private normalizeTargetIds(
     targetIds: string | string[] | undefined,
     event: FieldEventData,
@@ -116,6 +126,8 @@ export class TriggerEngine {
           trigger.mode || "replace",
           trigger.projection,
           event.id,
+          false,
+          this.requestKey(trigger, event),
         );
         break;
 
@@ -126,6 +138,7 @@ export class TriggerEngine {
           undefined,
           undefined,
           true,
+          this.requestKey(trigger, event),
         );
         break;
 

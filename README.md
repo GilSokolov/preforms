@@ -121,7 +121,8 @@ no custom validator class, no state glue.
 
 Add `debounce: 300` (milliseconds) to the trigger to wait until the user stops typing: only the
 last value is sent. `debounce` works on any trigger, and a pending one is dropped when the form is
-destroyed. It does not cancel a request already in flight.
+destroyed. A newer request from the same trigger cancels the one still in flight, so a slow old
+answer can never overwrite a newer one.
 
 ## API Data Becomes Form State
 
