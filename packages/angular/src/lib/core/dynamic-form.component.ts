@@ -149,6 +149,15 @@ export class Preforms<
     return this.formService.fields;
   }
 
+  /**
+   * True when the user has changed a value since the form was built, filled by
+   * `[value]`, reset or successfully submitted. Use it to guard against leaving
+   * with unsaved changes.
+   */
+  get dirty(): boolean {
+    return this.form.dirty;
+  }
+
   get isInvalid(): boolean {
     return this.form.invalid;
   }
@@ -203,6 +212,7 @@ export class Preforms<
 
     this.submitted.emit(this.formService.getEventPayload<T>(meta));
     this.submittedData.emit(this.formService.values<T>(meta.buttonData));
+    this.formService.markSaved();
     // After both outputs have read the values, so a field can drop single-use state.
     this.__eventService.emitFormEvent(FormEventType.SUBMIT, { type: FormEventType.SUBMIT });
   }

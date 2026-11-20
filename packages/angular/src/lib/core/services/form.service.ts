@@ -306,7 +306,13 @@ export class FormService implements TriggerContext {
   /** Patches the form and makes the result the state that `reset()` returns to. */
   setInitialValue(value: unknown) {
     this.form.patchValue(value as object);
+    this.form.markAsPristine();
     this.defaultValues = this.values();
+  }
+
+  /** The values went out: nothing is unsaved any more (`dirty` turns false). */
+  markSaved() {
+    this.form.markAsPristine();
   }
 
   reset() {
