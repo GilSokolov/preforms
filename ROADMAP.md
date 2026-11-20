@@ -102,6 +102,15 @@ in `rowSize`, but not in `getControl`.
 | BUG-B5 | Spec: a button `key` does not appear in the form value | XS | Value has no button key |
 | BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
 
+**Open bugs found 2026-11-20 (not fixed):**
+- **A `disabled: true` FieldArray is not disabled.** The array control is disabled when built, then
+  re-enables itself as rows are pushed in, so add, remove and move stay enabled
+  ([form-factory.service.ts:98](packages/angular/src/lib/core/services/form-factory.service.ts:98)).
+  Test-first: a spec that expects every array button disabled.
+- **`fetch-safety.spec.ts` leaks two unhandled rejections** ("Unknown field type: undefined" from
+  `DynamicFieldComponent.ngOnInit`) in the network `LOAD` test. Tests pass but vitest reports 2 errors.
+  Present before the array change.
+
 **BUG-D: LOAD trigger pinned its first `$value` (fixed 2026-11-19).** The engine wrote the substituted
 URL back onto the shared trigger, so every later event reused the first value (`/api/users/one` twice
 for `one` then `two`). `FETCH` was not affected. It now builds a copy; specs in
@@ -145,7 +154,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | SHIP-1 | ~~Confirm you own the unscoped `preforms` package~~ **Confirmed 2026-11-19** (maintainer `gilsokolov`, matches `npm whoami`, 0.1.0 created 2026-06-12). Still to decide: deprecate it pointing at `@preforms/angular`, or reuse the name | XS | Decision noted |
 | SHIP-2 | ~~Add `repository`, `bugs`, `homepage`~~ **Done** for `@preforms/ts` and `@preforms/angular` (repo root is not published, so left alone). Ships with the next release | XS | `npm pack --dry-run` shows full metadata |
 | SHIP-3 | ~~Check the angular tarball~~ **Verified 2026-11-19**: 15 files, only `LICENSE`, `README.md`, `package.json`, `fesm2022/`, `types/` (source maps included) | - | - |
-| SHIP-4 | Decide whether `@angular/cdk` stays a required peer (array drag) or becomes optional | XS | Decision plus README line |
+| SHIP-4 | ~~Decide whether `@angular/cdk` stays a required peer~~ **Done (2026-11-20)**: dependency-free. Array rows reorder with up/down buttons (`preforms-array-move-up`/`-down`), the cdk imports, handle component and drag-preview CSS are gone, and the peer is removed from `@preforms/angular` (Material still needs cdk through its own peer). Specs click the buttons; `dist/angular` has no cdk reference. Pointer drag is dropped on purpose (breaking, in a minor changeset: `.changeset/array-move-buttons.md`). Follow-ups: `addLabel` option (the button text is hardcoded "+ Add Item"), array icon slot, a documented polished theme recipe | - | - |
 | SHIP-5 | ~~Align `@preforms/ts` peer range~~ Range `^0.1.2` matches the published `@preforms/ts` 0.1.2. Clean-app install check still to do after the next release | XS | Install in a clean app has no peer warnings |
 | SHIP-6 | ~~Add LICENSE copy into each published package~~ **Done** (`packages/ts/LICENSE`, listed in `files`; `packages/angular/LICENSE`, copied by ng-packagr). Visible on npm after the next release | XS | License visible on npm page |
 | SHIP-7 | ~~Add Changesets config~~ **Done**: `.changeset/config.json` (ignores `example-app`; `onlyUpdatePeerDependentsWhenOutOfRange` so a 0.x ts bump does not force an angular major). Scripts: `pnpm changeset`, `pnpm version-packages`, `pnpm release:tag`. Exercised end to end in a scratch run: ts patch bumped 0.1.2 to 0.1.3, changelog format matched, angular untouched. Note `changeset publish` is not used (angular publishes from `dist/angular`), and `changeset tag` creates real local tags | - | - |
@@ -263,7 +272,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 | A11Y-4 | Description linking is done in native (tested); add hint linking and the same for Material | XS | Verified |
 | A11Y-5 | Error summary with focus management on failed submit | M | Focus moves to first error |
 | A11Y-6 | Live region announcements for async validation and calculated outputs | S | Screen reader test notes |
-| A11Y-7 | Keyboard reorder for FieldArray (drag-and-drop alternative) | M | Up/down buttons work |
+| A11Y-7 | ~~Keyboard reorder for FieldArray~~ **Done (2026-11-20)** with SHIP-4: up/down buttons with `aria-label`s are now the only reorder control. Not yet verified with axe or a screen reader | - | - |
 | A11Y-8 | Radio and checkbox groups use `fieldset` + `legend` | S | axe clean |
 | A11Y-9 | Respect `prefers-reduced-motion` and forced-colors in native theme | S | Verified |
 | A11Y-10 | Add an Accessibility page to the docs | XS | Published |

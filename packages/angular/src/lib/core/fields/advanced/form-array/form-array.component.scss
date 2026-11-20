@@ -36,24 +36,42 @@
   color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
 }
 
-/* The preview stays inside the form (cdkDragPreviewContainer="parent") so it
-   inherits the tokens; position: fixed breaks under a transformed ancestor. */
-.cdk-drag-preview {
-  box-sizing: border-box;
-  background: var(--preforms-surface, Canvas);
-  box-shadow: var(--preforms-shadow, 0 8px 24px rgb(0 0 0 / 0.2));
-}
-
 .preforms-field-error {
   color: var(--preforms-danger, #dc2626);
 }
 
-preforms-array-handle {
-  visibility: hidden;
+.preforms-array-move {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-inline-end: 0.5rem;
 }
 
-.preforms-array-item:hover {
-  preforms-array-handle {
-    visibility: visible;
-  }
+.preforms-array-move button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--preforms-radius, 0.5rem);
+  background: transparent;
+  color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
+  cursor: pointer;
+}
+
+.preforms-array-move button:hover:not(:disabled) {
+  border-color: var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent));
+  color: inherit;
+}
+
+.preforms-array-move button:focus-visible {
+  outline: 2px solid var(--preforms-accent, AccentColor);
+  outline-offset: 1px;
+  color: inherit;
+}
+
+.preforms-array-move button:disabled {
+  opacity: 0.3;
+  cursor: default;
 }

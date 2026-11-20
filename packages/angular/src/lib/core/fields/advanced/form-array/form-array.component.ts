@@ -3,13 +3,6 @@ import { Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { FormArray, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 import {
-  CdkDrag,
-  CdkDragDrop,
-  CdkDropList,
-  moveItemInArray,
-} from "@angular/cdk/drag-drop";
-
-import {
   FieldArray,
   FormElement,
   instantiateArrayRow,
@@ -23,7 +16,11 @@ import {
 import { FormStateService } from "../../../services/state.service";
 import { BaseFieldComponent } from "../../base/base-field.component";
 import { DynamicFieldGroupComponent } from "../../base/dynamic-field-group.component";
-import { HandleComponent } from "./handle.component";
+
+/** Moves the item at `from` to `to`, in place. */
+function moveItem<T>(items: T[], from: number, to: number): void {
+  items.splice(to, 0, ...items.splice(from, 1));
+}
 
 /** One instantiated row: what is rendered, what is registered, and where it sits. */
 interface ArrayRow {
@@ -36,14 +33,7 @@ interface ArrayRow {
 @Component({
   selector: "preforms-array",
   standalone: true,
-  imports: [
-    CdkDrag,
-    CdkDropList,
-    CommonModule,
-    HandleComponent,
-    ReactiveFormsModule,
-    DynamicFieldGroupComponent,
-  ],
+  imports: [CommonModule, ReactiveFormsModule, DynamicFieldGroupComponent],
   templateUrl: "./form-array.component.html",
   styleUrl: "./form-array.component.scss",
 })
@@ -131,18 +121,24 @@ export class FieldArrayComponent
     return this.rows[index]?.fields ?? [];
   }
 
-  drop(event: CdkDragDrop<string[]>) {
-    moveItemInArray(
-      this.array.controls,
-      event.previousIndex,
-      event.currentIndex,
-    );
+  /** Whether the row at `index` can move one place up (-1) or down (1). */
+  canMove(index: number, step: -1 | 1): boolean {
+    if (this.array.disabled) return false;
+    const target = index + step;
+    return target >= 0 && target < this.array.length;
+  }
 
-    moveItemInArray(this.array.value, event.previousIndex, event.currentIndex);
+  /** Moves the row at `from` to position `to`; the form value follows. */
+  move(from: number, to: number): void {
+    if (from === to) return;
 
-    moveItemInArray(this.rows, event.previousIndex, event.currentIndex);
+    moveItem(this.array.controls, from, to);
+    moveItem(this.array.value, from, to);
+    moveItem(this.rows, from, to);
 
     this.syncIndices();
+
+    this.emit("input");
   }
 
   /**

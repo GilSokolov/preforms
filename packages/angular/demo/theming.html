@@ -99,7 +99,6 @@ input[type="radio"] {
     background: #fff;
   }
   .preforms-array-item { display: flex; align-items: center; margin-bottom: var(--preforms-gap, 1rem); padding: var(--preforms-array-pad, 0.5rem); border: 1px solid var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent)); border-radius: var(--preforms-radius, 0.5rem); }
-  .cdk-drag-preview { box-sizing: border-box; background: var(--preforms-surface, Canvas); box-shadow: var(--preforms-shadow, 0 8px 24px rgb(0 0 0 / 0.2)); }
   .preforms-dialog { border: 0; border-radius: var(--preforms-dialog-radius, var(--preforms-radius, 0.5rem)); max-width: var(--preforms-dialog-width, min(90vw, 500px)); background: var(--preforms-surface, Canvas); color: inherit; box-shadow: var(--preforms-shadow, 0 8px 24px rgb(0 0 0 / 0.2)); }
   .preforms-dialog::backdrop { background: var(--preforms-backdrop, rgb(0 0 0 / 0.45)); }
   .preforms-dialog-close-btn { border: 0; border-radius: var(--preforms-pill-radius, 999px); background: transparent; color: inherit; width: 2rem; height: 2rem; }
@@ -126,8 +125,7 @@ input[type="radio"] {
     </div>
     <label><input type="checkbox" checked /> <span>Subscribe</span></label>
     <p><button class="btn">Save</button></p>
-    <div class="preforms-array-item"><div class="preforms-array-handle" style="color:var(--preforms-muted,color-mix(in srgb, currentColor 60%, transparent))"><svg width="18" height="24" viewBox="0 0 960 960" fill="currentColor"><circle cx="360" cy="560" r="56"/><circle cx="600" cy="560" r="56"/><circle cx="360" cy="320" r="56"/><circle cx="600" cy="320" r="56"/></svg></div><div class="preforms-array-group" style="flex:1">Array item</div></div>
-    <div class="preforms-array-item cdk-drag-preview" style="transform:translate(1.5rem,-0.5rem)"><div class="preforms-array-handle" style="color:var(--preforms-muted,color-mix(in srgb, currentColor 60%, transparent))"><svg width="18" height="24" viewBox="0 0 960 960" fill="currentColor"><circle cx="360" cy="560" r="56"/><circle cx="600" cy="560" r="56"/><circle cx="360" cy="320" r="56"/><circle cx="600" cy="320" r="56"/></svg></div><div class="preforms-array-group" style="flex:1">Mid-drag preview</div></div>
+    <div class="preforms-array-item"><div class="preforms-array-group" style="flex:1">Array item</div></div>
     <p><button class="btn open" type="button">Open dialog</button></p>
     <dialog class="preforms-dialog"><div class="preforms-dialog-header"><button type="button" class="preforms-dialog-close-btn">&#10005;</button></div><div class="preforms-dialog-content">Dialog body</div></dialog>
   </template>

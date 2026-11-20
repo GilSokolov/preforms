@@ -59,22 +59,24 @@ describe("theming tokens", () => {
     );
   });
 
-  it("keeps the array drag preview inside the form and tokenised", () => {
+  it("draws the array move buttons with currentColor and tokens", () => {
     const html = readFileSync(
       join(lib, "core/fields/advanced/form-array/form-array.component.html"),
       "utf8",
     );
-    expect(html).toContain('cdkDragPreviewContainer="parent"');
-    expect(all).toMatch(/\.cdk-drag-preview \{[^}]*var\(--preforms-shadow/);
+    expect(html).toContain('stroke="currentColor"');
+    expect(html).not.toContain("grey");
+    expect(all).toMatch(
+      /\.preforms-array-move button:focus-visible \{[^}]*var\(--preforms-accent/,
+    );
   });
 
-  it("has no hard-coded colour on the drag handle", () => {
-    const h = readFileSync(
-      join(lib, "core/fields/advanced/form-array/handle.component.ts"),
+  it("does not depend on @angular/cdk", () => {
+    const html = readFileSync(
+      join(lib, "core/fields/advanced/form-array/form-array.component.html"),
       "utf8",
     );
-    expect(h).toContain('fill="currentColor"');
-    expect(h).not.toContain("grey");
+    expect(html).not.toMatch(/cdk/i);
   });
 
   it("keeps the demo page in sync with the shipped styles", () => {

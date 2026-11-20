@@ -21,12 +21,12 @@ engine that makes complex forms feel simple.
 ## Quick Start
 
 ```sh
-npm i @preforms/ts @preforms/angular @angular/cdk
+npm i @preforms/ts @preforms/angular
 ```
 
 `@preforms/ts` defines the field models and trigger types, while
-`@preforms/angular` renders them. `@angular/cdk` powers drag-and-drop array
-fields.
+`@preforms/angular` renders them. Array fields reorder with up and down buttons,
+so there is no extra dependency.
 
 ```ts
 import { Component } from "@angular/core";
@@ -213,7 +213,7 @@ ancestor, so one form can be themed differently from another.
 | `--preforms-radius` | inputs, buttons, array items | `0.5rem` |
 | `--preforms-field` | recessed background of input/select/textarea | `Field` |
 | `--preforms-surface` | raised areas: dialog panel, details body | `Canvas` |
-| `--preforms-muted` | labels, hints, descriptions, divider labels, array drag handle | `color-mix(in srgb, currentColor 60%, transparent)` |
+| `--preforms-muted` | labels, hints, descriptions, divider labels, array move buttons | `color-mix(in srgb, currentColor 60%, transparent)` |
 | `--preforms-danger` | `.preforms-field-error`, invalid borders | `#dc2626` |
 | `--preforms-accent` | focus ring, primary button, checked controls | `AccentColor` |
 | `--preforms-on-accent` | text on accent | `AccentColorText` |
@@ -221,16 +221,15 @@ ancestor, so one form can be themed differently from another.
 | `--preforms-control-pad` | padding inside inputs | `0.5rem` |
 | `--preforms-dialog-radius` | dialog corners | `var(--preforms-radius)` |
 | `--preforms-dialog-width` | dialog max-width | `min(90vw, 500px)` |
-| `--preforms-shadow` | dialog and array drag preview | `0 8px 24px rgb(0 0 0 / 0.2)` |
+| `--preforms-shadow` | dialog | `0 8px 24px rgb(0 0 0 / 0.2)` |
 | `--preforms-backdrop` | dialog `::backdrop` | `rgb(0 0 0 / 0.45)` |
 | `--preforms-pill-radius` | dialog close button | `999px` |
 | `--preforms-array-pad` | padding inside array items | `0.5rem` |
 | `--preforms-font-size-sm` | hints, descriptions, labels, divider labels | `0.85rem` |
 | `--preforms-line-height` | hints, descriptions | `1.4` |
 
-The array drag preview renders inside the form (`cdkDragPreviewContainer="parent"`)
-so it inherits the tokens. It is `position: fixed`, so an ancestor with `transform`,
-`filter` or `contain` makes it position relative to that ancestor instead.
+Array rows expose `.preforms-array-move`, `.preforms-array-move-up` and
+`.preforms-array-move-down` for styling the reorder buttons.
 
 ```html
 <div class="checkout-theme">

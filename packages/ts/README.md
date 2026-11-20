@@ -32,7 +32,7 @@ export const fields = [
 For Angular apps, install this package with the renderer:
 
 ```sh
-npm i @preforms/ts @preforms/angular @angular/cdk
+npm i @preforms/ts @preforms/angular
 ```
 
 ## License

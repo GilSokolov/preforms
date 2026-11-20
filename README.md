@@ -20,12 +20,12 @@ A **TypeScript-first** form engine for Angular that makes complex forms feel sim
 ## Quick Start
 
 ```sh
-npm i @preforms/ts @preforms/angular @angular/cdk
+npm i @preforms/ts @preforms/angular
 ```
 
 Install the Preforms packages for Angular apps: `@preforms/ts` defines the field
-models and trigger types, while `@preforms/angular` renders them. `@angular/cdk`
-powers drag-and-drop array fields.
+models and trigger types, while `@preforms/angular` renders them. Array fields
+reorder with up and down buttons, so there is no extra dependency.
 
 ```ts
 import { Component } from "@angular/core";

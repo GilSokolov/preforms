@@ -69,6 +69,7 @@ async function render(fields: FormElement[]) {
 
   return {
     el,
+    click,
     form: () => fixture.componentInstance.preforms.form,
     rows: () => el.querySelectorAll(".preforms-array-item").length,
     names: () =>
@@ -87,8 +88,8 @@ async function render(fields: FormElement[]) {
       await settle(fixture);
     },
     drop: async (previousIndex: number, currentIndex: number) => {
-      arrayCmp().drop({ previousIndex, currentIndex } as never);
-      // In the app cdk fires this from a template event, which marks the view dirty.
+      arrayCmp().move(previousIndex, currentIndex);
+      // A template event marks the view dirty; calling move() directly does not.
       fixture.debugElement
         .query((d) => d.componentInstance instanceof FieldArrayComponent)
         .injector.get(ChangeDetectorRef)
@@ -217,6 +218,61 @@ describe("FieldArray (native)", () => {
         { name: "c" },
         { name: "a" },
       ]);
+    });
+
+    describe("move buttons", () => {
+      const up = (el: HTMLElement) =>
+        Array.from(el.querySelectorAll<HTMLButtonElement>(".preforms-array-move-up"));
+      const down = (el: HTMLElement) =>
+        Array.from(el.querySelectorAll<HTMLButtonElement>(".preforms-array-move-down"));
+
+      it("moves a row down and the form value follows", async () => {
+        const { click, names, form } = await render([seeded()]);
+
+        await click(".preforms-array-move-down", 0);
+
+        expect(names()).toEqual(["b", "a", "c"]);
+        expect(form().getRawValue()["items"]).toEqual([
+          { name: "b" },
+          { name: "a" },
+          { name: "c" },
+        ]);
+      });
+
+      it("moves a row up", async () => {
+        const { click, names } = await render([seeded()]);
+
+        await click(".preforms-array-move-up", 2);
+
+        expect(names()).toEqual(["a", "c", "b"]);
+      });
+
+      it("disables up on the first row and down on the last", async () => {
+        const { el } = await render([seeded()]);
+
+        expect(up(el).map((b) => b.disabled)).toEqual([true, false, false]);
+        expect(down(el).map((b) => b.disabled)).toEqual([false, false, true]);
+      });
+
+      it("labels each button with the row it moves", async () => {
+        const { el } = await render([seeded()]);
+
+        expect(down(el)[1].getAttribute("aria-label")).toBe("Move item 2 down");
+        expect(up(el)[1].getAttribute("aria-label")).toBe("Move item 2 up");
+      });
+
+      it("keeps editing the right row after a button move", async () => {
+        const { click, type, form } = await render([seeded()]);
+
+        await click(".preforms-array-move-down", 0);
+        await type(0, "B");
+
+        expect(form().getRawValue()["items"]).toEqual([
+          { name: "B" },
+          { name: "a" },
+          { name: "c" },
+        ]);
+      });
     });
   });
 });
