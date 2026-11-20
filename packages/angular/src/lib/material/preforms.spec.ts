@@ -1,0 +1,183 @@
+// @vitest-environment jsdom
+import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
+import { Preforms } from "@preforms/angular/core";
+import { FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { stripExternalStyles } from "../testing-utils";
+import { MATERIAL_FORM_ELEMENTS } from "./fields";
+
+// TEST-12: the native smoke tests (render, type, required, submit, reset) ported to the
+// Material renderer. Same scenarios as native/preforms.spec.ts; only the DOM differs.
+@Component({
+  selector: "app-host",
+  imports: [Preforms],
+  providers: [MATERIAL_FORM_ELEMENTS],
+  template: `<preforms [fields]="fields" (submittedData)="submissions.push($event)" />`,
+})
+class HostComponent {
+  fields: FormElement[] = [];
+  submissions: unknown[] = [];
+  @ViewChild(Preforms) preforms!: Preforms;
+}
+
+async function settle(fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) {
+  for (let i = 0; i < 3; i++) {
+    await new Promise((r) => setTimeout(r, 0));
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+}
+
+async function render(fields: FormElement[]) {
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+  stripExternalStyles();
+
+  const fixture = TestBed.createComponent(HostComponent);
+  fixture.componentInstance.fields = fields;
+  fixture.detectChanges();
+  await settle(fixture);
+
+  const el = fixture.nativeElement as HTMLElement;
+  const input = (id: string) => el.querySelector<HTMLInputElement>(`input[id="${id}"]`)!;
+
+  return {
+    el,
+    fixture,
+    host: fixture.componentInstance,
+    input,
+    label: () => el.querySelector("mat-label")?.textContent?.trim(),
+    errors: () =>
+      Array.from(el.querySelectorAll("mat-error")).map((e) => e.textContent?.trim()),
+    type: async (id: string, text: string) => {
+      input(id).value = text;
+      input(id).dispatchEvent(new Event("input", { bubbles: true }));
+      await settle(fixture);
+    },
+    blur: async (id: string) => {
+      input(id).dispatchEvent(new Event("blur"));
+      await settle(fixture);
+    },
+    click: async (selector: string) => {
+      el.querySelector<HTMLButtonElement>(selector)!.click();
+      await settle(fixture);
+    },
+  };
+}
+
+describe("<preforms> (material)", () => {
+  beforeAll(() => {
+    TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+  });
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it("renders a TextField with its label", async () => {
+    const { input, label, el } = await render([
+      new TextField({ key: "name", label: "Full name" }),
+    ]);
+
+    expect(input("name")).toBeTruthy();
+    expect(label()).toBe("Full name");
+    expect(el.querySelector("mat-form-field")).toBeTruthy();
+  });
+
+  it("updates the form value as the user types", async () => {
+    const { host, type } = await render([new TextField({ key: "name" })]);
+
+    await type("name", "Ann");
+
+    expect(host.preforms.form.value).toEqual({ name: "Ann" });
+  });
+
+  describe("required", () => {
+    const fields = () => [new TextField({ key: "name", label: "Name", required: true })];
+
+    it("shows no error until the field is touched", async () => {
+      const { errors } = await render(fields());
+
+      expect(errors()).toEqual([]);
+    });
+
+    it("shows an error after blur, and clears it once filled", async () => {
+      const { errors, blur, type } = await render(fields());
+
+      await blur("name");
+      expect(errors()).toHaveLength(1);
+      expect(errors()[0]).toMatch(/^Name/);
+
+      await type("name", "Ann");
+      expect(errors()).toEqual([]);
+    });
+  });
+
+  describe("submit", () => {
+    const fields = () => [
+      new TextField({ key: "name", label: "Name", required: true }),
+      new SubmitButton("Save"),
+    ];
+
+    it("does not emit while the form is invalid, and reveals the errors", async () => {
+      const { host, click, errors } = await render(fields());
+
+      await click('button[type="submit"]');
+
+      expect(host.submissions).toEqual([]);
+      expect(errors()).toHaveLength(1);
+    });
+
+    it("emits the value once the form is valid", async () => {
+      const { host, click, type } = await render(fields());
+
+      await type("name", "Ann");
+      await click('button[type="submit"]');
+
+      expect(host.submissions).toEqual([{ name: "Ann" }]);
+    });
+
+    it("emits once per submit", async () => {
+      const { host, click, type } = await render(fields());
+
+      await type("name", "Ann");
+      await click('button[type="submit"]');
+      await click('button[type="submit"]');
+
+      expect(host.submissions).toHaveLength(2);
+    });
+  });
+
+  describe("reset", () => {
+    const fields = () => [
+      new TextField({ key: "name", label: "Name", required: true, value: "Ann" }),
+      new TextField({ key: "note" }),
+      new ResetButton(),
+    ];
+
+    it("restores edited values to their initial values", async () => {
+      const { host, input, type, click } = await render(fields());
+
+      await type("name", "Bob");
+      await type("note", "hello");
+      expect(host.preforms.form.value).toEqual({ name: "Bob", note: "hello" });
+
+      await click('button[type="reset"]');
+
+      expect(host.preforms.form.value["name"]).toBe("Ann");
+      expect(host.preforms.form.value["note"] || "").toBe("");
+      expect(input("name").value).toBe("Ann");
+    });
+
+    it("clears validation errors", async () => {
+      const { click, errors, type, blur } = await render(fields());
+
+      await type("name", "");
+      await blur("name");
+      expect(errors()).toHaveLength(1);
+
+      await click('button[type="reset"]');
+
+      expect(errors()).toEqual([]);
+    });
+  });
+});
