@@ -120,7 +120,13 @@ export class TriggerEngine {
         break;
 
       case TriggerAction.VALIDATE_ASYNC:
-        this.context.fetch(this.normalizeUrl(trigger.fetchUrl, event), "patch");
+        this.context.fetch(
+          this.normalizeUrl(trigger.fetchUrl, event),
+          "patch",
+          undefined,
+          undefined,
+          true,
+        );
         break;
 
       case TriggerAction.VALIDATE:

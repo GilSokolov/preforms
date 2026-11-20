@@ -90,6 +90,16 @@ export class Preforms<
     this.formService.errorTiming.set(timing);
   }
 
+  /**
+   * Opt in to holding submit while a `validate_async` request is in flight: submit
+   * buttons are disabled (and a submit requested by a trigger or Enter is ignored)
+   * until it answers, so a form cannot go out with a check still pending.
+   */
+  @Input({ transform: booleanAttribute })
+  set disableSubmitWhilePending(on: boolean) {
+    this.formService.holdSubmit.set(on);
+  }
+
   /** Heading of the error summary added by `errorSummary`. */
   @Input()
   set errorSummaryTitle(title: string) {
@@ -156,6 +166,8 @@ export class Preforms<
     const submitter = event && "submitter" in event ? event.submitter : null;
     const skipValidation =
       submitter instanceof HTMLButtonElement && submitter.formNoValidate;
+
+    if (this.formService.submitBlocked()) return;
 
     if (!skipValidation) {
       this.formService.submitted.set(true);

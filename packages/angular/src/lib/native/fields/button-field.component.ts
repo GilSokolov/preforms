@@ -1,7 +1,7 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { DynamicFormElement } from "@preforms/angular/core";
-import { BaseFieldComponent, FieldIconComponent } from "@preforms/angular/core";
+import { BaseFieldComponent, FieldIconComponent, FormService } from "@preforms/angular/core";
 import { FieldButton } from "@preforms/ts";
 
 @DynamicFormElement({ component: "button" })
@@ -33,7 +33,7 @@ import { FieldButton } from "@preforms/ts";
       [type]="field.type"
       [value]="field.value"
       [attr.name]="field.name"
-      [disabled]="field.disabled"
+      [disabled]="field.disabled || (field.type === 'submit' && forms?.submitBlocked())"
       [attr.command]="field.command"
       [attr.commandfor]="field.commandfor"
       [attr.formaction]="field.formaction"
@@ -65,6 +65,8 @@ export class FieldButtonComponent extends BaseFieldComponent<
   FormControl,
   FieldButton
 > {
+  protected readonly forms = inject(FormService, { optional: true });
+
   get leftIcons() {
     return this.field.icons?.filter((i) => i.side === "left") ?? [];
   }

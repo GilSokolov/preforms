@@ -413,7 +413,13 @@ describe("TriggerEngine", () => {
 
       engine.runFieldTriggers(triggers, createEvent({ value: "abc" }));
 
-      expect(context.fetch).toHaveBeenCalledWith("/api/validate/abc", "patch");
+      expect(context.fetch).toHaveBeenCalledWith(
+        "/api/validate/abc",
+        "patch",
+        undefined,
+        undefined,
+        true,
+      );
     });
 
     it("VALIDATE calls validate with the first target id and the rule", () => {

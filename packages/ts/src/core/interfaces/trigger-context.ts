@@ -12,6 +12,8 @@ export interface TriggerContext {
     mode: FetchMode,
     mapper?: FetchProjection,
     id?: string,
+    /** True for `validate_async`: the request is a validation, so a form can wait on it. */
+    validating?: boolean,
   ): void;
   update(
     ids: string | string[],

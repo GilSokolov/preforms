@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, inject, Injectable, signal } from "@angular/core";
+import { ChangeDetectorRef, computed, inject, Injectable, signal } from "@angular/core";
+import { finalize } from "rxjs";
 import { FormGroup } from "@angular/forms";
 import {
   CrossFieldValidation,
@@ -54,6 +55,12 @@ export class FormService implements TriggerContext {
 
   /** When fields start showing errors; set by `<preforms errorTiming>`. */
   readonly errorTiming = signal<ErrorTiming>("touched");
+  /** In-flight `validate_async` requests. */
+  readonly validating = signal(0);
+  /** Opt-in (`<preforms disableSubmitWhilePending>`): hold submit while validating. */
+  readonly holdSubmit = signal(false);
+  /** True while submit must wait for an async validation to finish. */
+  readonly submitBlocked = computed(() => this.holdSubmit() && this.validating() > 0);
   /** True once a submit has been attempted (validation ran); cleared by reset. */
   readonly submitted = signal(false);
 
@@ -159,15 +166,26 @@ export class FormService implements TriggerContext {
     mode: FetchMode,
     mapper?: FetchProjection,
     id?: string,
+    validating = false,
   ): void {
     if (!this.fetcher) return;
     if (!this.isAllowed(url)) return;
 
+    if (validating) this.validating.update((n) => n + 1);
     this.fetcher(url)
-      .pipe(this.untilDestroyed())
-      .subscribe((res: unknown) => {
-        const mapFn = mapper ? (r: unknown) => fetchProjection(r, mapper) : undefined;
-        this.onDataReady(this.normalizeResponse(res, mapFn, id), mode);
+      .pipe(
+        // Runs on response, error, and teardown, so a failed request never locks submit.
+        finalize(() => {
+          if (validating) this.validating.update((n) => n - 1);
+        }),
+        this.untilDestroyed(),
+      )
+      .subscribe({
+        next: (res: unknown) => {
+          const mapFn = mapper ? (r: unknown) => fetchProjection(r, mapper) : undefined;
+          this.onDataReady(this.normalizeResponse(res, mapFn, id), mode);
+        },
+        error: (err) => console.error(`Preforms request to "${url}" failed.`, err),
       });
   }
 

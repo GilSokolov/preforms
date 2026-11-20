@@ -1,8 +1,8 @@
-import { Component } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonAppearance, MatButtonModule } from "@angular/material/button";
 import { FieldButton } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FormService } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "button" })
 @Component({
@@ -13,7 +13,7 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
       [type]="field.type"
       [value]="field.value"
       [attr.name]="field.name"
-      [disabled]="field.disabled"
+      [disabled]="field.disabled || (field.type === 'submit' && forms?.submitBlocked())"
       [attr.command]="field.command"
       [attr.commandfor]="field.commandfor"
       [attr.formaction]="field.formaction"
@@ -29,6 +29,8 @@ export class FieldButtonComponent extends BaseFieldComponent<
   FormControl,
   FieldButton
 > {
+  protected readonly forms = inject(FormService, { optional: true });
+
   get appearance(): MatButtonAppearance {
     return (this.field.meta?.["appearance"] as MatButtonAppearance) || "filled";
   }
