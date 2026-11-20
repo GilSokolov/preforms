@@ -4,14 +4,20 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
 import { CheckboxGroupField } from "@preforms/ts";
 import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
 
+// A fieldset groups the boxes for assistive tech; drop its default frame.
+const CHOICE_GROUP_STYLES = `
+.preforms-choice-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.preforms-choice-group > legend { padding: 0; }
+`;
+
 @DynamicFormElement({ component: "checkbox-group" })
 @Component({
   selector: "preforms-mat-checkbox-group",
   template: `
-    <div class="preforms-checkbox-group">
-      <div class="preforms-checkbox-group-header">
+    <fieldset class="preforms-checkbox-group preforms-choice-group">
+      <legend class="preforms-checkbox-group-header">
         {{ field.label }}
-      </div>
+      </legend>
       @for (option of field.fields; track $index; let i = $index) {
         <mat-checkbox
           [value]="option.value"
@@ -20,8 +26,9 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
           {{ option.label }}
         </mat-checkbox>
       }
-    </div>
+    </fieldset>
   `,
+  styles: CHOICE_GROUP_STYLES,
   imports: [MatCheckboxModule],
 })
 export class CheckboxGroupFieldComponent extends BaseFieldComponent<

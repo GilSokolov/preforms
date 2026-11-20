@@ -61,6 +61,18 @@ describe("checkbox-group components", () => {
     expect(control.value).toEqual(["blue"]);
   });
 
+  it.each([
+    ["native", NativeCheckboxGroup],
+    ["material", MaterialCheckboxGroup],
+  ] as const)("%s: groups the boxes in a fieldset named by a legend", (_name, cmp) => {
+    const { el } = render(cmp as any, []);
+    const fieldset = el.querySelector("fieldset")!;
+    expect(fieldset).not.toBeNull();
+    const legend = fieldset.querySelector(":scope > legend")!;
+    expect(legend.textContent).toContain("Colors");
+    expect(fieldset.querySelectorAll('input[type="checkbox"]').length).toBe(2);
+  });
+
   it("material: renders one mat-checkbox per option", () => {
     const { el } = render(MaterialCheckboxGroup, []);
     expect(el.querySelector(".preforms-checkbox-group-header")?.textContent).toContain("Colors");

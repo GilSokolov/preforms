@@ -11,10 +11,10 @@ import { CHOICE_STYLES } from "./native-styles";
   selector: "preforms-checkbox-group",
   styles: CHOICE_STYLES,
   template: `
-    <div class="preforms-checkbox-group">
-      <div class="preforms-checkbox-group-header">
+    <fieldset class="preforms-checkbox-group preforms-choice-group">
+      <legend class="preforms-checkbox-group-header">
         {{ field.label }}
-      </div>
+      </legend>
       @for (option of field.fields; track $index; let i = $index) {
         <label [class]="field.className">
           <input
@@ -29,7 +29,7 @@ import { CHOICE_STYLES } from "./native-styles";
           }}</span>
         </label>
       }
-    </div>
+    </fieldset>
   `,
 })
 export class CheckboxGroupFieldComponent

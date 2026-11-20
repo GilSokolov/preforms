@@ -10,14 +10,15 @@ import { CHOICE_STYLES } from "./native-styles";
   selector: "preforms-radio-field",
   styles: CHOICE_STYLES,
   template: `
-    <strong class="preforms-radio-field-header">
+    <fieldset class="preforms-choice-group">
+    <legend class="preforms-radio-field-header">
       {{ field.label }}
-    </strong>
+    </legend>
     @for (option of flatOptions; track $index) {
       <label [class]="field.className">
         <input
           type="radio"
-          [id]="field.id"
+          [id]="$index === 0 ? field.id : field.id + '-' + $index"
           [name]="field.key"
           [value]="option.value"
           [formControl]="control"
@@ -42,6 +43,7 @@ import { CHOICE_STYLES } from "./native-styles";
         </small>
       }
     </span>
+    </fieldset>
   `,
   imports: [ReactiveFormsModule],
 })

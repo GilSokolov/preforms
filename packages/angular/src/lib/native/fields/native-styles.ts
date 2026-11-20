@@ -29,6 +29,17 @@ export const CONTROL_STYLES = `
 `;
 
 export const CHOICE_STYLES = `
+.preforms-choice-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.preforms-choice-group > legend {
+  padding: 0;
+}
+
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--preforms-accent, AccentColor);
