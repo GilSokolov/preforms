@@ -54,6 +54,40 @@ describe("FormFieldComponent description", () => {
   });
 });
 
+describe("FormFieldComponent live region", () => {
+  beforeAll(() => {
+    try {
+      TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+    } catch {
+      // already initialised by another spec in this worker
+    }
+  });
+  afterEach(() => TestBed.resetTestingModule());
+
+  it("keeps the same polite live region in the DOM while an error appears and clears", () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.field = { id: "f1", label: "Name" };
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const region = el.querySelector('[aria-live="polite"]')!;
+    expect(region).not.toBeNull();
+    expect(region.textContent!.trim()).toBe("");
+
+    fixture.componentInstance.error.set("bad");
+    fixture.detectChanges();
+    expect(el.querySelector('[aria-live="polite"]')).toBe(region);
+    expect(region.textContent!.trim()).toBe("bad");
+    // the error is inside the region, not a live region itself
+    expect(el.querySelectorAll('[aria-live]').length).toBe(1);
+
+    fixture.componentInstance.error.set(undefined);
+    fixture.detectChanges();
+    expect(region.textContent!.trim()).toBe("");
+  });
+});
+
 describe("FormFieldComponent aria-invalid and aria-describedby", () => {
   beforeAll(() => {
     try {

@@ -49,11 +49,15 @@ import { FORM_FIELD_STYLES } from "./native-styles";
         </small>
       }
 
-      @if (error) {
-        <small class="preforms-field-error" [id]="errorId" aria-live="polite">
-          {{ error }}
-        </small>
-      }
+      <!-- The live region is always in the DOM: screen readers announce changes
+           inside an existing region, but often skip one inserted with its text. -->
+      <span class="preforms-field-live" aria-live="polite">
+        @if (error) {
+          <small class="preforms-field-error" [id]="errorId">
+            {{ error }}
+          </small>
+        }
+      </span>
     </div>
   `,
   imports: [FieldIconComponent],

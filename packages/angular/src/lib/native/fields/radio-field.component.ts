@@ -35,15 +35,13 @@ import { CHOICE_STYLES } from "./native-styles";
       </small>
     }
 
-    @if (error) {
-      <small
-        class="preforms-field-error"
-        [id]="errorId"
-        aria-live="polite"
-      >
-        {{ error }}
-      </small>
-    }
+    <span class="preforms-field-live" aria-live="polite">
+      @if (error) {
+        <small class="preforms-field-error" [id]="errorId">
+          {{ error }}
+        </small>
+      }
+    </span>
   `,
   imports: [ReactiveFormsModule],
 })

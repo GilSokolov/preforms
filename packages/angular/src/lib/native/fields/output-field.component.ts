@@ -27,7 +27,7 @@ function matchesFieldPattern(pattern: string, id: string): boolean {
   template: `
     <label [class]="field.className">
       {{ field.label }}
-      <output [for]="field.for.join(',')">{{ output }}</output>
+      <output [for]="field.for.join(',')" aria-live="polite">{{ output }}</output>
     </label>
   `,
   imports: [ReactiveFormsModule],
