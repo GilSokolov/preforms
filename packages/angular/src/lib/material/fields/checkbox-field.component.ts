@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 
@@ -8,7 +8,7 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
 @Component({
   selector: "preforms-mat-checkbox",
   template: `
-    <mat-checkbox [formControl]="control" [aria-describedby]="describedBy">{{ field.label }}</mat-checkbox>
+    <mat-checkbox [formControl]="control" [pfFocused]="field" [aria-describedby]="describedBy">{{ field.label }}</mat-checkbox>
 
     @if (field.hint) {
       <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
@@ -17,6 +17,6 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
       <mat-error [id]="errorId">{{ error }}</mat-error>
     }
   `,
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatCheckboxModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatCheckboxModule, FocusedDirective],
 })
 export class CheckboxFieldComponent extends BaseFieldComponent<FormControl> {}

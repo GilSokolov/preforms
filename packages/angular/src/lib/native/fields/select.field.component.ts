@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from "@angular/common";
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { isOptionGroup, SelectField } from "@preforms/ts";
@@ -23,6 +24,7 @@ import { CONTROL_STYLES } from "./native-styles";
     <preforms-form-field [field]="field" [control]="control" [error]="error">
       @if (field.multiple) {
         <select
+          [pfFocused]="field"
           multiple
           [id]="field.id"
           [attr.name]="field.name"
@@ -36,6 +38,7 @@ import { CONTROL_STYLES } from "./native-styles";
         </select>
       } @else {
         <select
+          [pfFocused]="field"
           [id]="field.id"
           [attr.name]="field.name"
           [attr.size]="field.size"
@@ -63,7 +66,7 @@ import { CONTROL_STYLES } from "./native-styles";
       }
     </ng-template>
   `,
-  imports: [ReactiveFormsModule, ...FORM_FIELD_IMPORTS, NgTemplateOutlet],
+  imports: [ReactiveFormsModule, ...FORM_FIELD_IMPORTS, NgTemplateOutlet, FocusedDirective],
 })
 export class SelectFieldComponent extends BaseFieldComponent<
   FormControl,

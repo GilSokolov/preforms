@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { DateField } from "@preforms/ts";
 
 @DynamicFormElement({ component: "datepicker" })
@@ -14,6 +14,7 @@ import { DateField } from "@preforms/ts";
       <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
       <input
         matInput
+        [pfFocused]="field"
         [type]="field.type"
         [formControl]="control"
         [matDatepicker]="picker"
@@ -37,8 +38,7 @@ import { DateField } from "@preforms/ts";
     MatInputModule,
     MatFormFieldModule,
     ReactiveFormsModule,
-    MatDatepickerModule,
-  ],
+    MatDatepickerModule, FocusedDirective],
 })
 export class DatepickerFieldComponent extends BaseFieldComponent<
   FormControl,

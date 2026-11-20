@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 import { flattenOptions, InputField } from "@preforms/ts";
 
@@ -15,6 +15,7 @@ import { flattenOptions, InputField } from "@preforms/ts";
       <mat-label>{{ field.label }}</mat-label>
       <input
         matInput
+        [pfFocused]="field"
         [id]="field.id"
         [formControl]="control"
         [type]="field.type"
@@ -35,8 +36,7 @@ import { flattenOptions, InputField } from "@preforms/ts";
     ReactiveFormsModule,
     MatAutocompleteModule,
     MatFormFieldModule,
-    MatInputModule,
-  ],
+    MatInputModule, FocusedDirective],
 })
 export class AutocompleteFieldComponent extends BaseFieldComponent<
   FormControl,

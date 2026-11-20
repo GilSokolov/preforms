@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { flattenOptions, RadioField } from "@preforms/ts";
@@ -18,6 +19,7 @@ import { CHOICE_STYLES } from "./native-styles";
       <label [class]="field.className">
         <input
           type="radio"
+          [pfFocused]="$first ? field : null"
           [id]="$index === 0 ? field.id : field.id + '-' + $index"
           [name]="field.key"
           [value]="option.value"
@@ -45,7 +47,7 @@ import { CHOICE_STYLES } from "./native-styles";
     </span>
     </fieldset>
   `,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, FocusedDirective],
 })
 export class RadioFieldComponent extends BaseFieldComponent<
   FormControl,

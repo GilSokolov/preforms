@@ -8,6 +8,7 @@ import { MatInputModule } from "@angular/material/input";
 import {
   FieldIconComponent,
   AriaAttributesDirective,
+  FocusedDirective,
 } from "@preforms/angular/core";
 
 @Component({
@@ -29,6 +30,7 @@ import {
 
       <input
         matInput
+        [pfFocused]="field"
         [id]="field.id"
         [type]="field.type"
         [pfAria]="field.aria"
@@ -61,8 +63,7 @@ import {
     FieldIconComponent,
     MatFormFieldModule,
     AriaAttributesDirective,
-    ReactiveFormsModule,
-  ],
+    ReactiveFormsModule, FocusedDirective],
 })
 export class DefaultFieldComponent {
   @Input() field!: InputField;

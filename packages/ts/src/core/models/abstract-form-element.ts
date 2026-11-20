@@ -30,6 +30,7 @@ export abstract class AbstractFormElement<T = unknown> {
   // UX
   readonly?: boolean;
   autofocus?: boolean;
+  focused?: boolean;
   tabIndex?: number;
 
   // other
@@ -72,6 +73,7 @@ export abstract class AbstractFormElement<T = unknown> {
     // UX
     this.readonly = config.readonly;
     this.autofocus = config.autofocus;
+    this.focused = config.focused;
     this.tabIndex = config.tabIndex;
 
     // Other

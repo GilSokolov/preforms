@@ -100,6 +100,13 @@ export class Preforms<
     this.formService.holdSubmit.set(on);
   }
 
+  /**
+   * Opt in to moving focus to the first field with an error after a failed submit, so
+   * keyboard and screen-reader users land on what to fix. With an error summary the
+   * summary keeps focus instead, and its links lead to the fields.
+   */
+  @Input({ transform: booleanAttribute }) focusFirstInvalid = false;
+
   /** Heading of the error summary added by `errorSummary`. */
   @Input()
   set errorSummaryTitle(title: string) {
@@ -176,6 +183,7 @@ export class Preforms<
       this.form.updateValueAndValidity();
       if (this.isInvalid) {
         this.showSummary();
+        this.focusFirstError();
         return;
       }
     }
@@ -202,6 +210,13 @@ export class Preforms<
   @FormFieldEvent({ field: "*", type: FormFieldEventType.CHANGE })
   onFieldChange(e: FieldEventData) {
     this.fieldChange.next(e);
+  }
+
+  /** Moves focus to the first field with an error, unless an error summary takes focus. */
+  private focusFirstError() {
+    if (!this.focusFirstInvalid || hasErrorSummary(this.formService.fields)) return;
+    const first = this.formService.errors()[0];
+    if (first) this.formService.update(first.id, { focused: true });
   }
 
   /** Lists the current errors and, once the box is rendered, moves focus to it. */

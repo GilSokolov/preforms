@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 import { TextareaField } from "@preforms/ts";
 
@@ -15,6 +15,7 @@ import { TextareaField } from "@preforms/ts";
       <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
       <textarea
         matInput
+        [pfFocused]="field"
         [id]="field.key"
         [attr.rows]="field.rows"
         [formControl]="control"
@@ -29,7 +30,7 @@ import { TextareaField } from "@preforms/ts";
       }
     </mat-form-field>
   `,
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, FocusedDirective],
 })
 export class TextareaFieldComponent extends BaseFieldComponent<
   FormControl,

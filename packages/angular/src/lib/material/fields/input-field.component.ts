@@ -9,6 +9,7 @@ import {
   BaseFieldComponent,
   FieldIconComponent,
   AriaAttributesDirective,
+  FocusedDirective,
 } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "input" })
@@ -31,6 +32,7 @@ import {
 
       <input
         matInput
+        [pfFocused]="field"
         [id]="field.id"
         [type]="field.type"
         [pfAria]="field.aria"
@@ -63,8 +65,7 @@ import {
     FieldIconComponent,
     MatFormFieldModule,
     AriaAttributesDirective,
-    ReactiveFormsModule,
-  ],
+    ReactiveFormsModule, FocusedDirective],
 })
 export class MatInputFieldComponent extends BaseFieldComponent<
   FormControl,

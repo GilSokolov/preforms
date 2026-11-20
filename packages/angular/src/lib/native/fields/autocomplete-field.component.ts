@@ -3,6 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
 import { flattenOptions, InputField } from "@preforms/ts";
 
+import { FocusedDirective } from "@preforms/angular/core";
 import {
   AriaAttributesDirective,
   BaseFieldComponent,
@@ -19,6 +20,7 @@ import { CONTROL_STYLES } from "./native-styles";
   template: `
     <preforms-form-field [field]="field" [control]="control" [error]="error">
       <input
+        [pfFocused]="field"
         [id]="field.id"
         [type]="field.type || 'text'"
         [name]="field.name"
@@ -43,7 +45,7 @@ import { CONTROL_STYLES } from "./native-styles";
       }
     </preforms-form-field>
   `,
-  imports: [...FORM_FIELD_IMPORTS, ReactiveFormsModule, AriaAttributesDirective],
+  imports: [...FORM_FIELD_IMPORTS, ReactiveFormsModule, AriaAttributesDirective, FocusedDirective],
 })
 export class AutocompleteFieldComponent extends BaseFieldComponent<
   FormControl,

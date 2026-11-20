@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 
 import { CheckboxGroupField } from "@preforms/ts";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { DynamicFormElement, FocusedDirective } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES } from "./native-styles";
 
@@ -19,6 +19,7 @@ import { CHOICE_STYLES } from "./native-styles";
         <label [class]="field.className">
           <input
             type="checkbox"
+            [pfFocused]="$first ? field : null"
             [value]="option.value"
             (change)="update($event.target)"
             [checked]="isSelected(option.value)"
@@ -31,6 +32,7 @@ import { CHOICE_STYLES } from "./native-styles";
       }
     </fieldset>
   `,
+  imports: [FocusedDirective],
 })
 export class CheckboxGroupFieldComponent
   extends BaseFieldComponent<FormArray, CheckboxGroupField<string>>

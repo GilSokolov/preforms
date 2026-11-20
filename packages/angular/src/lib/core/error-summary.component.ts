@@ -87,19 +87,9 @@ export class ErrorSummaryComponent {
     this.host.focus();
   }
 
-  /** Focuses the control behind a link; the form around the summary is the search root. */
+  /** Focuses the field behind a link (`focused` state, so the field moves its own focus). */
   protected focusField(event: Event, id: string) {
     event.preventDefault();
-    // Matched by property, not selector: ids are form-supplied, and CSS.escape is
-    // missing on the server.
-    const root = this.host.closest("form") ?? this.host.ownerDocument;
-    const target =
-      Array.from(root.querySelectorAll<HTMLElement>("[id]")).find((e) => e.id === id) ??
-      Array.from(root.querySelectorAll<HTMLElement>("[data-field-id]"))
-        .find((e) => e.dataset["fieldId"] === id)
-        ?.querySelector<HTMLElement>(
-          'input, select, textarea, button, [tabindex]:not([tabindex="-1"])',
-        );
-    target?.focus();
+    this.service?.update(id, { focused: true });
   }
 }

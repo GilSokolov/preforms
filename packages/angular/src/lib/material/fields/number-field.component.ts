@@ -11,6 +11,7 @@ import {
   FieldIconComponent,
   AriaAttributesDirective,
   FormService,
+  FocusedDirective,
 } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "preforms-number" })
@@ -33,6 +34,7 @@ import {
 
       <input
         matInput
+        [pfFocused]="field"
         type="number"
         [id]="field.id"
         [pfAria]="field.aria"
@@ -65,8 +67,7 @@ import {
     FieldIconComponent,
     MatFormFieldModule,
     AriaAttributesDirective,
-    ReactiveFormsModule,
-  ],
+    ReactiveFormsModule, FocusedDirective],
 })
 export class NumberFieldComponent {
   @Input() field!: InputField;

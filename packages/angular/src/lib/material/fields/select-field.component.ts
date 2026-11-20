@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatSelectModule } from "@angular/material/select";
 import { isOptionGroup, SelectField } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "select" })
 @Component({
@@ -12,6 +12,7 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
     <mat-form-field>
       <mat-label>{{ field.label }}</mat-label>
       <mat-select
+        [pfFocused]="field"
         [formControl]="control"
         [attr.aria-busy]="busy || null"
         [multiple]="!!field.multiple"
@@ -37,7 +38,7 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
       }
     </mat-form-field>
   `,
-  imports: [MatSelectModule, MatFormFieldModule, ReactiveFormsModule],
+  imports: [MatSelectModule, MatFormFieldModule, ReactiveFormsModule, FocusedDirective],
 })
 export class SelectFieldComponent extends BaseFieldComponent<
   FormControl,

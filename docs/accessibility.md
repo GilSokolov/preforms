@@ -18,6 +18,27 @@ a line says it is not. None of it has been tested with a real screen reader.
 | Autocomplete | Fields that map to a standard token set a valid `autocomplete` (`email`, `given-name`, `current-password`, ...); no other field gets one |
 | Motion and contrast | The Material dialog fade is off under `prefers-reduced-motion`; in forced colors an invalid control gets a thicker border and dialogs a border |
 
+## Focus the first error
+
+Off by default. Add `focusFirstInvalid` to move focus to the first field with an error after
+a failed submit (in the order the fields were registered):
+
+```html
+<preforms [fields]="fields" focusFirstInvalid />
+```
+
+With an error summary the summary keeps focus instead (its links lead to the fields), so the
+two do not compete. A valid submit leaves focus where it is.
+
+It works through the field's `focused` state. `focused` is `true` while a field has focus, and
+setting it moves focus, from config (`focused: true` focuses it when the form renders),
+`formService.update(id, { focused: true })` or a trigger, so a form built on a server can do it
+from data. A custom field takes part by putting `[pfFocused]="field"` on its control:
+
+```ts
+{ on: "change", do: "update", target: "email", state: { focused: true } }
+```
+
 ## Error summary
 
 Off by default. Add `errorSummary` to list every error after a failed submit:

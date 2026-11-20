@@ -129,6 +129,13 @@ export interface AbstractFormElementConfig<T = unknown> {
   autofocus?: boolean;
 
   /**
+   * Mirrors real focus: `true` while the field has focus. Set it (in config, with
+   * `update()` or an `update` trigger) to `true` to move focus to the field, or to
+   * `false` to take it away.
+   */
+  focused?: boolean;
+
+  /**
    * the form the element belongs to
    */
   form?: string;

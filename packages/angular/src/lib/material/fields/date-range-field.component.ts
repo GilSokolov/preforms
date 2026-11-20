@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { DateField, DateRangeField } from "@preforms/ts";
 import { MatInputModule } from "@angular/material/input";
 
@@ -19,6 +19,7 @@ import { MatInputModule } from "@angular/material/input";
         [rangePicker]="picker"
       >
         <input
+          [pfFocused]="field"
           matStartDate
           [id]="fields[0].id"
           [name]="fields[0].name"
@@ -50,8 +51,7 @@ import { MatInputModule } from "@angular/material/input";
     ReactiveFormsModule,
     MatFormFieldModule,
     MatDatepickerModule,
-    MatInputModule,
-  ],
+    MatInputModule, FocusedDirective],
 })
 export class DateRangeFieldComponent extends BaseFieldComponent<
   FormGroup,

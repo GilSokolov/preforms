@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { DynamicFormElement, FocusedDirective } from "@preforms/angular/core";
 import { BaseFieldComponent, FieldIconComponent, FormService } from "@preforms/angular/core";
 import { FieldButton } from "@preforms/ts";
 
@@ -30,6 +30,7 @@ import { FieldButton } from "@preforms/ts";
   `,
   template: `
     <button
+      [pfFocused]="field"
       [type]="field.type"
       [value]="field.value"
       [attr.name]="field.name"
@@ -59,7 +60,7 @@ import { FieldButton } from "@preforms/ts";
       }
     </button>
   `,
-  imports: [ReactiveFormsModule, FieldIconComponent],
+  imports: [ReactiveFormsModule, FieldIconComponent, FocusedDirective],
 })
 export class FieldButtonComponent extends BaseFieldComponent<
   FormControl,

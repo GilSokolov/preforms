@@ -9,6 +9,8 @@ export type FieldUIState = {
   className?: string;
   value?: unknown;
   autofocus?: boolean;
+  /** Mirrors real focus; set it to `true` to move focus to the field. */
+  focused?: boolean;
   checked?: boolean;
   readonly?: boolean;
 };

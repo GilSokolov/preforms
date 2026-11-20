@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
 import { flattenOptions, InputField } from "@preforms/ts";
+import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { AriaAttributesDirective } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
@@ -15,6 +16,7 @@ import { CONTROL_STYLES } from "./native-styles";
   template: `
     <preforms-form-field [field]="field" [control]="control" [error]="error">
       <input
+        [pfFocused]="field"
         [id]="field.id"
         [type]="field.type || 'text'"
         [name]="field.name"
@@ -40,7 +42,7 @@ import { CONTROL_STYLES } from "./native-styles";
       }
     </preforms-form-field>
   `,
-  imports: [...FORM_FIELD_IMPORTS, ReactiveFormsModule, AriaAttributesDirective],
+  imports: [...FORM_FIELD_IMPORTS, ReactiveFormsModule, AriaAttributesDirective, FocusedDirective],
 })
 export class InputFieldComponent extends BaseFieldComponent<
   FormControl,

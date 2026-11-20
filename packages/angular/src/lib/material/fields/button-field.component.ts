@@ -2,13 +2,14 @@ import { Component, inject } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonAppearance, MatButtonModule } from "@angular/material/button";
 import { FieldButton } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent, FormService } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FormService, FocusedDirective } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "button" })
 @Component({
   selector: "preforms-mat-button",
   template: `
     <button
+      [pfFocused]="field"
       [matButton]="appearance"
       [type]="field.type"
       [value]="field.value"
@@ -23,7 +24,7 @@ import { DynamicFormElement, BaseFieldComponent, FormService } from "@preforms/a
       {{ field.label }}
     </button>
   `,
-  imports: [ReactiveFormsModule, MatButtonModule],
+  imports: [ReactiveFormsModule, MatButtonModule, FocusedDirective],
 })
 export class FieldButtonComponent extends BaseFieldComponent<
   FormControl,

@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { CheckboxGroupField } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 // A fieldset groups the boxes for assistive tech; drop its default frame.
 const CHOICE_GROUP_STYLES = `
@@ -20,6 +20,7 @@ const CHOICE_GROUP_STYLES = `
       </legend>
       @for (option of field.fields; track $index; let i = $index) {
         <mat-checkbox
+          [pfFocused]="$first ? field : null"
           [value]="option.value"
           (change)="update($event.checked, i, option.value)"
         >
@@ -29,7 +30,7 @@ const CHOICE_GROUP_STYLES = `
     </fieldset>
   `,
   styles: CHOICE_GROUP_STYLES,
-  imports: [MatCheckboxModule],
+  imports: [MatCheckboxModule, FocusedDirective],
 })
 export class CheckboxGroupFieldComponent extends BaseFieldComponent<
   FormArray,

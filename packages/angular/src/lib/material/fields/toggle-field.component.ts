@@ -4,13 +4,14 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
 import { InputField } from "@preforms/ts";
 
-import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
+import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "toggle" })
 @Component({
   selector: "preforms-mat-toggle",
   template: `
     <mat-slide-toggle
+      [pfFocused]="field"
       [id]="field.id"
       [formControl]="control"
       [aria-describedby]="describedBy"
@@ -26,7 +27,7 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
     }
   `,
 
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatSlideToggleModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatSlideToggleModule, FocusedDirective],
 })
 export class ToggleFieldComponent extends BaseFieldComponent<
   FormControl,

@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { TextareaField } from "@preforms/ts";
@@ -14,6 +15,7 @@ import { CONTROL_STYLES } from "./native-styles";
   template: `
     <preforms-form-field [field]="field" [control]="control" [error]="error">
       <textarea
+        [pfFocused]="field"
         [id]="field.id"
         [attr.name]="field.name"
         [attr.rows]="field.rows"
@@ -30,7 +32,7 @@ import { CONTROL_STYLES } from "./native-styles";
       </textarea>
     </preforms-form-field>
   `,
-  imports: [ReactiveFormsModule, CommonModule, ...FORM_FIELD_IMPORTS],
+  imports: [ReactiveFormsModule, CommonModule, ...FORM_FIELD_IMPORTS, FocusedDirective],
 })
 export class TextareaFieldComponent extends BaseFieldComponent<
   FormControl,
