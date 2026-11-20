@@ -1,11 +1,17 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   EventEmitter,
   inject,
   Input,
   Output,
+  signal,
+  viewChild,
 } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { Subscription } from "rxjs";
 import { ReactiveFormsModule } from "@angular/forms";
 import {
   FieldEventData,
@@ -16,15 +22,16 @@ import {
 } from "@preforms/ts";
 import { FormEvent, FormFieldEvent } from "./decorators";
 import { DynamicFieldGroupComponent } from "./fields/base/dynamic-field-group.component";
+import { ErrorSummaryComponent } from "./error-summary.component";
 import { FormHost } from "./form-host";
 import { DynamicFormSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
-import { FormService } from "./services";
+import { FormError, FormService } from "./services";
 
 @Component({
   selector: "preforms",
   providers: [preformsProviders()],
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, DynamicFieldGroupComponent, ErrorSummaryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form
@@ -34,6 +41,9 @@ import { FormService } from "./services";
       (reset)="onReset($event)"
       (ngSubmit)="onSubmit($event)"
     >
+      @if (errorSummary && summary().length) {
+        <preforms-error-summary [errors]="summary()" [title]="errorSummaryTitle" />
+      }
       <preforms-group [fields]="fields" [control]="form" />
     </form>
   `,
@@ -46,6 +56,17 @@ export class Preforms<
 
   @Input() formId = `dynamic-form-${crypto.randomUUID()}`;
   @Input() className = "";
+
+  /**
+   * Opt in to an error summary. After a failed submit it lists every error as a
+   * link to its field and takes focus, so keyboard and screen-reader users learn
+   * that the submit failed and where. Fixed errors drop out of the list as the
+   * user corrects them. Off by default.
+   */
+  @Input({ transform: booleanAttribute }) errorSummary = false;
+
+  /** Heading of the error summary. */
+  @Input() errorSummaryTitle = "There is a problem";
 
   @Input({ alias: "fields" })
   set inputFields(fields: FormElement[] | undefined) {
@@ -87,11 +108,18 @@ export class Preforms<
   }
 
   private readonly formService = inject(FormService);
+  private readonly destroy = inject(DestroyRef);
+  private readonly summaryBox = viewChild(ErrorSummaryComponent);
+  private statusSub?: Subscription;
+
+  /** The errors the summary lists; empty until a submit fails. */
+  protected readonly summary = signal<FormError[]>([]);
 
   @FormEvent(FormEventType.REQUEST_RESET)
   onReset(event?: Event): void {
     event?.preventDefault();
     this.formService.reset();
+    this.summary.set([]);
   }
 
   @FormEvent(FormEventType.REQUEST_SUBMIT)
@@ -103,8 +131,12 @@ export class Preforms<
     if (!skipValidation) {
       this.form.markAllAsTouched();
       this.form.updateValueAndValidity();
-      if (this.isInvalid) return;
+      if (this.isInvalid) {
+        this.showSummary();
+        return;
+      }
     }
+    this.summary.set([]);
 
     const meta = this.formService.getMetadata(event);
 
@@ -127,10 +159,27 @@ export class Preforms<
     this.fieldChange.next(e);
   }
 
+  /** Lists the current errors and, once the box is rendered, moves focus to it. */
+  private showSummary() {
+    if (!this.errorSummary) return;
+    this.summary.set(this.formService.errors());
+    // A summary already on screen is refocused here; a new one focuses itself on creation.
+    this.summaryBox()?.focus();
+  }
+
   private init() {
     const fields = this.formSchema.fields;
 
     this.formService.init(fields);
+
+    // Keep a shown summary current: a fixed error drops out of it.
+    this.statusSub?.unsubscribe();
+    this.summary.set([]);
+    this.statusSub = this.form.statusChanges
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe(() => {
+        if (this.summary().length) this.summary.set(this.formService.errors());
+      });
     if (this.initialValue) this.formService.setInitialValue(this.initialValue);
   }
 }

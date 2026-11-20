@@ -33,6 +33,13 @@ import { LoadAdapterRegistry } from "./load-adapter-registry";
 import { FieldLookupResult, FormStateService } from "./state.service";
 import { FormValidationService } from "./validation.service";
 import { isFileList } from "../utils/isFileList";
+import { describeErrors } from "../utils/validation-helpers";
+
+/** One line of the error summary: the field's id and its error text. */
+export interface FormError {
+  id: string;
+  message: string;
+}
 
 @Injectable()
 export class FormService implements TriggerContext {
@@ -64,6 +71,17 @@ export class FormService implements TriggerContext {
 
   get isValid(): boolean {
     return this.form.valid;
+  }
+
+  /**
+   * Every registered field that is showing an error, in registration order, with
+   * the text its inline error shows. Backs the error summary.
+   */
+  errors(): FormError[] {
+    return this.stateService.entries().flatMap(({ field, control }) => {
+      const message = describeErrors(field, control);
+      return message ? [{ id: field.id, message }] : [];
+    });
   }
 
   values<T = Record<string, unknown>>(

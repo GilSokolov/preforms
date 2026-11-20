@@ -23,7 +23,7 @@ import { MATERIAL_FORM_ELEMENTS } from "./fields";
   selector: "app-host",
   imports: [Preforms],
   providers: [MATERIAL_FORM_ELEMENTS],
-  template: `<preforms [fields]="fields" (submittedData)="submissions.push($event)" />`,
+  template: `<preforms [fields]="fields" errorSummary (submittedData)="submissions.push($event)" />`,
 })
 class HostComponent {
   fields: FormElement[] = [];
@@ -163,6 +163,23 @@ describe("<preforms> (material)", () => {
         n.getAttribute("aria-describedby")!.split(" ").includes(hint.id),
       );
       expect(linked.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe("error summary", () => {
+    it("lists the errors, takes focus, and a link focuses its Material input", async () => {
+      const { el, input, click } = await render([
+        new TextField({ key: "name", label: "Name", required: true }),
+        new SubmitButton({ label: "Send" }),
+      ]);
+      await click('button[type="submit"]');
+
+      const box = el.querySelector<HTMLElement>(".preforms-error-summary")!;
+      expect(box.textContent).toContain("Name is required");
+      expect(el.ownerDocument.activeElement).toBe(box);
+
+      box.querySelector<HTMLAnchorElement>("a")!.click();
+      expect(el.ownerDocument.activeElement).toBe(input("name"));
     });
   });
 

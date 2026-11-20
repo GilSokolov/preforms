@@ -5,7 +5,7 @@ import { Email, SubmitButton, TextField } from '@preforms/ts';
 
 @Component({
   selector: 'app-basic-form',
-  template: ` <preforms (submittedData)="logData($event)" [fields]="fields" /> `,
+  template: ` <preforms errorSummary (submittedData)="logData($event)" [fields]="fields" /> `,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
   providers: [NATIVE_FORM_ELEMENTS],

@@ -15,7 +15,7 @@ import {
   FormFieldEventType,
 } from "@preforms/ts";
 import { EventService } from "../../services";
-import { getValidationMessage } from "../../utils/validation-helpers";
+import { describeErrors } from "../../utils/validation-helpers";
 
 @Component({
   selector: "preforms-base-field",
@@ -29,19 +29,7 @@ export class BaseFieldComponent<
   @Input() control!: T;
 
   get error(): string {
-    const { errors } = this.control;
-    if (!errors || !this.control.touched) return "";
-
-    const errorMessages = Object.entries(errors).map(([key, value]) => {
-      // Extract message if available
-      const message =
-        typeof value === "object" && "message" in value
-          ? value.message
-          : undefined;
-      return getValidationMessage(key, this.field, message);
-    });
-
-    return `${this.field.label} ${errorMessages.join(" and ")}`;
+    return describeErrors(this.field, this.control);
   }
 
   get hintId() {

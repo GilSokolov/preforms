@@ -56,6 +56,10 @@ export class FormStateService {
     return this.index.get(id);
   }
 
+  entries(): FieldLookupResult[] {
+    return [...this.index.values()];
+  }
+
   getListeners(id: string) {
     return this.listeners.get(id);
   }

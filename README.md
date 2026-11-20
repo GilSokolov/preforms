@@ -68,6 +68,14 @@ export class LoginComponent {
 `(submitted)` emits the same payload plus a `FormData` copy and the form's
 `action` and `method`. `(fieldChange)` fires on every field event.
 
+## Error Summary
+
+Add `errorSummary` to list every error after a failed submit. The list sits above the form, takes focus, and each entry links to its field, so keyboard and screen-reader users learn that the submit failed and where. Entries drop out as the user fixes them. It is off by default.
+
+```html
+<preforms [fields]="fields" errorSummary errorSummaryTitle="Please fix these" />
+```
+
 ## Set Initial Values
 
 Give a field its own `value`, or patch several at once with `[value]`:
