@@ -159,6 +159,7 @@ export class Preforms<
     this.formService.reset();
     this.formService.submitted.set(false);
     this.summary.set([]);
+    this.__eventService.emitFormEvent(FormEventType.RESET, { type: FormEventType.RESET });
   }
 
   @FormEvent(FormEventType.REQUEST_SUBMIT)
@@ -194,6 +195,8 @@ export class Preforms<
 
     this.submitted.emit(this.formService.getEventPayload<T>(meta));
     this.submittedData.emit(this.formService.values<T>(meta.buttonData));
+    // After both outputs have read the values, so a field can drop single-use state.
+    this.__eventService.emitFormEvent(FormEventType.SUBMIT, { type: FormEventType.SUBMIT });
   }
 
   @FormFieldEvent({ field: "*", type: FormFieldEventType.CHANGE })
