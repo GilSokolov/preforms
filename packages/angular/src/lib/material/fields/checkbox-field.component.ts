@@ -8,13 +8,13 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
 @Component({
   selector: "preforms-mat-checkbox",
   template: `
-    <mat-checkbox [formControl]="control">{{ field.label }}</mat-checkbox>
+    <mat-checkbox [formControl]="control" [aria-describedby]="describedBy">{{ field.label }}</mat-checkbox>
 
     @if (field.hint) {
-      <mat-hint>{{ field.hint }}</mat-hint>
+      <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
     }
     @if (error) {
-      <mat-error>{{ error }}</mat-error>
+      <mat-error [id]="errorId">{{ error }}</mat-error>
     }
   `,
   imports: [ReactiveFormsModule, MatFormFieldModule, MatCheckboxModule],

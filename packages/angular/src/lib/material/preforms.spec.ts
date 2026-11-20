@@ -3,7 +3,16 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import {
+  CheckboxField,
+  FormElement,
+  ResetButton,
+  SelectField,
+  SubmitButton,
+  TextareaField,
+  TextField,
+  ToggleField,
+} from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { MATERIAL_FORM_ELEMENTS } from "./fields";
@@ -131,6 +140,29 @@ describe("<preforms> (material)", () => {
       await type("name", "Ann");
       expect(input("name").getAttribute("aria-invalid")).not.toBe("true");
       expect(input("name").getAttribute("aria-describedby")).toBe(hintId);
+    });
+  });
+
+  describe("hint linking", () => {
+    const cases: [string, () => FormElement][] = [
+      ["input", () => new TextField({ key: "f", label: "F", hint: "Helpful" })],
+      ["textarea", () => new TextareaField({ key: "f", label: "F", hint: "Helpful" })],
+      [
+        "select",
+        () => new SelectField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
+      ],
+      ["checkbox", () => new CheckboxField({ key: "f", label: "F", hint: "Helpful" })],
+      ["toggle", () => new ToggleField({ key: "f", label: "F", hint: "Helpful" })],
+    ];
+
+    it.each(cases)("%s control is described by its hint", async (_name, make) => {
+      const { el } = await render([make()]);
+      const hint = el.querySelector("mat-hint")!;
+      expect(hint.id).toBeTruthy();
+      const linked = Array.from(el.querySelectorAll("[aria-describedby]")).filter((n) =>
+        n.getAttribute("aria-describedby")!.split(" ").includes(hint.id),
+      );
+      expect(linked.length).toBeGreaterThan(0);
     });
   });
 

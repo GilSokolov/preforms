@@ -44,6 +44,26 @@ export class BaseFieldComponent<
     return `${this.field.label} ${errorMessages.join(" and ")}`;
   }
 
+  get hintId() {
+    return `${this.field.id}-hint`;
+  }
+
+  get errorId() {
+    return `${this.field.id}-error`;
+  }
+
+  /**
+   * Ids of the hint and error lines that are showing, for `aria-describedby` on a
+   * control that has no form-field wrapper to do it (`null` when neither shows).
+   */
+  get describedBy(): string | null {
+    const ids = [
+      (this.field as FormField<any>).hint ? this.hintId : undefined,
+      this.error ? this.errorId : undefined,
+    ].filter(Boolean);
+    return ids.length ? ids.join(" ") : null;
+  }
+
   readonly __eventService = inject(EventService);
 
   private destroyRef = inject(DestroyRef);

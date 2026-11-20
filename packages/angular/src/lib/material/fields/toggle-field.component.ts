@@ -13,15 +13,16 @@ import { DynamicFormElement, BaseFieldComponent } from "@preforms/angular/core";
     <mat-slide-toggle
       [id]="field.id"
       [formControl]="control"
+      [aria-describedby]="describedBy"
       (change)="emit('change')"
       >{{ field.label }}</mat-slide-toggle
     >
 
     @if (field.hint) {
-      <mat-hint>{{ field.hint }}</mat-hint>
+      <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
     }
     @if (error) {
-      <mat-error>{{ error }}</mat-error>
+      <mat-error [id]="errorId">{{ error }}</mat-error>
     }
   `,
 

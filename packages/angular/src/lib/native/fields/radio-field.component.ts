@@ -30,7 +30,7 @@ import { CHOICE_STYLES } from "./native-styles";
     }
 
     @if (field.hint) {
-      <small class="preforms-field-hint" [id]="field.id + '-hint'">
+      <small class="preforms-field-hint" [id]="hintId">
         {{ field.hint }}
       </small>
     }
@@ -38,7 +38,7 @@ import { CHOICE_STYLES } from "./native-styles";
     @if (error) {
       <small
         class="preforms-field-error"
-        [id]="field.id + '-error'"
+        [id]="errorId"
         aria-live="polite"
       >
         {{ error }}
@@ -51,14 +51,6 @@ export class RadioFieldComponent extends BaseFieldComponent<
   FormControl,
   RadioField
 > {
-  get describedBy() {
-    const ids = [
-      this.field.hint ? `${this.field.id}-hint` : undefined,
-      this.error ? `${this.field.id}-error` : undefined,
-    ].filter(Boolean);
-    return ids.length ? ids.join(" ") : null;
-  }
-
   get flatOptions() {
     return flattenOptions(this.field.options);
   }
