@@ -7,6 +7,7 @@ export * from "./form-host";
 export * from "./models";
 export * from "./providers";
 export * from "./services";
+export * from "./error-summary.component";
 export * from "./tokens";
 export * from "./validators";
 export * from "./utils";

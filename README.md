@@ -70,11 +70,13 @@ export class LoginComponent {
 
 ## Error Summary
 
-Add `errorSummary` to list every error after a failed submit. The list sits above the form, takes focus, and each entry links to its field, so keyboard and screen-reader users learn that the submit failed and where. Entries drop out as the user fixes them. It is off by default.
+Add `errorSummary` to list every error after a failed submit. It puts an `ErrorSummary` field at the top of the form; the list takes focus, and each entry links to its field, so keyboard and screen-reader users learn that the submit failed and where. Entries drop out as the user fixes them. It is off by default.
 
 ```html
 <preforms [fields]="fields" errorSummary errorSummaryTitle="Please fix these" />
 ```
+
+When the form comes from a server, let the definition decide: add an `ErrorSummary` field (`new ErrorSummary("Please fix these")`) wherever the box should sit. The field has a native and a Material renderer. Its presence turns the summary on, so the `errorSummary` input is not needed; if the fields already hold one, the input adds nothing.
 
 ## Set Initial Values
 
@@ -285,6 +287,12 @@ pnpm --filter @preforms/ts test:coverage
 2026-11-20). CI fails if it drops below the thresholds in
 [packages/ts/vitest.config.ts](packages/ts/vitest.config.ts). The Angular package has no
 coverage report yet.
+
+## Accessibility
+
+Labels, error and hint linking, live error announcements, fieldset groups, an opt-in
+error summary and keyboard row reordering are built in. What is covered, what you must
+provide and the known gaps are in [docs/accessibility.md](docs/accessibility.md).
 
 ## Security
 

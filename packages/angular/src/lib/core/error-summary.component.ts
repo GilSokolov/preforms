@@ -2,11 +2,13 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  effect,
   ElementRef,
   inject,
   Input,
+  untracked,
 } from "@angular/core";
-import type { FormError } from "./services";
+import { FormService, type FormError } from "./services";
 
 let nextId = 0;
 
@@ -69,8 +71,15 @@ export class ErrorSummaryComponent {
   protected readonly titleId = `preforms-error-summary-title-${nextId++}`;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
+  private readonly service = inject(FormService, { optional: true });
+
   constructor() {
     afterNextRender(() => this.focus());
+    // A box already on screen takes focus again when the form reports another failed submit.
+    effect(() => {
+      this.service?.summaryFocus();
+      untracked(() => this.focus());
+    });
   }
 
   /** Moves focus to the summary, for a failed submit while it is already showing. */

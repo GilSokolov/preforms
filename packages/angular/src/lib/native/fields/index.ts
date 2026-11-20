@@ -5,6 +5,7 @@ import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
 import { FormDescriptionComponent } from "@preforms/angular/core";
 import { DetailsFieldComponent } from "./details.field.component";
 import { DialogFieldComponent } from "./dialog.field.component";
+import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
 import { FieldsetFieldComponent } from "./fieldset.field.component";
 import { InputFieldComponent } from "./input-field.component";
 import { RadioFieldComponent } from "./radio-field.component";
@@ -32,6 +33,7 @@ export const NATIVE_FORM_ELEMENTS = [
   FieldIconEmojiComponent,
   FormDescriptionComponent,
   CheckboxGroupFieldComponent,
+  ErrorSummaryFieldComponent,
 ];
 
 /**
@@ -57,6 +59,7 @@ export * from "./checkbox-field.component";
 export * from "./checkbox-group-field.component";
 export * from "./details.field.component";
 export * from "./dialog.field.component";
+export * from "./error-summary-field.component";
 export * from "./field-icon-emoji.component";
 export * from "./fieldset.field.component";
 export * from "./form-field.component";

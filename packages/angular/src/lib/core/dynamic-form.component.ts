@@ -6,14 +6,14 @@ import {
   EventEmitter,
   inject,
   Input,
+  OnInit,
   Output,
-  signal,
-  viewChild,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Subscription } from "rxjs";
 import { ReactiveFormsModule } from "@angular/forms";
 import {
+  ErrorSummary,
   FieldEventData,
   FormElement,
   FormEventType,
@@ -22,16 +22,24 @@ import {
 } from "@preforms/ts";
 import { FormEvent, FormFieldEvent } from "./decorators";
 import { DynamicFieldGroupComponent } from "./fields/base/dynamic-field-group.component";
-import { ErrorSummaryComponent } from "./error-summary.component";
 import { FormHost } from "./form-host";
 import { DynamicFormSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
-import { FormError, FormService } from "./services";
+import { FormService } from "./services";
+
+/** True when a field of the (possibly nested) list is an `ErrorSummary`. */
+function hasErrorSummary(fields: FormElement[]): boolean {
+  return fields.some(
+    (f) =>
+      f.component === "error-summary" ||
+      hasErrorSummary((f as { fields?: FormElement[] }).fields ?? []),
+  );
+}
 
 @Component({
   selector: "preforms",
   providers: [preformsProviders()],
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent, ErrorSummaryComponent],
+  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form
@@ -41,37 +49,47 @@ import { FormError, FormService } from "./services";
       (reset)="onReset($event)"
       (ngSubmit)="onSubmit($event)"
     >
-      @if (errorSummary && summary().length) {
-        <preforms-error-summary [errors]="summary()" [title]="errorSummaryTitle" />
-      }
       <preforms-group [fields]="fields" [control]="form" />
     </form>
   `,
 })
 export class Preforms<
   T = Record<string, unknown>,
-> extends FormHost {
+> extends FormHost implements OnInit {
   private formSchema: FormSchema = { fields: [] };
   private initialValue: unknown;
+  private summaryOn = false;
+  private summaryTitle = "There is a problem";
+  /** Inputs bound together arrive before `ngOnInit`; the form is built once, from all of them. */
+  private ready = false;
 
   @Input() formId = `dynamic-form-${crypto.randomUUID()}`;
   @Input() className = "";
 
   /**
-   * Opt in to an error summary. After a failed submit it lists every error as a
-   * link to its field and takes focus, so keyboard and screen-reader users learn
-   * that the submit failed and where. Fixed errors drop out of the list as the
-   * user corrects them. Off by default.
+   * Opt in to an error summary: puts an `ErrorSummary` field at the top of the form
+   * (unless the fields already hold one, which then decides where it sits). After a
+   * failed submit it lists every error as a link to its field and takes focus, so
+   * keyboard and screen-reader users learn that the submit failed and where. Off by
+   * default; a form built on a server can add the field itself instead.
    */
-  @Input({ transform: booleanAttribute }) errorSummary = false;
+  @Input({ transform: booleanAttribute })
+  set errorSummary(on: boolean) {
+    this.summaryOn = on;
+    if (this.ready) this.init();
+  }
 
-  /** Heading of the error summary. */
-  @Input() errorSummaryTitle = "There is a problem";
+  /** Heading of the error summary added by `errorSummary`. */
+  @Input()
+  set errorSummaryTitle(title: string) {
+    this.summaryTitle = title;
+    if (this.ready) this.init();
+  }
 
   @Input({ alias: "fields" })
   set inputFields(fields: FormElement[] | undefined) {
     this.formSchema = { fields: fields ?? [] };
-    this.init();
+    if (this.ready) this.init();
   }
 
   @Input()
@@ -79,7 +97,7 @@ export class Preforms<
     if (!schema) return;
     this.formSchema = schema;
     this.formId = schema.id || this.formId;
-    this.init();
+    if (this.ready) this.init();
   }
 
   @Input()
@@ -107,13 +125,12 @@ export class Preforms<
     return this.form.invalid;
   }
 
-  private readonly formService = inject(FormService);
+  protected readonly formService = inject(FormService);
   private readonly destroy = inject(DestroyRef);
-  private readonly summaryBox = viewChild(ErrorSummaryComponent);
   private statusSub?: Subscription;
 
   /** The errors the summary lists; empty until a submit fails. */
-  protected readonly summary = signal<FormError[]>([]);
+  protected readonly summary = this.formService.summary;
 
   @FormEvent(FormEventType.REQUEST_RESET)
   onReset(event?: Event): void {
@@ -161,14 +178,22 @@ export class Preforms<
 
   /** Lists the current errors and, once the box is rendered, moves focus to it. */
   private showSummary() {
-    if (!this.errorSummary) return;
+    // Cheap, and read only by an ErrorSummary field, so no need to know whether one exists.
     this.summary.set(this.formService.errors());
-    // A summary already on screen is refocused here; a new one focuses itself on creation.
-    this.summaryBox()?.focus();
+    // A box already on screen refocuses on this bump; a new one focuses itself.
+    this.formService.summaryFocus.update((n) => n + 1);
+  }
+
+  ngOnInit() {
+    this.ready = true;
+    this.init();
   }
 
   private init() {
-    const fields = this.formSchema.fields;
+    let fields = this.formSchema.fields;
+    if (this.summaryOn && !hasErrorSummary(fields)) {
+      fields = [new ErrorSummary({ title: this.summaryTitle }), ...fields];
+    }
 
     this.formService.init(fields);
 

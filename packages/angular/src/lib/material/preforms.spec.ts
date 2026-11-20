@@ -5,6 +5,7 @@ import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-
 import { Preforms } from "@preforms/angular/core";
 import {
   CheckboxField,
+  ErrorSummary,
   FormElement,
   ResetButton,
   SelectField,
@@ -180,6 +181,23 @@ describe("<preforms> (material)", () => {
 
       box.querySelector<HTMLAnchorElement>("a")!.click();
       expect(el.ownerDocument.activeElement).toBe(input("name"));
+    });
+  });
+
+  describe("ErrorSummary field", () => {
+    it("renders the Material box where the definition puts it, once, with its title", async () => {
+      const { el, click } = await render([
+        new TextField({ key: "name", label: "Name", required: true }),
+        new SubmitButton({ label: "Send" }),
+        new ErrorSummary({ title: "Fix these" }),
+      ]);
+      await click('button[type="submit"]');
+
+      // the host also sets errorSummary: the field in the list wins, no second box
+      expect(el.querySelectorAll(".preforms-error-summary")).toHaveLength(1);
+      const wrapper = el.querySelector(".preforms-mat-error-summary")!;
+      expect(wrapper.querySelector("h2")!.textContent!.trim()).toBe("Fix these");
+      expect(wrapper.textContent).toContain("Name is required");
     });
   });
 

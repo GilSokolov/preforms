@@ -6,6 +6,7 @@ import { DateRangeFieldComponent } from "./date-range-field.component";
 import { DatepickerFieldComponent } from "./datepicker-field.component";
 import { DetailsFieldComponent } from "./details-field.component";
 import { DialogFieldComponent } from "./dialog.field.component";
+import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
 import { MatFieldIconComponent } from "./field-icon.component";
 import { MatInputFieldComponent } from "./input-field.component";
 import { SelectFieldComponent } from "./select-field.component";
@@ -25,6 +26,7 @@ export const MATERIAL_FORM_ELEMENTS = [
   DateRangeFieldComponent,
   DatepickerFieldComponent,
   AutocompleteFieldComponent,
+  ErrorSummaryFieldComponent,
 ];
 
 /**
@@ -53,6 +55,7 @@ export * from "./date-range-field.component";
 export * from "./default-field.component";
 export * from "./details-field.component";
 export * from "./dialog.field.component";
+export * from "./error-summary-field.component";
 export * from "./field-icon.component";
 export * from "./fieldset.field.component";
 export * from "./input-field.component";

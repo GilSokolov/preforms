@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, inject, Injectable } from "@angular/core";
+import { ChangeDetectorRef, inject, Injectable, signal } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import {
   CrossFieldValidation,
@@ -46,6 +46,11 @@ export class FormService implements TriggerContext {
   formId = `dynamic-form-${crypto.randomUUID()}`;
   fields!: FormElement[];
   form!: FormGroup;
+
+  /** The errors the `ErrorSummary` field lists; empty until a submit fails. */
+  readonly summary = signal<FormError[]>([]);
+  /** Bumped by a failed submit so a summary already on screen takes focus again. */
+  readonly summaryFocus = signal(0);
 
   private files = new Map<string, File[]>();
 

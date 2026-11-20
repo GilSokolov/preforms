@@ -10,3 +10,4 @@ export * from "./dialog.field";
 export * from "./fieldset.field";
 export * from "./form-grid.field";
 export * from "./form-row.field";
+export * from "./error-summary.field";
