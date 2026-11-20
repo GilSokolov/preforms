@@ -5,7 +5,7 @@ import { InputField } from "@preforms/ts";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { AriaAttributesDirective } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
-import { FormFieldComponent } from "./form-field.component";
+import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
 @DynamicFormElement({ component: "number" })
@@ -30,7 +30,7 @@ import { CONTROL_STYLES } from "./native-styles";
       />
     </preforms-form-field>
   `,
-  imports: [FormFieldComponent, ReactiveFormsModule, AriaAttributesDirective],
+  imports: [...FORM_FIELD_IMPORTS, ReactiveFormsModule, AriaAttributesDirective],
 })
 export class NumberInputComponent extends BaseFieldComponent<
   FormControl,

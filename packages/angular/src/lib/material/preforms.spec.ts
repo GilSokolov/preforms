@@ -112,6 +112,28 @@ describe("<preforms> (material)", () => {
     });
   });
 
+  describe("aria", () => {
+    // matInput leaves aria-invalid off while the field is empty and required, so the
+    // invalid case is driven with a value that is present but too short.
+    it("flags the input invalid and links its error and hint, then clears", async () => {
+      const { input, blur, type, el } = await render([
+        new TextField({ key: "name", label: "Name", minLength: 3, hint: "Your name" }),
+      ]);
+      const hintId = el.querySelector("mat-hint")!.id;
+      expect(input("name").getAttribute("aria-invalid")).not.toBe("true");
+
+      await type("name", "ab");
+      await blur("name");
+      const errorId = el.querySelector("mat-error")!.id;
+      expect(input("name").getAttribute("aria-invalid")).toBe("true");
+      expect(input("name").getAttribute("aria-describedby")).toContain(errorId);
+
+      await type("name", "Ann");
+      expect(input("name").getAttribute("aria-invalid")).not.toBe("true");
+      expect(input("name").getAttribute("aria-describedby")).toBe(hintId);
+    });
+  });
+
   describe("submit", () => {
     const fields = () => [
       new TextField({ key: "name", label: "Name", required: true }),

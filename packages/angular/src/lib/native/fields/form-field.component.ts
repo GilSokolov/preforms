@@ -1,10 +1,4 @@
-import {
-  AfterContentInit,
-  Component,
-  ElementRef,
-  inject,
-  Input,
-} from "@angular/core";
+import { Component, Directive, inject, Input } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 
 import { FormField } from "@preforms/ts";
@@ -50,13 +44,13 @@ import { FORM_FIELD_STYLES } from "./native-styles";
       </div>
 
       @if (field.hint) {
-        <small class="preforms-field-hint">
+        <small class="preforms-field-hint" [id]="hintId">
           {{ field.hint }}
         </small>
       }
 
       @if (error) {
-        <small class="preforms-field-error" aria-live="polite">
+        <small class="preforms-field-error" [id]="errorId" aria-live="polite">
           {{ error }}
         </small>
       }
@@ -64,9 +58,7 @@ import { FORM_FIELD_STYLES } from "./native-styles";
   `,
   imports: [FieldIconComponent],
 })
-export class FormFieldComponent implements AfterContentInit {
-  private host = inject<ElementRef<HTMLElement>>(ElementRef);
-
+export class FormFieldComponent {
   @Input() field!: FormField<any>;
   @Input() control!: AbstractControl;
   @Input() error?: string;
@@ -75,15 +67,12 @@ export class FormFieldComponent implements AfterContentInit {
     return `${this.field.id}-description`;
   }
 
-  /** Links the projected control to the description line for assistive tech. */
-  ngAfterContentInit(): void {
-    if (!this.field.description) return;
-    const control = this.host.nativeElement.querySelector(
-      "input, select, textarea",
-    );
-    if (control && !control.hasAttribute("aria-describedby")) {
-      control.setAttribute("aria-describedby", this.descriptionId);
-    }
+  get hintId() {
+    return `${this.field.id}-hint`;
+  }
+
+  get errorId() {
+    return `${this.field.id}-error`;
   }
 
   get leftIcons() {
@@ -94,3 +83,45 @@ export class FormFieldComponent implements AfterContentInit {
     return this.field.icons?.filter((i) => i.side === "right") ?? [];
   }
 }
+
+/**
+ * Keeps `aria-invalid` and `aria-describedby` on a control in step with the
+ * `<preforms-form-field>` wrapping it: description and hint are always linked,
+ * the error only while it is shown. A control's element injector parent is the
+ * wrapper in the field's own template, so the directive finds it by injection
+ * even though the control is projected. Outside a wrapper it does nothing.
+ *
+ * A form author's `aria` config wins: their `aria-invalid` is used as given, and
+ * their `aria-describedby` ids stay in front of ours.
+ */
+@Directive({
+  selector: "input[formControl], select[formControl], textarea[formControl]",
+  host: {
+    "[attr.aria-invalid]": "invalid",
+    "[attr.aria-describedby]": "describedBy",
+  },
+})
+export class FieldAriaDirective {
+  private wrapper = inject(FormFieldComponent, { optional: true });
+
+  get invalid(): string | null {
+    const aria = this.wrapper?.field.aria;
+    if (aria && "aria-invalid" in aria) return aria["aria-invalid"] || null;
+    return this.wrapper?.error ? "true" : null;
+  }
+
+  get describedBy(): string | null {
+    const wrapper = this.wrapper;
+    if (!wrapper) return null;
+    const ids = [
+      wrapper.field.aria?.["aria-describedby"],
+      wrapper.field.description ? wrapper.descriptionId : undefined,
+      wrapper.field.hint ? wrapper.hintId : undefined,
+      wrapper.error ? wrapper.errorId : undefined,
+    ].filter(Boolean);
+    return ids.length ? ids.join(" ") : null;
+  }
+}
+
+/** What a native field template imports to use the wrapper with its ARIA wiring. */
+export const FORM_FIELD_IMPORTS = [FormFieldComponent, FieldAriaDirective] as const;

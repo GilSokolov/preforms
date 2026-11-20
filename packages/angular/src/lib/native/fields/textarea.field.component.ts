@@ -4,7 +4,7 @@ import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { TextareaField } from "@preforms/ts";
 import { CommonModule } from "@angular/common";
-import { FormFieldComponent } from "./form-field.component";
+import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
 @DynamicFormElement({ component: "textarea" })
@@ -30,7 +30,7 @@ import { CONTROL_STYLES } from "./native-styles";
       </textarea>
     </preforms-form-field>
   `,
-  imports: [ReactiveFormsModule, CommonModule, FormFieldComponent],
+  imports: [ReactiveFormsModule, CommonModule, ...FORM_FIELD_IMPORTS],
 })
 export class TextareaFieldComponent extends BaseFieldComponent<
   FormControl,

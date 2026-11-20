@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { isOptionGroup, SelectField } from "@preforms/ts";
-import { FormFieldComponent } from "./form-field.component";
+import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
 /**
@@ -63,7 +63,7 @@ import { CONTROL_STYLES } from "./native-styles";
       }
     </ng-template>
   `,
-  imports: [ReactiveFormsModule, FormFieldComponent, NgTemplateOutlet],
+  imports: [ReactiveFormsModule, ...FORM_FIELD_IMPORTS, NgTemplateOutlet],
 })
 export class SelectFieldComponent extends BaseFieldComponent<
   FormControl,

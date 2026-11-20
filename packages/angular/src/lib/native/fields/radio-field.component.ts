@@ -21,6 +21,8 @@ import { CHOICE_STYLES } from "./native-styles";
           [name]="field.key"
           [value]="option.value"
           [formControl]="control"
+          [attr.aria-invalid]="error ? 'true' : null"
+          [attr.aria-describedby]="describedBy"
         />
         <span class="preforms-radio-label">{{ option.label }}</span>
         <span class="preforms-radio-description">{{ option.description }}</span>
@@ -28,13 +30,17 @@ import { CHOICE_STYLES } from "./native-styles";
     }
 
     @if (field.hint) {
-      <small class="preforms-field-hint">
+      <small class="preforms-field-hint" [id]="field.id + '-hint'">
         {{ field.hint }}
       </small>
     }
 
     @if (error) {
-      <small class="preforms-field-error" aria-live="polite">
+      <small
+        class="preforms-field-error"
+        [id]="field.id + '-error'"
+        aria-live="polite"
+      >
         {{ error }}
       </small>
     }
@@ -45,6 +51,14 @@ export class RadioFieldComponent extends BaseFieldComponent<
   FormControl,
   RadioField
 > {
+  get describedBy() {
+    const ids = [
+      this.field.hint ? `${this.field.id}-hint` : undefined,
+      this.error ? `${this.field.id}-error` : undefined,
+    ].filter(Boolean);
+    return ids.length ? ids.join(" ") : null;
+  }
+
   get flatOptions() {
     return flattenOptions(this.field.options);
   }
