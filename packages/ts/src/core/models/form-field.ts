@@ -14,7 +14,7 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
   declare label: string;
 
   type?: string;
-  autocomplete: "on" | "off" | string;
+  autocomplete?: "on" | "off" | string;
   options?: (FormFieldOption<T> | FormFieldOptionGroup<T>)[];
   multiple?: boolean;
   min?: number;
@@ -51,7 +51,7 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
     this.wrap = config.wrap;
     this.spellcheck = config.spellcheck;
     this.autocapitalize = config.autocapitalize;
-    this.autocomplete = config.autocomplete || config.name || config.key;
+    this.autocomplete = config.autocomplete;
     this.size = config.size;
     this.checked = config.checked;
     this.icons = config.icons;

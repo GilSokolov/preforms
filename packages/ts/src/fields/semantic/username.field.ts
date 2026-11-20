@@ -35,6 +35,11 @@ export class UserName extends TextField {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "username", aria: { "aria-label": "User Name" }, ...config });
+    super({
+      key: "username",
+      autocomplete: "username",
+      aria: { "aria-label": "User Name" },
+      ...config,
+    });
   }
 }

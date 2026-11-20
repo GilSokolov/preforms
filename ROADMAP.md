@@ -268,8 +268,8 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 ### A11Y
 | Id | Step | Size | Done when |
 |---|---|---|---|
-| A11Y-1 | Run axe on every example page in CI | M | Report produced |
-| A11Y-2 | Every native input has a programmatic label (`for`/`id` or `aria-labelledby`) | S | axe clean |
+| A11Y-1 | ~~Run axe on every example page in CI~~ **Done (2026-11-20)**: `e2e/axe.spec.ts` (`@axe-core/playwright`, tags wcag2a/2aa/21a/21aa/best-practice) scans all 16 example pages, found through the sidebar links so new examples are covered, and writes `a11y-report/axe-report.json`; CI uploads it as the `a11y-report` artifact (not run in CI yet). It reports and does not fail on violations: turn it into a gate with a baseline once A11Y-2 to A11Y-4 land. **First run, by rule:** from the library: `autocomplete-valid` (serious, 10 pages: wrong values on `#password`, `#age`, `#volume`, `#price[0]`; see UX-7), `label` (critical, 1 page: `#amount` in the order form, see A11Y-2); from an example's third-party editor: `aria-command-name` (serious, Quill toolbar in lazy-loading); from the example app's own chrome, not the library: `color-contrast` (serious, 16 pages: `.btn-nav`, `.button`, code highlighting), `heading-order` (moderate, 14), `landmark-unique` (moderate, 16, `.topbar`). The scan covers the whole page, not only the form | M | Report produced |
+| A11Y-2 | Every native input has a programmatic label (`for`/`id` or `aria-labelledby`) | S | axe clean. **Progress (2026-11-20):** the one `label` violation axe found (`#amount`, order form) was an example with `label: ''` and no `aria`; fixed in the example with `aria: { "aria-label": "Quantity" }`. The library still renders an input with no name when a form sets `label: ''` and no `aria-label`; AIVAL-1/AIVAL-4 could warn about that. Rescan: `autocomplete-valid` and `label` are gone from all 16 pages; what is left is the example app's chrome plus the Quill toolbar |
 | A11Y-3 | Extend `aria-invalid`/`aria-describedby` (present only in native form-field and radio) to Material components and the remaining native ones | S | axe clean |
 | A11Y-4 | Description linking is done in native (tested); add hint linking and the same for Material | XS | Verified |
 | A11Y-5 | Error summary with focus management on failed submit | M | Focus moves to first error |
@@ -288,7 +288,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 | UX-4 | Cancel stale async requests (`switchMap` semantic) | S | Test with out-of-order responses |
 | UX-5 | Loading state on fields during FETCH | S | Spinner or `aria-busy` |
 | UX-6 | Autofocus first invalid field on submit | XS | Works |
-| UX-7 | `autocomplete` attribute on Email/Password/Address fields | XS | Set by default |
+| UX-7 | ~~`autocomplete` attribute on Email/Password/Address fields~~ **Done (2026-11-20)**: the old default copied the key into the attribute (`autocomplete="password"`, `"age"`), which is invalid HTML; it is now omitted unless set, and 13 semantic fields set a valid token (`email`, `current-password`, `given-name`, `family-name`, `tel`, `postal-code`, `address-level1/2`, `street-address`, ...). Specs in `semantic/autocomplete-defaults.spec.ts`. Breaking, in a minor changeset (`autocomplete-valid-tokens.md`). Not covered: `Address` (a group) and `Country` set none; a sign-up `Password` needs `autocomplete: "new-password"` passed by hand | - | - |
 | UX-8 | Dirty-form guard: `canDeactivate` helper | S | Router example |
 
 ---

@@ -41,6 +41,11 @@ export class City extends TextField {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "city", aria: { "aria-label": "City" }, ...config });
+    super({
+      key: "city",
+      autocomplete: "address-level2",
+      aria: { "aria-label": "City" },
+      ...config,
+    });
   }
 }

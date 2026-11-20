@@ -24,6 +24,11 @@ export class Password extends InputField<string> {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "password", ...config, type: "password" });
+    super({
+      key: "password",
+      autocomplete: "current-password",
+      ...config,
+      type: "password",
+    });
   }
 }

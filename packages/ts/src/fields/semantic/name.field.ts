@@ -23,6 +23,11 @@ export class Name extends TextField {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "name", aria: { "aria-label": "Name" }, ...config });
+    super({
+      key: "name",
+      autocomplete: "name",
+      aria: { "aria-label": "Name" },
+      ...config,
+    });
   }
 }

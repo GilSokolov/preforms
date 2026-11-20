@@ -24,6 +24,6 @@ export class PhoneNumber extends InputField<string> {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "phoneNumber", type: "tel", ...config });
+    super({ key: "phoneNumber", autocomplete: "tel", type: "tel", ...config });
   }
 }

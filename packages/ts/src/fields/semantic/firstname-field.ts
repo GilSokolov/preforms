@@ -24,6 +24,7 @@ export class FirstName extends TextField {
 
     super({
       key: "firstName",
+      autocomplete: "given-name",
       aria: { "aria-label": "First Name" },
       ...config,
     });

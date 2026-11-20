@@ -22,6 +22,11 @@ export class LastName extends TextField {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "lastName", aria: { "aria-label": "Last Name" }, ...config });
+    super({
+      key: "lastName",
+      autocomplete: "family-name",
+      aria: { "aria-label": "Last Name" },
+      ...config,
+    });
   }
 }

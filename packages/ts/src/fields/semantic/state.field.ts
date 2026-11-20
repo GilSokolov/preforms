@@ -22,6 +22,11 @@ export class State extends TextField {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "state", aria: { "aria-label": "State" }, ...config });
+    super({
+      key: "state",
+      autocomplete: "address-level1",
+      aria: { "aria-label": "State" },
+      ...config,
+    });
   }
 }

@@ -21,6 +21,7 @@ export class MiddleName extends TextField {
 
     super({
       key: "middleName",
+      autocomplete: "additional-name",
       aria: { "aria-label": "Middle Name" },
       ...config,
     });

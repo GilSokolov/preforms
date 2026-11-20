@@ -21,6 +21,6 @@ export class Email extends InputField<string> {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "email", ...config, type: "email" });
+    super({ key: "email", autocomplete: "email", ...config, type: "email" });
   }
 }

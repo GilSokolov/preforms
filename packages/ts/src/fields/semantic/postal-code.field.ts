@@ -24,6 +24,7 @@ export class PostalCode extends TextField {
 
     super({
       key: "postalCode",
+      autocomplete: "postal-code",
       aria: { "aria-label": "Postal Code" },
       ...config,
     });

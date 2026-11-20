@@ -109,6 +109,7 @@ export class OrderFormDemoComponent {
         new NumberField({
           key: 'amount',
           label: '',
+          aria: { 'aria-label': 'Quantity' },
           value: 1,
           readonly: true,
           min: 1,

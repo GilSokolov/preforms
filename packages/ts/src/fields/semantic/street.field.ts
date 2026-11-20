@@ -22,6 +22,11 @@ export class Street extends TextField {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "street", aria: { "aria-label": "Street" }, ...config });
+    super({
+      key: "street",
+      autocomplete: "street-address",
+      aria: { "aria-label": "Street" },
+      ...config,
+    });
   }
 }
