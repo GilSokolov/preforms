@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work the way the docs or the types say it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A form definition that reproduces the problem is the most useful thing you can give us.
+        For a security problem, do not open a public issue. See CONTRIBUTING.md.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "`@preforms/ts`, `@preforms/angular` and Angular, for example: ts 0.1.2, angular 0.2.0, Angular 21.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Renderer
+      options:
+        - Native
+        - Material
+        - Not sure
+        - Not about rendering (`@preforms/ts` only)
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Form definition that reproduces it
+      description: The smallest set of fields and triggers that shows the problem. Paste code or JSON.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Include console errors or warnings if there are any.
+    validations:
+      required: true

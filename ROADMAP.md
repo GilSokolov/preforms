@@ -162,7 +162,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | DX-4 | ~~README: document how to read the form value~~ **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
 | DX-5 | ~~README: document how to set initial values~~ **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
 | DX-6 | ~~Add `CONTRIBUTING.md`~~ **Done** (layout, setup, commands, changesets, commit style, code rules; commands copied from the scripts and `ci.yml`. Not run from a fresh clone) | - | - |
-| DX-7 | Add issue and PR templates | XS | Templates appear on GitHub |
+| DX-7 | ~~Add issue and PR templates~~ **Done** (`.github/ISSUE_TEMPLATE/`: bug report and feature request forms, blank issues off; `pull_request_template.md`). Appear on GitHub after the next push; the `bug` and `enhancement` labels must exist or the forms skip them | - | - |
 | DX-8 | Add `SECURITY.md` (note `fetchUrl` and expression-string risks) | XS | File exists |
 
 ### QUAL: trust signals
