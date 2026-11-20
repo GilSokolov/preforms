@@ -161,7 +161,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | DX-3 | ~~README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest~~ **Done** ("Preforms vs the Alternatives" in the README: 11 rows plus a "how to choose" list. Lists Preforms' own gaps (no signals API, no CVA wrapper, no wizard). Competitor cells come from general knowledge, not a fresh check, so verify them before a public launch) | - | - |
 | DX-4 | ~~README: document how to read the form value~~ **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
 | DX-5 | ~~README: document how to set initial values~~ **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
-| DX-6 | Add `CONTRIBUTING.md` (setup, test, lint, commit style) | S | New contributor can run tests from it |
+| DX-6 | ~~Add `CONTRIBUTING.md`~~ **Done** (layout, setup, commands, changesets, commit style, code rules; commands copied from the scripts and `ci.yml`. Not run from a fresh clone) | - | - |
 | DX-7 | Add issue and PR templates | XS | Templates appear on GitHub |
 | DX-8 | Add `SECURITY.md` (note `fetchUrl` and expression-string risks) | XS | File exists |
 
