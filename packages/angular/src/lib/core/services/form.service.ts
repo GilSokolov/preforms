@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, computed, inject, Injectable, signal } from "@angular/core";
+import { ChangeDetectorRef, computed, DestroyRef, inject, Injectable, signal } from "@angular/core";
 import { defer, finalize, Observable } from "rxjs";
 import { FormGroup } from "@angular/forms";
 import {
@@ -108,6 +108,8 @@ export class FormService implements TriggerContext {
 
   constructor() {
     this.handleEvents();
+    // Drop pending `debounce` timers, so a trigger cannot fire after the form is gone.
+    inject(DestroyRef).onDestroy(() => this.triggerEngine.destroy());
   }
 
   get isValid(): boolean {

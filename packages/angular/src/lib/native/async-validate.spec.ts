@@ -12,7 +12,7 @@ import {
   TextField,
   TriggerAction,
 } from "@preforms/ts";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
@@ -29,7 +29,7 @@ class HostComponent {
   @ViewChild(Preforms) preforms!: Preforms;
 }
 
-const fields = () => [
+const fields = (debounce?: number) => [
   new TextField({
     key: "username",
     label: "Username",
@@ -38,6 +38,7 @@ const fields = () => [
         on: FormFieldEventType.CHANGE,
         do: TriggerAction.VALIDATE_ASYNC,
         fetchUrl: "/api/check-username/$value",
+        debounce,
       },
     ],
   }),
@@ -52,7 +53,7 @@ async function settle(fixture: { detectChanges(): void; whenStable(): Promise<un
   }
 }
 
-async function render() {
+async function render(debounce?: number) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
@@ -64,7 +65,7 @@ async function render() {
   stripExternalStyles();
 
   const fixture = TestBed.createComponent(HostComponent);
-  fixture.componentInstance.fields = fields();
+  fixture.componentInstance.fields = fields(debounce);
   fixture.detectChanges();
   await settle(fixture);
 
@@ -160,5 +161,38 @@ describe("async validation (VALIDATE_ASYNC)", () => {
 
     expect(host.preforms.form.get("username")?.errors).toBeNull();
     expect(errors().join(" ")).not.toContain("already taken");
+  });
+
+  // UX-3: `debounce` holds the request until the user stops changing the value.
+  describe("with debounce", () => {
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    it("sends nothing until the delay passes, then one request for the last value", async () => {
+      const { commit, http, host } = await render(80);
+
+      await commit("a");
+      await commit("ad");
+      await commit("adm");
+      http.expectNone(() => true);
+
+      await wait(160);
+      http.expectOne("/api/check-username/adm").flush([]);
+      http.expectNone(() => true);
+      expect(host.preforms.form.get("username")?.value).toBe("adm");
+    });
+
+    it("sends no request if the form is destroyed before the delay passes", async () => {
+      const { commit, http } = await render(80);
+      // Once the form is gone a late request can't be sent; it would only be logged as failed.
+      const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      await commit("admin");
+      TestBed.resetTestingModule();
+      await wait(160);
+
+      expect(logged).not.toHaveBeenCalled();
+      http.expectNone(() => true);
+      logged.mockRestore();
+    });
   });
 });
