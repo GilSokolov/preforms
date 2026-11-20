@@ -96,6 +96,10 @@ export class FieldArrayComponent
 
     const { group, registrations } = this.factoryService.buildRow(fields);
 
+    // Angular recomputes an array's status on push, and an array holding an
+    // enabled row is enabled. A disabled array has to disable its rows too.
+    if (this.array.disabled) group.disable({ emitEvent: false });
+
     this.rows.push({ fields, registrations, index });
     this.array.push(group);
 

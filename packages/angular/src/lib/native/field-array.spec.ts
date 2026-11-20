@@ -190,6 +190,38 @@ describe("FieldArray (native)", () => {
     });
   });
 
+  describe("disabled", () => {
+    const disabledArray = () =>
+      items({ disabled: true, value: [{ name: "a" }, { name: "b" }, { name: "c" }] });
+
+    it("disables add, remove and every move button, and the row inputs", async () => {
+      const { el, addButton, removeButtons } = await render([disabledArray()]);
+
+      const buttons = Array.from(
+        el.querySelectorAll<HTMLButtonElement>(
+          ".preforms-array-add, .preforms-array-remove, .preforms-array-move-up, .preforms-array-move-down",
+        ),
+      );
+
+      expect(addButton()!.disabled).toBe(true);
+      expect(removeButtons()).toHaveLength(3);
+      expect(buttons.length).toBe(1 + 3 * 3);
+      expect(buttons.every((b) => b.disabled)).toBe(true);
+      expect(
+        Array.from(el.querySelectorAll<HTMLInputElement>(".preforms-array-item input")).every(
+          (i) => i.disabled,
+        ),
+      ).toBe(true);
+    });
+
+    it("stays disabled when it starts empty", async () => {
+      const { form, addButton } = await render([items({ disabled: true })]);
+
+      expect(form().controls["items"].disabled).toBe(true);
+      expect(addButton()!.disabled).toBe(true);
+    });
+  });
+
   describe("reorder", () => {
     const seeded = () =>
       items({ value: [{ name: "a" }, { name: "b" }, { name: "c" }] });

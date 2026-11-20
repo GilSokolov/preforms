@@ -21,7 +21,7 @@ import {
   TriggerAction,
 } from "@preforms/ts";
 import { Injectable } from "@angular/core";
-import { of } from "rxjs";
+import { EMPTY, of } from "rxjs";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -45,7 +45,7 @@ class HttpStubAdapter implements LoadAdapter {
   protocol = "http";
   execute(trigger: LoadTrigger) {
     loaded(trigger);
-    return of({});
+    return EMPTY;
   }
 }
 
@@ -54,7 +54,7 @@ class WebsocketStubAdapter implements LoadAdapter {
   protocol = "websocket";
   execute(trigger: LoadTrigger) {
     loaded(trigger);
-    return of({});
+    return EMPTY;
   }
 }
 
