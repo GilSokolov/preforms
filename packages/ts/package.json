@@ -8,29 +8,54 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./fields": {
-      "types": "./dist/fields/index.d.ts",
-      "import": "./dist/fields/index.js",
-      "require": "./dist/fields/index.cjs"
+      "import": {
+        "types": "./dist/fields/index.d.ts",
+        "default": "./dist/fields/index.js"
+      },
+      "require": {
+        "types": "./dist/fields/index.d.cts",
+        "default": "./dist/fields/index.cjs"
+      }
     },
     "./buttons": {
-      "types": "./dist/buttons/index.d.ts",
-      "import": "./dist/buttons/index.js",
-      "require": "./dist/buttons/index.cjs"
+      "import": {
+        "types": "./dist/buttons/index.d.ts",
+        "default": "./dist/buttons/index.js"
+      },
+      "require": {
+        "types": "./dist/buttons/index.d.cts",
+        "default": "./dist/buttons/index.cjs"
+      }
     },
     "./layout": {
-      "types": "./dist/layout/index.d.ts",
-      "import": "./dist/layout/index.js",
-      "require": "./dist/layout/index.cjs"
+      "import": {
+        "types": "./dist/layout/index.d.ts",
+        "default": "./dist/layout/index.js"
+      },
+      "require": {
+        "types": "./dist/layout/index.d.cts",
+        "default": "./dist/layout/index.cjs"
+      }
     },
     "./external": {
-      "types": "./dist/external/index.d.ts",
-      "import": "./dist/external/index.js",
-      "require": "./dist/external/index.cjs"
+      "import": {
+        "types": "./dist/external/index.d.ts",
+        "default": "./dist/external/index.js"
+      },
+      "require": {
+        "types": "./dist/external/index.d.cts",
+        "default": "./dist/external/index.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
@@ -61,7 +86,7 @@
   "author": "Gil Sokolov",
   "license": "MIT",
   "scripts": {
-    "build": "tsup src/index.ts src/fields/index.ts src/buttons/index.ts src/layout/index.ts src/external/index.ts --format esm,cjs --dts",
+    "build": "tsup src/index.ts src/fields/index.ts src/buttons/index.ts src/layout/index.ts src/external/index.ts --format esm,cjs --dts --clean",
     "dev": "tsup --watch",
     "lint": "eslint .",
     "test": "vitest run",
@@ -69,7 +94,7 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^3.2.6",
-    "tsup": "^6.7.0",
+    "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   }

@@ -103,13 +103,15 @@ in `rowSize`, but not in `getControl`.
 | BUG-B6 | Check the Material renderer takes the same path | XS | Spec passes in both renderers |
 
 **Open bugs found 2026-11-20 (not fixed):**
-- **A `disabled: true` FieldArray is not disabled.** The array control is disabled when built, then
-  re-enables itself as rows are pushed in, so add, remove and move stay enabled
-  ([form-factory.service.ts:98](packages/angular/src/lib/core/services/form-factory.service.ts:98)).
-  Test-first: a spec that expects every array button disabled.
-- **`fetch-safety.spec.ts` leaks two unhandled rejections** ("Unknown field type: undefined" from
-  `DynamicFieldComponent.ngOnInit`) in the network `LOAD` test. Tests pass but vitest reports 2 errors.
-  Present before the array change.
+- ~~**A `disabled: true` FieldArray is not disabled.**~~ **Fixed (2026-11-20).** Angular recomputes an
+  array's status on push, and an array holding an enabled row is enabled. `FieldArrayComponent.add` now
+  disables the row group when the array is disabled. Specs in `native/field-array.spec.ts` ("disabled":
+  add, remove, every move button and the row inputs; an empty disabled array). Fails before the fix.
+  Not covered: an array enabled later by a trigger leaves existing rows disabled.
+- ~~**`fetch-safety.spec.ts` leaks two unhandled rejections.**~~ **Fixed (2026-11-20).** A test artifact,
+  not a library bug: the stub LOAD adapters returned `of({})`, and `FormService.load` applies the response
+  in `replace` mode, so the field was replaced by an object with no `component`. The stubs now return
+  `EMPTY`. Vitest reports 0 errors.
 
 **BUG-D: LOAD trigger pinned its first `$value` (fixed 2026-11-19).** The engine wrote the substituted
 URL back onto the shared trigger, so every later event reused the first value (`/api/users/one` twice
@@ -180,8 +182,8 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | QUAL-1 | ~~Run CI on PRs for lint, test and an Angular 20/21 matrix~~ **Done** (`.github/workflows/ci.yml`) | - | - |
 | QUAL-2 | ~~Add coverage report to `packages/ts` and show % in README~~ **Done** (`pnpm --filter @preforms/ts test:coverage`, v8 provider; 84.8% statements/lines, 94.6% branches, 80.3% functions over 288 tests; thresholds just under that fail CI; a CI step runs it; the README states the number as text, not a badge, since a badge needs Codecov or similar. Not covered: `@preforms/angular`) | - | - |
 | QUAL-3 | ~~Commit or delete the untracked `json-roundtrip.spec.ts`~~ **Done** (file is gone, tree is clean; AIJSON-7 will bring it back as a real spec) | - | - |
-| QUAL-4 | Add a size-limit check for `@preforms/angular/core` | S | CI fails on regression |
-| QUAL-5 | Add an `exports` map sanity test (publint + attw in CI) | S | Both tools pass |
+| QUAL-4 | ~~Add a size-limit check for `@preforms/angular/core`~~ **Done (2026-11-20)**: `pnpm size` builds, then `scripts/check-size.mjs` gzips the shipped `core`, `native` and `material` ESM files and exits 1 over budget (core 26.3 kB against 29, native 7.3 against 8, Material 7.2 against 8; budgets are about 10% headroom). A CI step runs it. Checked by lowering a budget: exit 1. No new dependency. It measures the published file, not a tree-shaken app bundle (that is PERF-4). The CI step has not run yet: it needs a push | - | - |
+| QUAL-5 | ~~Add an `exports` map sanity test (publint + attw in CI)~~ **Done (2026-11-20)**: `pnpm check:exports` builds, then runs publint `--strict` and attw on both packages (`@preforms/ts` with `--profile node16`, `@preforms/angular` with `--profile esm-only`; node10 is ignored because Angular needs a modern resolver). A CI step runs it (not run in CI yet). It found a real bug: `@preforms/ts` shipped a CJS build with only `.d.ts` files, so `require()` consumers got ESM-typed declarations ("Masquerading as ESM"). Fixed by upgrading tsup 6.7 to 8.5 in `packages/ts`, which emits `.d.cts`, splitting `types` per condition in `exports`, and adding `--clean` to the build (stale hashed `.d.ts` files were piling up in `dist`). Patch changeset `.changeset/ts-cjs-types.md`. Not blocking: publint suggests an `engines.node` field in both packages | - | - |
 
 ---
 

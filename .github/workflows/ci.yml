@@ -33,6 +33,12 @@ jobs:
       - name: Coverage (@preforms/ts)
         run: pnpm --filter @preforms/ts test:coverage
 
+      - name: Bundle size (@preforms/angular)
+        run: pnpm size
+
+      - name: Package exports (publint, attw)
+        run: pnpm check:exports
+
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest
