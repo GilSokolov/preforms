@@ -30,6 +30,9 @@ jobs:
       - name: Test
         run: pnpm --filter @preforms/ts --filter @preforms/angular test
 
+      - name: Coverage (@preforms/ts)
+        run: pnpm --filter @preforms/ts test:coverage
+
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest

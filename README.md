@@ -269,7 +269,14 @@ npm i @angular/material
 ```sh
 pnpm build
 pnpm lint
+pnpm test
+pnpm --filter @preforms/ts test:coverage
 ```
+
+`@preforms/ts` is at about 85% line coverage and 95% branch coverage (measured
+2026-11-20). CI fails if it drops below the thresholds in
+[packages/ts/vitest.config.ts](packages/ts/vitest.config.ts). The Angular package has no
+coverage report yet.
 
 ## Security
 

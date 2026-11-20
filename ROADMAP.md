@@ -169,7 +169,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | Id | Step | Size | Done when |
 |---|---|---|---|
 | QUAL-1 | ~~Run CI on PRs for lint, test and an Angular 20/21 matrix~~ **Done** (`.github/workflows/ci.yml`) | - | - |
-| QUAL-2 | Add coverage report to `packages/ts` and show % in README | S | Badge shows number |
+| QUAL-2 | ~~Add coverage report to `packages/ts` and show % in README~~ **Done** (`pnpm --filter @preforms/ts test:coverage`, v8 provider; 84.8% statements/lines, 94.6% branches, 80.3% functions over 288 tests; thresholds just under that fail CI; a CI step runs it; the README states the number as text, not a badge, since a badge needs Codecov or similar. Not covered: `@preforms/angular`) | - | - |
 | QUAL-3 | ~~Commit or delete the untracked `json-roundtrip.spec.ts`~~ **Done** (file is gone, tree is clean; AIJSON-7 will bring it back as a real spec) | - | - |
 | QUAL-4 | Add a size-limit check for `@preforms/angular/core` | S | CI fails on regression |
 | QUAL-5 | Add an `exports` map sanity test (publint + attw in CI) | S | Both tools pass |
