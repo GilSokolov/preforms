@@ -64,6 +64,18 @@ import {
       animation: dialogFadeIn 150ms ease-out;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .mat-like-dialog[open] {
+        animation: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .mat-like-dialog {
+        border: 1px solid CanvasText;
+      }
+    }
+
     @keyframes dialogFadeIn {
       from {
         opacity: 0;

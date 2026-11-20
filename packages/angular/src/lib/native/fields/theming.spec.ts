@@ -85,6 +85,39 @@ describe("theming tokens", () => {
       expect(demo).toContain(css);
   });
 
+  // A11Y-9: these are text checks (jsdom has no media queries); the mutation check
+  // is deleting the rule, which fails the matching spec.
+  describe("reduced motion and forced colors", () => {
+    const src = (rel: string) => readFileSync(join(lib, rel), "utf8");
+
+    it("every animation is switched off under prefers-reduced-motion", () => {
+      for (const [file, css] of sources) {
+        if (/\banimation\s*:|\btransition\s*:|@keyframes/.test(css))
+          expect(css, file).toMatch(/prefers-reduced-motion:\s*reduce/);
+      }
+      const material = src("material/fields/dialog.field.component.ts");
+      expect(material).toMatch(
+        /prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.mat-like-dialog\[open\]\s*\{\s*animation:\s*none/,
+      );
+    });
+
+    it("an invalid control is not marked by colour alone in forced colors", () => {
+      expect(CONTROL_STYLES).toMatch(
+        /@media \(forced-colors: active\)\s*\{[^@]*\.preforms-input\.ng-invalid\.ng-touched[^}]*border-width:\s*3px/,
+      );
+    });
+
+    it("dialogs keep an outline in forced colors, where the shadow is dropped", () => {
+      for (const rel of [
+        "native/fields/dialog.field.component.ts",
+        "material/fields/dialog.field.component.ts",
+      ])
+        expect(src(rel), rel).toMatch(
+          /@media \(forced-colors: active\)\s*\{[^}]*\{[^}]*border:\s*1px solid CanvasText/,
+        );
+    });
+  });
+
   it("controls inherit colour and font", () => {
     expect(CONTROL_STYLES).toMatch(/color: inherit;/);
     expect(CONTROL_STYLES).toMatch(/font: inherit;/);

@@ -58,6 +58,13 @@ import { BaseFieldComponent } from "@preforms/angular/core";
     .preforms-dialog::backdrop {
       background: var(--preforms-backdrop, rgb(0 0 0 / 0.45));
     }
+
+    /* Forced colors drop the shadow, which is all that outlines the dialog. */
+    @media (forced-colors: active) {
+      .preforms-dialog {
+        border: 1px solid CanvasText;
+      }
+    }
   `,
   template: `
     <dialog

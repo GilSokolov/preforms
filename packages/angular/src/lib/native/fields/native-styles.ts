@@ -26,6 +26,16 @@ export const CONTROL_STYLES = `
 .preforms-textarea.ng-invalid.ng-touched {
   border-color: var(--preforms-danger, #dc2626);
 }
+
+/* Forced colors (Windows high contrast) replace border colors, so the red above
+   disappears: mark an invalid control by thickness instead. */
+@media (forced-colors: active) {
+  .preforms-input.ng-invalid.ng-touched,
+  .preforms-select-field.ng-invalid.ng-touched,
+  .preforms-textarea.ng-invalid.ng-touched {
+    border-width: 3px;
+  }
+}
 `;
 
 export const CHOICE_STYLES = `
