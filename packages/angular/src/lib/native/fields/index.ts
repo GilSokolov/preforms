@@ -1,3 +1,4 @@
+import type { Provider } from "@angular/core";
 import { AutocompleteFieldComponent } from "./autocomplete-field.component";
 import { FieldButtonComponent } from "./button-field.component";
 import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
@@ -32,6 +33,23 @@ export const NATIVE_FORM_ELEMENTS = [
   FormDescriptionComponent,
   CheckboxGroupFieldComponent,
 ];
+
+/**
+ * Registers the native HTML field components. Add it where the form is used, or once in the
+ * application providers; it is the one-line form of listing `NATIVE_FORM_ELEMENTS` by hand.
+ *
+ * @example
+ * @Component({
+ *   imports: [Preforms],
+ *   providers: [provideNativeForms()],
+ *   template: `<preforms [fields]="fields" />`,
+ * })
+ * export class LoginComponent {}
+ */
+export function provideNativeForms(): Provider[] {
+  return [NATIVE_FORM_ELEMENTS];
+}
+
 
 export * from "./autocomplete-field.component";
 export * from "./button-field.component";

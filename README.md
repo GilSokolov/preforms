@@ -30,13 +30,13 @@ powers drag-and-drop array fields.
 ```ts
 import { Component } from "@angular/core";
 import { Preforms } from "@preforms/angular/core";
-import { NATIVE_FORM_ELEMENTS } from "@preforms/angular/native";
+import { provideNativeForms } from "@preforms/angular/native";
 import { Email, Password, SubmitButton } from "@preforms/ts";
 
 @Component({
   selector: "app-login",
   imports: [Preforms],
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
   template: `<preforms [fields]="fields" />`,
 })
 export class LoginComponent {
@@ -53,7 +53,7 @@ only when the form is valid.
 @Component({
   selector: "app-login",
   imports: [Preforms],
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
   template: `<preforms [fields]="fields" (submittedData)="signIn($event)" />`,
 })
 export class LoginComponent {
@@ -210,10 +210,16 @@ actually needs them.
 
 ```ts
 import { Preforms } from "@preforms/angular/core";
-import { NATIVE_FORM_ELEMENTS } from "@preforms/angular/native";
-import { MATERIAL_FORM_ELEMENTS } from "@preforms/angular/material";
+import { provideNativeForms } from "@preforms/angular/native";
+import { provideMaterialForms } from "@preforms/angular/material";
 import { TextField, TriggerAction } from "@preforms/ts";
 ```
+
+`provideNativeForms()` and `provideMaterialForms()` register a renderer's field
+components, and replace listing `NATIVE_FORM_ELEMENTS` or `MATERIAL_FORM_ELEMENTS` by
+hand (both constants still work). Use one renderer per application: the components
+register themselves by field type when their entry point is imported, so importing both
+makes the last one win.
 
 For Material components:
 

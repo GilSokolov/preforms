@@ -1,3 +1,4 @@
+import type { Provider } from "@angular/core";
 import { AutocompleteFieldComponent } from "./autocomplete-field.component";
 import { FieldButtonComponent } from "./button-field.component";
 import { CheckboxFieldComponent } from "./checkbox-field.component";
@@ -25,6 +26,23 @@ export const MATERIAL_FORM_ELEMENTS = [
   DatepickerFieldComponent,
   AutocompleteFieldComponent,
 ];
+
+/**
+ * Registers the Angular Material field components. Add it where the form is used, or once in the
+ * application providers; it is the one-line form of listing `MATERIAL_FORM_ELEMENTS` by hand.
+ *
+ * @example
+ * @Component({
+ *   imports: [Preforms],
+ *   providers: [provideMaterialForms()],
+ *   template: `<preforms [fields]="fields" />`,
+ * })
+ * export class LoginComponent {}
+ */
+export function provideMaterialForms(): Provider[] {
+  return [MATERIAL_FORM_ELEMENTS];
+}
+
 
 export * from "./autocomplete-field.component";
 export * from "./button-field.component";
