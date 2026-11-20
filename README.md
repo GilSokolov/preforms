@@ -206,6 +206,43 @@ actually needs them.
 
 `@preforms/ts` can also be used outside Angular when you only need typed form models, schemas, triggers, and transformation utilities.
 
+## Preforms vs the Alternatives
+
+The other libraries are good at the shape of a form: fields, types and validators.
+Preforms is built around what a form does: what happens when a field changes,
+what loads, what shows, what is checked against what. The table is grouped that way.
+
+"Reactive Forms" means Angular's `FormGroup` API. "Signal Forms" is the newer
+`@angular/forms/signals` API. For those two, "in code" means you write it in the
+component, not in the form definition.
+
+| | Preforms | Reactive Forms | Formly | Signal Forms |
+|---|---|---|---|---|
+| **Behavior: what happens when a field changes** | A trigger on the field: an event (`init`, `change`, `input`, `blur`, `select`, `check`, `click`, `custom:*`), an optional condition, and an action (update, toggle, fetch, validate, validate async, load, submit, reset, open or close a dialog). `source`, `target`, `once` and `debounce` are options. It is data, so a server can send it | `valueChanges` subscriptions, in code | `expressions` and `hooks`, mostly functions or strings | Schema rules and `effect()`, in code |
+| **Event bus for custom code** | `@FormFieldEvent({ type, field })` and `@FormEvent(type)` bind a method to one field's events, to `field: "*"`, or to a form lifecycle event (reset, submit, dirty, dialogs). A field component can react to another field with one decorator (the password-strength example) | Wire your own observables | `hooks` per field | Wire your own effects |
+| **Cross-field validation** | A `validate` trigger with `compareTo` (dot paths), 14 operators (`eq`, `gt`, `in`, `matches`, `empty`...), a message and an error key. Password confirm and date ordering are a few lines of data. Array rules (`Aggregate.product`, `Aggregate.unique`) validate across rows | A group validator function | Form-level validators in code | `validate()` rules in the schema |
+| **Lazy loading** | A field type registers a loader (`provideDynamicFormLazyFields`). The component loads only when a form uses it, once however many fields share it, with its validators attached and a warning if the load fails | Not part of the API; you lazy-load components yourself | Possible, by registering types at module level | Not part of the API |
+| **Loading data into the form** | `fetch` with a projection that maps the response onto any field property (options, labels, hidden). `load` goes through pluggable adapters (protocol slots for http, graphql, websocket, storage and memory; you supply the transport, none ship). A fetcher token, an `HttpClient` fetcher, and an optional host allowlist | You write the HTTP calls and the patching | Via `expressions` or hooks, in code | `resource()` in code |
+| **Async validation** | One trigger (`validate_async` with a URL template). The URL is built from field values and percent-encoded | An async validator function | An async validator function | `validateAsync()` |
+| **Calculated values, arrays** | `OutputField` with an expression per row (`$index`), `FieldArray` with min and max rows, add, remove, drag reorder, and a dialog per row | Write it yourself | `fieldArray` type, calculations in code | Arrays in the model |
+| **Definition is portable data** | The whole form, triggers included, is plain objects, a `FormSchema`, or JSON (function conditions and `Date` values are the exceptions). Expressions run in a sandboxed interpreter ([docs/security.md](docs/security.md)) | No | Config is data except functions; string expressions use `new Function` | No |
+| **Extending it** | A custom field is a model class plus a component. The wizard example is about 35 lines on top of `mat-stepper` | Write components | Custom types and wrappers (strong ecosystem) | Custom controls |
+| **UI** | Native and Material renderers, layout (row, grid, fieldset, dialog), content (title, image, list, link), field icons with actions, CSS tokens | None | Many UI themes | None |
+| **Typing of the form value** | `Preforms<T>` is explicit. The field list is runtime data, so it is not inferred | Typed forms | Weak | Strong, inferred from the model |
+| **Signals, control-value-accessor, ecosystem, maturity** | No signals API yet, no way to use `<preforms>` as a control inside another form, 0.x | Stable, native | Mature, large ecosystem | Native signals, still evolving |
+
+How to choose:
+
+- Pick **Preforms** when the form comes from an API, a CMS or an LLM, or when you
+  want fetching, validation, visibility and calculations to live in the form
+  definition and not in component code.
+- Pick **Reactive Forms** or **Signal Forms** when the forms are fixed, known at
+  build time, and you want the framework's own API with the strongest typing.
+- Pick **Formly** when you need its ecosystem today and your configs are mostly code.
+
+The Formly, Reactive Forms and Signal Forms cells come from general knowledge, not a
+fresh check of their docs. Check them before you decide, and open an issue if a cell is wrong.
+
 ## Entry Points
 
 ```ts

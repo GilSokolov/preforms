@@ -29,7 +29,8 @@ Checked with `npm view` and by reading the source. Steps below are adjusted to m
     script. This is now the top item (SAFE-1).
   - Public inputs/outputs still use `@Input`/`@Output` decorators, no signals; only 2 files
     use OnPush.
-  - No debounce or request cancellation anywhere (no `debounce`/`switchMap`).
+  - Trigger `debounce` exists (`trigger-engine.ts`, specced) and applies to every action, including `validate_async`.
+    There is still no request cancellation (no `switchMap`), so a slow stale response can land after a newer one.
   - ARIA (`aria-invalid`, `aria-describedby`) exists only in the native form field and
     radio, not in Material components.
   - Angular tests are thin: description, theming, checkbox-group, form-row, array-row-state,
@@ -157,7 +158,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 |---|---|---|---|
 | DX-1 | ~~Add badges to README~~ **Done** in the root and angular READMEs: npm version, CI, license, and `@preforms/ts` gzip size (bundlejs; the angular root entry reads 20 B, which misleads, so QUAL-4 should add a real number) | - | - |
 | DX-2 | Put a 10-line "login form" StackBlitz link at the top of README | S | One-click runnable demo |
-| DX-3 | README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest | S | Reader can decide in 30 s |
+| DX-3 | ~~README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest~~ **Done** ("Preforms vs the Alternatives" in the README: 11 rows plus a "how to choose" list. Lists Preforms' own gaps (no signals API, no CVA wrapper, no wizard). Competitor cells come from general knowledge, not a fresh check, so verify them before a public launch) | - | - |
 | DX-4 | ~~README: document how to read the form value~~ **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
 | DX-5 | ~~README: document how to set initial values~~ **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
 | DX-6 | Add `CONTRIBUTING.md` (setup, test, lint, commit style) | S | New contributor can run tests from it |
@@ -272,7 +273,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 |---|---|---|---|
 | UX-1 | Configurable error timing (`touched`, `dirty`, `submit`) | S | Option works |
 | UX-2 | Disable submit while pending async validation (opt-in) | XS | Works |
-| UX-3 | Debounce for async validate trigger (`debounceMs`) | S | Test passes |
+| UX-3 | ~~Debounce for async validate trigger~~ **Exists**: `debounce` on any trigger, specced in `trigger-engine.spec.ts`. Remaining: an end-to-end spec on `validate_async`, and a docs line | XS | Test passes |
 | UX-4 | Cancel stale async requests (`switchMap` semantic) | S | Test with out-of-order responses |
 | UX-5 | Loading state on fields during FETCH | S | Spinner or `aria-busy` |
 | UX-6 | Autofocus first invalid field on submit | XS | Works |
@@ -309,7 +310,7 @@ components in native and/or Material (native has no date-range component).
 | FLOW-1 | Check how TOGGLE trigger drives `hidden`; add a docs example, or a declarative `visibleWhen` if it is clumsy | S | Example |
 | FLOW-2 | Same for required/disabled (`hidden`/`disabled`/`required` exist as static config) | S | Example |
 | FLOW-3 | Cross-field validation exists (`CrossFieldValidation`, `compareTo`); add a docs recipe for password confirm and date ordering, plus a test | S | Recipe plus test |
-| FLOW-4 | Multi-step wizard container (steps, per-step validation, back/next) | M | Example |
+| FLOW-4 | Wizard: the example app already extends the library with a Material-stepper custom field (`examples/extensible-form-wizard`). Not a core feature. Decide whether to leave it as the extension showcase, or ship a native-renderer wizard and per-step validation (the example's gaps) | S | Decision noted |
 | FLOW-5 | Wizard progress persistence (draft save to storage) | S | Reload keeps state |
 | FLOW-6 | Autosave trigger (debounced) | S | Example |
 | FLOW-7 | Nested groups (object values) with typed paths | M | Example |
