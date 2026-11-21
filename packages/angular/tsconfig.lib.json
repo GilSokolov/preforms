@@ -10,6 +10,7 @@
     "paths": {
       // "@preforms/angular/core": ["./src/lib/core/index.ts"],
       "@preforms/angular/core": ["../../dist/angular/core"],
+      "@preforms/angular/router": ["../../dist/angular/router"],
       "@preforms/ts": ["../../packages/ts/dist"]
     },
     "experimentalDecorators": true

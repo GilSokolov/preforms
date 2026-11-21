@@ -6,6 +6,7 @@ export default defineConfig({
     alias: {
       "@preforms/ts": resolve(__dirname, "../ts/src/index.ts"),
       "@preforms/angular/core": resolve(__dirname, "src/lib/core/index.ts"),
+      "@preforms/angular/router": resolve(__dirname, "src/lib/router/index.ts"),
     },
   },
   test: {
