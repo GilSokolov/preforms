@@ -2,17 +2,20 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   EventEmitter,
   inject,
   Input,
   OnInit,
   Output,
+  signal,
+  Signal,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import type { ErrorTiming } from "./utils/validation-helpers";
 import { filter, Subscription } from "rxjs";
-import { PristineChangeEvent, ReactiveFormsModule } from "@angular/forms";
+import { FormGroup, PristineChangeEvent, ReactiveFormsModule } from "@angular/forms";
 import { DOCUMENT } from "@angular/common";
 import {
   ErrorSummary,
@@ -180,10 +183,38 @@ export class Preforms<
     return this.form.invalid;
   }
 
+  /** Bumped on every form event and rebuild, so the `state` signals re-read the form. */
+  private readonly tick = signal(0);
+  private read<R>(pick: (form: FormGroup) => R, empty: R): Signal<R> {
+    return computed(() => {
+      this.tick();
+      return this.formService.form ? pick(this.formService.form) : empty;
+    });
+  }
+
+  /**
+   * The form's state as read-only signals, so it works in `computed()` and `effect()`
+   * and in `OnPush` templates (`@if (f.state.valid())`). They follow the form when
+   * `fields` or `schema` change and it is rebuilt.
+   */
+  readonly state = {
+    /** The values, shaped as `submittedData` delivers them (no button data). */
+    value: this.read(() => this.formService.values<T>(), {} as T),
+    /** No field has an error. False while a `validate_async` check is pending. */
+    valid: this.read((f) => f.valid, true),
+    /** The user changed a value since the form was built, filled, reset or submitted. */
+    dirty: this.read((f) => f.dirty, false),
+    /** The user has left at least one field, or a submit was attempted. */
+    touched: this.read((f) => f.touched, false),
+    /** An async validation is still in flight. */
+    pending: this.read((f) => f.pending, false),
+  };
+
   protected readonly formService = inject(FormService);
   private readonly destroy = inject(DestroyRef);
   private statusSub?: Subscription;
   private pristineSub?: Subscription;
+  private stateSub?: Subscription;
 
   constructor() {
     super();
@@ -296,7 +327,12 @@ export class Preforms<
     this.pristineSub = this.form.events
       .pipe(filter((e) => e instanceof PristineChangeEvent), takeUntilDestroyed(this.destroy))
       .subscribe(() => this.syncUnloadGuard());
+    this.stateSub?.unsubscribe();
+    this.stateSub = this.form.events
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe(() => this.tick.update((n) => n + 1));
     if (this.initialValue) this.formService.setInitialValue(this.initialValue);
+    this.tick.update((n) => n + 1);
     this.syncUnloadGuard();
   }
 }

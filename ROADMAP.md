@@ -238,7 +238,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 ### SIG: signals and modern Angular
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
-| ⬜ | SIG-1 | Expose `value`, `valid`, `dirty`, `touched`, `pending` as signals on a form handle | M | Usable in `computed()` |
+| ✅ | SIG-1 | Expose `value`, `valid`, `dirty`, `touched`, `pending` as signals on a form handle **Done**: `Preforms.state.value()` etc., read-only, driven by `form.events` and re-pointed when the form is rebuilt. 6 specs (one reads them in a `computed()`); README section "Form State as Signals". `valid()` is false while an async check is pending (Angular's meaning) | - | - |
 | ⬜ | SIG-2 | Template-ref API: `#f="preforms"` gives the form handle | S | Example uses it |
 | ⬜ | SIG-3 | Migrate `@Input`/`@Output` in `dynamic-form.component.ts` (`fields`, `formId`, `className`, `submitted`, `submittedData`, `fieldChange`) to `input()`/`output()`; keep the public names | M | No decorators left in core |
 | ⬜ | SIG-4 | Add `ChangeDetectionStrategy.OnPush` to components (only 2 files have it) | M | Grep shows all components |

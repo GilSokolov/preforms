@@ -134,6 +134,26 @@ changes?")`. To show your own dialog, provide `PREFORMS_LEAVE_CONFIRM`; it retur
 `warnOnUnload` shows the browser's own generic dialog (its text cannot be changed). The
 listener exists only while the form is dirty.
 
+## Form State as Signals
+
+`Preforms.state` holds read-only signals, so they work in `computed()`, `effect()` and
+`OnPush` templates:
+
+```ts
+@ViewChild(Preforms) f!: Preforms<Login>;
+canSave = computed(() => this.f.state.valid() && this.f.state.dirty());
+```
+
+| Signal | Is |
+|---|---|
+| `value()` | the values, shaped like `submittedData` (an empty field is `null`) |
+| `valid()` | no field has an error (false while an async check is pending) |
+| `dirty()` | the user changed a value since the form was built, filled, reset or submitted |
+| `touched()` | the user left a field, or a submit was attempted |
+| `pending()` | an async validation is in flight |
+
+They follow the form when `fields` or `schema` change and it is rebuilt.
+
 ## Why It Feels Different
 
 A field can declare behavior, not just shape:
