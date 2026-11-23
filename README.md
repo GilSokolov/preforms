@@ -134,6 +134,25 @@ changes?")`. To show your own dialog, provide `PREFORMS_LEAVE_CONFIRM`; it retur
 `warnOnUnload` shows the browser's own generic dialog (its text cannot be changed). The
 listener exists only while the form is dirty.
 
+## Server Errors After Submit
+
+A `validate_async` trigger already shows the errors a server replies with. When the
+app sends the form itself (from `(submittedData)`) and the server rejects it, push the
+errors in:
+
+```ts
+this.http.post("/api/signup", data).subscribe({
+  error: (err) => {
+    const left = this.f.setErrors(err.error.fields); // { email: "is already taken" }
+    if (left.length) this.banner = left.join(", ");  // keys that matched no field
+  },
+});
+```
+
+Keys are field `name`s (or `id`s). Each message shows at once, whatever `errorTiming` is,
+appears in the error summary, and goes away when the user edits that field. A field's own
+rule errors stay. `clearErrors()` removes the server errors.
+
 ## Form State as Signals
 
 `Preforms.state` holds read-only signals, so they work in `computed()`, `effect()` and

@@ -42,6 +42,9 @@ export interface FormError {
   message: string;
 }
 
+/** The error key `setServerErrors` uses. */
+const SERVER_ERROR = "server";
+
 @Injectable()
 export class FormService implements TriggerContext {
   formId = `dynamic-form-${crypto.randomUUID()}`;
@@ -185,6 +188,43 @@ export class FormService implements TriggerContext {
       const res = this.stateService.get(id);
       if (res) this.setState(res, patch);
     });
+  }
+
+  /**
+   * Shows errors the server reported, one message per field, keyed by the field's
+   * `name` (or `id`). Returns the keys that matched no field. A field's own rule
+   * errors stay; the message is added as a `server` error, shown at once whatever
+   * the error timing, and dropped by the field's next edit.
+   */
+  setServerErrors(errors: Record<string, string>): string[] {
+    const entries = this.stateService.entries();
+    const unmatched: string[] = [];
+    let any = false;
+
+    for (const [key, message] of Object.entries(errors)) {
+      const hit =
+        entries.find(({ field }) => field.name === key) ??
+        entries.find(({ field }) => field.id === key);
+      if (!hit || hit.control.disabled) {
+        unmatched.push(key);
+        continue;
+      }
+      this.update(hit.field.id, { errors: { [SERVER_ERROR]: { message } } });
+      any = true;
+    }
+
+    if (any) this.submitted.set(true);
+    return unmatched;
+  }
+
+  /** Removes the errors `setServerErrors` added; rule errors stay. */
+  clearServerErrors(): void {
+    for (const { control } of this.stateService.entries()) {
+      if (!control.errors || !(SERVER_ERROR in control.errors)) continue;
+      const rest = { ...control.errors };
+      delete rest[SERVER_ERROR];
+      control.setErrors(Object.keys(rest).length ? rest : null);
+    }
   }
 
   submit(sourceId?: string): void {
@@ -473,8 +513,11 @@ export class FormService implements TriggerContext {
 
       control.updateValueAndValidity();
 
+      // Revalidating just rebuilt the rule errors: add to them, never replace them. A
+      // reported error is shown at once, whatever the error timing.
       if (state.errors) {
-        control.setErrors(state.errors);
+        control.setErrors({ ...control.errors, ...state.errors });
+        control.markAsTouched();
       }
     }
 

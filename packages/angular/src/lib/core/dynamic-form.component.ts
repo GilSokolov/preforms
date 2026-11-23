@@ -272,6 +272,28 @@ export class Preforms<
     }
   }
 
+  /**
+   * Shows errors the server reported after a submit, e.g. from a 422:
+   * `f.setErrors({ email: "taken" })`. Keys are field `name`s (or `id`s). They show
+   * at once, feed the error summary, and clear when the user edits that field.
+   * Returns the keys that matched no field, for the caller to show elsewhere.
+   */
+  setErrors(errors: Record<string, string>): string[] {
+    const unmatched = this.formService.setServerErrors(errors);
+    if (unmatched.length < Object.keys(errors).length) {
+      this.showSummary();
+      this.focusFirstError();
+      this.tick.update((n) => n + 1);
+    }
+    return unmatched;
+  }
+
+  /** Removes the errors `setErrors` showed. */
+  clearErrors(): void {
+    this.formService.clearServerErrors();
+    if (this.summary().length) this.summary.set(this.formService.errors());
+  }
+
   /** The errors the summary lists; empty until a submit fails. */
   protected readonly summary = this.formService.summary;
 

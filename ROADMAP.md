@@ -252,7 +252,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 | ⬜ | INTEROP-1 | `ControlValueAccessor` wrapper: use `<preforms>` as a control inside a reactive form | M | `formControlName` works |
 | ⬜ | INTEROP-2 | Expose the underlying `FormGroup` read-only for escape hatches | S | Documented |
 | ⬜ | INTEROP-3 | Spike: adapter to Angular Signal Forms (`@angular/forms/signals`), decide go/no-go | M | Short written decision |
-| ⬜ | INTEROP-4 | Server-side errors: `form.setErrors({ email: "taken" })` | S | Error shows on field |
+| ✅ | INTEROP-4 | Server-side errors: `form.setErrors({ email: "taken" })` **Done**: `Preforms.setErrors(map)` for an app that sends the form itself and gets a 422 back (a `validate_async` reply already did this for in-form triggers). Keys match a field's `name`, then `id`; the message is added as a `server` error beside the rule errors, shown at once whatever `errorTiming` is, listed in the error summary, and dropped by the field's next edit. Returns the keys that matched no field. `clearErrors()` removes them. It goes through `update(id, { errors })`, and `setState` was fixed for it: an `errors` patch now adds to the rule errors (it replaced them) and marks the field touched, which also holds for `validate_async` replies. 7 specs; README section "Server Errors After Submit". **Left out**: a form-level (no field) error | - | - |
 | ⬜ | INTEROP-5 | Adapter that lets a custom field component use `FormValueControl`-style contract | M | Doc and example |
 | ⬜ | INTEROP-6 | Verify SSR and hydration with a form that has FETCH on init | S | No duplicate request |
 
