@@ -397,9 +397,18 @@ export class Preforms<
         if (this.summary().length) this.summary.set(this.formService.errors());
       });
     this.pristineSub?.unsubscribe();
+    let pristine = this.form.pristine;
     this.pristineSub = this.form.events
       .pipe(filter((e) => e instanceof PristineChangeEvent), takeUntilDestroyed(this.destroy))
-      .subscribe(() => this.syncUnloadGuard());
+      .subscribe(() => {
+        // The group re-emits every control's flip, so act on the form's own state changing.
+        if (this.form.pristine !== pristine) {
+          pristine = this.form.pristine;
+          const type = pristine ? FormEventType.BECOME_PRISTINE : FormEventType.BECOME_DIRTY;
+          this.__eventService.emitFormEvent(type, { type });
+        }
+        this.syncUnloadGuard();
+      });
     this.stateSub?.unsubscribe();
     this.stateSub = this.form.events
       .pipe(takeUntilDestroyed(this.destroy))

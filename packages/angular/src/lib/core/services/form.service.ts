@@ -532,6 +532,8 @@ export class FormService implements TriggerContext {
       .onFormFieldEvent("*.*")
       .pipe(this.untilDestroyed())
       .subscribe((e) => {
+        this.emitFormLevel(e);
+
         if (isFileList(e.value)) this.files.set(e.name, Array.from(e.value));
         else this.files.delete(e.name);
 
@@ -555,6 +557,27 @@ export class FormService implements TriggerContext {
           this.triggerEngine.runFieldTriggers(res.field.triggers, e);
         }
       });
+  }
+
+  /**
+   * Mirrors a field event as the form event `@FormEvent` documents, with the field's name
+   * as `fieldKey`: an input is a form `change`, focus and blur pass through.
+   */
+  private emitFormLevel(e: FieldEventData) {
+    const type =
+      e.type === FormFieldEventType.INPUT
+        ? FormEventType.CHANGE
+        : e.type === FormFieldEventType.FOCUS
+          ? FormEventType.FOCUS
+          : e.type === FormFieldEventType.BLUR
+            ? FormEventType.BLUR
+            : undefined;
+    if (!type) return;
+    this.eventService.emitFormEvent(type, {
+      type,
+      fieldKey: e.name,
+      ...(type === FormEventType.CHANGE ? { value: e.value } : {}),
+    });
   }
 
   private sortFields(fields: FormElement[]) {
