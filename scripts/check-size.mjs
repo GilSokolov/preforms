@@ -12,7 +12,10 @@ import { fileURLToPath } from "node:url";
 const dist = fileURLToPath(new URL("../dist/angular/fesm2022/", import.meta.url));
 
 const budgets = {
-  "preforms-angular-core.mjs": 31 * 1024, // 30.5 kB (UX-6 focusFirstInvalid)
+  // 34.5 kB (2026-11-23). Was 31 kB at UX-6; the dirty guard, `state` signals, `[disabled]`/
+  // `[readonly]`, `[(value)]`, `setErrors`, the form events, `touchAll` and `fieldState`
+  // added about 4 kB over 12 commits without a raise, so this one covers them all.
+  "preforms-angular-core.mjs": 38 * 1024,
   "preforms-angular-native.mjs": 9.5 * 1024, // 8.9 kB
   "preforms-angular-material.mjs": 9 * 1024, // 8.4 kB
 };
