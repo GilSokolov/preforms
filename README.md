@@ -180,6 +180,56 @@ In a template, a ref gives you the same handle without a `@ViewChild`:
 <button [disabled]="!f.state.valid()">Next</button>
 ```
 
+## Reacting to the Form from Inside It
+
+`<preforms>` gives its own subtree a `FormService` and an event bus, and keeps the
+underlying `FormGroup` to itself. A custom field component (anything under `<preforms>`)
+reacts and reads through these instead:
+
+```ts
+export class StepNoteComponent extends BaseFieldComponent<FormControl<string>, StepNote> {
+  private readonly form = inject(FormService);
+
+  // One field's changes, in place of `group.get("email").valueChanges`.
+  @FormFieldEvent({ type: FormFieldEventType.INPUT, field: "email" })
+  onEmail(e: FieldEventData) { /* e.value */ }
+
+  // The whole form's lifecycle.
+  @FormEvent("become_dirty")
+  onDirty() { /* first edit */ }
+
+  check() {
+    this.form.touchAll();                      // show every error, no submit
+    return this.form.fieldState("email")?.valid;
+  }
+}
+```
+
+`@FormEvent` types that carry a field name use it as `fieldKey`:
+
+| Event | Fires | Payload |
+|---|---|---|
+| `change` | a field's value changed (typing, a trigger, `update()`) | `fieldKey`, `value` |
+| `focus`, `blur` | a field gained or lost focus | `fieldKey` |
+| `become_dirty` | the form's first edit | none |
+| `become_pristine` | the form went back to clean (reset, a successful submit, a new `[value]`) | none |
+| `reset`, `submit` | after a reset, after a valid submit | none |
+
+`touchAll()` marks every field touched, so each shows its error under the default
+`errorTiming`, without submitting or making the form dirty. It does not count as a
+submit attempt, so `errorTiming="submit"` still waits for a real submit.
+
+`fieldState(idOrName)` returns a copy of one field's state, or `undefined`:
+`{ id, name, value, errors, valid, pending, touched, dirty, disabled }`. Changing the
+copy leaves the form alone. It is a snapshot, not a stream; use `@FormFieldEvent` to
+follow changes.
+
+The page that hosts `<preforms>` cannot inject the service, so the handle has the same
+two methods, `f.touchAll()` and `f.fieldState("email")`, next to `state` (above),
+`setErrors` and the outputs. The decorators can work there too: add
+`providers: [EventService]` to the page and extend `FormHost`, and `<preforms>` shares
+that bus.
+
 ## Two-Way Value
 
 `[(value)]` keeps a property or signal in step with the form:

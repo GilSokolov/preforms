@@ -31,7 +31,7 @@ import { DynamicFieldGroupComponent } from "./fields/base/dynamic-field-group.co
 import { FormHost } from "./form-host";
 import { DynamicFormSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
-import { FormService } from "./services";
+import { FieldState, FormService } from "./services";
 
 /** True when a field of the (possibly nested) list is an `ErrorSummary`. */
 function hasErrorSummary(fields: FormElement[]): boolean {
@@ -292,6 +292,20 @@ export class Preforms<
   clearErrors(): void {
     this.formService.clearServerErrors();
     if (this.summary().length) this.summary.set(this.formService.errors());
+  }
+
+  /**
+   * Marks every field touched so each shows its error, without submitting. See
+   * `FormService.touchAll`.
+   */
+  touchAll(): void {
+    this.formService.touchAll();
+    this.tick.update((n) => n + 1);
+  }
+
+  /** One field's state by `id` or `name`, as a copy. See `FormService.fieldState`. */
+  fieldState(idOrName: string): FieldState | undefined {
+    return this.formService.fieldState(idOrName);
   }
 
   /** The errors the summary lists; empty until a submit fails. */
