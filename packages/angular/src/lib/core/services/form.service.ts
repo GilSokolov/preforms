@@ -42,6 +42,30 @@ export interface FormError {
   message: string;
 }
 
+/** One field's state at a moment, as `FormService.fieldState` returns it. */
+export interface FieldState {
+  id: string;
+  name?: string;
+  value: unknown;
+  /** The control's errors (rule errors and any `server` error), or `null`. */
+  errors: Record<string, unknown> | null;
+  valid: boolean;
+  pending: boolean;
+  touched: boolean;
+  dirty: boolean;
+  disabled: boolean;
+}
+
+/** A copy a caller can change; a value that cannot be cloned (a `FileList`) is returned as is. */
+function copyValue(value: unknown): unknown {
+  if (value === null || typeof value !== "object") return value;
+  try {
+    return structuredClone(value);
+  } catch {
+    return value;
+  }
+}
+
 /** The error key `setServerErrors` uses. */
 const SERVER_ERROR = "server";
 
@@ -137,6 +161,30 @@ export class FormService implements TriggerContext {
       );
       return message ? [{ id: field.id, message }] : [];
     });
+  }
+
+  /**
+   * One field's state right now, found by `id` or, failing that, `name`: a plain copy, so
+   * changing it does not touch the form. `undefined` when no field matches. It is a
+   * snapshot, not a stream: for changes use `@FormFieldEvent`.
+   */
+  fieldState(idOrName: string): FieldState | undefined {
+    const hit =
+      this.stateService.get(idOrName) ??
+      this.stateService.entries().find(({ field }) => field.name === idOrName);
+    if (!hit) return undefined;
+    const { field, control } = hit;
+    return {
+      id: field.id,
+      name: field.name,
+      value: copyValue(control.value),
+      errors: control.errors ? { ...control.errors } : null,
+      valid: control.valid,
+      pending: control.pending,
+      touched: control.touched,
+      dirty: control.dirty,
+      disabled: control.disabled,
+    };
   }
 
   values<T = Record<string, unknown>>(
