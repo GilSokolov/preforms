@@ -210,9 +210,10 @@ export class Preforms<
     // A novalidate dialog button is a cancel: dismiss without submitting.
     if (skipValidation && meta.method === "dialog") return;
 
+    // Before the outputs, so a handler that navigates away finds the form clean.
+    this.formService.markSaved();
     this.submitted.emit(this.formService.getEventPayload<T>(meta));
     this.submittedData.emit(this.formService.values<T>(meta.buttonData));
-    this.formService.markSaved();
     // After both outputs have read the values, so a field can drop single-use state.
     this.__eventService.emitFormEvent(FormEventType.SUBMIT, { type: FormEventType.SUBMIT });
   }

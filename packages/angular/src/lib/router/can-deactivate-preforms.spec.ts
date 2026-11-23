@@ -8,9 +8,10 @@ import {
 } from "@angular/platform-browser/testing";
 import { provideRouter, Router, RouterOutlet } from "@angular/router";
 import { Preforms } from "@preforms/angular/core";
-import { canDeactivatePreforms } from "@preforms/angular/router";
+import { canDeactivatePreforms, PREFORMS_LEAVE_CONFIRM } from "@preforms/angular/router";
 import { TextField } from "@preforms/ts";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { of } from "rxjs";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "../native/fields";
 
@@ -32,9 +33,10 @@ class OtherPage {}
 @Component({ selector: "app-root", imports: [RouterOutlet], template: `<router-outlet />` })
 class Root {}
 
-async function setup() {
+async function setup(extra: unknown[] = []) {
   TestBed.configureTestingModule({
     providers: [
+      ...(extra as never[]),
       provideZonelessChangeDetection(),
       provideRouter([
         { path: "edit", component: EditPage, canDeactivate: [canDeactivatePreforms] },
@@ -55,7 +57,10 @@ describe("canDeactivatePreforms", () => {
   beforeAll(() => {
     TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
   });
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.unstubAllGlobals();
+  });
 
   it("lets a clean form navigate away", async () => {
     const { router } = await setup();
@@ -63,11 +68,41 @@ describe("canDeactivatePreforms", () => {
     expect(router.url).toBe("/other");
   });
 
-  it("holds a dirty form on the page", async () => {
+  it("does not ask when the form is clean", async () => {
+    const confirm = vi.fn(() => false);
+    const { router } = await setup([{ provide: PREFORMS_LEAVE_CONFIRM, useValue: confirm }]);
+    await router.navigateByUrl("/other");
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("default: asks window.confirm; cancel stays, OK leaves", async () => {
+    const confirm = vi.fn(() => false);
+    vi.stubGlobal("confirm", confirm);
     const { router, page } = await setup();
-    // Mark the form dirty, as a user edit would.
     page.preforms.form.get("name")!.markAsDirty();
     expect(await router.navigateByUrl("/other")).toBe(false);
     expect(router.url).toBe("/edit");
+    expect(confirm).toHaveBeenCalledWith("Discard your changes?");
+    confirm.mockReturnValue(true);
+    expect(await router.navigateByUrl("/other")).toBe(true);
+    expect(router.url).toBe("/other");
+  });
+
+  it("custom token: a Promise answer decides", async () => {
+    const { router, page } = await setup([
+      { provide: PREFORMS_LEAVE_CONFIRM, useValue: () => Promise.resolve(false) },
+    ]);
+    page.preforms.form.get("name")!.markAsDirty();
+    expect(await router.navigateByUrl("/other")).toBe(false);
+    expect(router.url).toBe("/edit");
+  });
+
+  it("custom token: an Observable answer decides", async () => {
+    const { router, page } = await setup([
+      { provide: PREFORMS_LEAVE_CONFIRM, useValue: () => of(true) },
+    ]);
+    page.preforms.form.get("name")!.markAsDirty();
+    expect(await router.navigateByUrl("/other")).toBe(true);
+    expect(router.url).toBe("/other");
   });
 });
