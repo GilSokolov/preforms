@@ -298,7 +298,7 @@ state, validators and utils. None renders `<preforms>` end to end, which these s
 | ✅ | UX-8b | `HasPreforms` interface (`{ preforms: Preforms }`) and the guard `canDeactivatePreforms` that returns `true` when the form is clean, with no prompt yet (a pure function over `CanDeactivateFn<HasPreforms>`) | XS | Router spec: clean form navigates away, dirty form is held |
 | ✅ | UX-8c | Confirmation: `PREFORMS_LEAVE_CONFIRM` token (a function returning `boolean \| Observable<boolean> \| Promise<boolean>`), defaulting to `window.confirm("Discard your changes?")`; the guard uses it only for a dirty form | XS | Spec with the default stubbed and with a custom token (cancel stays, confirm leaves) |
 | ✅ | UX-8d | Opt-in `warnOnUnload` input on `<preforms>`: a `beforeunload` handler while the form is dirty, removed on destroy | XS | Spec: handler set when dirty, none when clean, removed on destroy |
-| ⬜ | UX-8e | Example page with the guard and a short section in the docs (routing recipe, how to swap the prompt for a dialog) | XS | The example blocks leaving a dirty form |
+| ✅ | UX-8e | Example page with the guard and a short section in the docs (routing recipe, how to swap the prompt for a dialog) | XS | The example blocks leaving a dirty form |
 
 ---
 

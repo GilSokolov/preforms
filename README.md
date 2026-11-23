@@ -99,6 +99,41 @@ fields = [
 `[value]` and `[fields]` can be bound in either order. Reset restores the values
 passed through `[value]`, on top of each field's own `value`.
 
+## Unsaved Changes
+
+`Preforms.dirty` is true once the user edits a value, and false again after a reset, a
+successful submit, or a new `[value]`. Two opt-ins build on it:
+
+```ts
+// routes: ask before leaving the page (needs @angular/router)
+import { canDeactivatePreforms, HasPreforms } from "@preforms/angular/router";
+
+{ path: "edit/:id", component: EditPage, canDeactivate: [canDeactivatePreforms] }
+
+class EditPage implements HasPreforms {
+  @ViewChild(Preforms, { static: true }) preforms!: Preforms; // what the guard reads
+}
+```
+
+```html
+<!-- also ask before the tab closes or reloads -->
+<preforms [fields]="fields" warnOnUnload />
+```
+
+A clean form leaves without a prompt. A dirty one asks `window.confirm("Discard your
+changes?")`. To show your own dialog, provide `PREFORMS_LEAVE_CONFIRM`; it returns a
+`boolean`, an `Observable<boolean>` or a `Promise<boolean>`:
+
+```ts
+{ provide: PREFORMS_LEAVE_CONFIRM, useFactory: () => {
+    const dialog = inject(MatDialog);
+    return () => dialog.open(DiscardDialog).afterClosed(); // true leaves, false stays
+} }
+```
+
+`warnOnUnload` shows the browser's own generic dialog (its text cannot be changed). The
+listener exists only while the form is dirty.
+
 ## Why It Feels Different
 
 A field can declare behavior, not just shape:
@@ -264,6 +299,7 @@ fresh check of their docs. Check them before you decide, and open an issue if a 
 import { Preforms } from "@preforms/angular/core";
 import { provideNativeForms } from "@preforms/angular/native";
 import { provideMaterialForms } from "@preforms/angular/material";
+import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, needs @angular/router
 import { TextField, TriggerAction } from "@preforms/ts";
 ```
 
