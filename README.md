@@ -161,6 +161,20 @@ In a template, a ref gives you the same handle without a `@ViewChild`:
 <button [disabled]="!f.state.valid()">Next</button>
 ```
 
+## Two-Way Value
+
+`[(value)]` keeps a property or signal in step with the form:
+
+```html
+<preforms [fields]="fields" [(value)]="draft" />
+<p>{{ draft() | json }}</p>   <!-- draft = signal({}) -->
+```
+
+`valueChange` fires after every change (typing, a trigger, a reset) with the same shape
+as `submittedData`. Handing the value back does not reset the form: a `[value]` equal to
+the current values is ignored, so `dirty` stays true. Set the signal to something
+different and the form is replaced with it, clean, as with a plain `[value]`.
+
 ## Disable or Lock the Whole Form
 
 ```html

@@ -26,6 +26,7 @@ import {
   FormSchema,
 } from "@preforms/ts";
 import { FormEvent, FormFieldEvent } from "./decorators";
+import { deepEqual } from "./utils/deep-equal";
 import { DynamicFieldGroupComponent } from "./fields/base/dynamic-field-group.component";
 import { FormHost } from "./form-host";
 import { DynamicFormSubmitEvent } from "./models";
@@ -179,8 +180,20 @@ export class Preforms<
   set value(value: unknown) {
     this.initialValue = value;
     // [value] may be bound before [fields]; init() applies it once the form exists.
-    if (value && this.formService.form) this.formService.setInitialValue(value);
+    // With `[(value)]` the parent hands back what `valueChange` just said: that is
+    // not a new value, so it must not mark the form pristine or reset it.
+    if (value && this.formService.form && !deepEqual(value, this.formService.values())) {
+      this.applyInitialValue(value);
+    }
   }
+
+  /**
+   * Emits the form's values after every change, so `[(value)]` keeps a signal or
+   * property in step with the form. A `[value]` that matches what was just emitted is
+   * ignored, so the echo cannot loop. A different `[value]` still replaces the form
+   * as before (clean, with reset going back to it).
+   */
+  @Output() valueChange = new EventEmitter<T>();
 
   @Output() submitted = new EventEmitter<DynamicFormSubmitEvent<T>>();
 
@@ -240,6 +253,9 @@ export class Preforms<
   private readonly destroy = inject(DestroyRef);
   private statusSub?: Subscription;
   private pristineSub?: Subscription;
+  private valueSub?: Subscription;
+  /** True while `[value]` is being written, so it is not echoed back through `valueChange`. */
+  private applying = false;
   private stateSub?: Subscription;
 
   constructor() {
@@ -333,6 +349,15 @@ export class Preforms<
     this.init();
   }
 
+  private applyInitialValue(value: unknown) {
+    this.applying = true;
+    try {
+      this.formService.setInitialValue(value);
+    } finally {
+      this.applying = false;
+    }
+  }
+
   private init() {
     let fields = this.formSchema.fields;
     if (this.summaryOn && !hasErrorSummary(fields)) {
@@ -358,7 +383,13 @@ export class Preforms<
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe(() => this.tick.update((n) => n + 1));
     if (this.disabledOn) this.formService.setFormDisabled(true);
-    if (this.initialValue) this.formService.setInitialValue(this.initialValue);
+    this.valueSub?.unsubscribe();
+    this.valueSub = this.form.valueChanges
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe(() => {
+        if (!this.applying) this.valueChange.emit(this.formService.values<T>());
+      });
+    if (this.initialValue) this.applyInitialValue(this.initialValue);
     this.tick.update((n) => n + 1);
     this.syncUnloadGuard();
   }
