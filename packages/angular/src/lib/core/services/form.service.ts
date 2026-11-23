@@ -227,6 +227,15 @@ export class FormService implements TriggerContext {
     }
   }
 
+  /**
+   * Marks every field touched, so each one shows its error under the default error
+   * timing, without submitting. A submit attempt (which also reveals errors under the
+   * `submit` timing) is a separate thing: this does not set it.
+   */
+  touchAll(): void {
+    this.form.markAllAsTouched();
+  }
+
   submit(sourceId?: string): void {
     this.eventService.emitFormEvent(FormEventType.REQUEST_SUBMIT, { sourceId });
   }

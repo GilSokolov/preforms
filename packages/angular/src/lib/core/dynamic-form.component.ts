@@ -316,7 +316,7 @@ export class Preforms<
 
     if (!skipValidation) {
       this.formService.submitted.set(true);
-      this.form.markAllAsTouched();
+      this.formService.touchAll();
       this.form.updateValueAndValidity();
       if (this.isInvalid) {
         this.showSummary();
