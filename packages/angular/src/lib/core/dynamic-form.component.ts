@@ -43,6 +43,7 @@ function hasErrorSummary(fields: FormElement[]): boolean {
 
 @Component({
   selector: "preforms",
+  exportAs: "preforms",
   providers: [preformsProviders()],
   imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,

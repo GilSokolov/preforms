@@ -21,8 +21,10 @@ import { Email, SubmitButton, TextField } from '@preforms/ts';
         Edit a field, then follow the link below or reload the tab: you are asked first.
         Press Save and you can leave without a prompt.
       </p>
-      <preforms [fields]="fields" warnOnUnload (submittedData)="saved = true" />
-      <p>@if (saved) { Saved. }</p>
+      <preforms #f="preforms" [fields]="fields" warnOnUnload (submittedData)="saved = true" />
+      <p>
+        @if (f.state.dirty()) { You have unsaved changes. } @else if (saved) { Saved. }
+      </p>
       <a routerLink="/">Leave this page</a>
     </main>
   `,

@@ -154,6 +154,13 @@ canSave = computed(() => this.f.state.valid() && this.f.state.dirty());
 
 They follow the form when `fields` or `schema` change and it is rebuilt.
 
+In a template, a ref gives you the same handle without a `@ViewChild`:
+
+```html
+<preforms #f="preforms" [fields]="fields" />
+<button [disabled]="!f.state.valid()">Next</button>
+```
+
 ## Why It Feels Different
 
 A field can declare behavior, not just shape:

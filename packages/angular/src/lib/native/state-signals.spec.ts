@@ -16,7 +16,7 @@ import { NATIVE_FORM_ELEMENTS } from "./fields";
   selector: "app-host",
   imports: [Preforms],
   providers: [NATIVE_FORM_ELEMENTS],
-  template: `<preforms [fields]="fields" />`,
+  template: `<preforms #f="preforms" [fields]="fields" /><p id="flag">{{ f.state.dirty() }}</p>`,
 })
 class HostComponent {
   @ViewChild(Preforms) form!: Preforms<{ name: string }>;
@@ -53,6 +53,7 @@ async function render() {
   };
   const input = () => el.querySelector<HTMLInputElement>('input[name="name"]')!;
   return {
+    el,
     host: fixture.componentInstance,
     state: () => fixture.componentInstance.form.state,
     type: (text: string) =>
@@ -106,6 +107,14 @@ describe("<preforms>.state", () => {
     await f.click('button[type="reset"]');
     expect(f.state().dirty()).toBe(false);
     expect(f.state().value()).toEqual({ name: null });
+  });
+
+  it("is reachable through a #f=\"preforms\" template ref and updates the view", async () => {
+    const f = await render();
+    const flag = () => f.el.querySelector("#flag")!.textContent;
+    expect(flag()).toBe("false");
+    await f.type("a");
+    expect(flag()).toBe("true");
   });
 
   it("re-runs a computed() that reads it", async () => {
