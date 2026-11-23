@@ -18,6 +18,14 @@ import { EventService } from "../../services";
 import { FormService } from "../../services/form.service";
 import { describeErrors } from "../../utils/validation-helpers";
 
+/** True for a native checkbox or radio. */
+function isChoiceControl(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLInputElement &&
+    (target.type === "checkbox" || target.type === "radio")
+  );
+}
+
 @Component({
   selector: "preforms-base-field",
   template: ``,
@@ -43,6 +51,11 @@ export class BaseFieldComponent<
   /** True while a `FETCH` or `load` that fills this field is in flight. */
   get busy(): boolean {
     return this.formState?.isBusy(this.field.id) ?? false;
+  }
+
+  /** True when this field cannot be edited: the form is `readonly`, or the field is. */
+  get isReadonly(): boolean {
+    return !!(this.formState?.readOnly() || (this.field as FormField<any>)?.readonly);
   }
 
   get hintId() {
@@ -85,13 +98,38 @@ export class BaseFieldComponent<
     }
   }
 
+  @HostBinding("attr.data-readonly")
+  get dataReadonly(): "" | null {
+    return this.isReadonly ? "" : null;
+  }
+
+  /** A select would open on press and change on keys; checkboxes and radios on arrows. */
+  @HostListener("mousedown", ["$event"])
+  protected blockReadonlyPress(event: Event) {
+    if (this.isReadonly && event.target instanceof HTMLSelectElement) event.preventDefault();
+  }
+
+  @HostListener("keydown", ["$event"])
+  protected blockReadonlyKey(event: KeyboardEvent) {
+    if (!this.isReadonly || event.key === "Tab" || event.key === "Escape") return;
+    if (event.ctrlKey || event.metaKey) return; // copy, select all
+    if (event.target instanceof HTMLSelectElement || isChoiceControl(event.target)) {
+      event.preventDefault();
+    }
+  }
+
   @HostBinding("attr.data-field-id")
   get dataFieldId(): string | null {
     return this.field.id;
   }
 
-  @HostListener("click", ["$event.target"])
-  protected handleClick(target: EventTarget | null) {
+  // One listener per event name: Angular keys host listeners by event, so a second
+  // `@HostListener("click")` would replace this one.
+  @HostListener("click", ["$event"])
+  protected handleClick(event: Event) {
+    const target = event.target;
+    // Native checkboxes and radios have no `readonly`: cancel the click that toggles them.
+    if (this.isReadonly && isChoiceControl(target)) event.preventDefault();
     if (target instanceof HTMLButtonElement)
       this.emit(FormFieldEventType.CLICK, target);
   }

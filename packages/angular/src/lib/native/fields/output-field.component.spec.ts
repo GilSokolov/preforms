@@ -17,7 +17,7 @@ function render(calculation: string, values: Record<string, unknown> = {}) {
     providers: [
       provideZonelessChangeDetection(),
       EventService,
-      { provide: FormService, useValue: { values: () => values } },
+      { provide: FormService, useValue: { values: () => values, readOnly: () => false } },
     ],
   });
   const fixture = TestBed.createComponent(OutputFieldComponent);

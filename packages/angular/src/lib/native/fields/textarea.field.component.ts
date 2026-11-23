@@ -22,7 +22,7 @@ import { CONTROL_STYLES } from "./native-styles";
         [attr.cols]="field.cols"
         [attr.wrap]="field.wrap"
         [formControl]="control"
-        [readonly]="field.readonly"
+        [readonly]="isReadonly"
         class="preforms-textarea"
         [autofocus]="field.autofocus"
         [spellcheck]="field.spellcheck"

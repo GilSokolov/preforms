@@ -69,6 +69,7 @@ export class Preforms<
   /** Inputs bound together arrive before `ngOnInit`; the form is built once, from all of them. */
   private ready = false;
   private unloadOn = false;
+  private disabledOn = false;
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly onBeforeUnload = (e: BeforeUnloadEvent) => {
     e.preventDefault();
@@ -127,6 +128,30 @@ export class Preforms<
   set warnOnUnload(on: boolean) {
     this.unloadOn = on;
     if (this.ready) this.syncUnloadGuard();
+  }
+
+  /**
+   * Disables every field. As in any Angular form, a form with every control disabled
+   * still reports all its values, but once some fields are enabled again the ones
+   * disabled in their own config are left out of the submitted data. A field disabled
+   * in its own config stays disabled when this turns off. Use `readonly` to lock a form
+   * so that nothing can be edited.
+   */
+  @Input({ transform: booleanAttribute })
+  set disabled(on: boolean) {
+    this.disabledOn = on;
+    if (this.ready) this.formService.setFormDisabled(on);
+  }
+
+  /**
+   * Locks the form against edits while its values still submit: text fields become
+   * read-only, and checkboxes, radios and selects ignore clicks and keys (marked with
+   * `aria-readonly` where the role allows it). Native fields only; Material fields
+   * other than text inputs are not covered yet.
+   */
+  @Input({ transform: booleanAttribute })
+  set readonly(on: boolean) {
+    this.formService.readOnly.set(on);
   }
 
   /** Heading of the error summary added by `errorSummary`. */
@@ -332,6 +357,7 @@ export class Preforms<
     this.stateSub = this.form.events
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe(() => this.tick.update((n) => n + 1));
+    if (this.disabledOn) this.formService.setFormDisabled(true);
     if (this.initialValue) this.formService.setInitialValue(this.initialValue);
     this.tick.update((n) => n + 1);
     this.syncUnloadGuard();

@@ -33,6 +33,7 @@ import { CONTROL_STYLES } from "./native-styles";
           class="preforms-select-field"
           [autofocus]="field.autofocus"
           [attr.autocomplete]="field.autocomplete"
+          [attr.aria-readonly]="isReadonly || null"
         >
           <ng-container [ngTemplateOutlet]="options" />
         </select>
@@ -46,6 +47,7 @@ import { CONTROL_STYLES } from "./native-styles";
           class="preforms-select-field"
           [autofocus]="field.autofocus"
           [attr.autocomplete]="field.autocomplete"
+          [attr.aria-readonly]="isReadonly || null"
         >
           <ng-container [ngTemplateOutlet]="options" />
         </select>

@@ -25,7 +25,7 @@ import { CONTROL_STYLES } from "./native-styles";
         [formControl]="control"
         [attr.step]="field.step"
         class="preforms-input"
-        [readOnly]="!!field.readonly"
+        [readOnly]="isReadonly"
         [autofocus]="!!field.autofocus"
         [attr.placeholder]="field.placeholder"
         [attr.autocomplete]="field.autocomplete"

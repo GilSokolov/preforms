@@ -85,6 +85,8 @@ export class FormService implements TriggerContext {
   readonly holdSubmit = signal(false);
   /** True while submit must wait for an async validation to finish. */
   readonly submitBlocked = computed(() => this.holdSubmit() && this.validating() > 0);
+  /** Opt-in (`<preforms readonly>`): nothing can be edited, values still submit. */
+  readonly readOnly = signal(false);
   /** True once a submit has been attempted (validation ran); cleared by reset. */
   readonly submitted = signal(false);
 
@@ -301,6 +303,22 @@ export class FormService implements TriggerContext {
     this.cd.detectChanges();
 
     return form;
+  }
+
+  /**
+   * Disables or enables every control (`<preforms [disabled]>`). Turning it off keeps
+   * a field disabled that is disabled in its own config or by `update`/`toggle`.
+   */
+  setFormDisabled(on: boolean) {
+    if (on) {
+      this.form.disable({ emitEvent: false });
+    } else {
+      this.form.enable({ emitEvent: false });
+      for (const { field, control } of this.stateService.entries()) {
+        if (field.disabled) control?.disable({ emitEvent: false });
+      }
+    }
+    this.form.updateValueAndValidity();
   }
 
   /** Patches the form and makes the result the state that `reset()` returns to. */

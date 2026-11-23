@@ -13,7 +13,12 @@ import { CHOICE_STYLES } from "./native-styles";
   styles: CHOICE_STYLES,
   template: `
     <label [class]="field.className">
-      <input type="checkbox" [formControl]="control" [pfFocused]="field" />
+      <input
+        type="checkbox"
+        [formControl]="control"
+        [pfFocused]="field"
+        [attr.aria-readonly]="isReadonly || null"
+      />
       <span class="preforms-checkbox-label">{{ field.label }}</span>
       <span class="preforms-checkbox-description">{{ field.description }}</span>
     </label>

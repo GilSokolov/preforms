@@ -161,6 +161,23 @@ In a template, a ref gives you the same handle without a `@ViewChild`:
 <button [disabled]="!f.state.valid()">Next</button>
 ```
 
+## Disable or Lock the Whole Form
+
+```html
+<preforms [fields]="fields" [disabled]="saving" />   <!-- nothing is interactive -->
+<preforms [fields]="fields" [readonly]="viewMode" /> <!-- visible, focusable, not editable -->
+```
+
+`disabled` disables every control. A field that is disabled in its own config stays
+disabled when the form is enabled again. Angular reports all values while every control is
+disabled, but leaves a disabled control out once the others are enabled.
+
+`readonly` keeps the values and the submit, and stops edits: text fields become
+read-only, and checkboxes, radios and selects ignore clicks and keys (they carry
+`aria-readonly` where the role allows it). Each field host also gets `data-readonly`
+for styling. This covers the native fields; of the Material fields only a text input
+that already supported `readonly` is covered, so lock a Material form with `disabled`.
+
 ## Why It Feels Different
 
 A field can declare behavior, not just shape:
