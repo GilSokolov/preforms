@@ -11,8 +11,9 @@ import {
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import type { ErrorTiming } from "./utils/validation-helpers";
-import { Subscription } from "rxjs";
-import { ReactiveFormsModule } from "@angular/forms";
+import { filter, Subscription } from "rxjs";
+import { PristineChangeEvent, ReactiveFormsModule } from "@angular/forms";
+import { DOCUMENT } from "@angular/common";
 import {
   ErrorSummary,
   FieldEventData,
@@ -63,6 +64,12 @@ export class Preforms<
   private summaryTitle = "There is a problem";
   /** Inputs bound together arrive before `ngOnInit`; the form is built once, from all of them. */
   private ready = false;
+  private unloadOn = false;
+  private readonly window = inject(DOCUMENT).defaultView;
+  private readonly onBeforeUnload = (e: BeforeUnloadEvent) => {
+    e.preventDefault();
+    e.returnValue = "";
+  };
 
   @Input() formId = `dynamic-form-${crypto.randomUUID()}`;
   @Input() className = "";
@@ -106,6 +113,17 @@ export class Preforms<
    * summary keeps focus instead, and its links lead to the fields.
    */
   @Input({ transform: booleanAttribute }) focusFirstInvalid = false;
+
+  /**
+   * Opt in to asking before the tab closes or reloads while the form has unsaved
+   * changes (the browser shows its own generic dialog). The listener exists only
+   * while the form is dirty, so a clean page stays eligible for the back/forward cache.
+   */
+  @Input({ transform: booleanAttribute })
+  set warnOnUnload(on: boolean) {
+    this.unloadOn = on;
+    if (this.ready) this.syncUnloadGuard();
+  }
 
   /** Heading of the error summary added by `errorSummary`. */
   @Input()
@@ -165,6 +183,21 @@ export class Preforms<
   protected readonly formService = inject(FormService);
   private readonly destroy = inject(DestroyRef);
   private statusSub?: Subscription;
+  private pristineSub?: Subscription;
+
+  constructor() {
+    super();
+    this.destroy.onDestroy(() => this.window?.removeEventListener("beforeunload", this.onBeforeUnload));
+  }
+
+  /** Listens for unload only while `warnOnUnload` is on and the form is dirty. */
+  private syncUnloadGuard() {
+    if (this.unloadOn && this.form.dirty) {
+      this.window?.addEventListener("beforeunload", this.onBeforeUnload);
+    } else {
+      this.window?.removeEventListener("beforeunload", this.onBeforeUnload);
+    }
+  }
 
   /** The errors the summary lists; empty until a submit fails. */
   protected readonly summary = this.formService.summary;
@@ -259,6 +292,11 @@ export class Preforms<
       .subscribe(() => {
         if (this.summary().length) this.summary.set(this.formService.errors());
       });
+    this.pristineSub?.unsubscribe();
+    this.pristineSub = this.form.events
+      .pipe(filter((e) => e instanceof PristineChangeEvent), takeUntilDestroyed(this.destroy))
+      .subscribe(() => this.syncUnloadGuard());
     if (this.initialValue) this.formService.setInitialValue(this.initialValue);
+    this.syncUnloadGuard();
   }
 }
