@@ -401,6 +401,14 @@ two things: a submit button inside it only shows the fields' errors, and the out
 does the submitting; a reset button resets the sub-form, not the outer form. You can set
 the same mode yourself with `<preforms embedded>`.
 
+## Server Rendering
+
+`<preforms>` renders on the server (checked with `@angular/platform-server`): the form
+and its initial values are in the server HTML. Triggers wait for the browser. A `FETCH`
+on `init` is not sent during server rendering, so it goes out once, after hydration,
+and there is no duplicate request. The cost is that a field filled by that fetch, such
+as a select's options, is empty in the server HTML until the answer arrives.
+
 ## Extensible When You Need It
 
 Custom fields are just field models plus Angular components:
