@@ -109,6 +109,17 @@ export class FormService implements TriggerContext {
 
   /** In-flight `validate_async` requests. */
   readonly validating = signal(0);
+  /** In-flight `validate_async` requests per source field id (see `isValidating`). */
+  private readonly validatingCounts = signal<Readonly<Record<string, number>>>({});
+
+  /** True while a `validate_async` started by a change to this field is in flight. */
+  isValidating(id: string | undefined): boolean {
+    return !!id && (this.validatingCounts()[id] ?? 0) > 0;
+  }
+
+  private bumpValidating(id: string, by: number): void {
+    this.validatingCounts.update((counts) => ({ ...counts, [id]: (counts[id] ?? 0) + by }));
+  }
   /** Opt-in (`<preforms disableSubmitWhilePending>`): hold submit while validating. */
   readonly holdSubmit = signal(false);
   /** True while submit must wait for an async validation to finish. */
@@ -298,6 +309,7 @@ export class FormService implements TriggerContext {
     id?: string,
     validating = false,
     key?: string,
+    validatingId?: string,
   ): void {
     if (!this.fetcher) return;
     if (!this.isAllowed(url)) return;
@@ -307,12 +319,15 @@ export class FormService implements TriggerContext {
     if (key) this.inFlight.get(key)?.unsubscribe();
 
     if (validating) this.validating.update((n) => n + 1);
+    const announce = validating ? validatingId : undefined;
+    if (announce) this.bumpValidating(announce, 1);
     let sub: Subscription | undefined;
     sub = this.trackBusy([id], this.fetcher(url))
       .pipe(
         // Runs on response, error, cancel and teardown, so a failed request never locks submit.
         finalize(() => {
           if (validating) this.validating.update((n) => n - 1);
+          if (announce) this.bumpValidating(announce, -1);
           if (key && this.inFlight.get(key) === sub) this.inFlight.delete(key);
         }),
         this.untilDestroyed(),

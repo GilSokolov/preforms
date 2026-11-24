@@ -77,6 +77,7 @@ async function render(debounce?: number) {
     http,
     errors: () =>
       Array.from(el.querySelectorAll(".preforms-field-error")).map((e) => e.textContent?.trim()),
+    live: () => el.querySelector(".preforms-field-live")?.textContent?.trim(),
     // A browser fires `input` while typing, then `change` and a blur when the user leaves the field.
     commit: async (text: string) => {
       const input = el.querySelector<HTMLInputElement>('input[name="username"]')!;
@@ -135,6 +136,28 @@ describe("async validation (VALIDATE_ASYNC)", () => {
     });
     expect(host.preforms.form.invalid).toBe(true);
     expect(errors().join(" ")).toContain("already taken");
+  });
+
+  it("announces Checking... in the field's live region while the request is in flight", async () => {
+    const { commit, reply, live } = await render();
+    expect(live()).toBe("");
+
+    await commit("admin");
+    expect(live()).toBe("Checking…");
+
+    await reply("/api/check-username/admin", []);
+    expect(live()).toBe("");
+  });
+
+  it("replaces Checking... with the server's error when it answers", async () => {
+    const { commit, reply, live } = await render();
+
+    await commit("admin");
+    await reply("/api/check-username/admin", [
+      { id: "username", errors: { taken: { message: "already taken" } } },
+    ]);
+
+    expect(live()).toBe("Username already taken");
   });
 
   it("blocks submit while the server says the value is taken", async () => {

@@ -139,6 +139,7 @@ export class TriggerEngine {
           undefined,
           true,
           this.requestKey(trigger, event),
+          event.id,
         );
         break;
 

@@ -16,6 +16,8 @@ export interface TriggerContext {
     validating?: boolean,
     /** Names the trigger making the request: a newer request with the same key cancels the one in flight. */
     key?: string,
+    /** The field whose change started a `validate_async`: it announces "Checking..." while the request is in flight. */
+    validatingId?: string,
   ): void;
   update(
     ids: string | string[],

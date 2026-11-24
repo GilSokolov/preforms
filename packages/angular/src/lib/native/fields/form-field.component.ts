@@ -6,6 +6,9 @@ import { FormField } from "@preforms/ts";
 import { FieldIconComponent, FormService } from "@preforms/angular/core";
 import { FORM_FIELD_STYLES } from "./native-styles";
 
+/** Announced in the field's live region while a `validate_async` check is in flight. */
+const DEFAULT_CHECKING_MESSAGE = "Checking…";
+
 @Component({
   selector: "preforms-form-field",
   styles: FORM_FIELD_STYLES,
@@ -56,6 +59,8 @@ import { FORM_FIELD_STYLES } from "./native-styles";
           <small class="preforms-field-error" [id]="errorId">
             {{ error }}
           </small>
+        } @else if (checking) {
+          <small class="preforms-field-checking">{{ checkingText }}</small>
         }
       </span>
     </div>
@@ -73,6 +78,13 @@ export class FormFieldComponent {
   get busy(): boolean {
     return this.forms?.isBusy(this.field.id) ?? false;
   }
+
+  /** True while a `validate_async` started by a change to this field is in flight. */
+  get checking(): boolean {
+    return this.forms?.isValidating(this.field.id) ?? false;
+  }
+
+  readonly checkingText = DEFAULT_CHECKING_MESSAGE;
 
   get descriptionId() {
     return `${this.field.id}-description`;
