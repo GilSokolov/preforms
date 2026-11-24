@@ -15,6 +15,8 @@ import {
   DateField,
   Email,
   FieldArray,
+  FieldButton,
+  CheckboxField,
   FormElement,
   FormFieldEventType,
   FormSchema,
@@ -154,6 +156,42 @@ const accountFields = [
     ],
   }),
   new TextField({ key: "company", label: "Company", hidden: true }),
+];
+//#endregion
+
+//#region recipe state-flags
+const contactFields = [
+  new CheckboxField({
+    key: "contactMe",
+    label: "Contact me by email",
+    triggers: [
+      {
+        on: "change",
+        do: TriggerAction.UPDATE,
+        target: "contactEmail",
+        condition: true,
+        state: { required: true, disabled: false },
+      },
+      {
+        on: "change",
+        do: TriggerAction.UPDATE,
+        target: "contactEmail",
+        condition: false,
+        state: { required: false, disabled: true },
+      },
+    ],
+  }),
+  new Email({ key: "contactEmail", disabled: true }),
+  new TextField({ key: "notes", label: "Notes" }),
+  new FieldButton({
+    key: "lockNotes",
+    type: "button",
+    label: "Lock notes",
+    triggers: [
+      { on: "click", do: TriggerAction.TOGGLE, target: "notes", toggle: ["disabled"] },
+    ],
+  }),
+  new SubmitButton("Save"),
 ];
 //#endregion
 
@@ -370,6 +408,38 @@ describe("cookbook recipes", () => {
     expect(hidden()).toBe(false);
     await choose("type", "personal");
     expect(hidden()).toBe(true);
+  });
+
+  it("state flags: a checkbox sets required and disabled, a button toggles disabled", async () => {
+    const { el, input, fixture, host, submit } = await render(contactFields);
+    const flush = async () => {
+      for (let i = 0; i < 3; i++) {
+        await new Promise((r) => setTimeout(r, 0));
+        await fixture.whenStable();
+        fixture.detectChanges();
+      }
+    };
+    expect(input("contactEmail").disabled).toBe(true);
+    const box = el.querySelector<HTMLInputElement>("input[type=checkbox]")!;
+    box.click();
+    await flush();
+    expect(input("contactEmail").disabled).toBe(false);
+    await submit();
+    expect(host.submissions).toEqual([]);
+    box.click();
+    await flush();
+    expect(input("contactEmail").disabled).toBe(true);
+    await submit();
+    expect(host.submissions).toHaveLength(1);
+
+    const lock = el.querySelector<HTMLButtonElement>("button[type=button]")!;
+    expect(input("notes").disabled).toBe(false);
+    lock.click();
+    await flush();
+    expect(input("notes").disabled).toBe(true);
+    lock.click();
+    await flush();
+    expect(input("notes").disabled).toBe(false);
   });
 
   it("order lines: builds with its row fields and aggregates", async () => {

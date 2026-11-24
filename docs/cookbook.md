@@ -215,6 +215,52 @@ Two `update` triggers state the outcome for each value, so the field always foll
 flips a property each time it is pressed, and `update` when the state should follow a value. A
 hidden field stays in the DOM with the `hidden` attribute.
 
+The same two triggers drive `required` and `disabled`, not only `hidden`. The state you pass to
+`update` can hold any field property, so one trigger can change several at once:
+
+<!-- recipe: state-flags -->
+```ts
+const contactFields = [
+  new CheckboxField({
+    key: "contactMe",
+    label: "Contact me by email",
+    triggers: [
+      {
+        on: "change",
+        do: TriggerAction.UPDATE,
+        target: "contactEmail",
+        condition: true,
+        state: { required: true, disabled: false },
+      },
+      {
+        on: "change",
+        do: TriggerAction.UPDATE,
+        target: "contactEmail",
+        condition: false,
+        state: { required: false, disabled: true },
+      },
+    ],
+  }),
+  new Email({ key: "contactEmail", disabled: true }),
+  new TextField({ key: "notes", label: "Notes" }),
+  new FieldButton({
+    key: "lockNotes",
+    type: "button",
+    label: "Lock notes",
+    triggers: [
+      { on: "click", do: TriggerAction.TOGGLE, target: "notes", toggle: ["disabled"] },
+    ],
+  }),
+  new SubmitButton("Save"),
+];
+```
+
+The checkbox makes the email required and enabled when ticked, and optional and disabled when
+cleared. The button uses `toggle`, which flips each listed property (`hidden`, `disabled`,
+`required`, ...) every time it is pressed, so it needs no `condition`. Prefer `update` when the
+state should follow a value, because it says the outcome and can be replayed; use `toggle` for a
+control that is only ever pressed.
+
 Live example: `room-selection`.
 
 ## 6. Order lines with subtotals and a total cap

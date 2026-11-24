@@ -327,8 +327,8 @@ components in native and/or Material (native has no date-range component).
 ### FLOW: structure and logic
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
-| ⬜ | FLOW-1 | Check how TOGGLE trigger drives `hidden`; add a docs example, or a declarative `visibleWhen` if it is clumsy | S | Example |
-| ⬜ | FLOW-2 | Same for required/disabled (`hidden`/`disabled`/`required` exist as static config) | S | Example |
+| ✅ | FLOW-1 | Check how TOGGLE trigger drives `hidden`; add a docs example, or a declarative `visibleWhen` if it is clumsy | S | **Done (2026-11-24)**: TOGGLE flips `hidden` (or any listed property) and `update` sets it by value; both work, so no `visibleWhen` was added. Example in recipe 5 of [docs/cookbook.md](docs/cookbook.md), tested in `cookbook.spec.ts` ("state flags"). Required is checked through submit being blocked, as it is not a DOM attribute |
+| ✅ | FLOW-2 | Same for required/disabled (`hidden`/`disabled`/`required` exist as static config) | S | **Done (2026-11-24)**: `required` and `disabled` work through the same `update` state and `toggle` triggers. Example in recipe 5 of [docs/cookbook.md](docs/cookbook.md), tested in `cookbook.spec.ts` ("state flags"). Required is checked through submit being blocked, as it is not a DOM attribute |
 | ✅ | FLOW-3 | Cross-field validation exists (`CrossFieldValidation`, `compareTo`); add a docs recipe for password confirm and date ordering, plus a test | S | **Done (2026-11-24)** with DOCS-3: recipe 2 in [docs/cookbook.md](docs/cookbook.md) (password confirm with `eq`, date order with `gte`), tested in `cookbook.spec.ts` ("signup" cases). No new work was needed |
 | ⬜ | FLOW-4 | Wizard: the example app already extends the library with a Material-stepper custom field (`examples/extensible-form-wizard`). Not a core feature. Decide whether to leave it as the extension showcase, or ship a native-renderer wizard and per-step validation (the example's gaps) | S | Decision noted |
 | ⬜ | FLOW-5 | Wizard progress persistence (draft save to storage) | S | Reload keeps state |
