@@ -1,0 +1,287 @@
+import { describe, expect, it } from "vitest";
+import {
+  Aggregate,
+  CheckboxGroupField,
+  Email,
+  FieldArray,
+  FieldGroup,
+  FormSchema,
+  Password,
+  SelectField,
+  SubmitButton,
+  TextField,
+} from "..";
+import { validateForm } from "./validate-form";
+
+const codes = (form: unknown, options?: Parameters<typeof validateForm>[1]) =>
+  validateForm(form, options).map((i) => [i.code, i.path]);
+
+describe("validateForm: clean forms", () => {
+  it("accepts a class-built form, as a list or as a FormSchema", () => {
+    const fields = [new Email(), new Password({ minLength: 8 }), new SubmitButton("Go")];
+    expect(validateForm(fields)).toEqual([]);
+    expect(validateForm(new FormSchema({ fields }))).toEqual([]);
+  });
+
+  it("accepts the same form after a JSON round trip", () => {
+    const json = JSON.parse(JSON.stringify(new FormSchema({ fields: [new Email(), new SubmitButton("Go")] })));
+    expect(validateForm(json)).toEqual([]);
+  });
+
+  it("accepts a dependent select whose trigger sits on the receiving field", () => {
+    const fields = [
+      new SelectField({ key: "country", options: ["us", "fr"] }),
+      new SelectField({
+        key: "city",
+        options: [],
+        triggers: [
+          {
+            on: "change",
+            source: "country",
+            do: "fetch",
+            fetchUrl: "/api/cities?country=$value&x={country}",
+            projection: { target: "options", select: "name" },
+          },
+        ],
+      }),
+    ];
+    expect(validateForm(fields)).toEqual([]);
+  });
+
+  it("returns nothing for input that is not a form", () => {
+    expect(validateForm(undefined)).toEqual([]);
+    expect(validateForm({})).toEqual([]);
+    expect(validateForm("fields")).toEqual([]);
+    expect(validateForm([null, 3, "x"])).toEqual([]);
+  });
+});
+
+describe("validateForm: components", () => {
+  it("reports an unknown component with its path, and lets the components option allow it", () => {
+    const form = {
+      fields: [
+        { component: "input", id: "a", key: "a" },
+        { component: "rating", id: "r", key: "r" },
+      ],
+    };
+    expect(codes(form)).toEqual([["unknown-component", "fields[1].component"]]);
+    expect(codes(form, { components: ["rating"] })).toEqual([]);
+  });
+
+  it("reports a field with no component", () => {
+    expect(codes([{ id: "a", key: "a" }])).toEqual([["unknown-component", "fields[0].component"]]);
+  });
+
+  it("does not draw the meter, which has a model but no renderer", () => {
+    expect(codes([{ component: "meter", id: "m", key: "m" }])).toEqual([
+      ["unknown-component", "fields[0].component"],
+    ]);
+  });
+});
+
+describe("validateForm: ids and keys", () => {
+  it("reports a field that has a key but no id", () => {
+    const [issue] = validateForm([{ component: "input", key: "email" }]);
+    expect(issue).toMatchObject({ code: "missing-id", severity: "error", path: "fields[0].id" });
+    expect(issue!.fix).toContain('id: "email"');
+  });
+
+  it("does not ask a layout or button with no key for an id", () => {
+    expect(validateForm([{ component: "form-title" }, { component: "button", kind: "button" }])).toEqual([]);
+  });
+
+  it("reports a duplicate id and says where the first one is", () => {
+    const [issue] = validateForm([
+      { component: "input", id: "a", key: "a" },
+      { component: "input", id: "a", key: "b" },
+    ]);
+    expect(issue).toMatchObject({ code: "duplicate-id", path: "fields[1].id" });
+    expect(issue!.message).toContain("fields[0].id");
+  });
+
+  it("reports a duplicate key", () => {
+    expect(
+      codes([
+        { component: "input", id: "a", key: "k" },
+        { component: "input", id: "b", key: "k" },
+      ]),
+    ).toEqual([["duplicate-key", "fields[1].key"]]);
+  });
+
+  it("lets radio inputs of one group share a key, but not a radio and a text input", () => {
+    const radios = [
+      { component: "input", type: "radio", id: "r1", key: "size" },
+      { component: "input", type: "radio", id: "r2", key: "size" },
+    ];
+    expect(validateForm(radios)).toEqual([]);
+    expect(codes([...radios, { component: "input", type: "text", id: "t", key: "size" }])).toEqual([
+      ["duplicate-key", "fields[2].key"],
+    ]);
+  });
+
+  it("sees through layout wrappers when it counts keys and ids", () => {
+    expect(
+      codes([
+        { component: "input", id: "a", key: "k" },
+        { component: "form-row", fields: [{ component: "input", id: "a", key: "k" }] },
+      ]).map(([c]) => c),
+    ).toEqual(["duplicate-id", "duplicate-key"]);
+  });
+
+  it("gives each group its own keys", () => {
+    const fields = [
+      new TextField({ key: "name" }),
+      new FieldGroup({ key: "billing", fields: [new TextField({ key: "name", id: "billing-name" })] }),
+    ];
+    expect(validateForm(fields)).toEqual([]);
+  });
+
+  it("gives each array its own row scope", () => {
+    const fields = [
+      new TextField({ key: "name" }),
+      new FieldArray({ key: "items", fields: [new TextField({ key: "name", id: "item-name" })] }),
+      new FieldArray({ key: "more", fields: [new TextField({ key: "name", id: "item-name" })] }),
+    ];
+    expect(validateForm(fields)).toEqual([]);
+  });
+
+  it("does not mix the boxes of two checkbox groups that share option values", () => {
+    const fields = [
+      new CheckboxGroupField({ key: "a", options: ["x", "y"] }),
+      new CheckboxGroupField({ key: "b", options: ["x", "y"] }),
+    ];
+    expect(validateForm(fields)).toEqual([]);
+  });
+});
+
+describe("validateForm: triggers", () => {
+  const field = (trigger: Record<string, unknown>) => [
+    { component: "input", id: "a", key: "a", triggers: [trigger] },
+    { component: "input", id: "b", key: "b" },
+  ];
+
+  it("reports a target that no field has", () => {
+    const [issue] = validateForm(field({ on: "change", do: "toggle", target: "nope", toggle: ["hidden"] }));
+    expect(issue).toMatchObject({
+      code: "unknown-trigger-target",
+      severity: "error",
+      path: "fields[0].triggers[0].target",
+    });
+  });
+
+  it("reports each missing id in a list of targets, and none that exist", () => {
+    const issues = validateForm(field({ on: "change", do: "update", target: ["b", "x", "y"], state: {} }));
+    expect(issues.map((i) => i.message.match(/"(\w+)"/)![1])).toEqual(["x", "y"]);
+  });
+
+  it("reports a source that no field has", () => {
+    expect(codes(field({ on: "change", do: "update", source: "ghost", state: {} }))).toEqual([
+      ["unknown-trigger-source", "fields[0].triggers[0].source"],
+    ]);
+  });
+
+  it("accepts $value targets, row references and a target that is another field's id", () => {
+    expect(validateForm(field({ on: "change", do: "update", target: "$value-title", state: {} }))).toEqual([]);
+    expect(validateForm(field({ on: "change", do: "update", target: "b[$index]", state: {} }))).toEqual([]);
+    expect(validateForm(field({ on: "change", do: "update", target: "b", state: {} }))).toEqual([]);
+  });
+
+  it("finds a target in a dialog or a nested layout", () => {
+    const form = [
+      { component: "input", id: "a", key: "a", triggers: [{ on: "click", do: "open_dialog", target: "dlg" }] },
+      { component: "dialog", id: "dlg", fields: [] },
+    ];
+    expect(validateForm(form)).toEqual([]);
+  });
+
+  it.each(["fetch", "validate_async", "load"])("warns that a %s trigger ignores target", (action) => {
+    const [issue] = validateForm(field({ on: "change", do: action, target: "b", fetchUrl: "/x", url: "/x" }));
+    expect(issue).toMatchObject({
+      code: "fetch-target-ignored",
+      severity: "warning",
+      path: "fields[0].triggers[0].target",
+    });
+  });
+
+  it("catches the dependent select written the wrong way round", () => {
+    const wrong = [
+      new SelectField({
+        key: "country",
+        options: ["us"],
+        triggers: [
+          {
+            on: "change",
+            do: "fetch",
+            fetchUrl: "/api/cities",
+            target: "city",
+            projection: { target: "options", select: "n" },
+          },
+        ],
+      }),
+      new SelectField({ key: "city", options: [] }),
+    ];
+    expect(codes(wrong).map(([c]) => c)).toEqual(["fetch-target-ignored", "empty-options"]);
+  });
+
+  it("reports a placeholder that matches no field key, in fetchUrl and in a load url", () => {
+    const form = [
+      {
+        component: "input",
+        id: "a",
+        key: "a",
+        triggers: [
+          { on: "change", do: "fetch", fetchUrl: "/x/{a}/{nope}" },
+          { on: "change", do: "load", protocol: "http", url: "/y/{ghost.id}" },
+        ],
+      },
+    ];
+    expect(codes(form)).toEqual([
+      ["unknown-placeholder", "fields[0].triggers[0].fetchUrl"],
+      ["unknown-placeholder", "fields[0].triggers[1].url"],
+    ]);
+  });
+});
+
+describe("validateForm: options", () => {
+  it("warns about a choice field with no options and nothing to fill them", () => {
+    expect(codes([new SelectField({ key: "s", options: [] })])).toEqual([["empty-options", "fields[0].options"]]);
+    expect(codes([{ component: "radio", id: "r", key: "r" }])).toEqual([["empty-options", "fields[0].options"]]);
+  });
+
+  it("stays quiet when a fetch or load trigger on the field fills them", () => {
+    const form = [
+      {
+        component: "select",
+        id: "s",
+        key: "s",
+        options: [],
+        triggers: [{ on: "init", do: "fetch", fetchUrl: "/x" }],
+      },
+    ];
+    expect(validateForm(form)).toEqual([]);
+  });
+
+  it("warns about an option group with no options", () => {
+    const form = [
+      {
+        component: "select",
+        id: "s",
+        key: "s",
+        options: [
+          { label: "Fruit", options: [] },
+          { label: "Veg", options: [{ value: "a", label: "A" }] },
+        ],
+      },
+    ];
+    expect(codes(form)).toEqual([["empty-options", "fields[0].options[0].options"]]);
+  });
+
+  it("does not need options on an array of rows", () => {
+    const array = new FieldArray({
+      key: "items",
+      fields: [new TextField({ key: "n" })],
+      aggregates: [Aggregate.unique("n")],
+    });
+    expect(validateForm([array])).toEqual([]);
+  });
+});

@@ -423,6 +423,33 @@ field, option, pattern, icon and trigger (a `fetch` trigger needs `fetchUrl`, an
 and the settings the built-in fields need (`captcha` needs `provider` and `siteKey`).
 Properties it does not know are allowed, so custom fields keep working.
 
+## Check a Form Before You Render It
+
+`validateForm` reads a form definition, built from classes or parsed from JSON, and lists the
+mistakes the renderer would ignore quietly:
+
+```ts
+import { validateForm } from "@preforms/ts";
+
+const issues = validateForm(form); // [] when there is nothing to report
+// [{ path: "fields[1].triggers[0].target", code: "unknown-trigger-target",
+//    severity: "error", message: "...", fix: "..." }]
+```
+
+| Code | Severity | Means |
+|---|---|---|
+| `unknown-component` | error | A `component` the shipped renderers do not draw (the meter has a model but no renderer). Pass `{ components: ["rating"] }` for your own field types |
+| `missing-id` | error | A field with a `key` and no `id`. Triggers, `setErrors` and the error summary find fields by id; class-built fields get one from the key |
+| `duplicate-id`, `duplicate-key` | error | Two fields share an id or a key where they sit: the form, a group, or an array row (radio inputs of one group may share a key) |
+| `unknown-trigger-target`, `unknown-trigger-source` | error | No field has that id, so the trigger changes nothing or never fires |
+| `unknown-placeholder` | error | A `{name}` in a trigger URL matches no field key, so it is sent as written |
+| `fetch-target-ignored` | warning | A `fetch`, `validate_async` or `load` trigger sets `target`; it changes the field that owns it, so put the trigger on the field that receives the data and name the field it listens to with `source` |
+| `empty-options` | warning | A select, radio or checkbox group with no options and no `fetch` or `load` trigger to fill them, or an option group with none |
+
+An `error` breaks the form; a `warning` is probably wrong but can be intended. It reads the
+definition only: nothing is rendered or fetched, so it suits a test, a server before it sends a
+form, or the repair loop of a model that writes forms.
+
 ## Forms as JSON
 
 A form built from classes can be sent as JSON and rendered from the parsed result, with
