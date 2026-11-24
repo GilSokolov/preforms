@@ -1,0 +1,19 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Preforms API reference",
+  "tsconfig": "tsconfig.docs.json",
+  "entryPoints": [
+    "packages/ts/src/index.ts",
+    "packages/ts/src/external/index.ts",
+    "packages/angular/src/lib/core/index.ts",
+    "packages/angular/src/lib/native/index.ts",
+    "packages/angular/src/lib/material/index.ts"
+  ],
+  "out": "docs-api",
+  "readme": "none",
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "skipErrorChecking": true,
+  "entryPointStrategy": "resolve"
+}

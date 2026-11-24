@@ -18,7 +18,7 @@ import { FieldWrapper, FieldWrapperConfig, FormElement } from "../core";
  *   ],
  * });
  *
- * @typeparam T - The shape of the grouped value object.
+ * @template T - The shape of the grouped value object.
  */
 export class Fieldset<T = unknown> extends FieldWrapper<T> {
   // 🔹 overload signatures

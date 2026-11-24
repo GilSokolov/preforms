@@ -14,6 +14,7 @@
     "test:e2e": "playwright test",
     "check:exports": "pnpm build && publint packages/ts --strict && attw --pack packages/ts --profile node16 && publint dist/angular --strict && attw --pack dist/angular --profile esm-only",
     "size": "pnpm build && node scripts/check-size.mjs",
+    "docs:api": "typedoc",
     "roadmap:progress": "node scripts/roadmap-progress.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
@@ -62,6 +63,7 @@
     "ng-packagr": "^21.1.0",
     "publint": "^0.3.25",
     "tsup": "^8.5.1",
+    "typedoc": "^0.28.20",
     "typescript": "5.9.3"
   },
   "dependencies": {

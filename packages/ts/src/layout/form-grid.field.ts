@@ -40,7 +40,7 @@ export interface FormGridConfig extends Omit<FieldWrapperConfig, "component"> {
  *   gap: "1.5rem",
  * });
  *
- * @typeparam T - The shape of the grouped value object.
+ * @template T - The shape of the grouped value object.
  */
 export class FormGrid extends FieldWrapper {
   /** CSS grid template columns (default: "1fr") */
