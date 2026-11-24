@@ -56,6 +56,7 @@
   "scripts": {
     "build": "ng-packagr -p ng-package.json",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck:cookbook": "tsc -p tsconfig.cookbook.json"
   }
 }

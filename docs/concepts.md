@@ -50,7 +50,7 @@ A trigger is `on` + `do`, with optional settings:
 | `on` | The event: a field event (`init`, `change`, `input`, `blur`, `focus`, `select`, `check`, `uncheck`, `click`), a form event, or `custom:name` |
 | `do` | The action: `update`, `toggle`, `fetch`, `validate`, `validate_async`, `load`, `submit`, `reset`, `open_dialog`, `close_dialog`, `emit` |
 | `condition` | Run only when the value matches (a value, a list, an operator, or a function) |
-| `source` / `target` | Which fields to listen to, and which to change. `target` defaults to the field that owns the trigger |
+| `source` / `target` | `source`: listen to another field's events (the trigger sits on the field it acts on). `target`: which fields an `update`, `toggle` or dialog action changes; it defaults to the field that owns the trigger. A `fetch` patches the owning field and ignores `target` |
 | `once` / `debounce` | Fire a single time, or wait until the user stops typing (milliseconds) |
 
 ```ts
@@ -81,8 +81,9 @@ projection: {
 }
 ```
 
-Do not confuse the two targets: the trigger's `target` is *which field* to change, the
-projection's `target` is *which property* of that field.
+The projection's `target` is *which property* of the field to set. (A trigger's own `target`
+picks the fields for `update`, `toggle` and dialog actions; `fetch` patches the field that owns
+the trigger.)
 
 ## Aggregate
 
@@ -114,21 +115,25 @@ const fields = [
       { value: "us", label: "United States" },
       { value: "fr", label: "France" },
     ],
+  }),
+  new SelectField({
+    key: "city",
+    label: "City",
+    options: [],
     triggers: [
       {
         on: FormFieldEventType.CHANGE,            // event
+        source: "country",                        // ...of the country field
         do: TriggerAction.FETCH,                  // action
         fetchUrl: "/api/cities?country=$value",   // $value = the country just chosen
         mode: "patch",
-        target: "city",                           // change the city field...
         projection: {
-          target: "options",                      // ...its options
+          target: "options",                      // set the city field's options
           select: { value: "id", label: "name" }, // response: [{ id, name }, ...]
         },
       },
     ],
   }),
-  new SelectField({ key: "city", label: "City", options: [] }),
 
   new FieldArray({
     key: "items",
@@ -150,9 +155,10 @@ const fields = [
 ];
 ```
 
-Read it with the diagram: the `change` event on `country` reaches its trigger, the trigger runs
-`fetch`, the projection shapes the response into `options`, and the `city` field now has those
-options. The `items` rows never touch a trigger; their aggregate checks the whole array
+Read it with the diagram: the `change` event on `country` reaches the trigger on `city`, the
+trigger runs `fetch`, the projection shapes the response into `options`, and the `city` field now
+has those options. A `fetch` always patches the field that owns the trigger, so the trigger sits
+on the field that receives the data and `source` names the field it listens to. The `items` rows never touch a trigger; their aggregate checks the whole array
 whenever a row changes.
 
 ## Where next

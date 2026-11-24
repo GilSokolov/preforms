@@ -30,6 +30,9 @@ jobs:
       - name: Test
         run: pnpm --filter @preforms/ts --filter @preforms/angular test
 
+      - name: Type-check the cookbook recipes
+        run: pnpm --filter @preforms/angular typecheck:cookbook
+
       - name: Coverage (@preforms/ts)
         run: pnpm --filter @preforms/ts test:coverage
 

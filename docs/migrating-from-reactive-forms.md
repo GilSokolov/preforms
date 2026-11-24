@@ -161,10 +161,10 @@ new UserName({
 ```
 
 The URL is built from the field's value and percent-encoded, a newer request cancels one still in
-flight, and `pending()` is true while the check runs. The server answers with the errors to show
-(see "Server Errors After Submit" in the README); check that reply shape before you port a
-validator that returns custom error keys, because the field shows what the server sent, not an
-error key you map in a template.
+flight, and `pending()` is true while the check runs. The server answers with a patch for the
+field, such as `[{ "id": "username", "errors": { "taken": { "message": "already taken" } } }]`
+(an empty array or `errors: null` means valid), and the field shows that message. There is no
+error key to map in a template.
 
 ### A validator that only code can express
 

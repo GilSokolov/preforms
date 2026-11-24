@@ -639,6 +639,17 @@ coverage report yet.
 Fields, triggers, projections and aggregates, how they connect, and one form that uses
 all four: [docs/concepts.md](docs/concepts.md).
 
+## Cookbook
+
+Ten recipes (login, signup, username check, dependent select, show and hide, order lines,
+edit with an unsaved-changes guard, server errors, wizard, forms from JSON), each with code
+that is compiled and run in the test suite: [docs/cookbook.md](docs/cookbook.md).
+
+## Field matrix
+
+Which field models the native and Material renderers can draw, and the gaps:
+[docs/field-matrix.md](docs/field-matrix.md).
+
 ## Migrating from Reactive Forms
 
 Validators, cross-field rules, `valueChanges`, arrays and server errors side by side, and
