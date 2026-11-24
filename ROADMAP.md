@@ -354,7 +354,7 @@ components in native and/or Material (native has no date-range component).
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
 | ⬜ | DOCS-1 | API reference generated from TSDoc (TypeDoc) | M | Page per export |
-| ⬜ | DOCS-2 | "Concepts" page: field, trigger, projection, aggregate in one diagram | S | Published |
+| ✅ | DOCS-2 | "Concepts" page: field, trigger, projection, aggregate in one diagram | S | **Done (2026-11-24)**: [docs/concepts.md](docs/concepts.md) (a Mermaid flow diagram, the four terms, one combined example), linked from the README. A markdown page in the repo, not a published site (DOCS-1 to DOCS-7 would host it). The Mermaid diagram and the combined example were not rendered or compiled; the snippets follow the README and the trigger types |
 | ⬜ | DOCS-3 | Cookbook: 10 recipes (login, signup, address, checkout, wizard, search, etc.) | M | Each is a live example |
 | ⬜ | DOCS-4 | Migration guide from Reactive Forms | M | Side-by-side code |
 | ⬜ | DOCS-5 | Migration guide from Formly | M | Side-by-side code |

@@ -634,6 +634,11 @@ pnpm --filter @preforms/ts test:coverage
 [packages/ts/vitest.config.ts](packages/ts/vitest.config.ts). The Angular package has no
 coverage report yet.
 
+## Concepts
+
+Fields, triggers, projections and aggregates, how they connect, and one form that uses
+all four: [docs/concepts.md](docs/concepts.md).
+
 ## Accessibility
 
 Labels, error and hint linking, live error announcements, fieldset groups, an opt-in
