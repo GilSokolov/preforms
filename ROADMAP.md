@@ -311,7 +311,7 @@ components in native and/or Material (native has no date-range component).
 
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
-| ✅ | FIELD-1 | Add a matrix to the docs: field model vs native component vs Material component | S | **Done (2026-11-24)**: [docs/field-matrix.md](docs/field-matrix.md), linked from the README. Built from the models and `@DynamicFormElement` names, not by rendering each row. Gaps it shows: Material `NumberField` (registered as `preforms-number`, models use `number`), native toggle and date range, `MeterField` in both, `FileField`/`ImageField` as a bare input. Phone and currency use the generic input and select |
+| ✅ | FIELD-1 | Add a matrix to the docs: field model vs native component vs Material component | S | **Done (2026-11-24)**: [docs/field-matrix.md](docs/field-matrix.md), linked from the README. Built from the models and `@DynamicFormElement` names, not by rendering each row. Gaps it shows: native toggle and date range, `MeterField` in both, `FileField`/`ImageField` as a bare input. Phone and currency use the generic input and select. It also found a bug, fixed 2026-11-24: Material registered its number component as `preforms-number`, so `NumberField` threw `Unknown field type: number` there; now `number`, with a test |
 | ⬜ | FIELD-2 | Native `file` field component (model exists, no component in either renderer) | M | Renders and sets value |
 | ⬜ | FIELD-3 | Material `file` field component | S | Renders |
 | ⬜ | FIELD-4 | File field: size and type validation, optional progress | M | Test |

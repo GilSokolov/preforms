@@ -23,7 +23,7 @@ independent (registered by the core entry point).
 |---|---|:-:|:-:|---|
 | `TextField`, `Email`, `Password`, `Username`, `PhoneNumber`, name and address parts | `input` | ✅ | ✅ | Semantic fields only set defaults (`autocomplete`, `type`) |
 | `InputField` | `input` | ✅ | ✅ | Any `type` the browser supports |
-| `NumberField` | `number` | ✅ | ➖ | Material registers its number component as `preforms-number`, which no model uses, so `NumberField` has no Material component. Use `TextField` with `type: "number"` there |
+| `NumberField` | `number` | ✅ | ✅ | |
 | `DateField`, `DateOfBirth` | `input` | 🔁 | 🔁 | `type="date"`. Material also has a `datepicker` component, but no model selects it: set `component: "datepicker"` on a field yourself |
 | `DateRangeField` | `date-range` | ➖ | ✅ | Native has no date-range component (FIELD-5) |
 | `FileField` | `input` | 🔁 | 🔁 | `type="file"` and `accept`; no size or type validation, no progress (FIELD-2 to FIELD-4) |
@@ -64,7 +64,7 @@ independent (registered by the core entry point).
 
 ## Gaps, as they stand
 
-- **Material**: no `NumberField` (name mismatch) or `OutputField` component.
+- **Material**: no `OutputField` component.
 - **Native**: no `ToggleField` or `DateRangeField` component.
 - **Both**: no `MeterField` component; `FileField` and `ImageField` render a bare `<input>`.
 - Roadmap: FIELD-2 to FIELD-5 cover file and date range; the others have no step yet.

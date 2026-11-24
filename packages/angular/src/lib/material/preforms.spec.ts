@@ -8,6 +8,7 @@ import {
   CheckboxGroupField,
   ErrorSummary,
   FormElement,
+  NumberField,
   RadioField,
   ResetButton,
   SelectField,
@@ -93,6 +94,14 @@ describe("<preforms> (material)", () => {
     expect(input("name")).toBeTruthy();
     expect(label()).toBe("Full name");
     expect(el.querySelector("mat-form-field")).toBeTruthy();
+  });
+
+  it("renders a NumberField and keeps its value as a number", async () => {
+    const { host, input, type } = await render([new NumberField({ key: "age", label: "Age" })]);
+
+    expect(input("age").type).toBe("number");
+    await type("age", "42");
+    expect(host.preforms.form.value).toEqual({ age: 42 });
   });
 
   it("updates the form value as the user types", async () => {

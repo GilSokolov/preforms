@@ -14,7 +14,7 @@ import {
   FocusedDirective,
 } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "preforms-number" })
+@DynamicFormElement({ component: "number" })
 @Component({
   selector: "preforms-mat-number",
   template: `
