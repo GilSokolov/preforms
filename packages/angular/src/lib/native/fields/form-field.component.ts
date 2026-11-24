@@ -1,4 +1,4 @@
-import { Component, Directive, inject, Input } from "@angular/core";
+import { Component, Directive, inject, Input, isDevMode, OnInit } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 
 import { FormField } from "@preforms/ts";
@@ -95,6 +95,9 @@ export class FormFieldComponent {
   }
 }
 
+/** Field ids already warned about, so a re-render does not repeat the message. */
+const warnedUnnamed = new Set<string>();
+
 /**
  * Keeps `aria-invalid` and `aria-describedby` on a control in step with the
  * `<preforms-form-field>` wrapping it: description and hint are always linked,
@@ -113,8 +116,22 @@ export class FormFieldComponent {
     "[attr.aria-busy]": "busy",
   },
 })
-export class FieldAriaDirective {
+export class FieldAriaDirective implements OnInit {
   private wrapper = inject(FormFieldComponent, { optional: true });
+
+  /** Dev builds warn once per field that renders an input with no accessible name. */
+  ngOnInit(): void {
+    const field = this.wrapper?.field;
+    if (!field || !isDevMode() || field.hidden || warnedUnnamed.has(field.id)) return;
+    const aria = field.aria ?? {};
+    if (field.label || field.placeholder || aria["aria-label"] || aria["aria-labelledby"]) return;
+    warnedUnnamed.add(field.id);
+    console.warn(
+      `[preforms] Field "${field.name || field.key || field.id}" has no accessible name: ` +
+        `it renders an input with no label, placeholder or aria-label. ` +
+        `Set \`label\`, or \`aria: { "aria-label": "..." }\`.`,
+    );
+  }
 
   get invalid(): string | null {
     const aria = this.wrapper?.field.aria;

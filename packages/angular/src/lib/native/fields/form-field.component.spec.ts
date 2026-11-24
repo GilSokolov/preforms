@@ -6,7 +6,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 
 @Component({
@@ -147,5 +147,51 @@ describe("FormFieldComponent aria-invalid and aria-describedby", () => {
     fixture.componentInstance.error.set(undefined);
     fixture.detectChanges();
     expect(input.hasAttribute("aria-invalid")).toBe(false);
+  });
+});
+
+// A11Y-2: a dev build says so when a field renders an input with no accessible name.
+describe("FormFieldComponent unnamed input warning", () => {
+  beforeAll(() => {
+    try {
+      TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+    } catch {
+      // already initialised by another spec in this worker
+    }
+  });
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.restoreAllMocks();
+  });
+
+  // The warning is once per field id for the life of the page, so each case uses its own id.
+  const warnings = (field: any) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(field);
+    return warn.mock.calls.map((c) => String(c[0]));
+  };
+
+  it("warns, naming the field and the fix, when there is no label, placeholder or aria name", () => {
+    const [message, ...rest] = warnings({ id: "u1", key: "amount", label: "" });
+    expect(rest).toEqual([]);
+    expect(message).toContain('Field "amount" has no accessible name');
+    expect(message).toContain("aria-label");
+  });
+
+  it("warns once per field, however often it renders", () => {
+    const field = { id: "u2", key: "amount" };
+    expect(warnings(field).length).toBe(1);
+    TestBed.resetTestingModule();
+    expect(warnings(field).length).toBe(0);
+  });
+
+  it.each([
+    ["a label", { id: "n1", label: "Name" }],
+    ["a placeholder", { id: "n2", placeholder: "Name" }],
+    ["an aria-label", { id: "n3", aria: { "aria-label": "Name" } }],
+    ["an aria-labelledby", { id: "n4", aria: { "aria-labelledby": "x" } }],
+    ["hidden", { id: "n5", hidden: true }],
+  ])("stays quiet for a field with %s", (_name, field) => {
+    expect(warnings(field)).toEqual([]);
   });
 });

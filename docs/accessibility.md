@@ -70,8 +70,10 @@ new TextField({ key: "q", label: "", aria: { "aria-label": "Search" } });
 ```
 
 Your `aria-invalid` replaces the generated one, and your `aria-describedby` ids stay in
-front of the generated ones. A field with an empty `label` and no `aria-label` renders an
-input with no name; nothing warns you about it yet.
+front of the generated ones. A native field with no `label`, `placeholder`, `aria-label` or
+`aria-labelledby` renders an input with no name, and a development build logs a warning
+(`[preforms] Field "q" has no accessible name`) once per field. Production builds stay
+silent. Nothing invents a name for you: a name made from the key would hide the problem.
 
 ## Material
 
