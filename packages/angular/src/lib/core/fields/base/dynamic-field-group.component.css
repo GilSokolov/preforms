@@ -1,3 +1,9 @@
+/* A host app that sets `display` on a field cell would otherwise beat the
+   browser's built-in [hidden] rule and keep a hidden field visible. */
+preforms-group > div[hidden] {
+  display: none;
+}
+
 preforms-group.preforms-row-layout {
   min-width: 0;
   flex-wrap: wrap;

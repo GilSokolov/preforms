@@ -120,6 +120,26 @@ describe("FormRow layout", () => {
     expect(item.hidden).toBe(false);
   });
 
+  for (const row of [true, false]) {
+    it(`${row ? "row" : "ordinary"} group: hidden cell stays display:none when the app sets display`, async () => {
+      const appStyle = document.createElement("style");
+      appStyle.textContent = "preforms-group > div { display: flex; }";
+      document.head.appendChild(appStyle);
+      try {
+        const { el } = await render(
+          new FormRow([new TextField({ key: "name", hidden: true })]),
+          false,
+          row,
+        );
+        const item = el.querySelector<HTMLElement>("div[hidden]")!;
+        expect(item.hidden).toBe(true);
+        expect(getComputedStyle(item).display).toBe("none");
+      } finally {
+        appStyle.remove();
+      }
+    });
+  }
+
   it("leaves ordinary groups without row sizing", async () => {
     const { el } = await render(new FormRow([new TextField({ key: "name" })]), false, false);
     expect(el.querySelector(".preforms-row-item")).toBeNull();
