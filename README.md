@@ -447,6 +447,34 @@ those, so a `pattern` behaves the same before and after. What does not come thro
 - **Class instances as such.** The parsed form is plain data, which is all `<preforms>`
   needs; `instanceof TextField` is false on it.
 
+## Fields from a JSON Schema
+
+If your backend already describes a payload with JSON Schema, build the form from it:
+
+```ts
+import { fromJsonSchema } from "@preforms/ts";
+
+const { fields, warnings } = fromJsonSchema({
+  type: "object",
+  required: ["email"],
+  properties: {
+    email: { type: "string", format: "email", title: "Email" },
+    size: { enum: ["s", "m", "l"] },
+    quantity: { type: "integer", minimum: 1, maximum: 10 },
+    gift: { type: "boolean" },
+  },
+});
+// <preforms [fields]="fields" />   (add a SubmitButton yourself)
+```
+
+It maps `string` (with `format`, `minLength`, `maxLength`, `pattern`), `number` and
+`integer` (`minimum`, `maximum`, `multipleOf`), `boolean`, `enum` and a `oneOf` of
+`const`s (their `title`s are the labels), arrays of enum values (a multiple select),
+nested objects (groups), arrays of objects (field arrays), and `required`, `title`,
+`description`, `default` and `readOnly`. A property it cannot map (`$ref`, `allOf`,
+`anyOf`, mixed types) is skipped and listed in `warnings` with its path, so a gap is
+never silent. `exclusiveMinimum` and `exclusiveMaximum` are noted and ignored.
+
 ## Extensible When You Need It
 
 Custom fields are just field models plus Angular components:
