@@ -34,6 +34,7 @@ import { LoadAdapterRegistry } from "./load-adapter-registry";
 import { FieldLookupResult, FormStateService } from "./state.service";
 import { FormValidationService } from "./validation.service";
 import { isFileList } from "../utils/isFileList";
+import { VALIDATION_MESSAGES } from "../tokens/validation-messages.token";
 import { describeErrors, ErrorTiming } from "../utils/validation-helpers";
 
 /** One line of the error summary: the field's id and its error text. */
@@ -135,6 +136,7 @@ export class FormService implements TriggerContext {
   private triggerEngine = new TriggerEngine(this);
   private readonly fetcher = inject(DYNAMIC_FORM_FETCHER, { optional: true });
   private readonly fetchPolicy = inject(FETCH_POLICY, { optional: true });
+  private readonly messages = inject(VALIDATION_MESSAGES, { optional: true });
   private cd = inject(ChangeDetectorRef);
 
   constructor() {
@@ -158,6 +160,7 @@ export class FormService implements TriggerContext {
         control,
         this.errorTiming(),
         this.submitted(),
+        this.messages,
       );
       return message ? [{ id: field.id, message }] : [];
     });

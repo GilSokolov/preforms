@@ -16,6 +16,7 @@ import {
 } from "@preforms/ts";
 import { EventService } from "../../services";
 import { FormService } from "../../services/form.service";
+import { VALIDATION_MESSAGES } from "../../tokens/validation-messages.token";
 import { describeErrors } from "../../utils/validation-helpers";
 
 /** True for a native checkbox or radio. */
@@ -38,6 +39,7 @@ export class BaseFieldComponent<
   @Input() control!: T;
 
   private readonly formState = inject(FormService, { optional: true });
+  private readonly messages = inject(VALIDATION_MESSAGES, { optional: true });
 
   get error(): string {
     return describeErrors(
@@ -45,6 +47,7 @@ export class BaseFieldComponent<
       this.control,
       this.formState?.errorTiming(),
       this.formState?.submitted(),
+      this.messages,
     );
   }
 

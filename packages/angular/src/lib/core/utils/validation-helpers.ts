@@ -1,13 +1,15 @@
 import { AbstractControl } from "@angular/forms";
 import { FormElement } from "@preforms/ts";
 import { DEFAULT_VALIDATION_MESSAGES } from "../validation-messages";
+import type { ValidationMessages } from "../tokens/validation-messages.token";
 
 export function getValidationMessage(
   key: string,
   field: FormElement,
   message?: string,
+  overrides?: ValidationMessages | null,
 ): string {
-  const handler = DEFAULT_VALIDATION_MESSAGES[key];
+  const handler = overrides?.[key] ?? DEFAULT_VALIDATION_MESSAGES[key];
 
   if (message) return message;
 
@@ -51,6 +53,7 @@ export function describeErrors(
   control: AbstractControl,
   timing: ErrorTiming = "touched",
   submitted = false,
+  overrides?: ValidationMessages | null,
 ): string {
   const { errors } = control;
   if (!errors || !errorsDue(control, timing, submitted)) return "";
@@ -60,7 +63,7 @@ export function describeErrors(
       typeof value === "object" && value && "message" in value
         ? value.message
         : undefined;
-    return getValidationMessage(key, field, message);
+    return getValidationMessage(key, field, message, overrides);
   });
 
   return `${field.label} ${messages.join(" and ")}`;
