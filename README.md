@@ -409,6 +409,22 @@ on `init` is not sent during server rendering, so it goes out once, after hydrat
 and there is no duplicate request. The cost is that a field filled by that fetch, such
 as a select's options, is empty in the server HTML until the answer arrives.
 
+## JSON Schema for Forms Built on a Server
+
+`@preforms/ts` ships a JSON Schema for the form definition, so a server, an editor or an
+LLM can check a form before it is sent:
+
+```json
+{ "$schema": "./node_modules/@preforms/ts/schema/form.schema.json", "fields": [] }
+```
+
+It is also importable as `@preforms/ts/form.schema.json`. It checks the shape of every
+field, option, pattern, icon and trigger (a `fetch` trigger needs `fetchUrl`, and so on),
+and the settings the built-in fields need (`captcha` needs `provider` and `siteKey`).
+Properties it does not know are allowed, so custom fields keep working. Give regular
+expressions as strings: a `RegExp` object becomes `{}` in `JSON.stringify`. Function
+conditions have no JSON form either.
+
 ## Extensible When You Need It
 
 Custom fields are just field models plus Angular components:
