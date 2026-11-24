@@ -13,7 +13,7 @@ a line says it is not. None of it has been tested with a real screen reader.
 | Errors | An error is shown after the field is touched (or after a failed submit). The control gets `aria-invalid="true"` and the error's id in `aria-describedby` while it shows |
 | Live errors | The error text sits inside a polite live region that stays in the DOM, so a change is announced instead of being skipped as a newly inserted region |
 | Calculated outputs | `OutputField` renders an `<output>` with `aria-live="polite"` |
-| Groups | Radio groups and checkbox groups are a `<fieldset>` named by a `<legend>`; radios have unique ids (the first keeps the field id) |
+| Groups | Radio groups and checkbox groups are a `<fieldset>` named by a `<legend>`; radios have unique ids (the first keeps the field id). Native radios, checkboxes and checkbox groups show their hint and error, flag each input `aria-invalid` while the error shows and list the hint and error in `aria-describedby` |
 | Reordering rows | `FieldArray` rows move with up and down buttons that have `aria-label`s, so no pointer drag is needed |
 | Autocomplete | Fields that map to a standard token set a valid `autocomplete` (`email`, `given-name`, `current-password`, ...); no other field gets one |
 | Motion and contrast | The Material dialog fade is off under `prefers-reduced-motion`; in forced colors an invalid control gets a thicker border and dialogs a border |
@@ -76,7 +76,12 @@ input with no name; nothing warns you about it yet.
 ## Material
 
 Material components bring their own accessibility. Preforms adds `aria-describedby` for
-the hint and error on checkbox and toggle. Two Material rules to know:
+the hint and error on checkbox, toggle, checkbox group and radio, and shows the error in
+a polite live region. The radio group is also flagged `aria-invalid`. Rules to know:
+
+- Material's checkbox, toggle and radio buttons have no `aria-invalid` input (the radio
+  button even fixes it to `false` on its inner input), so an error on those is conveyed
+  by the visible message and `aria-describedby`, not by `aria-invalid` on the control.
 
 - `matInput` leaves `aria-invalid` off while an empty field is required, so an empty
   required Material field is not `aria-invalid` until it has had a value.
@@ -86,8 +91,6 @@ the hint and error on checkbox and toggle. Two Material rules to know:
 
 - Async validation does not announce that it is checking. There is no pending state yet
   (roadmap: UX-2, UX-5).
-- A checkbox group has no hint, error or `aria-describedby`; the native single checkbox
-  renders neither hint nor error.
 - Datepicker, date-range and autocomplete hint linking are not specced.
 - The array's own error and hint are plain text without live-region or id wiring.
 - Forced-colors and reduced-motion rules are checked as text, not in a browser.

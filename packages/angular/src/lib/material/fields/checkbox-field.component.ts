@@ -13,9 +13,11 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
     @if (field.hint) {
       <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
     }
-    @if (error) {
-      <mat-error [id]="errorId">{{ error }}</mat-error>
-    }
+    <span class="preforms-field-live" aria-live="polite">
+      @if (error) {
+        <mat-error [id]="errorId">{{ error }}</mat-error>
+      }
+    </span>
   `,
   imports: [ReactiveFormsModule, MatFormFieldModule, MatCheckboxModule, FocusedDirective],
 })

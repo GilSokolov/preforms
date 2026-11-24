@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatFormFieldModule } from "@angular/material/form-field";
 import { CheckboxGroupField } from "@preforms/ts";
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
@@ -22,15 +23,24 @@ const CHOICE_GROUP_STYLES = `
         <mat-checkbox
           [pfFocused]="$first ? field : null"
           [value]="option.value"
+          [aria-describedby]="describedBy"
           (change)="update($event.checked, i, option.value)"
         >
           {{ option.label }}
         </mat-checkbox>
       }
+      @if (field.hint) {
+        <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
+      }
+      <span class="preforms-field-live" aria-live="polite">
+        @if (error) {
+          <mat-error [id]="errorId">{{ error }}</mat-error>
+        }
+      </span>
     </fieldset>
   `,
   styles: CHOICE_GROUP_STYLES,
-  imports: [MatCheckboxModule, FocusedDirective],
+  imports: [MatCheckboxModule, MatFormFieldModule, FocusedDirective],
 })
 export class CheckboxGroupFieldComponent extends BaseFieldComponent<
   FormArray,

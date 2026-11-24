@@ -18,10 +18,20 @@ import { CHOICE_STYLES } from "./native-styles";
         [formControl]="control"
         [pfFocused]="field"
         [attr.aria-readonly]="isReadonly || null"
+        [attr.aria-invalid]="error ? 'true' : null"
+        [attr.aria-describedby]="describedBy"
       />
       <span class="preforms-checkbox-label">{{ field.label }}</span>
       <span class="preforms-checkbox-description">{{ field.description }}</span>
     </label>
+    @if (field.hint) {
+      <small class="preforms-field-hint" [id]="hintId">{{ field.hint }}</small>
+    }
+    <span class="preforms-field-live" aria-live="polite">
+      @if (error) {
+        <small class="preforms-field-error" [id]="errorId">{{ error }}</small>
+      }
+    </span>
   `,
   imports: [ReactiveFormsModule, FocusedDirective],
 })

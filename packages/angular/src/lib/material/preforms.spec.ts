@@ -5,8 +5,10 @@ import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-
 import { Preforms } from "@preforms/angular/core";
 import {
   CheckboxField,
+  CheckboxGroupField,
   ErrorSummary,
   FormElement,
+  RadioField,
   ResetButton,
   SelectField,
   SubmitButton,
@@ -154,6 +156,11 @@ describe("<preforms> (material)", () => {
       ],
       ["checkbox", () => new CheckboxField({ key: "f", label: "F", hint: "Helpful" })],
       ["toggle", () => new ToggleField({ key: "f", label: "F", hint: "Helpful" })],
+      [
+        "checkbox group",
+        () => new CheckboxGroupField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
+      ],
+      ["radio", () => new RadioField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] })],
     ];
 
     it.each(cases)("%s control is described by its hint", async (_name, make) => {
@@ -164,6 +171,23 @@ describe("<preforms> (material)", () => {
         n.getAttribute("aria-describedby")!.split(" ").includes(hint.id),
       );
       expect(linked.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe("choice controls", () => {
+    it("a required radio group shows its error in a live region and flags the group", async () => {
+      const { el, fixture, host } = await render([
+        new RadioField({ key: "size", label: "Size", required: true, options: ["s", "m"] }),
+      ]);
+      const group = el.querySelector("mat-radio-group")!;
+      expect(group.getAttribute("aria-invalid")).toBeNull();
+
+      host.preforms.touchAll();
+      await settle(fixture);
+      const error = el.querySelector("mat-error")!;
+      expect(error.closest(".preforms-field-live")!.getAttribute("aria-live")).toBe("polite");
+      expect(group.getAttribute("aria-invalid")).toBe("true");
+      expect(group.getAttribute("aria-describedby")).toContain(error.id);
     });
   });
 
