@@ -421,9 +421,31 @@ LLM can check a form before it is sent:
 It is also importable as `@preforms/ts/form.schema.json`. It checks the shape of every
 field, option, pattern, icon and trigger (a `fetch` trigger needs `fetchUrl`, and so on),
 and the settings the built-in fields need (`captcha` needs `provider` and `siteKey`).
-Properties it does not know are allowed, so custom fields keep working. Give regular
-expressions as strings: a `RegExp` object becomes `{}` in `JSON.stringify`. Function
-conditions have no JSON form either.
+Properties it does not know are allowed, so custom fields keep working.
+
+## Forms as JSON
+
+A form built from classes can be sent as JSON and rendered from the parsed result, with
+no rebuilding step:
+
+```ts
+const json = JSON.stringify(new FormSchema({ fields: [/* TextField, SelectField, ... */] }));
+
+// elsewhere, in the browser
+const form = JSON.parse(json); // <preforms [schema]="form" />  or  [fields]="form.fields"
+```
+
+What comes through unchanged: every field setting, options and option groups, triggers,
+nested groups, arrays and layout fields. Pattern rules are written as their regular
+expression source (`{ rule: "^\d{5}$", message: "..." }`) and the renderer accepts
+those, so a `pattern` behaves the same before and after. What does not come through:
+
+- **Regular expression flags** (`/abc/i` becomes `abc`). Put the case-insensitive part in
+  the expression, as `[Aa][Bb][Cc]`.
+- **Function conditions** (`condition: (ctx) => ...`) and `Date` values. Use an operator
+  condition, and an ISO string for dates.
+- **Class instances as such.** The parsed form is plain data, which is all `<preforms>`
+  needs; `instanceof TextField` is false on it.
 
 ## Extensible When You Need It
 

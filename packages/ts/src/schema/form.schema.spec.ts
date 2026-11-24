@@ -133,9 +133,9 @@ describe("form.schema.json", () => {
     expect(errorsOf({ fields: [{ kind: "array", component: "array", key: "a" }] })).not.toEqual([]);
   });
 
-  it("documents that a RegExp rule does not survive JSON.stringify", () => {
+  it("accepts a form whose patterns were RegExp objects (they serialize as strings)", () => {
     const form = wire(new FormSchema({ fields: [new TextField({ key: "z", pattern: [[/^\d+$/, "digits"]] as never })] }));
-    expect(form.fields[0].pattern[0].rule).toEqual({});
-    expect(errorsOf(form)).not.toEqual([]);
+    expect(form.fields[0].pattern[0].rule).toBe(String.raw`^\d+$`);
+    expect(errorsOf(form)).toEqual([]);
   });
 });

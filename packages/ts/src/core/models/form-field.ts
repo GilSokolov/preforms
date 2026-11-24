@@ -66,4 +66,20 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
       this.pattern = normalizePattern(config.pattern);
     }
   }
+
+  /**
+   * What `JSON.stringify` writes: the field as it is, with each pattern rule as its
+   * source string (a `RegExp` would become `{}`), which is the form `form.schema.json`
+   * describes and the renderer accepts. Flags are not kept.
+   */
+  toJSON(): Record<string, unknown> {
+    const json = { ...this } as Record<string, unknown>;
+    if (this.pattern) {
+      json["pattern"] = this.pattern.map((p) => ({
+        ...p,
+        rule: p.rule instanceof RegExp ? p.rule.source : p.rule,
+      }));
+    }
+    return json;
+  }
 }

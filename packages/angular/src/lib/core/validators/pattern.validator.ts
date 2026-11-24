@@ -7,9 +7,11 @@ export function buildPatternValidators(
   if (!patterns) return [];
 
   return patterns.map((pattern) => {
+    // A form that arrived as JSON has no RegExp objects: its rules are source strings.
+    const rule = typeof pattern.rule === "string" ? new RegExp(pattern.rule) : pattern.rule;
     return (control: AbstractControl) => {
       if (!control.value) return null; // skip empty values
-      if (pattern.rule.test(control.value)) return null;
+      if (rule.test(control.value)) return null;
       return { pattern: { message: pattern.message } };
     };
   });
