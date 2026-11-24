@@ -639,6 +639,11 @@ coverage report yet.
 Fields, triggers, projections and aggregates, how they connect, and one form that uses
 all four: [docs/concepts.md](docs/concepts.md).
 
+## Migrating from Reactive Forms
+
+Validators, cross-field rules, `valueChanges`, arrays and server errors side by side, and
+what does not carry over: [docs/migrating-from-reactive-forms.md](docs/migrating-from-reactive-forms.md).
+
 ## Accessibility
 
 Labels, error and hint linking, live error announcements, fieldset groups, an opt-in

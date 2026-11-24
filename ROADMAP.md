@@ -356,7 +356,7 @@ components in native and/or Material (native has no date-range component).
 | ⬜ | DOCS-1 | API reference generated from TSDoc (TypeDoc) | M | Page per export |
 | ✅ | DOCS-2 | "Concepts" page: field, trigger, projection, aggregate in one diagram | S | **Done (2026-11-24)**: [docs/concepts.md](docs/concepts.md) (a Mermaid flow diagram, the four terms, one combined example), linked from the README. A markdown page in the repo, not a published site (DOCS-1 to DOCS-7 would host it). The Mermaid diagram and the combined example were not rendered or compiled; the snippets follow the README and the trigger types |
 | ⬜ | DOCS-3 | Cookbook: 10 recipes (login, signup, address, checkout, wizard, search, etc.) | M | Each is a live example |
-| ⬜ | DOCS-4 | Migration guide from Reactive Forms | M | Side-by-side code |
+| ✅ | DOCS-4 | Migration guide from Reactive Forms | M | **Done (2026-11-24)**: [docs/migrating-from-reactive-forms.md](docs/migrating-from-reactive-forms.md) (a whole form before and after, a concept map, validators, cross-field and async rules, `valueChanges` to triggers, arrays, what does not carry over, a migration order), linked from the README. Snippets were checked against the types, the trigger engine and the example app, but not compiled or run; the show/hide example and the async-validator reply shape are the least verified |
 | ⬜ | DOCS-5 | Migration guide from Formly | M | Side-by-side code |
 | ⬜ | DOCS-6 | Troubleshooting / FAQ page from real issues | S | Grows over time |
 | ⬜ | DOCS-7 | Versioned docs (per major) | M | Switcher exists |
