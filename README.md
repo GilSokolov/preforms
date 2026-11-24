@@ -343,6 +343,35 @@ new FieldArray({
 Rows can be added and removed, subtotals recalculate per row, and aggregate rules
 still validate the whole array.
 
+## Controls Written for Signal Forms
+
+A component that follows the Signal Forms control contract (a `value` `model()`, plus any
+of the optional `disabled`, `readonly`, `errors`, `invalid`, `touched`, `required` and
+`name` inputs) works as a Preforms field without knowing about Preforms. Register it by
+name, then point a `ValueControlField` at that name:
+
+```ts
+@Component({ selector: "star-rating", template: `...` })
+class StarRating {
+  readonly value = model(0);
+  readonly disabled = input(false);
+  readonly errors = input<readonly { kind: string }[]>([]);
+}
+
+// providers
+import { provideValueControls } from "@preforms/angular/value-control";
+provideValueControls({ "star-rating": StarRating });
+
+// fields
+new ValueControlField({ key: "stars", label: "Rating", control: "star-rating", value: 3 });
+```
+
+The form value goes into `value`, and a change made in the component is written back and
+marks the field dirty. An input the component does not declare is skipped. `errors` holds
+`{ kind, message? }` entries, one per failing rule. Because the control is a name, a form
+built on a server can use it. The contract is matched by shape, so nothing imports the
+experimental `@angular/forms/signals`.
+
 ## Extensible When You Need It
 
 Custom fields are just field models plus Angular components:
@@ -427,6 +456,7 @@ import { Preforms } from "@preforms/angular/core";
 import { provideNativeForms } from "@preforms/angular/native";
 import { provideMaterialForms } from "@preforms/angular/material";
 import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, needs @angular/router
+import { provideValueControls } from "@preforms/angular/value-control"; // optional
 import { TextField, TriggerAction } from "@preforms/ts";
 ```
 
