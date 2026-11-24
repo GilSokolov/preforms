@@ -49,15 +49,27 @@ function hasErrorSummary(fields: FormElement[]): boolean {
   imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <form
-      [id]="formId"
-      [formGroup]="form"
-      [class]="className"
-      (reset)="onReset($event)"
-      (ngSubmit)="onSubmit($event)"
-    >
-      <preforms-group [fields]="fields" [control]="form" />
-    </form>
+    @if (embedded) {
+      <div
+        role="group"
+        [id]="formId"
+        [formGroup]="form"
+        [class]="className"
+        (click)="onEmbeddedClick($event)"
+      >
+        <preforms-group [fields]="fields" [control]="form" />
+      </div>
+    } @else {
+      <form
+        [id]="formId"
+        [formGroup]="form"
+        [class]="className"
+        (reset)="onReset($event)"
+        (ngSubmit)="onSubmit($event)"
+      >
+        <preforms-group [fields]="fields" [control]="form" />
+      </form>
+    }
   `,
 })
 export class Preforms<
@@ -79,6 +91,15 @@ export class Preforms<
 
   @Input() formId = `dynamic-form-${crypto.randomUUID()}`;
   @Input() className = "";
+
+  /**
+   * Renders a `<div role="group">` instead of a `<form>`, for a `<preforms>` that sits
+   * inside another form (a nested `<form>` is invalid HTML and breaks server rendering).
+   * Submit buttons then only mark the fields touched and leave submitting to the outer
+   * form, and reset buttons reset this form instead of the outer one. Set for you by
+   * `@preforms/angular/forms-interop`.
+   */
+  @Input({ transform: booleanAttribute }) embedded = false;
 
   /**
    * Opt in to an error summary: puts an `ErrorSummary` field at the top of the form
@@ -310,6 +331,19 @@ export class Preforms<
 
   /** The errors the summary lists; empty until a submit fails. */
   protected readonly summary = this.formService.summary;
+
+  /** Embedded mode: native submit and reset would act on the outer form, so do it here. */
+  protected onEmbeddedClick(event: Event): void {
+    const button = event.target instanceof Element ? event.target.closest("button") : null;
+    if (!button || button.formMethod === "dialog") return;
+    if (button.type === "submit") {
+      event.preventDefault();
+      this.formService.submitted.set(true);
+      this.touchAll();
+    } else if (button.type === "reset") {
+      this.onReset(event);
+    }
+  }
 
   @FormEvent(FormEventType.REQUEST_RESET)
   onReset(event?: Event): void {

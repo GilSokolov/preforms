@@ -372,6 +372,35 @@ marks the field dirty. An input the component does not declare is skipped. `erro
 built on a server can use it. The contract is matched by shape, so nothing imports the
 experimental `@angular/forms/signals`.
 
+## Inside an Existing Reactive Form
+
+`<preforms>` can be a control of a form you already have, with `formControlName`,
+`formControl` or `ngModel`. Import the directive:
+
+```ts
+import { PreformsControlValueAccessor } from "@preforms/angular/forms-interop";
+
+// imports: [Preforms, ReactiveFormsModule, PreformsControlValueAccessor]
+```
+
+```html
+<form [formGroup]="order" (ngSubmit)="save()">
+  <preforms formControlName="address" [fields]="addressFields" />
+  <button>Save</button>
+</form>
+```
+
+The control's value is the whole sub-form's value. It is invalid while the sub-form is
+invalid or pending, `disable()` disables every field, and moving focus out of the
+sub-form marks it touched. `setValue(null)` or `reset()` puts the sub-form back to its
+own initial values.
+
+HTML does not allow a form inside a form (server rendering drops the inner tag), so in
+this mode `<preforms>` draws a `<div role="group">` instead of a `<form>`. That changes
+two things: a submit button inside it only shows the fields' errors, and the outer form
+does the submitting; a reset button resets the sub-form, not the outer form. You can set
+the same mode yourself with `<preforms embedded>`.
+
 ## Extensible When You Need It
 
 Custom fields are just field models plus Angular components:
@@ -457,6 +486,7 @@ import { provideNativeForms } from "@preforms/angular/native";
 import { provideMaterialForms } from "@preforms/angular/material";
 import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, needs @angular/router
 import { provideValueControls } from "@preforms/angular/value-control"; // optional
+import { PreformsControlValueAccessor } from "@preforms/angular/forms-interop"; // optional
 import { TextField, TriggerAction } from "@preforms/ts";
 ```
 
