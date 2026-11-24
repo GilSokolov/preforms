@@ -1,6 +1,6 @@
 import { FormField, FormFieldConfig } from "../core";
 
-export interface CaptchaFieldConfig extends Omit<FormFieldConfig<string>, "key"> {
+export interface CaptchaFieldConfig extends Omit<FormFieldConfig<string>, "key" | "component"> {
   /** Key of the token in the submitted values. Defaults to `captcha`. */
   key?: string;
   /**

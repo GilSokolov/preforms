@@ -27,6 +27,16 @@ export interface JsonSchemaNode {
   [keyword: string]: unknown;
 }
 
+export interface FromJsonSchemaOptions {
+  /**
+   * Settings to add to, or replace on, a generated field, keyed by the property's dotted
+   * path (`email`, `address.city`; an array's item properties sit directly under the
+   * array's path, as `lines.qty`). Use it for what a schema cannot say, such as a
+   * cross-field `validate` trigger, a label, a hint or a placeholder.
+   */
+  fields?: Record<string, Record<string, unknown>>;
+}
+
 export interface FromJsonSchemaResult {
   /** One element per property of the root object, in the schema's order. */
   fields: FormElement[];
@@ -78,19 +88,37 @@ function toOptions(list: Options) {
  * @example
  * const { fields, warnings } = fromJsonSchema(schema);
  */
-export function fromJsonSchema(schema: JsonSchemaNode): FromJsonSchemaResult {
+export function fromJsonSchema(
+  schema: JsonSchemaNode,
+  options: FromJsonSchemaOptions = {},
+): FromJsonSchemaResult {
   const warnings: string[] = [];
-  const fields = fromObject(schema, "#", warnings);
+  const ctx: Ctx = { warnings, overrides: options.fields ?? {}, used: new Set() };
+  const fields = fromObject(schema, "#", "", ctx);
   if (!fields) warnings.push("#: the root must be an object with properties; no fields were made.");
+  for (const key of Object.keys(ctx.overrides)) {
+    if (!ctx.used.has(key)) warnings.push(`options.fields["${key}"] matched no generated field.`);
+  }
   return { fields: fields ?? [], warnings };
 }
 
-function fromObject(node: JsonSchemaNode, path: string, warnings: string[]): FormElement[] | undefined {
+interface Ctx {
+  warnings: string[];
+  overrides: Record<string, Record<string, unknown>>;
+  used: Set<string>;
+}
+
+function fromObject(
+  node: JsonSchemaNode,
+  path: string,
+  dotted: string,
+  ctx: Ctx,
+): FormElement[] | undefined {
   if (!node.properties || (node.type !== undefined && node.type !== "object")) return undefined;
   const required = new Set(node.required ?? []);
   const out: FormElement[] = [];
   for (const [key, child] of Object.entries(node.properties)) {
-    const el = fromProperty(key, child, required.has(key), `${path}/properties/${key}`, warnings);
+    const el = fromProperty(key, child, required.has(key), `${path}/properties/${key}`, dotted, ctx);
     if (el) out.push(el);
   }
   return out;
@@ -101,11 +129,20 @@ function fromProperty(
   node: JsonSchemaNode,
   required: boolean,
   path: string,
-  warnings: string[],
+  parent: string,
+  ctx: Ctx,
 ): FormElement | undefined {
+  const { warnings } = ctx;
+  const dotted = parent ? `${parent}.${key}` : key;
+  const extra = ctx.overrides[dotted] ?? {};
   const skip = (why: string) => {
     warnings.push(`${path}: ${why}; the property was skipped.`);
     return undefined;
+  };
+
+  const used = <T>(el: T): T => {
+    ctx.used.add(dotted);
+    return el;
   };
 
   const unsupported = UNSUPPORTED.find((k) => k in node);
@@ -122,7 +159,7 @@ function fromProperty(
   };
 
   const list = choices(node);
-  if (list) return new SelectField({ ...base, options: toOptions(list) } as never);
+  if (list) return used(new SelectField({ ...base, options: toOptions(list), ...extra } as never));
 
   const types = (Array.isArray(node.type) ? node.type : [node.type]).filter((t) => t !== "null");
   if (types.length !== 1 || !types[0]) {
@@ -138,40 +175,42 @@ function fromProperty(
         ...(node.maxLength !== undefined && { maxLength: node.maxLength }),
         ...(node.pattern !== undefined && { pattern: [[node.pattern, "Does not match the required format"]] }),
       };
-      return new InputField(input as never);
+      return used(new InputField({ ...input, ...extra } as never));
     }
     case "number":
     case "integer":
-      return new NumberField({
+      return used(new NumberField({
         ...base,
         ...(node.minimum !== undefined && { min: node.minimum }),
         ...(node.maximum !== undefined && { max: node.maximum }),
         ...(node.multipleOf !== undefined
           ? { step: node.multipleOf }
           : types[0] === "integer" && { step: 1 }),
-      } as never);
+        ...extra,
+      } as never));
     case "boolean":
-      return new CheckboxField(base as never);
+      return used(new CheckboxField({ ...base, ...extra } as never));
     case "object": {
-      const fields = fromObject(node, path, warnings);
+      const fields = fromObject(node, path, dotted, ctx);
       if (!fields) return skip("an object needs properties");
-      return new FieldGroup({ ...base, fields } as never);
+      return used(new FieldGroup({ ...base, fields, ...extra } as never));
     }
     case "array": {
       const items = node.items;
       if (!items) return skip("an array needs items");
       const itemChoices = choices(items);
       if (itemChoices) {
-        return new SelectField({ ...base, multiple: true, options: toOptions(itemChoices) } as never);
+        return used(new SelectField({ ...base, multiple: true, options: toOptions(itemChoices), ...extra } as never));
       }
-      const fields = fromObject(items, `${path}/items`, warnings);
+      const fields = fromObject(items, `${path}/items`, dotted, ctx);
       if (!fields) return skip("only arrays of objects or of enum values are supported");
-      return new FieldArray({
+      return used(new FieldArray({
         ...base,
         fields,
         ...(node.minItems !== undefined && { minItems: node.minItems }),
         ...(node.maxItems !== undefined && { maxItems: node.maxItems }),
-      } as never);
+        ...extra,
+      } as never));
     }
     default:
       return skip(`the type "${types[0]}" has no field`);

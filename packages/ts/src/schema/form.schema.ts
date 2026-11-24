@@ -1,4 +1,4 @@
-import { BaseTrigger, FormElement, FormField } from "../core";
+import { BaseTrigger, FormElement } from "../core";
 
 /**
  * Supported HTTP methods for form submission.
@@ -19,7 +19,7 @@ export type FormEnctype =
  */
 export interface FormSchemaConfig {
   /** List of fields in this form */
-  fields: FormField<any>[];
+  fields: FormElement[];
   /** Unique identifier for the form (used for triggers, dialogs, analytics) */
   id?: string;
 

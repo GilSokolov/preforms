@@ -1,6 +1,6 @@
 import { FormField, FormFieldConfig } from "../core";
 
-export interface ValueControlFieldConfig<T = unknown> extends FormFieldConfig<T> {
+export interface ValueControlFieldConfig<T = unknown> extends Omit<FormFieldConfig<T>, "component"> {
   /**
    * Which registered control draws this field, for example `star-rating`. It is a name,
    * so a form built on a server can pick one without shipping code.

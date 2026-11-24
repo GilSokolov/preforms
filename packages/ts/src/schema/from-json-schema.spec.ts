@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FieldArray, FieldGroup, FormField } from "../index";
-import { fromJsonSchema } from "./from-json-schema";
+import { fromJsonSchema, type JsonSchemaNode } from "./from-json-schema";
 
 const field = (schema: object, key = "x") => {
   const { fields, warnings } = fromJsonSchema({
     type: "object",
-    properties: { [key]: schema },
+    properties: { [key]: schema as JsonSchemaNode },
   });
   return { field: fields[0] as FormField<unknown>, fields, warnings };
 };
@@ -145,5 +145,42 @@ describe("fromJsonSchema", () => {
     });
     const json = JSON.parse(JSON.stringify({ fields }));
     expect(validate(json), JSON.stringify(validate.errors)).toBe(true);
+  });
+
+  describe("options.fields", () => {
+    const schema: JsonSchemaNode = {
+      type: "object",
+      properties: {
+        email: { type: "string", format: "email" },
+        address: { type: "object", properties: { city: { type: "string" } } },
+        lines: { type: "array", items: { type: "object", properties: { qty: { type: "integer" } } } },
+      },
+    };
+
+    it("adds settings to a top-level field", () => {
+      const { fields, warnings } = fromJsonSchema(schema, {
+        fields: { email: { label: "Work email", placeholder: "you@work.com", hint: "We never share it" } },
+      });
+      expect(fields[0]).toMatchObject({ label: "Work email", placeholder: "you@work.com", hint: "We never share it", type: "email" });
+      expect(warnings).toEqual([]);
+    });
+
+    it("reaches nested properties by dotted path, array items directly under the array", () => {
+      const { fields } = fromJsonSchema(schema, {
+        fields: { "address.city": { label: "Town" }, "lines.qty": { label: "How many" } },
+      });
+      expect((fields[1] as FieldGroup).fields[0].label).toBe("Town");
+      expect((fields[2] as FieldArray).fields[0].label).toBe("How many");
+    });
+
+    it("lets an override replace a generated setting", () => {
+      const { fields } = fromJsonSchema(schema, { fields: { email: { type: "text" } } });
+      expect((fields[0] as FormField<string>).type).toBe("text");
+    });
+
+    it("warns about an override that matches no field", () => {
+      const { warnings } = fromJsonSchema(schema, { fields: { nope: { label: "x" } } });
+      expect(warnings).toEqual(['options.fields["nope"] matched no generated field.']);
+    });
   });
 });

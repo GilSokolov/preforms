@@ -454,16 +454,7 @@ If your backend already describes a payload with JSON Schema, build the form fro
 ```ts
 import { fromJsonSchema } from "@preforms/ts";
 
-const { fields, warnings } = fromJsonSchema({
-  type: "object",
-  required: ["email"],
-  properties: {
-    email: { type: "string", format: "email", title: "Email" },
-    size: { enum: ["s", "m", "l"] },
-    quantity: { type: "integer", minimum: 1, maximum: 10 },
-    gift: { type: "boolean" },
-  },
-});
+const { fields, warnings } = fromJsonSchema(schema);
 // <preforms [fields]="fields" />   (add a SubmitButton yourself)
 ```
 
@@ -474,6 +465,59 @@ nested objects (groups), arrays of objects (field arrays), and `required`, `titl
 `description`, `default` and `readOnly`. A property it cannot map (`$ref`, `allOf`,
 `anyOf`, mixed types) is skipped and listed in `warnings` with its path, so a gap is
 never silent. `exclusiveMinimum` and `exclusiveMaximum` are noted and ignored.
+
+### From Zod, Valibot or ArkType
+
+Schema libraries export JSON Schema, and that is all `fromJsonSchema` needs. Your schema
+does not change, and the same schema keeps validating on the server:
+
+```ts
+import { z } from "zod";
+const Signup = z.object({ email: z.string().email(), age: z.number().int().min(18) });
+const { fields } = fromJsonSchema(z.toJSONSchema(Signup)); // Zod 4
+
+import { toJsonSchema } from "@valibot/to-json-schema";
+const { fields } = fromJsonSchema(toJsonSchema(SignupSchema)); // Valibot
+
+const { fields } = fromJsonSchema(Signup.toJsonSchema()); // ArkType
+```
+
+`required`, limits, patterns, enums and formats become field settings, so the browser and
+the field UI see them (a number field gets its `min`, an email field its type). Checked
+with Zod 4, Valibot 1 and ArkType 2. Two things to know:
+
+- **What the export drops, Preforms cannot see.** A function such as Zod's `.refine()`
+  has no JSON Schema form, so a rule like "end after start" is not in the export. Keep it
+  in your schema for the server, and add it to the form as a trigger.
+- **Library output differs a little.** ArkType's `string.email` combined with a length
+  limit exports a pattern but no `format`, so that field is a text input with the pattern.
+
+### Adding what a schema cannot say
+
+The second argument adds settings to a generated field, keyed by the property's dotted
+path (`address.city`; an array's item properties sit directly under the array, as
+`lines.qty`):
+
+```ts
+const { fields } = fromJsonSchema(z.toJSONSchema(Booking), {
+  fields: {
+    end: {
+      label: "Check-out",
+      triggers: [
+        {
+          on: "change",
+          do: "validate",
+          validation: { compareTo: "start", operator: "gte", message: "End must be on or after start" },
+        },
+      ],
+    },
+  },
+});
+```
+
+Use it for labels, hints, placeholders and cross-field `validate` triggers. A key that
+matches no generated field is reported in `warnings`. The server must still enforce the
+rule with its own schema: the trigger is for the user's benefit.
 
 ## Extensible When You Need It
 
