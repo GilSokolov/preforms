@@ -31,7 +31,7 @@ import {
 } from "@preforms/ts";
 import { of } from "rxjs";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { stripExternalStyles } from "./testing-utils";
+import { inlineFieldArrayTemplate, stripExternalStyles } from "./testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./native/fields";
 
 //#region recipe login
@@ -302,6 +302,7 @@ async function render(fields: FormElement[], fetcher?: (url: string) => unknown)
     ],
   });
   stripExternalStyles();
+  inlineFieldArrayTemplate();
   const fixture = TestBed.createComponent(HostComponent);
   fixture.componentInstance.fields = fields;
   fixture.detectChanges();
