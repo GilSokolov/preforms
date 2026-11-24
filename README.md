@@ -450,6 +450,14 @@ An `error` breaks the form; a `warning` is probably wrong but can be intended. I
 definition only: nothing is rendered or fetched, so it suits a test, a server before it sends a
 form, or the repair loop of a model that writes forms.
 
+`<preforms>` runs the same check for you in a development build and logs one grouped message
+per distinct problem (`console.error` when any is an error, `console.warn` when all are
+warnings). The names of the registered components, including your custom and lazy fields, are
+passed in, so they are not reported as unknown. A production build never runs it: Angular
+removes the call and `validateForm` with it. Turn it off for a form that is unusual on purpose
+with `<preforms [validate]="false">`. A `<preforms>` nested inside another, such as a dialog's
+content, is not checked on its own: the form around it is.
+
 ## Forms as JSON
 
 A form built from classes can be sent as JSON and rendered from the parsed result, with

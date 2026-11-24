@@ -27,11 +27,17 @@ import {
 } from "@preforms/ts";
 import { FormEvent, FormFieldEvent } from "./decorators";
 import { deepEqual } from "./utils/deep-equal";
+import { reportFormIssues } from "./utils/form-diagnostics";
+import { DynamicFormRegistry } from "./registry";
 import { DynamicFieldGroupComponent } from "./fields/base/dynamic-field-group.component";
 import { FormHost } from "./form-host";
 import { DynamicFormSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
 import { FieldState, FormService } from "./services";
+import { LoaderService } from "./services/loader.service";
+
+/** Set by Angular: false in a production build, so the check below is dropped. */
+declare const ngDevMode: unknown;
 
 /** True when a field of the (possibly nested) list is an `ErrorSummary`. */
 function hasErrorSummary(fields: FormElement[]): boolean {
@@ -81,6 +87,12 @@ export class Preforms<
   private summaryTitle = "There is a problem";
   /** Inputs bound together arrive before `ngOnInit`; the form is built once, from all of them. */
   private ready = false;
+  /** What the dev-mode check has already logged for this form. */
+  private readonly reportedIssues = new Set<string>();
+  /** Registers lazy fields, so their names are known when the form is checked. */
+  private readonly loader = inject(LoaderService);
+  /** The `<preforms>` this one sits inside, if any (a dialog's content form). */
+  private readonly parentForm = inject(Preforms, { skipSelf: true, optional: true });
   private unloadOn = false;
   private disabledOn = false;
   private readonly window = inject(DOCUMENT).defaultView;
@@ -182,6 +194,15 @@ export class Preforms<
     this.summaryTitle = title;
     if (this.ready) this.init();
   }
+
+  /**
+   * In a development build, `<preforms>` checks the form with `validateForm` and logs what
+   * it finds (a trigger that targets no field, a keyed field with no id, a URL placeholder
+   * that matches nothing...), once per distinct problem. Production builds never run it.
+   * Set `[validate]="false"` for a form that is unusual on purpose. A `<preforms>` nested in
+   * another (the content of a dialog) is not checked on its own; the form around it is.
+   */
+  @Input({ transform: booleanAttribute }) validate = true;
 
   @Input({ alias: "fields" })
   set inputFields(fields: FormElement[] | undefined) {
@@ -429,6 +450,16 @@ export class Preforms<
   }
 
   private init() {
+    // A `<preforms>` inside another one (a dialog's content) sees only part of the definition,
+    // so ids that live in the outer form look unknown. The outer form checks all of it.
+    if (this.validate && !this.parentForm && (typeof ngDevMode === "undefined" || ngDevMode)) {
+      reportFormIssues(
+        this.formSchema,
+        DynamicFormRegistry.list().map((f) => f.type),
+        this.reportedIssues,
+      );
+    }
+
     let fields = this.formSchema.fields;
     if (this.summaryOn && !hasErrorSummary(fields)) {
       fields = [new ErrorSummary({ title: this.summaryTitle }), ...fields];
