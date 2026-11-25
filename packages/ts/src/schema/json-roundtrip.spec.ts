@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FormSchema, SelectField, Submit, TextField, FieldArray, FieldGroup, FormFieldOptionGroup } from "../index";
+import { FormSchema, SelectField, Submit, TextField, FieldArray, FieldGroup, FieldOptionGroup } from "../index";
 
 const roundTrip = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
@@ -35,7 +35,7 @@ describe("JSON round trip of a form built from classes", () => {
   });
 
   it("keeps options and option groups", () => {
-    const field = new SelectField({ key: "s", options: ["a", new FormFieldOptionGroup("G", ["b"])] });
+    const field = new SelectField({ key: "s", options: ["a", new FieldOptionGroup("G", ["b"])] });
     const json = roundTrip(field);
     expect(json.options).toHaveLength(2);
     expect(json.options![1]).toMatchObject({ label: "G", options: [{ value: "b" }] });

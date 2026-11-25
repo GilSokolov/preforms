@@ -8,7 +8,7 @@ import {
   FieldArray,
   FieldGroup,
   FormFieldEventType,
-  FormFieldOptionGroup,
+  FieldOptionGroup,
   FormRow,
   FormSchema,
   OutputField,
@@ -39,7 +39,7 @@ const fullForm = () =>
       new TextField({ key: "name", label: "Name", required: true, minLength: 2 }),
       new SelectField({
         key: "type",
-        options: ["a", { value: "b", label: "B" }, new FormFieldOptionGroup("More", ["c"])],
+        options: ["a", { value: "b", label: "B" }, new FieldOptionGroup("More", ["c"])],
         triggers: [
           {
             on: FormFieldEventType.INIT,

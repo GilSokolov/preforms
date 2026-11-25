@@ -1,7 +1,7 @@
 import { AbstractFormElementConfig } from "./base-field-config";
 import { FormFieldIcon } from "./field-icon";
 import { PatternInput } from "./pattern-rule";
-import type { FormFieldOptionGroup } from "../models/field-option-group";
+import type { FieldOptionGroup } from "../models/field-option-group";
 
 /**
  * Base configuration for all form fields.
@@ -109,7 +109,7 @@ export type FormFieldOptionConfig<T> = T[] | { value: T; label: string }[];
 
 /**
  * A group of options as plain data, e.g. when a form is built from JSON.
- * Converted to a `FormFieldOptionGroup` by the field constructor.
+ * Converted to a `FieldOptionGroup` by the field constructor.
  */
 export interface FormFieldOptionGroupConfig<T> {
   label: string;
@@ -119,12 +119,12 @@ export interface FormFieldOptionGroupConfig<T> {
 
 /**
  * What a field's `options` config accepts: plain values, `{ value, label }`
- * objects, `FormFieldOption` / `FormFieldOptionGroup` instances, or plain
+ * objects, `FieldOption` / `FieldOptionGroup` instances, or plain
  * group objects, in any mix.
  */
 export type FormFieldOptionsInput<T> = (
   | T
   | { value: T; label: string }
-  | FormFieldOptionGroup<T>
+  | FieldOptionGroup<T>
   | FormFieldOptionGroupConfig<T>
 )[];

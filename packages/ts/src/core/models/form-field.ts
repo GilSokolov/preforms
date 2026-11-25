@@ -1,8 +1,8 @@
 import { FormFieldConfig } from "../interfaces/form-field-config";
 import { AbstractFormElement } from ".";
-import { FormFieldOption } from "./field-option";
-import { FormFieldOptionGroup } from "./field-option-group";
-import { normalizeOption } from "../../utils/form-field-option";
+import { FieldOption } from "./field-option";
+import { FieldOptionGroup } from "./field-option-group";
+import { normalizeOption } from "../../utils/field-option";
 import { PatternRule } from "../interfaces/pattern-rule";
 import { normalizePattern } from "../../utils/normalize-pattern";
 import { FormFieldIcon } from "../interfaces";
@@ -15,7 +15,7 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
 
   type?: string;
   autocomplete?: "on" | "off" | string;
-  options?: (FormFieldOption<T> | FormFieldOptionGroup<T>)[];
+  options?: (FieldOption<T> | FieldOptionGroup<T>)[];
   multiple?: boolean;
   min?: number;
   max?: number;

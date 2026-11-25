@@ -32,7 +32,7 @@ describe("SelectField", () => {
     expect(field.options).toHaveLength(5);
   });
 
-  it("normalizes string and number options into FormFieldOption instances with title-case labels", () => {
+  it("normalizes string and number options into FieldOption instances with title-case labels", () => {
     const field = new SelectField("status", ["activeUser", "pending"]);
 
     expect(field.options?.[0].label).toBe("Active User");

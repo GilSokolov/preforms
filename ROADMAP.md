@@ -66,14 +66,14 @@ Each bug is test-first: reproduce with a failing spec, fix, keep the spec.
   radio, autocomplete and datalist inputs have no group concept, so they now flatten groups
   (`flattenOptions`).
 - **Type change to note in the changelog:** `FormField.options` is now
-  `(FormFieldOption | FormFieldOptionGroup)[]`. User code that reads `field.options[i].value`
+  `(FieldOption | FieldOptionGroup)[]`. User code that reads `field.options[i].value`
   without narrowing no longer compiles.
 
 **BUG-A: option groups render as the label "[object Object]" when passed to a constructor**
 
 Cause: [form-field.ts:57-62](packages/ts/src/core/models/form-field.ts:57) maps every
-`config.options` entry through `new FormFieldOption(opt)` unless it is already a
-`FormFieldOption`. A `FormFieldOptionGroup` has `label` and `options` but no `value`, so it
+`config.options` entry through `new FieldOption(opt)` unless it is already a
+`FieldOption`. A `FieldOptionGroup` has `label` and `options` but no `value`, so it
 takes the "primitive" branch and gets `toTitleCase(String(group))`. The helper
 `normalizeOptions` ([form-field-option.ts](packages/ts/src/utils/form-field-option.ts)) has
 the same blind spot (its docs promise group support, but it throws on a group). Assigning
@@ -81,11 +81,11 @@ the same blind spot (its docs promise group support, but it throws on a group). 
 
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
-| ✅ | BUG-A1 | Failing spec: `new SelectField(...)` / `new TextField({ options: [new FormFieldOptionGroup("Fruits", ["apple"])] })` keeps the group, label `"Fruits"` | XS | Spec fails with `[object Object]` today |
-| ✅ | BUG-A2 | In `form-field.ts`, pass `FormFieldOptionGroup` instances through unchanged (use `isOptionGroup`) | XS | A1 passes |
+| ✅ | BUG-A1 | Failing spec: `new SelectField(...)` / `new TextField({ options: [new FieldOptionGroup("Fruits", ["apple"])] })` keeps the group, label `"Fruits"` | XS | Spec fails with `[object Object]` today |
+| ✅ | BUG-A2 | In `form-field.ts`, pass `FieldOptionGroup` instances through unchanged (use `isOptionGroup`) | XS | A1 passes |
 | ✅ | BUG-A3 | Widen the types: `options` on `FormField` and `FormFieldOptionConfig` accept groups | S | Compiles without casts |
 | ✅ | BUG-A4 | Make `normalizeOptions` honor groups, as its docs say, and share one implementation with the constructor | S | Both paths covered by specs |
-| ✅ | BUG-A5 | Spec: plain-object groups (`{ label, options: [...] }`) from JSON are converted to `FormFieldOptionGroup` | S | JSON-built forms keep groups (matters for server-built forms) |
+| ✅ | BUG-A5 | Spec: plain-object groups (`{ label, options: [...] }`) from JSON are converted to `FieldOptionGroup` | S | JSON-built forms keep groups (matters for server-built forms) |
 | ✅ | BUG-A6 | Spec: the same group renders as an `<optgroup>` in the native and Material select | S | Renders with the group label |
 | ✅ | BUG-A7 | Remove the assign-after-construction workaround from examples and docs | XS | Grep clean |
 

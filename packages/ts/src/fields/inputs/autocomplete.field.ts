@@ -1,4 +1,4 @@
-import { FormFieldOption, FormField, FormFieldConfig } from "../../core";
+import { FieldOption, FormField, FormFieldConfig } from "../../core";
 
 /**
  * Configuration for Autocomplete
@@ -6,9 +6,9 @@ import { FormFieldOption, FormField, FormFieldConfig } from "../../core";
 export interface AutocompleteFieldConfig extends FormFieldConfig<string> {
   /**
    * List of options to show in the autocomplete dropdown.
-   * Can be a string array or FormFieldOption array.
+   * Can be a string array or FieldOption array.
    */
-  options: string[] | FormFieldOption[];
+  options: string[] | FieldOption[];
 
   /** Optional maximum number of suggestions to display */
   maxSuggestions?: number;
@@ -32,7 +32,7 @@ export class Autocomplete extends FormField<string> {
 
   constructor(
     key: string,
-    options: string[] | FormFieldOption[],
+    options: string[] | FieldOption[],
     config: Partial<AutocompleteFieldConfig> = {},
   ) {
     super({

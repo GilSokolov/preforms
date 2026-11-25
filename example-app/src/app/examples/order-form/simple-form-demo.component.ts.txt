@@ -7,7 +7,7 @@ import {
   FormDivider,
   FormElement,
   FormField,
-  FormFieldOption,
+  FieldOption,
   FormTitle,
 } from '@preforms/ts';
 import { Confirm, Submit } from '@preforms/ts/buttons';
@@ -77,9 +77,9 @@ export class OrderFormDemoComponent {
       new Radio({
         key: 'side',
         options: [
-          new FormFieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
-          new FormFieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
-          new FormFieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
+          new FieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
+          new FieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
+          new FieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
         ],
         className: 'app-selection',
         required: true,

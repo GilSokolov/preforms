@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FormFieldOption } from '@preforms/ts';
+import { FieldOption } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import {
   CheckboxGroup,
@@ -38,8 +38,8 @@ export class FormFieldsComponent {
     new SelectField({
       key: 'language',
       options: [
-        new FormFieldOption({ value: 'en', label: 'English' }),
-        new FormFieldOption({ value: 'es', label: 'Spanish' }),
+        new FieldOption({ value: 'en', label: 'English' }),
+        new FieldOption({ value: 'es', label: 'Spanish' }),
       ],
     }),
     new Otp({ key: 'code', label: 'Verification code', length: 6 }),

@@ -1,5 +1,5 @@
 import {
-  FormFieldOption,
+  FieldOption,
   FormField,
   FieldArray,
   FieldGroup,
@@ -50,8 +50,8 @@ export const productForm = [
       key: 'sideDish',
       label: '',
       options: [
-        new FormFieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
-        new FormFieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
+        new FieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
+        new FieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
       ],
       className: 'app-selection',
       required: true,

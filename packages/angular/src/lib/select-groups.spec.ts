@@ -6,7 +6,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { FormFieldOptionGroup, SelectField } from "@preforms/ts";
+import { FieldOptionGroup, SelectField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { EventService } from "@preforms/angular/core";
 import { SelectFieldComponent as MaterialSelect } from "./material/fields/select-field.component";
@@ -18,7 +18,7 @@ const field = new SelectField({
   key: "food",
   options: [
     "none",
-    new FormFieldOptionGroup("Fruits", ["apple", "banana"]),
+    new FieldOptionGroup("Fruits", ["apple", "banana"]),
     { label: "Veg", options: ["kale"], disabled: true },
   ],
 });

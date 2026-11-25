@@ -3,55 +3,55 @@ import type {
   FormFieldOptionGroupConfig,
   FormFieldOptionsInput,
 } from "../core/interfaces/form-field-config";
-import { FormFieldOption } from "../core/models/field-option";
-import { FormFieldOptionGroup } from "../core/models/field-option-group";
+import { FieldOption } from "../core/models/field-option";
+import { FieldOptionGroup } from "../core/models/field-option-group";
 
 /**
- * Type guard to check if an option is a FormFieldOptionGroup.
+ * Type guard to check if an option is a FieldOptionGroup.
  *
  * @param option - The option to check
  * @returns true if the option is a group
  */
 export function isOptionGroup<T>(
-  option: FormFieldOption<T> | FormFieldOptionGroup<T> | T,
-): option is FormFieldOptionGroup<T> {
-  return (option as FormFieldOptionGroup<T>).options !== undefined;
+  option: FieldOption<T> | FieldOptionGroup<T> | T,
+): option is FieldOptionGroup<T> {
+  return (option as FieldOptionGroup<T>).options !== undefined;
 }
 
 /**
- * Normalizes a list of options into `FormFieldOption` or `FormFieldOptionGroup` objects.
+ * Normalizes a list of options into `FieldOption` or `FieldOptionGroup` objects.
  *
  * This utility allows developers to pass options in multiple convenient forms:
- * - Raw strings or numbers (automatically converted to `FormFieldOption` with auto-generated labels)
- * - Pre-constructed `FormFieldOption` objects
- * - Pre-constructed `FormFieldOptionGroup` objects
+ * - Raw strings or numbers (automatically converted to `FieldOption` with auto-generated labels)
+ * - Pre-constructed `FieldOption` objects
+ * - Pre-constructed `FieldOptionGroup` objects
  *
  * @template T - The type of the option values (string or number)
  *
  * @param options - Array of options, which can be:
- *   - `string[]` or `number[]` → converted into `FormFieldOption<T>`
- *   - `FormFieldOption<T>[]` → returned as-is
- *   - `FormFieldOptionGroup<T>[]` → returned as-is
+ *   - `string[]` or `number[]` → converted into `FieldOption<T>`
+ *   - `FieldOption<T>[]` → returned as-is
+ *   - `FieldOptionGroup<T>[]` → returned as-is
  *
  * @returns An array of normalized options where every item is either:
- *   - `FormFieldOption<T>` or
- *   - `FormFieldOptionGroup<T>`
+ *   - `FieldOption<T>` or
+ *   - `FieldOptionGroup<T>`
  *
  * @example
  * ```ts
  * normalizeOptions(["apple", "banana"]);
- * // returns [new FormFieldOption("apple"), new FormFieldOption("banana")]
+ * // returns [new FieldOption("apple"), new FieldOption("banana")]
  *
  * normalizeOptions([
- *   new FormFieldOption("apple"),
- *   new FormFieldOptionGroup("Fruits", [new FormFieldOption("banana")])
+ *   new FieldOption("apple"),
+ *   new FieldOptionGroup("Fruits", [new FieldOption("banana")])
  * ]);
  * // returns the same array (already normalized)
  * ```
  */
 export function normalizeOptions<T>(
   options: FormFieldOptionConfig<T> | FormFieldOptionsInput<T>,
-): (FormFieldOption<T> | FormFieldOptionGroup<T>)[] {
+): (FieldOption<T> | FieldOptionGroup<T>)[] {
   return (options as FormFieldOptionsInput<T>).map((opt) =>
     normalizeOption<T>(opt),
   );
@@ -59,30 +59,30 @@ export function normalizeOptions<T>(
 
 /**
  * Normalizes one entry of an `options` list. Groups (instances or plain
- * `{ label, options }` objects) become `FormFieldOptionGroup`s; everything else
- * becomes a `FormFieldOption`.
+ * `{ label, options }` objects) become `FieldOptionGroup`s; everything else
+ * becomes a `FieldOption`.
  */
 export function normalizeOption<T>(
   opt: FormFieldOptionsInput<T>[number],
-): FormFieldOption<T> | FormFieldOptionGroup<T> {
-  if (opt instanceof FormFieldOption || opt instanceof FormFieldOptionGroup) {
+): FieldOption<T> | FieldOptionGroup<T> {
+  if (opt instanceof FieldOption || opt instanceof FieldOptionGroup) {
     return opt;
   }
 
   if (isOptionGroupConfig<T>(opt)) {
-    return new FormFieldOptionGroup<T>(opt.label, opt.options, opt.disabled);
+    return new FieldOptionGroup<T>(opt.label, opt.options, opt.disabled);
   }
 
   if (typeof opt === "string" || typeof opt === "number") {
-    return new FormFieldOption<T>(opt as T);
+    return new FieldOption<T>(opt as T);
   }
 
   if (isOptionObject<T>(opt)) {
-    return new FormFieldOption<T>(opt);
+    return new FieldOption<T>(opt);
   }
 
   throw new Error(
-    `Invalid option type. Must be FormFieldOption<T>, FormFieldOptionGroup<T>, primitive, { value: T; label: string } or { label: string; options: [...] }`,
+    `Invalid option type. Must be FieldOption<T>, FieldOptionGroup<T>, primitive, { value: T; label: string } or { label: string; options: [...] }`,
   );
 }
 
@@ -91,10 +91,10 @@ export function normalizeOption<T>(
  * (radio, autocomplete, datalist).
  */
 export function flattenOptions<T>(
-  options: readonly (FormFieldOption<T> | FormFieldOptionGroup<T>)[] | undefined,
-): FormFieldOption<T>[] {
+  options: readonly (FieldOption<T> | FieldOptionGroup<T>)[] | undefined,
+): FieldOption<T>[] {
   return (options ?? []).flatMap((o) =>
-    o instanceof FormFieldOptionGroup ? o.options : [o],
+    o instanceof FieldOptionGroup ? o.options : [o],
   );
 }
 

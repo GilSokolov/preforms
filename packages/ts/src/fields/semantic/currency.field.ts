@@ -1,4 +1,4 @@
-import { FormFieldOption } from "../../core";
+import { FieldOption } from "../../core";
 import ISO_CURRENCIES from "../../../../data/iso-currencies.json";
 import { SelectField } from "../inputs/select.field";
 import { TextFieldConfigDerived } from "../inputs";
@@ -80,7 +80,7 @@ export class Currency extends SelectField<string> {
     } = config;
 
     const options = currencies.map(
-      (c) => new FormFieldOption(c.code, formatCurrencyLabel(c, labelFormat)),
+      (c) => new FieldOption(c.code, formatCurrencyLabel(c, labelFormat)),
     );
 
     super({

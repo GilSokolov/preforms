@@ -7,7 +7,7 @@ describe("Autocomplete", () => {
     expect(field.component).toBe("autocomplete");
   });
 
-  it("normalizes string options into FormFieldOption instances", () => {
+  it("normalizes string options into FieldOption instances", () => {
     const field = new Autocomplete("country", ["Cyprus", "France"]);
     expect(field.options).toHaveLength(2);
     expect((field.options?.[0] as { value: unknown }).value).toBe("Cyprus");

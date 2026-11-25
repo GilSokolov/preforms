@@ -3,7 +3,7 @@ import { Preforms } from '@preforms/angular/core';
 import { DYNAMIC_FORM_FETCHER, FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldIconEmojiComponent } from '@preforms/angular/native';
-import { FormElement, FormField, FormFieldOption } from '@preforms/ts';
+import { FormElement, FormField, FieldOption } from '@preforms/ts';
 import { Confirm, Submit } from '@preforms/ts/buttons';
 import { Checkbox, NumberField, Radio, Textarea } from '@preforms/ts/fields';
 import {
@@ -73,9 +73,9 @@ export class OrderFormDemoComponent {
       new Radio({
         key: 'side',
         options: [
-          new FormFieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
-          new FormFieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
-          new FormFieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
+          new FieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
+          new FieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
+          new FieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
         ],
         className: 'app-selection',
         required: true,

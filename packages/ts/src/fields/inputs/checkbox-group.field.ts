@@ -1,7 +1,7 @@
 import {
   FieldArray,
   FieldArrayConfig,
-  FormFieldOption,
+  FieldOption,
   FormFieldOptionConfig,
 } from "../../core";
 
@@ -18,12 +18,12 @@ export interface CheckboxGroupFieldConfig<T> extends Partial<
 /**
  * A group of checkboxes
  *
- * Easy setup with string array or FormFieldOption[]
+ * Easy setup with string array or FieldOption[]
  *
  * Example:
  * ```ts
  * new CheckboxGroup("interests", ["music", "sports"], ["music"]);
- * new CheckboxGroup("interests", [new FormFieldOption(1, "Music")]);
+ * new CheckboxGroup("interests", [new FieldOption(1, "Music")]);
  * new CheckboxGroup("interests", [
  *   { value: "music", label: "Music" },
  *   { value: "sports", label: "Sports" }
@@ -32,10 +32,10 @@ export interface CheckboxGroupFieldConfig<T> extends Partial<
  */
 export class CheckboxGroup<T = string> extends FieldArray<T> {
   constructor(config: CheckboxGroupFieldConfig<T>);
-  constructor(key: string, options: string[] | FormFieldOption[], value?: T[]);
+  constructor(key: string, options: string[] | FieldOption[], value?: T[]);
   constructor(
     keyOrConfig: string | CheckboxGroupFieldConfig<T>,
-    options?: string[] | FormFieldOption[],
+    options?: string[] | FieldOption[],
     value?: T[],
   ) {
     const config =
@@ -47,9 +47,9 @@ export class CheckboxGroup<T = string> extends FieldArray<T> {
           }
         : keyOrConfig;
 
-    const fields = (config.options as string[] | FormFieldOption[])
-      .map((o) => new FormFieldOption(o))
-      .map((o: FormFieldOption) => new Checkbox<T>(o.value, o.value));
+    const fields = (config.options as string[] | FieldOption[])
+      .map((o) => new FieldOption(o))
+      .map((o: FieldOption) => new Checkbox<T>(o.value, o.value));
 
     super({ ...config, fields, component: "checkbox-group" });
   }

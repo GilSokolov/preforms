@@ -1,5 +1,5 @@
 import {
-  FormFieldOption,
+  FieldOption,
   FormField,
   FieldArray,
   FieldGroup,

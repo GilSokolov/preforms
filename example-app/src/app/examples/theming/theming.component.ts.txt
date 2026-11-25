@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldButton, FormFieldOption } from '@preforms/ts';
+import { FieldButton, FieldOption } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import {
   Checkbox,
@@ -200,8 +200,8 @@ export class ThemingComponent {
             key: 'plan',
             label: 'Plan',
             options: [
-              new FormFieldOption({ value: 'free', label: 'Free' }),
-              new FormFieldOption({ value: 'pro', label: 'Pro' }),
+              new FieldOption({ value: 'free', label: 'Free' }),
+              new FieldOption({ value: 'pro', label: 'Pro' }),
             ],
           }),
         ]),

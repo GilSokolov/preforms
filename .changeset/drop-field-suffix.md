@@ -12,3 +12,5 @@ These keep the suffix because the bare name would shadow a global or a common im
 Also adds a `@preforms/ts/semantic` entry point with only the semantic fields (`Email`, `Password`, `City`, `Country`, `Address` and so on). `@preforms/ts/fields` still exports them too, so existing imports keep working.
 
 Further renames: `LinkField` → `Link`, `IframeField` → `Iframe`, `DialogField` → `Dialog`, `DetailsField` → `Details`, and `FormDescription` → `Caption` (this avoids a confusing near-duplicate of the `Description` text field). The Angular `FormDescriptionComponent` keeps its name.
+
+Also `FormFieldOption` → `FieldOption` and `FormFieldOptionGroup` → `FieldOptionGroup`.
