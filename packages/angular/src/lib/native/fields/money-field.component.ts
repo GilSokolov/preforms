@@ -24,12 +24,11 @@ import { CONTROL_STYLES } from "./native-styles";
     CONTROL_STYLES,
     `
       .preforms-money {
-        display: flex;
+        display: inline-flex;
         align-items: center;
         gap: 0.5rem;
       }
       .preforms-money-input {
-        flex: 1 1 auto;
         min-inline-size: 0;
         text-align: end;
       }

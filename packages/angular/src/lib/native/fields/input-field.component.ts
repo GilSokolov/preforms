@@ -15,6 +15,22 @@ import { CONTROL_STYLES } from "./native-styles";
   styles: CONTROL_STYLES,
   template: `
     <preforms-form-field [field]="field" [control]="control" [error]="error">
+      @if (field.type === "range") {
+        <!-- A static type, so Angular picks the range accessor: the value is a number. -->
+        <input
+          type="range"
+          [pfFocused]="field"
+          [id]="field.id"
+          [name]="field.name"
+          [pfAria]="field.aria"
+          [formControl]="control"
+          class="preforms-input"
+          [attr.min]="field.min"
+          [attr.max]="field.max"
+          [attr.step]="field.step"
+        />
+        <output class="preforms-range-value" [attr.for]="field.id">{{ control.value }}</output>
+      } @else {
       <input
         [pfFocused]="field"
         [id]="field.id"
@@ -30,6 +46,7 @@ import { CONTROL_STYLES } from "./native-styles";
         [attr.placeholder]="field.placeholder"
         [attr.autocomplete]="field.autocomplete"
       />
+      }
 
       @if (field.options) {
         <datalist class="preforms-datalist" [id]="listName">

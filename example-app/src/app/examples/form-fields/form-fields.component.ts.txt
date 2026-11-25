@@ -10,6 +10,7 @@ import {
   Password,
   MoneyField,
   PhoneField,
+  RatingField,
   SelectField,
   SubmitButton,
   TextareaField,
@@ -41,6 +42,7 @@ export class FormFieldsComponent {
         new FormFieldOption({ value: 'es', label: 'Spanish' }),
       ],
     }),
+    new RatingField({ key: 'score', label: 'Score', max: 5 }),
     new MoneyField({ key: 'price', label: 'Price', currency: 'EUR', min: 0 }),
     new PhoneField({ key: 'mobile', label: 'Mobile', defaultCountry: 'CY' }),
     new SelectField({

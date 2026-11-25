@@ -14,3 +14,4 @@ export * from "./file.field";
 export * from "./image.field";
 export * from "./phone.field";
 export * from "./money.field";
+export * from "./rating.field";

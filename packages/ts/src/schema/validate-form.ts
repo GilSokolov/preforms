@@ -56,6 +56,7 @@ export const BUILT_IN_COMPONENTS: readonly string[] = [
   "fieldset",
   "phone",
   "money",
+  "rating",
   "file",
   "form-actions",
   "form-description",

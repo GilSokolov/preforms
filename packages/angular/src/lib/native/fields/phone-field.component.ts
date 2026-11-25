@@ -24,15 +24,14 @@ import { CONTROL_STYLES } from "./native-styles";
     CONTROL_STYLES,
     `
       .preforms-phone {
-        display: flex;
+        display: inline-flex;
         gap: var(--preforms-gap, 1rem);
       }
       .preforms-phone-country {
-        flex: 0 1 11rem;
+        inline-size: 11rem;
         min-inline-size: 0;
       }
       .preforms-phone-number {
-        flex: 1 1 auto;
         min-inline-size: 0;
       }
     `,

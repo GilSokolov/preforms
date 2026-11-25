@@ -75,8 +75,8 @@ describe("reportFormIssues", () => {
 
   it("does not report a registered custom component as unknown", () => {
     const log = spy();
-    const form = { fields: [{ component: "rating", id: "r", key: "r" }] };
-    reportFormIssues(form, ["rating"], new Set());
+    const form = { fields: [{ component: "gauge", id: "r", key: "r" }] };
+    reportFormIssues(form, ["gauge"], new Set());
     expect(log.error).not.toHaveBeenCalled();
     reportFormIssues(form, [], new Set());
     expect(log.error).toHaveBeenCalledTimes(1);

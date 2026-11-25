@@ -13,6 +13,7 @@ import { InputFieldComponent } from "./input-field.component";
 import { MoneyFieldComponent } from "./money-field.component";
 import { PhoneFieldComponent } from "./phone-field.component";
 import { RadioFieldComponent } from "./radio-field.component";
+import { RatingFieldComponent } from "./rating-field.component";
 import { SelectFieldComponent } from "./select.field.component";
 import { TextareaFieldComponent } from "./textarea.field.component";
 
@@ -38,6 +39,7 @@ export const NATIVE_FORM_ELEMENTS = [
   FileFieldComponent,
   MoneyFieldComponent,
   PhoneFieldComponent,
+  RatingFieldComponent,
   FieldIconEmojiComponent,
   FormDescriptionComponent,
   CheckboxGroupFieldComponent,
@@ -79,5 +81,6 @@ export * from "./number-field.component";
 export * from "./output-field.component";
 export * from "./phone-field.component";
 export * from "./radio-field.component";
+export * from "./rating-field.component";
 export * from "./select.field.component";
 export * from "./textarea.field.component";

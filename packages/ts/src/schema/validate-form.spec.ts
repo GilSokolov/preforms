@@ -61,11 +61,11 @@ describe("validateForm: components", () => {
     const form = {
       fields: [
         { component: "input", id: "a", key: "a" },
-        { component: "rating", id: "r", key: "r" },
+        { component: "gauge", id: "r", key: "r" },
       ],
     };
     expect(codes(form)).toEqual([["unknown-component", "fields[1].component"]]);
-    expect(codes(form, { components: ["rating"] })).toEqual([]);
+    expect(codes(form, { components: ["gauge"] })).toEqual([]);
   });
 
   it("reports a field with no component", () => {
