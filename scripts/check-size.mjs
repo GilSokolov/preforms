@@ -17,7 +17,7 @@ const budgets = {
   // added about 4 kB over 12 commits without a raise, so this one covers them all.
   "preforms-angular-core.mjs": 38 * 1024,
   "preforms-angular-native.mjs": 11 * 1024, // 10.6 kB (the file field added 1.0)
-  "preforms-angular-material.mjs": 9 * 1024, // 8.4 kB
+  "preforms-angular-material.mjs": 10 * 1024, // 9.3 kB (the file field added 0.6)
 };
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;

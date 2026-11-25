@@ -8,6 +8,7 @@ import { DetailsFieldComponent } from "./details-field.component";
 import { DialogFieldComponent } from "./dialog.field.component";
 import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
 import { MatFieldIconComponent } from "./field-icon.component";
+import { FileFieldComponent } from "./file-field.component";
 import { MatInputFieldComponent } from "./input-field.component";
 import { SelectFieldComponent } from "./select-field.component";
 import { TextareaFieldComponent } from "./textarea-field.component";
@@ -27,6 +28,7 @@ export const MATERIAL_FORM_ELEMENTS = [
   DatepickerFieldComponent,
   AutocompleteFieldComponent,
   ErrorSummaryFieldComponent,
+  FileFieldComponent,
 ];
 
 /**
@@ -58,6 +60,7 @@ export * from "./dialog.field.component";
 export * from "./error-summary-field.component";
 export * from "./field-icon.component";
 export * from "./fieldset.field.component";
+export * from "./file-field.component";
 export * from "./input-field.component";
 export * from "./number-field.component";
 export * from "./radio-field.component";
