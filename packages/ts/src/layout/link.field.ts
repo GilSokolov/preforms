@@ -27,7 +27,7 @@ export class Link extends FieldDecorative {
   constructor(config: LinkConfig) {
     super({
       ...config,
-      component: "form-link",
+      component: "link",
     });
 
     this.href = config.href;

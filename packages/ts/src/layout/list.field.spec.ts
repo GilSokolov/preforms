@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { List } from "./list.field";
 
 describe("List", () => {
-  it("sets component to 'form-list' and a default className", () => {
+  it("sets component to 'list' and a default className", () => {
     const field = new List(["one", "two"]);
-    expect(field.component).toBe("form-list");
+    expect(field.component).toBe("list");
     expect(field.className).toBe("form-list");
   });
 

@@ -25,7 +25,7 @@ export class Divider extends FieldDecorative {
   constructor(config: Partial<AbstractFormElementConfig> = {}) {
     super({
       ...config,
-      component: "form-divider",
+      component: "divider",
     });
   }
 }

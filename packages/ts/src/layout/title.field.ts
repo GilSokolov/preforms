@@ -58,7 +58,7 @@ export class Title extends FieldDecorative {
     super({
       className: config.className || `form-title ${resolvedLevel}`,
       ...config,
-      component: "form-title",
+      component: "title",
     });
 
     this.level = resolvedLevel;

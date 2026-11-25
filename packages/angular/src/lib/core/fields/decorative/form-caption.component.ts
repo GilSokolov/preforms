@@ -3,7 +3,7 @@ import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 import { Caption } from "@preforms/ts";
 
-@DynamicFormElement({ component: "form-description" })
+@DynamicFormElement({ component: "caption" })
 @Component({
   selector: "preforms-description-field",
   template: `

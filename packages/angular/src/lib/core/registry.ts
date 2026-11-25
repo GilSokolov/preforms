@@ -1,4 +1,5 @@
 import { ValidatorFn, AsyncValidatorFn } from "@angular/forms";
+import { canonicalComponent } from "@preforms/ts";
 import { DynamicFieldLoader, DynamicFormField } from "./models";
 
 export class DynamicFormRegistry {
@@ -22,7 +23,7 @@ export class DynamicFormRegistry {
   }
 
   static resolve(type: string): DynamicFormField | undefined {
-    return this.registry.get(type);
+    return this.registry.get(type) ?? this.registry.get(canonicalComponent(type));
   }
 
   static clear() {

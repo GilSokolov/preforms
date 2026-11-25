@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { Title, TitleLevel } from "./title.field";
 
 describe("Title", () => {
-  it("sets component to 'form-title'", () => {
+  it("sets component to 'title'", () => {
     const field = new Title("User Information");
-    expect(field.component).toBe("form-title");
+    expect(field.component).toBe("title");
   });
 
   it("defaults the level to H1", () => {

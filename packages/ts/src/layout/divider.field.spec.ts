@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { Divider } from "./divider.field";
 
 describe("Divider", () => {
-  it("sets component to 'form-divider'", () => {
+  it("sets component to 'divider'", () => {
     const field = new Divider();
-    expect(field.component).toBe("form-divider");
+    expect(field.component).toBe("divider");
   });
 
   it("accepts a custom className via config", () => {

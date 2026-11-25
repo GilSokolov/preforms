@@ -3,7 +3,7 @@ import { Title, TitleLevel } from "@preforms/ts";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
-@DynamicFormElement({ component: "form-title" })
+@DynamicFormElement({ component: "title" })
 @Component({
   selector: "preforms-form-title",
   template: `

@@ -3,7 +3,7 @@ import { Spacer } from "@preforms/ts";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
-@DynamicFormElement({ component: "form-spacer" })
+@DynamicFormElement({ component: "spacer" })
 @Component({
   selector: "preforms-spacer",
   changeDetection: ChangeDetectionStrategy.OnPush,

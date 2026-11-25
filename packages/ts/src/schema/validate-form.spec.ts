@@ -87,7 +87,7 @@ describe("validateForm: ids and keys", () => {
   });
 
   it("does not ask a layout or button with no key for an id", () => {
-    expect(validateForm([{ component: "form-title" }, { component: "button", kind: "button" }])).toEqual([]);
+    expect(validateForm([{ component: "title" }, { component: "button", kind: "button" }])).toEqual([]);
   });
 
   it("reports a duplicate id and says where the first one is", () => {
@@ -283,5 +283,12 @@ describe("validateForm: options", () => {
       aggregates: [Aggregate.unique("n")],
     });
     expect(validateForm([array])).toEqual([]);
+  });
+});
+
+describe("validateForm renamed components", () => {
+  it("still accepts the old component names", () => {
+    const old = ["form-description", "form-divider", "form-spacer", "form-title", "form-list", "form-link"];
+    expect(validateForm(old.map((component) => ({ component })))).toEqual([]);
   });
 });

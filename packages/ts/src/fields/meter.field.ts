@@ -3,7 +3,7 @@ import { FormField, FormFieldConfig } from "../core";
 /**
  * Configuration options for a `Meter`.
  *
- * Extends `FieldConfigForDerived<number>` to inherit standard field properties
+ * Extends `FormFieldConfig<number>` (without `component`) to inherit standard field properties
  * such as `key`, `label`, `value`, `required`, etc.
  *
  * Additional meter-specific properties:
@@ -12,7 +12,7 @@ import { FormField, FormFieldConfig } from "../core";
  * @property low - Lower bound of the meter (optional).
  * @property optimum - Ideal value within the range (optional).
  */
-export interface MeterConfig extends FormFieldConfig<string> {
+export interface MeterConfig extends Omit<FormFieldConfig<number>, "component"> {
   high?: number;
   low?: number;
   optimum?: number;
@@ -33,7 +33,7 @@ export interface MeterConfig extends FormFieldConfig<string> {
  *   optimum: 50,
  * });
  */
-export class Meter extends FormField<string> {
+export class Meter extends FormField<number> {
   /** Upper bound of the meter (optional) */
   readonly high?: number;
 

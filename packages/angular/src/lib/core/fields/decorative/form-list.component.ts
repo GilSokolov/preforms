@@ -3,7 +3,7 @@ import { List } from "@preforms/ts";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
-@DynamicFormElement({ component: "form-list" })
+@DynamicFormElement({ component: "list" })
 @Component({
   selector: "preforms-form-list",
   template: `

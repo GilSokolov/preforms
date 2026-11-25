@@ -3,7 +3,7 @@ import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 import { Divider } from "@preforms/ts";
 
-@DynamicFormElement({ component: "form-divider" })
+@DynamicFormElement({ component: "divider" })
 @Component({
   selector: "preforms-divider-field",
   template: `

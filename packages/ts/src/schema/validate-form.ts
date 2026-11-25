@@ -1,3 +1,4 @@
+import { canonicalComponent } from "../core/component-aliases";
 /**
  * Static checks for a form definition, class-built or parsed from JSON.
  *
@@ -60,15 +61,15 @@ export const BUILT_IN_COMPONENTS: readonly string[] = [
   "otp",
   "file",
   "form-actions",
-  "form-description",
-  "form-divider",
+  "caption",
+  "divider",
   "form-grid",
   "form-image",
-  "form-link",
-  "form-list",
+  "link",
+  "list",
   "form-row",
-  "form-spacer",
-  "form-title",
+  "spacer",
+  "title",
   "group",
   "iframe",
   "input",
@@ -151,7 +152,7 @@ export function validateForm(form: unknown, options: ValidateFormOptions = {}): 
           message: "The field has no `component`, so no renderer can draw it.",
           fix: 'Set `component` to a field type such as "input" or "select".',
         });
-      } else if (!known.has(component)) {
+      } else if (!known.has(canonicalComponent(component))) {
         add({
           path: `${path}.component`,
           code: "unknown-component",

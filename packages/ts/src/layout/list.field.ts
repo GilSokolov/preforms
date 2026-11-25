@@ -14,7 +14,7 @@ export class List extends FieldDecorative {
     super({
       className: config.className || "form-list",
       ...config,
-      component: "form-list",
+      component: "list",
     });
 
     this.options = config.options;

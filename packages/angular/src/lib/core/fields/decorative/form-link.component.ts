@@ -3,7 +3,7 @@ import { Link } from "@preforms/ts";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent, FieldIconComponent } from "..";
 
-@DynamicFormElement({ component: "form-link" })
+@DynamicFormElement({ component: "link" })
 @Component({
   selector: "preforms-link-field",
   template: `

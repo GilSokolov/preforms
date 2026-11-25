@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { Caption } from "./caption.field";
 
 describe("Caption", () => {
-  it("sets component to 'form-description'", () => {
+  it("sets component to 'caption'", () => {
     const field = new Caption("Please enter your full legal name.");
-    expect(field.component).toBe("form-description");
+    expect(field.component).toBe("caption");
   });
 
   it("supports the shorthand string constructor", () => {

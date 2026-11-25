@@ -46,6 +46,28 @@ changed: a renamed class takes the same options and produces the same form.
 | `TextFieldConfigDerived` | `TextFieldConfig` |
 | `PhoneNumber` | `Telephone` |
 
+## Component strings
+
+A field's `component` string is what a form serialised as JSON carries, so these changed
+to match the class names:
+
+| Old | New |
+|---|---|
+| `form-description` | `caption` |
+| `form-divider` | `divider` |
+| `form-spacer` | `spacer` |
+| `form-title` | `title` |
+| `form-list` | `list` |
+| `form-link` | `link` |
+
+Forms that still carry the old strings keep working: `<preforms>` resolves them to the new
+components and `validateForm` accepts them (`COMPONENT_ALIASES` and `canonicalComponent`
+are exported from `@preforms/ts`). Update stored JSON when convenient; the aliases are
+there for the transition, not forever.
+
+`Meter` is now `FormField<number>`, and `MeterConfig` no longer asks for a `component`.
+If you passed a string `value`, pass a number.
+
 ## What kept its name
 
 These keep the suffix because the bare name would shadow a browser global or a common

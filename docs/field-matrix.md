@@ -58,8 +58,8 @@ independent (registered by the core entry point).
 ## Decorative
 
 `FormTitle`, `Caption`, `Divider`, `Link`, `FormList`, `FormImage`, `FormSpacer`
-(`form-title`, `form-description`, `form-divider`, `form-link`, `form-list`, `form-image`,
-`form-spacer`) are drawn by the core entry point for both renderers 🧩. Field icons use
+(`title`, `caption`, `divider`, `link`, `list`, `form-image`,
+`spacer`) are drawn by the core entry point for both renderers 🧩. Field icons use
 `FieldIconEmojiComponent` (native) or `MatFieldIconComponent` (Material).
 
 ## Gaps, as they stand

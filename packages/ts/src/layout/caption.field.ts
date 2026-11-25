@@ -36,7 +36,7 @@ export class Caption extends FieldDecorative {
 
     super({
       ...config,
-      component: "form-description",
+      component: "caption",
     });
   }
 }
