@@ -10,10 +10,15 @@ import {
   AriaAttributesDirective,
   FocusedDirective,
 } from "@preforms/angular/core";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @Component({
   selector: "preforms-mat-default",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field [class]="['preforms-form-field', field.className]">
       @if (field.label) {
         <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
@@ -30,6 +35,7 @@ import {
 
       <input
         matInput
+        [aria-describedby]="field.description ? descriptionId : null"
         [pfFocused]="field"
         [id]="field.id"
         [type]="field.type"
@@ -69,6 +75,10 @@ export class DefaultFieldComponent {
   @Input() field!: InputField;
   @Input() control!: FormControl;
   @Input() error?: string;
+
+  get descriptionId() {
+    return `${this.field.id}-description`;
+  }
 
   get listName() {
     return `${this.field.key}-list"`;

@@ -6,10 +6,12 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MatSelectModule } from "@angular/material/select";
 import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "select" })
 @Component({
   selector: "preforms-mat-select",
+  styles: DESCRIPTION_STYLES,
   template: `
     @if (field.chips && field.multiple && chips.length) {
       <mat-chip-set [attr.aria-label]="field.label">
@@ -31,9 +33,13 @@ import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms
         }
       </mat-chip-set>
     }
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field>
       <mat-label>{{ field.label }}</mat-label>
       <mat-select
+        [aria-describedby]="field.description ? descriptionId : null"
         [pfFocused]="field"
         [formControl]="control"
         [attr.aria-busy]="busy || null"

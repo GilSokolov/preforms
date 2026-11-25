@@ -3,13 +3,18 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "checkbox" })
 @Component({
   selector: "preforms-mat-checkbox",
+  styles: DESCRIPTION_STYLES,
   template: `
     <mat-checkbox [formControl]="control" [pfFocused]="field" [aria-describedby]="describedBy">{{ field.label }}</mat-checkbox>
 
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     @if (field.hint) {
       <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
     }

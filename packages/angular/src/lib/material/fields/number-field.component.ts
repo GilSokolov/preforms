@@ -13,11 +13,16 @@ import {
   FormService,
   FocusedDirective,
 } from "@preforms/angular/core";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "number" })
 @Component({
   selector: "preforms-mat-number",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field [class]="['preforms-form-field', field.className]">
       @if (field.label) {
         <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
@@ -34,6 +39,7 @@ import {
 
       <input
         matInput
+        [aria-describedby]="field.description ? descriptionId : null"
         [pfFocused]="field"
         type="number"
         [id]="field.id"
@@ -77,6 +83,10 @@ export class NumberFieldComponent {
   private readonly forms = inject(FormService, { optional: true });
 
   /** True while a `FETCH` or `load` that fills this field is in flight. */
+  get descriptionId() {
+    return `${this.field.id}-description`;
+  }
+
   get busy(): boolean {
     return this.forms?.isBusy(this.field.id) ?? false;
   }

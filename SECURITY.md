@@ -25,7 +25,7 @@ untrusted input. These are in scope:
 - Running code from a form definition: the `calculation` expression on `OutputField`,
   icon expressions, or anything that reaches `eval` or `new Function`.
 - Reaching a host a form should not reach: `fetchUrl`, `LOAD` urls and the URL
-  placeholders (`$value`, `{field}`), including bypasses of `provideFetchPolicy`.
+  placeholders (`$value`, `{field}`), including bypasses of `providePreformsFetchPolicy`.
 - Markup or script injected through text a form supplies, such as a label, description
   or hint.
 - Prototype pollution through a form definition or a submitted value.

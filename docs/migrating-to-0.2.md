@@ -126,6 +126,43 @@ component string (`preforms-mat-` for the Material ones). These changed:
 The Material `details` and `textarea` components used the same tag as the native ones; they
 no longer do. CSS class names (for example `.preforms-textarea`) are unchanged.
 
+## Provider names
+
+Every provider now says `Preforms` or `Forms`, so a bare name such as `provideCaptcha` no longer
+reads like it belongs to another library:
+
+| Old | New |
+|---|---|
+| `provideFetchPolicy` | `providePreformsFetchPolicy` |
+| `provideHttpFetcher` | `providePreformsHttpFetcher` |
+| `provideLoadAdapter` | `providePreformsLoadAdapter` |
+| `provideValidationMessages` | `providePreformsValidationMessages` |
+| `provideCaptcha` | `providePreformsCaptcha` |
+| `provideValueControls` | `providePreformsValueControls` |
+
+`provideNativeForms`, `provideMaterialForms`, `provideFormTranslation` and `providePreformsLazyFields` keep their names. To update:
+
+```sh
+find src -name '*.ts' -print0 | xargs -0 sed -i -E \
+  -e 's/\bprovide(FetchPolicy|HttpFetcher|LoadAdapter|ValidationMessages|Captcha|ValueControls)\b/providePreforms\1/g'
+```
+
+## `hint` is no longer the `pattern` error message
+
+A failed `pattern` rule used to show the field's `hint` when the rule had no message of its own.
+It now shows `patternMessage`, or "has a validation error" if that is not set. If you relied on the
+old behaviour, move the text:
+
+```ts
+// before
+new TextField({ key: "code", pattern: /^\d+$/, hint: "Digits only" });
+// after
+new TextField({ key: "code", pattern: /^\d+$/, patternMessage: "Digits only", hint: "Digits only" });
+```
+
+The Material renderer now draws `description` (above the control, with an id in
+`aria-describedby`), as the native one already did. Text you set there and never saw will now appear.
+
 ## What kept its name
 
 These keep the suffix because the bare name would shadow a browser global or a common

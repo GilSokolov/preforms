@@ -5,10 +5,10 @@ import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PREFORMS_FETCHER } from "../tokens";
-import { provideHttpFetcher } from "./http-fetcher.provider";
+import { providePreformsHttpFetcher } from "./http-fetcher.provider";
 
 // SAFE-7: form requests go through HttpClient, so interceptors apply.
-describe("provideHttpFetcher", () => {
+describe("providePreformsHttpFetcher", () => {
   beforeAll(() => {
     TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
   });
@@ -29,7 +29,7 @@ describe("provideHttpFetcher", () => {
           ]),
         ),
         provideHttpClientTesting(),
-        provideHttpFetcher(),
+        providePreformsHttpFetcher(),
       ],
     });
 
@@ -48,7 +48,7 @@ describe("provideHttpFetcher", () => {
 
   it("surfaces HTTP errors on the observable", () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideHttpFetcher()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), providePreformsHttpFetcher()],
     });
 
     let status = 0;

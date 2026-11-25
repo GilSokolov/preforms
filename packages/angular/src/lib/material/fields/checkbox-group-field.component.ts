@@ -4,6 +4,7 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { CheckboxGroup } from "@preforms/ts";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 // A fieldset groups the boxes for assistive tech; drop its default frame.
 const CHOICE_GROUP_STYLES = `
@@ -19,6 +20,9 @@ const CHOICE_GROUP_STYLES = `
       <legend class="preforms-checkbox-group-header">
         {{ field.label }}
       </legend>
+      @if (field.description) {
+        <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+      }
       @for (option of field.fields; track $index; let i = $index) {
         <mat-checkbox
           [pfFocused]="$first ? field : null"
@@ -39,7 +43,7 @@ const CHOICE_GROUP_STYLES = `
       </span>
     </fieldset>
   `,
-  styles: CHOICE_GROUP_STYLES,
+  styles: [CHOICE_GROUP_STYLES, DESCRIPTION_STYLES],
   imports: [MatCheckboxModule, MatFormFieldModule, FocusedDirective],
 })
 export class CheckboxGroupFieldComponent extends BaseFieldComponent<

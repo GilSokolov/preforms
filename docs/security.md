@@ -90,14 +90,14 @@ Angular's `HttpClient`, so that your interceptors, auth, base URL, test backend 
 SSR transfer cache apply, add:
 
 ```ts
-providers: [provideHttpClient(withInterceptors([authInterceptor])), provideHttpFetcher()]
+providers: [provideHttpClient(withInterceptors([authInterceptor])), providePreformsHttpFetcher()]
 ```
 
 ## Limiting where forms can send requests
 
 ```ts
 providers: [
-  provideFetchPolicy({
+  providePreformsFetchPolicy({
     allowedHosts: ["api.example.com", "*.cdn.example.com"],
     allowRelative: true, // default
   }),
@@ -119,7 +119,7 @@ is not sent. It is reported with `console.error`.
   `//evil.com`, backslash and tab tricks and encoded hosts are all resolved to
   their real host before the check.
 
-Without `provideFetchPolicy` there is no limit. Add it whenever a form can come from a
+Without `providePreformsFetchPolicy` there is no limit. Add it whenever a form can come from a
 server, a user or a model.
 
 ## What is still your job

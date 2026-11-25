@@ -14,9 +14,9 @@ export const VALUE_CONTROLS = new InjectionToken<Record<string, Type<unknown>>>(
  *
  * @example
  * bootstrapApplication(App, {
- *   providers: [provideValueControls({ "star-rating": StarRating })],
+ *   providers: [providePreformsValueControls({ "star-rating": StarRating })],
  * });
  */
-export function provideValueControls(controls: Record<string, Type<unknown>>): Provider[] {
+export function providePreformsValueControls(controls: Record<string, Type<unknown>>): Provider[] {
   return [{ provide: VALUE_CONTROLS, useValue: controls }, ValueControlFieldComponent];
 }

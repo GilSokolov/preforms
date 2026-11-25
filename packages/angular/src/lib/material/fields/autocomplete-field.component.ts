@@ -6,15 +6,21 @@ import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 import { flattenOptions, InputField } from "@preforms/ts";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "autocomplete" })
 @Component({
   selector: "preforms-mat-autocomplete",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field>
       <mat-label>{{ field.label }}</mat-label>
       <input
         matInput
+        [aria-describedby]="field.description ? descriptionId : null"
         [pfFocused]="field"
         [id]="field.id"
         [formControl]="control"

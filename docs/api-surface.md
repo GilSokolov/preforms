@@ -103,7 +103,7 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | `core/fields/external` | Extension | `IframeFieldComponent` |
 | `core/models` | Public | `FieldIcon`, `PreformsFieldLoader`&nbsp;<sub>type</sub>, `PreformsField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `PreformsSubmitEvent`&nbsp;<sub>type</sub> |
 | `core/models` | Extension | `PreformsElementConfig`&nbsp;<sub>type</sub>, `ResolvedPreformsField`&nbsp;<sub>type</sub> |
-| `core/providers` | Public | `provideFetchPolicy`, `provideHttpFetcher`, `providePreformsLazyFields`, `provideLoadAdapter` |
+| `core/providers` | Public | `providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLazyFields`, `providePreformsLoadAdapter` |
 | `core/providers` | Internal candidate | `preformsProviders` |
 | `core/services` | Extension | `EventService`, `FieldActionContext`&nbsp;<sub>type</sub>, `FieldActionService`, `FormService`, `FormValidationService` |
 | `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `FIELD_ICON_TEMPLATES` |

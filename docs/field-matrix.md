@@ -57,7 +57,7 @@ independent (registered by the core entry point).
 
 ## Decorative
 
-`FormTitle`, `Caption`, `Divider`, `Link`, `FormList`, `FormImage`, `FormSpacer`
+`Title`, `Caption`, `Divider`, `Link`, `List`, `FormImage`, `Spacer`
 (`title`, `caption`, `divider`, `link`, `list`, `form-image`,
 `spacer`) are drawn by the core entry point for both renderers 🧩. Field icons use
 `FieldIconEmojiComponent` (native) or `MatFieldIconComponent` (Material).
@@ -68,3 +68,20 @@ independent (registered by the core entry point).
 - **Native**: no `Toggle` or `DateRange` component.
 - **Both**: no `Meter` component; `FileField` and `ImageField` render a bare `<input>`.
 - Roadmap: FIELD-2 to FIELD-5 cover file and date range; the others have no step yet.
+
+## `description`, `hint` and `patternMessage`
+
+`description` and `hint` are two slots, not two names for one thing, and both renderers draw both:
+
+| | `description` | `hint` |
+|---|---|---|
+| Where | Above the control, under the label (inline after a checkbox or toggle) | Below the control |
+| Native | `<small class="preforms-field-description">` | `<small class="preforms-field-hint">` |
+| Material | The same `<small>`, above the `mat-form-field` | `mat-hint` |
+| Accessibility | Listed in `aria-describedby` | Listed in `aria-describedby` |
+| Interop | `fromJsonSchema` maps a JSON Schema `description` onto it | None |
+
+`patternMessage` is the message shown when a `pattern` rule fails and the rule has no message of
+its own (`[/^\d+$/, "Digits only"]` carries one). Without it the default is "has a validation
+error". Before this property existed `hint` was used for this, so help text such as "At least 8
+characters" was shown as the error. `hint` is no longer used as an error message.

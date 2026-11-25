@@ -93,7 +93,7 @@ export class ValueControlFieldComponent extends BaseFieldComponent<AbstractContr
   private draw() {
     const type = this.controls?.[this.field.control];
     if (!type) {
-      console.error(`Value control "${this.field.control}" is not registered. Add it with provideValueControls().`);
+      console.error(`Value control "${this.field.control}" is not registered. Add it with providePreformsValueControls().`);
       this.failure.set(`The control "${this.field.control}" is not available.`);
       return;
     }

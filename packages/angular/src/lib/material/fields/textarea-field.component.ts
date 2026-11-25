@@ -6,15 +6,21 @@ import { MatInputModule } from "@angular/material/input";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 import { Textarea } from "@preforms/ts";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "textarea" })
 @Component({
   selector: "preforms-mat-textarea",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field>
       <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
       <textarea
         matInput
+        [aria-describedby]="field.description ? descriptionId : null"
         [pfFocused]="field"
         [id]="field.key"
         [attr.rows]="field.rows"

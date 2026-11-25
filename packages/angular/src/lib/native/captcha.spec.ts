@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { type CaptchaProvider, type CaptchaRenderOptions, provideCaptcha } from "../captcha";
+import { type CaptchaProvider, type CaptchaRenderOptions, providePreformsCaptcha } from "../captcha";
 import { Captcha, FormElement, Reset, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
@@ -59,7 +59,7 @@ async function render(
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      provideCaptcha(providers),
+      providePreformsCaptcha(providers),
     ],
   });
   stripExternalStyles();

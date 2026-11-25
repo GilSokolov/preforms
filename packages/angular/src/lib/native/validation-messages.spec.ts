@@ -5,7 +5,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { Preforms, provideValidationMessages } from "@preforms/angular/core";
+import { Preforms, providePreformsValidationMessages } from "@preforms/angular/core";
 import { Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
@@ -53,7 +53,7 @@ async function render(providers: unknown[] = []) {
   };
 }
 
-describe("provideValidationMessages", () => {
+describe("providePreformsValidationMessages", () => {
   beforeAll(() => {
     TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
   });
@@ -68,7 +68,7 @@ describe("provideValidationMessages", () => {
 
   it("replaces the listed keys and keeps the others, inline and in the summary", async () => {
     const { inline, summary } = await render([
-      provideValidationMessages({ required: () => "ist erforderlich" }),
+      providePreformsValidationMessages({ required: () => "ist erforderlich" }),
     ]);
     expect(inline()).toEqual(
       expect.arrayContaining(["Name ist erforderlich", "Code must be at least 5 characters"]),
@@ -78,7 +78,7 @@ describe("provideValidationMessages", () => {
 
   it("gives the override the field, so it can read its settings", async () => {
     const { inline } = await render([
-      provideValidationMessages({ minlength: (f) => `needs ${f.minLength}+ characters` }),
+      providePreformsValidationMessages({ minlength: (f) => `needs ${f.minLength}+ characters` }),
     ]);
     expect(inline()).toContain("Code needs 5+ characters");
   });

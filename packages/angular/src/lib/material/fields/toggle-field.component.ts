@@ -5,10 +5,12 @@ import { MatSlideToggleModule } from "@angular/material/slide-toggle";
 import { InputField } from "@preforms/ts";
 
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "toggle" })
 @Component({
   selector: "preforms-mat-toggle",
+  styles: DESCRIPTION_STYLES,
   template: `
     <mat-slide-toggle
       [pfFocused]="field"
@@ -19,6 +21,9 @@ import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms
       >{{ field.label }}</mat-slide-toggle
     >
 
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     @if (field.hint) {
       <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
     }

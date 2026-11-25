@@ -359,8 +359,8 @@ class StarRating {
 }
 
 // providers
-import { provideValueControls } from "@preforms/angular/value-control";
-provideValueControls({ "star-rating": StarRating });
+import { providePreformsValueControls } from "@preforms/angular/value-control";
+providePreformsValueControls({ "star-rating": StarRating });
 
 // fields
 new ValueControlField({ key: "stars", label: "Rating", control: "star-rating", value: 3 });
@@ -638,7 +638,7 @@ import { Preforms } from "@preforms/angular/core";
 import { provideNativeForms } from "@preforms/angular/native";
 import { provideMaterialForms } from "@preforms/angular/material";
 import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, needs @angular/router
-import { provideValueControls } from "@preforms/angular/value-control"; // optional
+import { providePreformsValueControls } from "@preforms/angular/value-control"; // optional
 import { PreformsControlValueAccessor } from "@preforms/angular/forms-interop"; // optional
 import { TextField, TriggerAction } from "@preforms/ts";
 // or from the narrowest path: /fields, /semantic, /buttons, /layout, /external
@@ -711,7 +711,7 @@ provide and the known gaps are in [docs/accessibility.md](docs/accessibility.md)
 ## Security
 
 Form definitions can come from a server or a model, so expressions run in a sandbox,
-URL placeholders are encoded, and `provideFetchPolicy` limits which hosts a form can
+URL placeholders are encoded, and `providePreformsFetchPolicy` limits which hosts a form can
 reach. See [docs/security.md](docs/security.md).
 
 ## Releasing

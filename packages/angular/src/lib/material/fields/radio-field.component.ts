@@ -4,11 +4,16 @@ import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms
 import { MatRadioModule } from "@angular/material/radio";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { flattenOptions, Radio } from "@preforms/ts";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "radio" })
 @Component({
   selector: "preforms-mat-radio",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-radio-group
       [formControl]="control"
       [attr.aria-invalid]="error ? 'true' : null"

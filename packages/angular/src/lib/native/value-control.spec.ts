@@ -9,7 +9,7 @@ import { Preforms } from "@preforms/angular/core";
 import { FormElement, Reset, Submit, ValueControlField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
-import { provideValueControls } from "../value-control";
+import { providePreformsValueControls } from "../value-control";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
 // These specs are compiled by the JIT, which has no signal-input transform. These decorators
@@ -67,7 +67,7 @@ async function render(fields: FormElement[]) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      provideValueControls({ "star-rating": StarRating, bare: BareControl }),
+      providePreformsValueControls({ "star-rating": StarRating, bare: BareControl }),
     ],
   });
   stripExternalStyles();

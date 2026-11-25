@@ -5,15 +5,21 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { DateField } from "@preforms/ts";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "datepicker" })
 @Component({
   selector: "preforms-mat-datepicker",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field>
       <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
       <input
         matInput
+        [aria-describedby]="field.description ? descriptionId : null"
         [pfFocused]="field"
         [type]="field.type"
         [formControl]="control"

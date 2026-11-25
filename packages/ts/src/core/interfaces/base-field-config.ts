@@ -91,16 +91,23 @@ export interface AbstractFormElementConfig<T = unknown> {
   readonly?: boolean;
 
   /**
-   * Static descriptive text explaining the field's purpose.
-   * Typically shown as help text and does not change at runtime.
+   * Text that introduces the field, drawn above the control (inline after a checkbox
+   * or toggle) and listed in `aria-describedby`. Both renderers draw it. A JSON Schema
+   * `description` maps onto it. Use `hint` for short guidance below the control.
    */
   description?: string;
 
   /**
-   * Dynamic hint or validation message.
-   * Often updated at runtime via triggers or validation rules.
+   * Help text drawn below the control (`mat-hint` in Material). It is also the default
+   * message when a `pattern` rule fails. Often updated at runtime via triggers.
    */
   hint?: string;
+
+  /**
+   * Message shown when a `pattern` rule fails and the rule has no message of its own.
+   * Without it the default is "has a validation error". `hint` is not used for this.
+   */
+  patternMessage?: string;
 
   /**
    * Name attribute used during form submission.

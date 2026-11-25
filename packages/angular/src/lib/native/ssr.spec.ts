@@ -2,7 +2,7 @@ import { HttpBackend, HttpResponse, provideHttpClient } from "@angular/common/ht
 import { Component, provideZonelessChangeDetection, type ApplicationConfig, type Type } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { renderApplication } from "@angular/platform-server";
-import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
+import { Preforms, providePreformsHttpFetcher } from "@preforms/angular/core";
 import { FieldEventType, SelectField, TextField, TriggerAction } from "@preforms/ts";
 import { of } from "rxjs";
 import { describe, expect, it } from "vitest";
@@ -48,7 +48,7 @@ async function renderOnServer(root: Type<unknown>) {
       provideZonelessChangeDetection(),
       provideHttpClient(),
       { provide: HttpBackend, useValue: backend },
-      provideHttpFetcher(),
+      providePreformsHttpFetcher(),
     ],
   };
   const html = await renderApplication((context) => bootstrapApplication(root, config, context), {

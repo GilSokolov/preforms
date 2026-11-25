@@ -11,7 +11,7 @@ export interface ValueControlFieldConfig<T = unknown> extends Omit<FormFieldConf
 /**
  * A field drawn by a component that follows the Signal Forms control contract: a `value`
  * `model()` plus optional `disabled`, `readonly`, `errors`, `invalid`, `touched` and
- * `required` inputs. Register the component by name with `provideValueControls()`.
+ * `required` inputs. Register the component by name with `providePreformsValueControls()`.
  *
  * @example
  * new ValueControlField({ key: "stars", label: "Rating", control: "star-rating", value: 3 })

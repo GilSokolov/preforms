@@ -8,13 +8,13 @@ import { generatePassword } from './utils/generate-password';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
 import { provideMarkdown } from 'ngx-markdown';
-import { providePreformsLazyFields, provideLoadAdapter } from '@preforms/angular/core';
+import { providePreformsLazyFields, providePreformsLoadAdapter } from '@preforms/angular/core';
 import { HttpFetchAdapter } from './services/fetch';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     DECORATIVE_FORM_ELEMENTS,
-    provideLoadAdapter(HttpFetchAdapter),
+    providePreformsLoadAdapter(HttpFetchAdapter),
     provideHttpClient(withFetch()),
     provideMarkdown({ loader: HttpClient }),
     provideBrowserGlobalErrorListeners(),

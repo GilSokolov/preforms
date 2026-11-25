@@ -8,7 +8,7 @@ export type ValidationMessage = (field: FormField) => string;
 export type ValidationMessages = Partial<Record<string, ValidationMessage>>;
 
 /**
- * Overrides for the built-in validation messages. Set it with `provideValidationMessages`.
+ * Overrides for the built-in validation messages. Set it with `providePreformsValidationMessages`.
  * A key that is not listed keeps its English default.
  */
 export const VALIDATION_MESSAGES = new InjectionToken<ValidationMessages>(

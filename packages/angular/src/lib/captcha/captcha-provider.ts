@@ -48,10 +48,10 @@ export const CAPTCHA_PROVIDERS = new InjectionToken<Record<string, CaptchaProvid
  *
  * @example
  * bootstrapApplication(App, {
- *   providers: [provideCaptcha({ turnstile: turnstile() })],
+ *   providers: [providePreformsCaptcha({ turnstile: turnstile() })],
  * });
  */
-export function provideCaptcha(providers: Record<string, CaptchaProvider>): Provider[] {
+export function providePreformsCaptcha(providers: Record<string, CaptchaProvider>): Provider[] {
   return [{ provide: CAPTCHA_PROVIDERS, useValue: providers }, CaptchaFieldComponent];
 }
 

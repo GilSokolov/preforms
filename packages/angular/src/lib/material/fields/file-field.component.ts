@@ -11,6 +11,7 @@ import {
   FileFieldBase,
   FocusedDirective,
 } from "@preforms/angular/core";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 /**
  * Material file field: a read-only input that shows the chosen names, with a Browse button
@@ -20,7 +21,11 @@ import {
 @PreformsElement({ component: "file" })
 @Component({
   selector: "preforms-mat-file",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field [class]="['preforms-form-field', field.className]">
       @if (field.label) {
         <mat-label>{{ field.label }}</mat-label>
@@ -28,6 +33,7 @@ import {
 
       <input
         matInput
+        [aria-describedby]="field.description ? descriptionId : null"
         readonly
         [pfFocused]="field"
         [id]="field.id + '-display'"

@@ -10,8 +10,8 @@ import { FetchPolicyOptions } from "../utils/fetch-policy";
  * from a server, a user or a model.
  *
  * @example
- * provideFetchPolicy({ allowedHosts: ["api.example.com", "*.cdn.example.com"] })
+ * providePreformsFetchPolicy({ allowedHosts: ["api.example.com", "*.cdn.example.com"] })
  */
-export function provideFetchPolicy(options: FetchPolicyOptions): Provider {
+export function providePreformsFetchPolicy(options: FetchPolicyOptions): Provider {
   return { provide: FETCH_POLICY, useValue: options };
 }

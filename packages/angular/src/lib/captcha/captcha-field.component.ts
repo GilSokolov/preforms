@@ -85,7 +85,7 @@ export class CaptchaFieldComponent extends BaseFieldComponent<FormControl<string
     const provider = this.providers?.[name];
     if (!provider) {
       this.fail(
-        `Captcha provider "${name}" is not registered. Add it with provideCaptcha().`,
+        `Captcha provider "${name}" is not registered. Add it with providePreformsCaptcha().`,
         "The verification could not be loaded.",
       );
       return;

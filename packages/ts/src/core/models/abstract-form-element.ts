@@ -20,6 +20,7 @@ export abstract class AbstractFormElement<T = unknown> {
   placeholder?: string;
   description?: string;
   hint?: string;
+  patternMessage?: string;
 
   /** Runtime state */
   hidden?: boolean;
@@ -63,6 +64,7 @@ export abstract class AbstractFormElement<T = unknown> {
     this.placeholder = config.placeholder;
     this.description = config.description;
     this.hint = config.hint;
+    this.patternMessage = config.patternMessage;
 
     // Runtime state
     this.hidden = config.hidden;

@@ -129,7 +129,7 @@ const usernameFields = [
 `validate_async` builds the URL from the field's value (`$value`, percent-encoded) and `debounce`
 waits until the user stops typing. A newer request cancels one still in flight, so a slow old
 answer cannot overwrite a newer one, and the form is not valid while a check is pending. The
-fetcher is `HttpClient` through `provideHttpFetcher()` or your own function under
+fetcher is `HttpClient` through `providePreformsHttpFetcher()` or your own function under
 `PREFORMS_FETCHER`. An empty array, or `errors: null`, means the value is fine.
 
 Live example: `async-validation`.

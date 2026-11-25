@@ -5,15 +5,21 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { DateField, DateRange } from "@preforms/ts";
 import { MatInputModule } from "@angular/material/input";
+import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "date-range" })
 @Component({
   selector: "preforms-mat-date-range",
+  styles: DESCRIPTION_STYLES,
   template: `
+    @if (field.description) {
+      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+    }
     <mat-form-field>
       <mat-label [attr.for]="fields[0].id">{{ field.label }}</mat-label>
 
       <mat-date-range-input
+        [aria-describedby]="field.description ? descriptionId : null"
         [id]="field.key"
         [formGroup]="control"
         [rangePicker]="picker"

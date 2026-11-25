@@ -7,7 +7,7 @@ export const DEFAULT_VALIDATION_MESSAGES: Record<
   (field: FormField) => string
 > = {
   required: () => "is required",
-  pattern: (field) => field.hint || "has a validation error",
+  pattern: (field) => field.patternMessage || "has a validation error",
   max: (field) =>
     field.max !== undefined
       ? `must be less than or equal to ${field.max}`

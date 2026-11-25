@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from "@angular/common
 import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
+import { Preforms, providePreformsHttpFetcher } from "@preforms/angular/core";
 import {
   FormElement,
   FieldEventType,
@@ -59,7 +59,7 @@ async function render(debounce?: number) {
       provideZonelessChangeDetection(),
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideHttpFetcher(),
+      providePreformsHttpFetcher(),
     ],
   });
   stripExternalStyles();

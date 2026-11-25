@@ -9,9 +9,9 @@ import { PREFORMS_FETCHER, PreformsFetcher } from "../tokens/preforms-fetcher.to
  * apply to form requests. Requires `provideHttpClient()`.
  *
  * @example
- * providers: [provideHttpClient(), provideHttpFetcher()]
+ * providers: [provideHttpClient(), providePreformsHttpFetcher()]
  */
-export function provideHttpFetcher(): Provider {
+export function providePreformsHttpFetcher(): Provider {
   return {
     provide: PREFORMS_FETCHER,
     useFactory: (): PreformsFetcher => {

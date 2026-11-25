@@ -22,10 +22,10 @@ export enum TitleLevel {
  *
  * @example
  * // Simple title
- * const title = new FormTitle("User Information");
+ * const title = new Title("User Information");
  *
  * // Title with specific heading level
- * const sectionTitle = new FormTitle("Address Details", TitleLevel.H2);
+ * const sectionTitle = new Title("Address Details", TitleLevel.H2);
  *
  * @remarks
  * The `level` property controls which HTML heading tag is used (H1–H6).
@@ -36,7 +36,7 @@ export class Title extends FieldDecorative {
   level: TitleLevel;
 
   /**
-   * Constructs a new `FormTitle`.
+   * Constructs a new `Title`.
    *
    * @param valueOrConfig - Either a string representing the title text,
    *                        or a full field configuration object.

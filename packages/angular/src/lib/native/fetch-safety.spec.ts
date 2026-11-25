@@ -9,8 +9,8 @@ import {
   PREFORMS_FETCHER,
   LoadAdapter,
   Preforms,
-  provideFetchPolicy,
-  provideLoadAdapter,
+  providePreformsFetchPolicy,
+  providePreformsLoadAdapter,
 } from "@preforms/angular/core";
 import {
   FormElement,
@@ -63,8 +63,8 @@ async function render(trigger: FieldTrigger, providers: Provider[] = []) {
     providers: [
       provideZonelessChangeDetection(),
       { provide: PREFORMS_FETCHER, useValue: fetcher },
-      provideLoadAdapter(HttpStubAdapter),
-      provideLoadAdapter(WebsocketStubAdapter),
+      providePreformsLoadAdapter(HttpStubAdapter),
+      providePreformsLoadAdapter(WebsocketStubAdapter),
       ...providers,
     ],
   });
@@ -130,8 +130,8 @@ describe("fetch safety", () => {
     });
   });
 
-  describe("provideFetchPolicy", () => {
-    const policy = [provideFetchPolicy({ allowedHosts: ["api.example.com"] })];
+  describe("providePreformsFetchPolicy", () => {
+    const policy = [providePreformsFetchPolicy({ allowedHosts: ["api.example.com"] })];
 
     it("lets an allowed host through", async () => {
       await render(onInit("https://api.example.com/data"), policy);
@@ -155,7 +155,7 @@ describe("fetch safety", () => {
       fetcher.mockClear();
       TestBed.resetTestingModule();
       await render(onInit("/api/items"), [
-        provideFetchPolicy({ allowedHosts: [], allowRelative: false }),
+        providePreformsFetchPolicy({ allowedHosts: [], allowRelative: false }),
       ]);
       expect(fetcher).not.toHaveBeenCalled();
     });

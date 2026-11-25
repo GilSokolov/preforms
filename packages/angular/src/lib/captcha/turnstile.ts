@@ -14,7 +14,7 @@ interface TurnstileApi {
  * before. Allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`.
  *
  * @example
- * provideCaptcha({ turnstile: turnstile() })
+ * providePreformsCaptcha({ turnstile: turnstile() })
  */
 export function turnstile(options: { scriptUrl?: string } = {}): CaptchaProvider {
   return {

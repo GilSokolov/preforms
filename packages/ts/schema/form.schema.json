@@ -266,6 +266,7 @@
         "placeholder": { "type": "string" },
         "description": { "type": "string" },
         "hint": { "type": "string" },
+        "patternMessage": { "type": "string" },
         "hidden": { "type": "boolean" },
         "disabled": { "type": "boolean" },
         "required": { "type": "boolean" },

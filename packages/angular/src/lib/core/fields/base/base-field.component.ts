@@ -61,6 +61,10 @@ export class BaseFieldComponent<
     return !!(this.formState?.readOnly() || (this.field as FormField<any>)?.readonly);
   }
 
+  get descriptionId() {
+    return `${this.field.id}-description`;
+  }
+
   get hintId() {
     return `${this.field.id}-hint`;
   }
@@ -70,11 +74,12 @@ export class BaseFieldComponent<
   }
 
   /**
-   * Ids of the hint and error lines that are showing, for `aria-describedby` on a
+   * Ids of the description, hint and error lines that are showing, for `aria-describedby` on a
    * control that has no form-field wrapper to do it (`null` when neither shows).
    */
   get describedBy(): string | null {
     const ids = [
+      (this.field as FormField<any>).description ? this.descriptionId : undefined,
       (this.field as FormField<any>).hint ? this.hintId : undefined,
       this.error ? this.errorId : undefined,
     ].filter(Boolean);

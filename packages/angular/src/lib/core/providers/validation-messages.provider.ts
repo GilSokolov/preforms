@@ -12,11 +12,11 @@ import {
  * `validation.message`) still wins over these.
  *
  * @example
- * provideValidationMessages({
+ * providePreformsValidationMessages({
  *   required: () => "ist erforderlich",
  *   minlength: (field) => `muss mindestens ${field.minLength} Zeichen haben`,
  * })
  */
-export function provideValidationMessages(messages: ValidationMessages): Provider {
+export function providePreformsValidationMessages(messages: ValidationMessages): Provider {
   return { provide: VALIDATION_MESSAGES, useValue: messages };
 }

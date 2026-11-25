@@ -6,7 +6,7 @@ export interface FormTranslationContext {
   scope?: string;
   /** The field the text belongs to. */
   field: FormElement;
-  /** The property: `label`, `placeholder`, `hint`, `description`, `title`, `value` or `option`. */
+  /** The property: `label`, `placeholder`, `hint`, `patternMessage`, `description`, `title`, `value` or `option`. */
   prop: string;
 }
 
@@ -22,7 +22,7 @@ export type FormTranslate = (
 
 type Bag = Record<string, unknown>;
 
-const TEXT_PROPS = ["label", "placeholder", "description", "hint", "title"] as const;
+const TEXT_PROPS = ["label", "placeholder", "description", "hint", "patternMessage", "title"] as const;
 
 /** Each translated copy remembers the object it came from, so a language change can redo it. */
 const sources = new WeakMap<object, object>();
