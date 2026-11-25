@@ -3,3 +3,4 @@ export * from "./aggregate.validator";
 export * from "./array.validator";
 export * from "./file-limits.validator";
 export * from "./step.validator";
+export * from "./phone.validator";

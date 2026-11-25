@@ -12,3 +12,4 @@ export * from "./autocomplete.field";
 export * from "./date-range.field";
 export * from "./file.field";
 export * from "./image.field";
+export * from "./phone.field";

@@ -17,6 +17,7 @@ import {
   maxItemsValidator,
   minFileSizeValidator,
   minItemsValidator,
+  phoneValidator,
   requiredArrayValidator,
   stepValidator,
 } from "../validators";
@@ -35,6 +36,7 @@ export class FormValidationService {
     if (field.minLength) v.push(Validators.minLength(field.minLength));
     // if (field.requiredTrue) v.push(Validators.requiredTrue);
     if (field.type === "email") v.push(Validators.email);
+    if (field.component === "phone") v.push(phoneValidator());
     if (field.type === "file") v.push(...this.getFileValidators(field as Partial<FileField>));
     if (typeof field.step === "number")
       v.push(stepValidator(field.step, field.type));

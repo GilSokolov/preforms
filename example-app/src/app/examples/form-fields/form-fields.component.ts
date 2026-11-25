@@ -8,6 +8,7 @@ import {
   InputField,
   NumberField,
   Password,
+  PhoneField,
   SelectField,
   SubmitButton,
   TextareaField,
@@ -39,6 +40,7 @@ export class FormFieldsComponent {
         new FormFieldOption({ value: 'es', label: 'Spanish' }),
       ],
     }),
+    new PhoneField({ key: 'mobile', label: 'Mobile', defaultCountry: 'CY' }),
     new SelectField({
       key: 'interests',
       label: 'Interests',
