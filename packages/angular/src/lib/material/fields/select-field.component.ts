@@ -1,14 +1,36 @@
-import { Component } from "@angular/core";
+import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatChipsModule } from "@angular/material/chips";
 import { MatSelectModule } from "@angular/material/select";
-import { isOptionGroup, SelectField } from "@preforms/ts";
+import { flattenOptions, FormFieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "select" })
 @Component({
   selector: "preforms-mat-select",
   template: `
+    @if (field.chips && field.multiple && chips.length) {
+      <mat-chip-set [attr.aria-label]="field.label">
+        @for (chip of chips; track chip.value) {
+          <mat-chip class="preforms-chip" [disabled]="control.disabled">
+            <span class="preforms-chip-label">{{ chip.label }}</span>
+            @if (!isReadonly && control.enabled) {
+              <button
+                matChipRemove
+                type="button"
+                class="preforms-chip-remove"
+                [attr.aria-label]="'Remove ' + chip.label"
+                (click)="remove(chip.value)"
+              >
+                ×
+              </button>
+            }
+          </mat-chip>
+        }
+      </mat-chip-set>
+    }
     <mat-form-field>
       <mat-label>{{ field.label }}</mat-label>
       <mat-select
@@ -38,11 +60,35 @@ import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@prefo
       }
     </mat-form-field>
   `,
-  imports: [MatSelectModule, MatFormFieldModule, ReactiveFormsModule, FocusedDirective],
+  imports: [MatChipsModule, MatSelectModule, MatFormFieldModule, ReactiveFormsModule, FocusedDirective],
 })
-export class SelectFieldComponent extends BaseFieldComponent<
-  FormControl,
-  SelectField
-> {
+export class SelectFieldComponent
+  extends BaseFieldComponent<FormControl, SelectField>
+  implements OnInit
+{
   isOptionGroup = isOptionGroup;
+
+  /** Bumped on every value change, so the chips (read from the control) re-render. */
+  private readonly changes = signal(0);
+  private readonly lifetime = inject(DestroyRef);
+
+  ngOnInit() {
+    this.control.valueChanges
+      .pipe(takeUntilDestroyed(this.lifetime))
+      .subscribe(() => this.changes.update((n) => n + 1));
+  }
+
+  /** The chosen values with their labels; a value with no matching option shows as itself. */
+  get chips(): { value: unknown; label: string }[] {
+    this.changes();
+    const chosen: unknown[] = Array.isArray(this.control.value) ? this.control.value : [];
+    const labels = new Map(flattenOptions(this.field.options).map((o) => [o.value, o.label]));
+    return chosen.map((value) => ({ value, label: String(labels.get(value as never) ?? value) }));
+  }
+
+  remove(value: unknown) {
+    this.control.setValue(this.chips.filter((c) => c.value !== value).map((c) => c.value));
+    this.control.markAsDirty();
+    this.emit(FormFieldEventType.CHANGE);
+  }
 }

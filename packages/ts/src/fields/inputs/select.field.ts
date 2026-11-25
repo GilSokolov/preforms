@@ -1,6 +1,12 @@
 import { FormField, FormFieldConfig, FormFieldOptionsInput } from "../../core";
 
-type SelectConfig<T> = Omit<FormFieldConfig<T>, "component">;
+type SelectConfig<T> = Omit<FormFieldConfig<T>, "component"> & {
+  /**
+   * Show each chosen value as a removable chip. Only meaningful with `multiple`; a plain
+   * boolean, so it survives a round trip through JSON.
+   */
+  chips?: boolean;
+};
 
 /**
  * A generic select/dropdown field.
@@ -26,6 +32,9 @@ type SelectConfig<T> = Omit<FormFieldConfig<T>, "component">;
 export class SelectField<
   T extends string | number = string,
 > extends FormField<T> {
+  /** Show each chosen value as a removable chip (with `multiple`). */
+  chips?: boolean;
+
   constructor(config: SelectConfig<T>, value?: T);
   constructor(key: string, options: FormFieldOptionsInput<T>, value?: T);
 
@@ -48,5 +57,7 @@ export class SelectField<
       key: config.key,
       component: "select",
     });
+
+    this.chips = config.chips;
   }
 }

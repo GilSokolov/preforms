@@ -38,4 +38,9 @@ describe("SelectField", () => {
     expect(field.options?.[0].label).toBe("Active User");
     expect(field.options?.[1].label).toBe("Pending");
   });
+
+  it("stores chips, and leaves it unset by default", () => {
+    expect(new SelectField({ key: "tags", options: ["a"], multiple: true, chips: true }).chips).toBe(true);
+    expect(new SelectField("tags", ["a"]).chips).toBeUndefined();
+  });
 });
