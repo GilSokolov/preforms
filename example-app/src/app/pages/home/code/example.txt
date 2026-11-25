@@ -1,9 +1,9 @@
 fields = [
-  new EmailField(),
+  new Email(),
 
-  new PasswordField(),
+  new Password(),
 
-  new PasswordField({
+  new Password({
     key: 'confirmPassword',
     triggers: [
       {

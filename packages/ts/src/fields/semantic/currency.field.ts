@@ -28,7 +28,7 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
 }
 
 /**
- * CurrencyField
+ * Currency
  *
  * A SelectField preconfigured with ISO 4217 currency codes.
  *
@@ -43,12 +43,12 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  *
  * ### Basic usage
  * ```ts
- * new CurrencyField();
+ * new Currency();
  * ```
  *
  * ### Required with default value
  * ```ts
- * new CurrencyField({
+ * new Currency({
  *   required: true,
  *   value: "EUR",
  * });
@@ -56,7 +56,7 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  *
  * ### Limited currency set
  * ```ts
- * new CurrencyField({
+ * new Currency({
  *   currencies: [
  *     { code: "USD", name: "US Dollar" },
  *     { code: "EUR", name: "Euro" },
@@ -66,7 +66,7 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  *
  * ### Custom label format
  * ```ts
- * new CurrencyField({
+ * new Currency({
  *   labelFormat: "symbol-code",
  * });
  * ```

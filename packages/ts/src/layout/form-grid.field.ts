@@ -32,8 +32,8 @@ export interface FormGridConfig extends Omit<FieldWrapperConfig, "component"> {
  * @example
  * const contactFormGrid = new FormGrid({
  *   fields: [
- *     new FirstNameField(),
- *     new LastNameField(),
+ *     new FirstName(),
+ *     new LastName(),
  *     new Email(),
  *   ],
  *   columns: "1fr 2fr",

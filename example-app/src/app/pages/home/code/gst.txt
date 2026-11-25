@@ -1,5 +1,5 @@
 fields = [
-  new EmailField(),
+  new Email(),
   new NumberField({ key: 'amount' }),
   new Submit('Checkout')
 ];

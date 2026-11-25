@@ -38,7 +38,7 @@ export interface FormRowConfig extends Omit<FieldWrapperConfig, "component"> {
  * @example
  * // Overload 2: full config object
  * const row2 = new FormRow({
- *   fields: [new FirstNameField(), new LastNameField()],
+ *   fields: [new FirstName(), new LastName()],
  *   gap: "10px",
  *   position: "end",
  * });

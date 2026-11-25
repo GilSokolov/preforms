@@ -28,8 +28,8 @@ export interface DialogFieldConfig<T> extends FieldWrapperConfig<T> {
  *   key: "confirmDialog",
  *   closeBtn: true,
  *   fields: [
- *     new FormTitle({ value: "Confirm Deletion", level: 3 }),
- *     new FormText({ value: "Are you sure?" }),
+ *     new Title({ value: "Confirm Deletion", level: 3 }),
+ *     new Caption({ value: "Are you sure?" }),
  *   ],
  * });
  * ```
