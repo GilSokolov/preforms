@@ -7,6 +7,7 @@ import { DetailsFieldComponent } from "./details.field.component";
 import { DialogFieldComponent } from "./dialog.field.component";
 import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
 import { FieldsetFieldComponent } from "./fieldset.field.component";
+import { FileFieldComponent } from "./file-field.component";
 import { InputFieldComponent } from "./input-field.component";
 import { RadioFieldComponent } from "./radio-field.component";
 import { SelectFieldComponent } from "./select.field.component";
@@ -30,6 +31,7 @@ export const NATIVE_FORM_ELEMENTS = [
   DetailsFieldComponent,
   TextareaFieldComponent,
   FieldsetFieldComponent,
+  FileFieldComponent,
   FieldIconEmojiComponent,
   FormDescriptionComponent,
   CheckboxGroupFieldComponent,
@@ -62,6 +64,7 @@ export * from "./dialog.field.component";
 export * from "./error-summary-field.component";
 export * from "./field-icon-emoji.component";
 export * from "./fieldset.field.component";
+export * from "./file-field.component";
 export * from "./form-field.component";
 export * from "./input-field.component";
 export * from "./number-field.component";

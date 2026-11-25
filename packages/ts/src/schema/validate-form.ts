@@ -54,6 +54,7 @@ export const BUILT_IN_COMPONENTS: readonly string[] = [
   "dialog",
   "error-summary",
   "fieldset",
+  "file",
   "form-actions",
   "form-description",
   "form-divider",

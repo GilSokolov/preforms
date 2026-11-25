@@ -7,12 +7,12 @@ export const convertToNestedObject = (input: Record<string, any>): any => {
       return out;
     }
 
-    // treat arrays and non-plain objects as values
-    const isPlainObject = (v: any) =>
-      v !== null &&
-      typeof v === "object" &&
-      !Array.isArray(v) &&
-      !(v instanceof Date);
+    // treat arrays and non-plain objects (Date, File, Blob...) as values
+    const isPlainObject = (v: any) => {
+      if (v === null || typeof v !== "object" || Array.isArray(v)) return false;
+      const proto = Object.getPrototypeOf(v);
+      return proto === Object.prototype || proto === null;
+    };
 
     if (!prefix) {
       for (const [k, v] of Object.entries(obj)) {

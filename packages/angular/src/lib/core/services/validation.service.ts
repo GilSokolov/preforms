@@ -9,6 +9,7 @@ import {
   FormField,
 } from "@preforms/ts";
 import {
+  acceptValidator,
   arrayAggregateValidator,
   maxItemsValidator,
   minItemsValidator,
@@ -30,6 +31,8 @@ export class FormValidationService {
     if (field.minLength) v.push(Validators.minLength(field.minLength));
     // if (field.requiredTrue) v.push(Validators.requiredTrue);
     if (field.type === "email") v.push(Validators.email);
+    const accept = (field as { accept?: string }).accept;
+    if (field.type === "file" && accept) v.push(acceptValidator(accept));
     if (typeof field.step === "number")
       v.push(stepValidator(field.step, field.type));
 

@@ -33,7 +33,6 @@ import { FormFactoryService } from "./form-factory.service";
 import { LoadAdapterRegistry } from "./load-adapter-registry";
 import { FieldLookupResult, FormStateService } from "./state.service";
 import { FormValidationService } from "./validation.service";
-import { isFileList } from "../utils/isFileList";
 import { VALIDATION_MESSAGES } from "../tokens/validation-messages.token";
 import { describeErrors, ErrorTiming } from "../utils/validation-helpers";
 
@@ -129,7 +128,6 @@ export class FormService implements TriggerContext {
   /** True once a submit has been attempted (validation ran); cleared by reset. */
   readonly submitted = signal(false);
 
-  private files = new Map<string, File[]>();
   /** The request in flight per trigger key (see `fetch`). */
   private inFlight = new Map<string, Subscription>();
 
@@ -212,18 +210,15 @@ export class FormService implements TriggerContext {
     // Build FormData
     const formData = new FormData();
 
-    this.files.forEach((fileArray, key) => {
-      if (fileArray.length === 1) {
-        // Single file: append normally
-        formData.append(key, fileArray[0]);
-      } else {
-        // Multiple files: append as an array
-        fileArray.forEach((file) => formData.append(`${key}[]`, file));
-      }
-    });
-
     Object.entries(values).forEach(([key, value]) => {
-      if (value != null) formData.append(key, String(value));
+      if (value instanceof File) {
+        formData.append(key, value);
+      } else if (Array.isArray(value) && value.length && value.every((f) => f instanceof File)) {
+        // Multiple files: append as an array
+        value.forEach((file) => formData.append(`${key}[]`, file));
+      } else if (value != null) {
+        formData.append(key, String(value));
+      }
     });
 
     return formData;
@@ -450,7 +445,6 @@ export class FormService implements TriggerContext {
 
   reset() {
     this.form.reset(this.defaultValues);
-    this.files.clear();
   }
 
   getEventPayload<T = Record<string, undefined>>(
@@ -608,9 +602,6 @@ export class FormService implements TriggerContext {
       .pipe(this.untilDestroyed())
       .subscribe((e) => {
         this.emitFormLevel(e);
-
-        if (isFileList(e.value)) this.files.set(e.name, Array.from(e.value));
-        else this.files.delete(e.name);
 
         const listeners = this.stateService.getListeners(e.id);
 

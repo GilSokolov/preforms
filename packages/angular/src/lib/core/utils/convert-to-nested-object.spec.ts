@@ -26,4 +26,13 @@ describe("convertToNestedObject", () => {
     const input = { tags: ["x", "y"] };
     expect(convertToNestedObject(input)).toEqual({ tags: ["x", "y"] });
   });
+
+  it("keeps File and Date instances as values instead of flattening them away", () => {
+    const file = new File(["x"], "a.txt");
+    const when = new Date(0);
+    const out = convertToNestedObject({ upload: file, when, nested: { doc: file } });
+    expect(out.upload).toBe(file);
+    expect(out.when).toBe(when);
+    expect(out.nested.doc).toBe(file);
+  });
 });
