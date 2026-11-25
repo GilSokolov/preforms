@@ -45,7 +45,7 @@ let nextId = 0;
     }
     ul {
       margin: 0;
-      padding-left: 1.25rem;
+      padding-inline-start: 1.25rem;
     }
     a {
       color: var(--preforms-danger, #dc2626);

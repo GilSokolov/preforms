@@ -91,7 +91,7 @@ import {
       display: flex;
     }
     .dialog-close-btn {
-      margin-left: auto;
+      margin-inline-start: auto;
     }
   `,
   template: `
