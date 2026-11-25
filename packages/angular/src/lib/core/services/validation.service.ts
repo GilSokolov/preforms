@@ -5,13 +5,17 @@ import {
   evaluateComparison,
   FieldArray,
   FieldKind,
+  FileField,
   FormElement,
   FormField,
 } from "@preforms/ts";
 import {
   acceptValidator,
   arrayAggregateValidator,
+  maxFilesValidator,
+  maxFileSizeValidator,
   maxItemsValidator,
+  minFileSizeValidator,
   minItemsValidator,
   requiredArrayValidator,
   stepValidator,
@@ -31,11 +35,19 @@ export class FormValidationService {
     if (field.minLength) v.push(Validators.minLength(field.minLength));
     // if (field.requiredTrue) v.push(Validators.requiredTrue);
     if (field.type === "email") v.push(Validators.email);
-    const accept = (field as { accept?: string }).accept;
-    if (field.type === "file" && accept) v.push(acceptValidator(accept));
+    if (field.type === "file") v.push(...this.getFileValidators(field as Partial<FileField>));
     if (typeof field.step === "number")
       v.push(stepValidator(field.step, field.type));
 
+    return v;
+  }
+
+  private getFileValidators(field: Partial<FileField>): ValidatorFn[] {
+    const v: ValidatorFn[] = [];
+    if (field.accept) v.push(acceptValidator(field.accept));
+    if (typeof field.maxSize === "number") v.push(maxFileSizeValidator(field.maxSize));
+    if (typeof field.minSize === "number") v.push(minFileSizeValidator(field.minSize));
+    if (typeof field.maxFiles === "number") v.push(maxFilesValidator(field.maxFiles));
     return v;
   }
 

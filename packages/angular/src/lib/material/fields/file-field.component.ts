@@ -1,5 +1,7 @@
-import { Component } from "@angular/core";
+import { Component, DoCheck } from "@angular/core";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
+import { ErrorStateMatcher } from "@angular/material/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 
@@ -30,8 +32,8 @@ import {
         [pfFocused]="field"
         [id]="field.id + '-display'"
         [pfAria]="field.aria"
-        [value]="names"
-        [disabled]="control.disabled"
+        [formControl]="display"
+        [errorStateMatcher]="matcher"
         [attr.aria-busy]="busy || null"
         [attr.placeholder]="field.placeholder"
         (click)="native.click()"
@@ -75,11 +77,34 @@ import {
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
+    ReactiveFormsModule,
     AriaAttributesDirective,
     FocusedDirective,
   ],
 })
-export class FileFieldComponent extends FileFieldBase {
+export class FileFieldComponent extends FileFieldBase implements DoCheck {
+  /**
+   * What the read-only input is bound to: the chosen names, and the control's disabled state.
+   * `matInput` only tracks an error state when it has a control, and the real control holds
+   * `File` objects that a text input cannot show.
+   */
+  readonly display = new FormControl("", { nonNullable: true });
+
+  /**
+   * The display input has no control of its own, so the form field would never enter its error
+   * state. This follows the field's own error, which respects the form's error timing.
+   */
+  readonly matcher: ErrorStateMatcher = { isErrorState: () => !!this.error };
+
+  ngDoCheck() {
+    const names = this.names;
+    if (this.display.value !== names) this.display.setValue(names, { emitEvent: false });
+    if (this.control.disabled !== this.display.disabled) {
+      if (this.control.disabled) this.display.disable({ emitEvent: false });
+      else this.display.enable({ emitEvent: false });
+    }
+  }
+
   /** The chosen file names, comma separated, for the read-only display input. */
   get names(): string {
     return this.chosen.map((f) => f.name).join(", ");

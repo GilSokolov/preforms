@@ -113,6 +113,13 @@ describe("material file field", () => {
     expect(r.preforms.form.valid).toBe(true);
   });
 
+  it("shows the size error after a bad choice", async () => {
+    const r = await render([new FileField({ key: "cv", label: "CV", minSize: 100 })]);
+    await r.choose(pdf());
+    expect(r.preforms.form.valid).toBe(false);
+    expect(r.el.querySelector("mat-error")?.textContent).toContain("at least 100 B per file");
+  });
+
   it("clear empties the control and the display", async () => {
     const r = await render([new FileField({ key: "cv" })]);
     await r.choose(pdf());

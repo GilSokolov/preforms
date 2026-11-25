@@ -18,10 +18,16 @@ export type FileFieldValue = File | File[] | null;
  * @property accept - Optional string specifying allowed file types.
  *   Examples: "image/*", ".pdf,.docx", or "image/*,.pdf".
  * @property multiple - Optional boolean to allow multiple file selection.
+ * @property maxSize - Largest allowed size of each file, in bytes.
+ * @property minSize - Smallest allowed size of each file, in bytes.
+ * @property maxFiles - Most files allowed, for a `multiple` field.
  */
 export interface FileFieldConfig extends Omit<FormFieldConfig<FileFieldValue>, "component"> {
   accept?: string;
   multiple?: boolean;
+  maxSize?: number;
+  minSize?: number;
+  maxFiles?: number;
 }
 
 /**
@@ -54,6 +60,9 @@ export interface FileFieldConfig extends Omit<FormFieldConfig<FileFieldValue>, "
  */
 export class FileField extends FormField<FileFieldValue> {
   accept?: string;
+  maxSize?: number;
+  minSize?: number;
+  maxFiles?: number;
 
   constructor(config: FileFieldConfig) {
     super({
@@ -64,5 +73,8 @@ export class FileField extends FormField<FileFieldValue> {
     });
 
     this.accept = config.accept;
+    this.maxSize = config.maxSize;
+    this.minSize = config.minSize;
+    this.maxFiles = config.maxFiles;
   }
 }

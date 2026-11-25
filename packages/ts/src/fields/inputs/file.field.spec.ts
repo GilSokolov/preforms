@@ -23,4 +23,16 @@ describe("FileField", () => {
     expect(field.accept).toBe(".pdf,.docx");
     expect(field.multiple).toBe(true);
   });
+
+  it("stores the size and count limits", () => {
+    const field = new FileField({
+      key: "resume",
+      multiple: true,
+      maxSize: 2048,
+      minSize: 10,
+      maxFiles: 3,
+    });
+
+    expect([field.maxSize, field.minSize, field.maxFiles]).toEqual([2048, 10, 3]);
+  });
 });

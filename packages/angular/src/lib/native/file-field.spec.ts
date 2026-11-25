@@ -139,6 +139,20 @@ describe("native file field", () => {
     expect(r.preforms.form.valid).toBe(true);
   });
 
+  it("shows the size and count errors after a bad choice", async () => {
+    const r = await render([
+      new FileField({ key: "cv", label: "CV", multiple: true, maxSize: 1024, maxFiles: 2 }),
+    ]);
+    await r.choose(new File(["x".repeat(2048)], "big.pdf"));
+    expect(r.preforms.form.valid).toBe(false);
+    expect(r.errors().join(" ")).toContain("at most 1 KB per file");
+    await r.choose(pdf("a.pdf"), pdf("b.pdf"), pdf("c.pdf"));
+    expect(r.errors().join(" ")).toContain("at most 2 files");
+    await r.choose(pdf("a.pdf"), pdf("b.pdf"));
+    expect(r.preforms.form.valid).toBe(true);
+    expect(r.errors()).toEqual([]);
+  });
+
   it("clear empties the control and the list", async () => {
     const r = await render([new FileField({ key: "cv" })]);
     await r.choose(pdf());
