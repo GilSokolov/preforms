@@ -22,7 +22,7 @@ export abstract class FormHost {
           1. Add 'providers: [EventService]' to this component, or
           2. Make sure a parent component provides EventService.
 
-        Without EventService, @FormEvent and @FormFieldEvent decorators and form events will NOT work.
+        Without EventService, @FormEvent and @FieldEvent decorators and form events will NOT work.
           `,
       );
     }

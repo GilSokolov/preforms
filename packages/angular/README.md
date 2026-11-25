@@ -99,7 +99,7 @@ new UserName({
   required: true,
   triggers: [
     {
-      on: FormFieldEventType.CHANGE,
+      on: FieldEventType.CHANGE,
       do: TriggerAction.VALIDATE_ASYNC,
       fetchUrl: "/api/check-username/$value",
     },
@@ -120,7 +120,7 @@ answer can never overwrite a newer one.
 ```ts
 triggers: [
   {
-    on: FormFieldEventType.INIT,
+    on: FieldEventType.INIT,
     do: TriggerAction.FETCH,
     fetchUrl: "https://pokeapi.co/api/v2/type/", // yes, really
     mode: "patch",

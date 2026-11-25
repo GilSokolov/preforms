@@ -5,7 +5,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
-import { FormElement, FormFieldEventType, SelectField, TriggerAction } from "@preforms/ts";
+import { FormElement, FieldEventType, SelectField, TriggerAction } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -30,7 +30,7 @@ const fields = () => [
     options: [],
     triggers: [
       {
-        on: FormFieldEventType.INIT,
+        on: FieldEventType.INIT,
         do: TriggerAction.FETCH,
         fetchUrl: "/api/types",
         mode: "patch",
@@ -48,7 +48,7 @@ const fields = () => [
     options: [],
     triggers: [
       {
-        on: FormFieldEventType.CHANGE,
+        on: FieldEventType.CHANGE,
         source: "type",
         do: TriggerAction.FETCH,
         fetchUrl: "$value",

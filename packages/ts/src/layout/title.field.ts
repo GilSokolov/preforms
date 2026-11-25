@@ -5,7 +5,7 @@ import { FormFieldConfig, FieldDecorative } from "../core";
  *
  * Maps directly to HTML heading tags H1–H6.
  */
-export enum FormTitleLevel {
+export enum TitleLevel {
   H1 = 1,
   H2,
   H3,
@@ -25,7 +25,7 @@ export enum FormTitleLevel {
  * const title = new FormTitle("User Information");
  *
  * // Title with specific heading level
- * const sectionTitle = new FormTitle("Address Details", FormTitleLevel.H2);
+ * const sectionTitle = new FormTitle("Address Details", TitleLevel.H2);
  *
  * @remarks
  * The `level` property controls which HTML heading tag is used (H1–H6).
@@ -33,7 +33,7 @@ export enum FormTitleLevel {
  */
 export class Title extends FieldDecorative {
   /** Heading level for the title (H1–H6) */
-  level: FormTitleLevel;
+  level: TitleLevel;
 
   /**
    * Constructs a new `FormTitle`.
@@ -45,15 +45,15 @@ export class Title extends FieldDecorative {
   constructor(
     valueOrConfig:
       | string
-      | (Partial<FieldDecorative> & { level?: FormTitleLevel }),
-    level?: FormTitleLevel,
+      | (Partial<FieldDecorative> & { level?: TitleLevel }),
+    level?: TitleLevel,
   ) {
     const config: any =
       typeof valueOrConfig === "string"
         ? { value: valueOrConfig, level }
         : valueOrConfig;
 
-    const resolvedLevel = config.level || FormTitleLevel.H1;
+    const resolvedLevel = config.level || TitleLevel.H1;
 
     super({
       className: config.className || `form-title ${resolvedLevel}`,

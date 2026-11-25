@@ -32,7 +32,7 @@ This demo shows how to build a **multi-step / conditional form** that completely
 \`\`\`ts
 // Trigger on the initial SelectField
 triggers: [{
-  on: FormFieldEventType.CHANGE,
+  on: FieldEventType.CHANGE,
   do: TriggerAction.FETCH,
   fetchUrl: '/api/forms/$value',   // $value = current selection
   mode: 'replace'

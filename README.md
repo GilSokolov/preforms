@@ -191,7 +191,7 @@ export class StepNoteComponent extends BaseFieldComponent<FormControl<string>, S
   private readonly form = inject(FormService);
 
   // One field's changes, in place of `group.get("email").valueChanges`.
-  @FormFieldEvent({ type: FormFieldEventType.INPUT, field: "email" })
+  @FieldEvent({ type: FieldEventType.INPUT, field: "email" })
   onEmail(e: FieldEventData) { /* e.value */ }
 
   // The whole form's lifecycle.
@@ -221,7 +221,7 @@ submit attempt, so `errorTiming="submit"` still waits for a real submit.
 
 `fieldState(idOrName)` returns a copy of one field's state, or `undefined`:
 `{ id, name, value, errors, valid, pending, touched, dirty, disabled }`. Changing the
-copy leaves the form alone. It is a snapshot, not a stream; use `@FormFieldEvent` to
+copy leaves the form alone. It is a snapshot, not a stream; use `@FieldEvent` to
 follow changes.
 
 The page that hosts `<preforms>` cannot inject the service, so the handle has the same
@@ -270,7 +270,7 @@ new UserName({
   required: true,
   triggers: [
     {
-      on: FormFieldEventType.CHANGE,
+      on: FieldEventType.CHANGE,
       do: TriggerAction.VALIDATE_ASYNC,
       fetchUrl: "/api/check-username/$value",
     },
@@ -291,7 +291,7 @@ answer can never overwrite a newer one.
 ```ts
 triggers: [
   {
-    on: FormFieldEventType.INIT,
+    on: FieldEventType.INIT,
     do: TriggerAction.FETCH,
     fetchUrl: "https://pokeapi.co/api/v2/type/", // yes, really
     mode: "patch",
@@ -607,7 +607,7 @@ component, not in the form definition.
 | | Preforms | Reactive Forms | Formly | Signal Forms |
 |---|---|---|---|---|
 | **Behavior: what happens when a field changes** | A trigger on the field: an event (`init`, `change`, `input`, `blur`, `select`, `check`, `click`, `custom:*`), an optional condition, and an action (update, toggle, fetch, validate, validate async, load, submit, reset, open or close a dialog). `source`, `target`, `once` and `debounce` are options. It is data, so a server can send it | `valueChanges` subscriptions, in code | `expressions` and `hooks`, mostly functions or strings | Schema rules and `effect()`, in code |
-| **Event bus for custom code** | `@FormFieldEvent({ type, field })` and `@FormEvent(type)` bind a method to one field's events, to `field: "*"`, or to a form lifecycle event (reset, submit, dirty, dialogs). A field component can react to another field with one decorator (the password-strength example) | Wire your own observables | `hooks` per field | Wire your own effects |
+| **Event bus for custom code** | `@FieldEvent({ type, field })` and `@FormEvent(type)` bind a method to one field's events, to `field: "*"`, or to a form lifecycle event (reset, submit, dirty, dialogs). A field component can react to another field with one decorator (the password-strength example) | Wire your own observables | `hooks` per field | Wire your own effects |
 | **Cross-field validation** | A `validate` trigger with `compareTo` (dot paths), 14 operators (`eq`, `gt`, `in`, `matches`, `empty`...), a message and an error key. Password confirm and date ordering are a few lines of data. Array rules (`Aggregate.product`, `Aggregate.unique`) validate across rows | A group validator function | Form-level validators in code | `validate()` rules in the schema |
 | **Lazy loading** | A field type registers a loader (`provideDynamicFormLazyFields`). The component loads only when a form uses it, once however many fields share it, with its validators attached and a warning if the load fails | Not part of the API; you lazy-load components yourself | Possible, by registering types at module level | Not part of the API |
 | **Loading data into the form** | `fetch` with a projection that maps the response onto any field property (options, labels, hidden). `load` goes through pluggable adapters (protocol slots for http, graphql, websocket, storage and memory; you supply the transport, none ship). A fetcher token, an `HttpClient` fetcher, and an optional host allowlist | You write the HTTP calls and the patching | Via `expressions` or hooks, in code | `resource()` in code |

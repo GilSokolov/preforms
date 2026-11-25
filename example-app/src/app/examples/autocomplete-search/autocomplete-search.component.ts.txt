@@ -5,7 +5,7 @@ import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import {
   ComparisonOperator,
-  FormFieldEventType,
+  FieldEventType,
   TriggerAction,
 } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
@@ -44,7 +44,7 @@ export class AutocompleteSearchComponent {
       triggers: [
         {
           // `input` fires as the user types; `change` only fires when the box is committed.
-          on: FormFieldEventType.INPUT,
+          on: FieldEventType.INPUT,
           do: TriggerAction.FETCH,
           fetchUrl: '/api/countries?q=$value',
           debounce: 250,

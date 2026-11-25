@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Dialog } from "./dialog.field";
-import { TextField } from "../fields/inputs/text-field";
+import { TextField } from "../fields/inputs/text.field";
 
 describe("Dialog", () => {
   it("sets component to 'dialog'", () => {

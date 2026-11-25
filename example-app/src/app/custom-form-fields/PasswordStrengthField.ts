@@ -1,7 +1,7 @@
-// import { InputFieldConfigDerived } from '@preforms/ts';
+// import { FixedTypeInputConfig } from '@preforms/ts';
 import { NumberField } from '@preforms/ts/fields';
 
-// interface PasswordStrengthFieldConfig extends InputFieldConfigDerived<number> {
+// interface PasswordStrengthFieldConfig extends FixedTypeInputConfig<number> {
 //   low: number;
 //   high: number;
 //   optimum: number;

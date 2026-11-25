@@ -1,13 +1,13 @@
 import { FieldDecorative } from "../core";
 
-export interface FormListConfig extends Partial<FieldDecorative> {
+export interface ListConfig extends Partial<FieldDecorative> {
   options: string[];
 }
 
 export class List extends FieldDecorative {
   options: string[];
-  constructor(optionsOrConfig: string[] | FormListConfig) {
-    const config: FormListConfig = Array.isArray(optionsOrConfig)
+  constructor(optionsOrConfig: string[] | ListConfig) {
+    const config: ListConfig = Array.isArray(optionsOrConfig)
       ? { options: optionsOrConfig }
       : optionsOrConfig;
 

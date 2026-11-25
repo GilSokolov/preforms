@@ -113,7 +113,7 @@ const usernameFields = [
   new UserName({
     triggers: [
       {
-        on: FormFieldEventType.CHANGE,
+        on: FieldEventType.CHANGE,
         do: TriggerAction.VALIDATE_ASYNC,
         fetchUrl: "/api/check-username/$value",
         debounce: 300,
@@ -155,7 +155,7 @@ const locationFields = [
     options: [],
     triggers: [
       {
-        on: FormFieldEventType.CHANGE,
+        on: FieldEventType.CHANGE,
         source: "country",
         do: TriggerAction.FETCH,
         fetchUrl: "/api/cities?country=$value",

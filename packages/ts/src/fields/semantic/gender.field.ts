@@ -1,4 +1,4 @@
-import { Radio, TextFieldConfigDerived } from "../inputs";
+import { Radio, TextFieldConfig } from "../inputs";
 
 /**
  * Gender field.
@@ -14,10 +14,10 @@ export class Gender extends Radio {
   static OPTIONS = ["male", "female"];
 
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = false,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

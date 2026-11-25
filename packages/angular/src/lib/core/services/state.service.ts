@@ -1,7 +1,7 @@
 import { AbstractControl } from "@angular/forms";
 
 import { Injectable } from "@angular/core";
-import { FormElement, FormFieldTrigger } from "@preforms/ts";
+import { FormElement, FieldTrigger } from "@preforms/ts";
 
 export interface FieldLookupResult {
   field: FormElement;

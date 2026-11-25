@@ -5,7 +5,7 @@ import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
-import { FormFieldEventType, SelectField, TextField, TriggerAction } from "@preforms/ts";
+import { FieldEventType, SelectField, TextField, TriggerAction } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -25,7 +25,7 @@ class HostComponent {
       options: [],
       triggers: [
         {
-          on: FormFieldEventType.INIT,
+          on: FieldEventType.INIT,
           do: TriggerAction.FETCH,
           fetchUrl: "/api/types",
           mode: "patch",

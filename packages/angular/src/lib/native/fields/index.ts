@@ -2,7 +2,7 @@ import type { Provider } from "@angular/core";
 import { AutocompleteFieldComponent } from "./autocomplete-field.component";
 import { FieldButtonComponent } from "./button-field.component";
 import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
-import { FormDescriptionComponent } from "@preforms/angular/core";
+import { FormCaptionComponent } from "@preforms/angular/core";
 import { DateRangeFieldComponent } from "./date-range-field.component";
 import { DetailsFieldComponent } from "./details.field.component";
 import { DialogFieldComponent } from "./dialog.field.component";
@@ -19,12 +19,12 @@ import { SelectFieldComponent } from "./select.field.component";
 import { TextareaFieldComponent } from "./textarea.field.component";
 
 import { FieldIconEmojiComponent } from "./field-icon-emoji.component";
-import { CheckboxComponent } from "./checkbox-field.component";
+import { CheckboxFieldComponent } from "./checkbox-field.component";
 import { NumberInputComponent } from "./number-field.component";
 import { OutputFieldComponent } from "./output-field.component";
 
 export const NATIVE_FORM_ELEMENTS = [
-  CheckboxComponent,
+  CheckboxFieldComponent,
   AutocompleteFieldComponent,
   InputFieldComponent,
   RadioFieldComponent,
@@ -43,7 +43,7 @@ export const NATIVE_FORM_ELEMENTS = [
   PhoneFieldComponent,
   RatingFieldComponent,
   FieldIconEmojiComponent,
-  FormDescriptionComponent,
+  FormCaptionComponent,
   CheckboxGroupFieldComponent,
   ErrorSummaryFieldComponent,
 ];

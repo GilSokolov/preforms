@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { FieldEventData, FormFieldEventType } from "./events/field-event-data";
+import { FieldEventData, FieldEventType } from "./events/field-event-data";
 import { TriggerContext } from "./interfaces/trigger-context";
-import { FormFieldTrigger, TriggerAction } from "./interfaces/triggers";
+import { FieldTrigger, TriggerAction } from "./interfaces/triggers";
 import { TriggerEngine } from "./trigger-engine";
 
 // SAFE-6: placeholders are substituted into URLs, so values must be encoded.
@@ -12,13 +12,13 @@ function run(fetchUrl: string, value: unknown, values: object = {}) {
     load: vi.fn(),
   } as unknown as TriggerContext;
 
-  const trigger: FormFieldTrigger = {
-    on: FormFieldEventType.CHANGE,
+  const trigger: FieldTrigger = {
+    on: FieldEventType.CHANGE,
     do: TriggerAction.FETCH,
     fetchUrl,
   };
   const event = {
-    type: FormFieldEventType.CHANGE,
+    type: FieldEventType.CHANGE,
     id: "f",
     name: "f",
     value,
@@ -126,14 +126,14 @@ describe("LOAD trigger URLs", () => {
     const load = vi.fn();
     const context = { values: vi.fn(() => ({})), load } as unknown as TriggerContext;
     const trigger = {
-      on: FormFieldEventType.CHANGE,
+      on: FieldEventType.CHANGE,
       do: TriggerAction.LOAD,
       protocol: "http",
       url,
-    } as FormFieldTrigger;
+    } as FieldTrigger;
     const engine = new TriggerEngine(context);
     const event = (value: unknown) =>
-      ({ type: FormFieldEventType.CHANGE, id: "f", name: "f", value }) as FieldEventData;
+      ({ type: FieldEventType.CHANGE, id: "f", name: "f", value }) as FieldEventData;
 
     engine.runFieldTriggers([trigger], event(first));
     engine.runFieldTriggers([trigger], event(second));

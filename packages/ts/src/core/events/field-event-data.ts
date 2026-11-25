@@ -1,7 +1,7 @@
 /**
  * Events that can trigger a field action
  */
-export enum FormFieldEventType {
+export enum FieldEventType {
   CLICK = "click",
   CHANGE = "change",
   INPUT = "input",
@@ -15,7 +15,7 @@ export enum FormFieldEventType {
 
 export interface FieldEventData<T = any> {
   /** Event type like 'input', 'change', 'blur', etc. */
-  type: FormFieldEventType | `${FormFieldEventType}` | `custom:${string}`;
+  type: FieldEventType | `${FieldEventType}` | `custom:${string}`;
 
   /** The unique id of the field */
   id: string;

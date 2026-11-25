@@ -7,7 +7,7 @@ import {
 } from "@angular/platform-browser/testing";
 import { DYNAMIC_FORM_FETCHER, Preforms } from "@preforms/angular/core";
 import {
-  FormFieldEventType,
+  FieldEventType,
   Submit,
   TextField,
   TriggerAction,
@@ -40,7 +40,7 @@ class HostComponent {
       label: "User",
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.VALIDATE_ASYNC,
           fetchUrl: "/check/$value",
         },

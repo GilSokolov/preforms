@@ -20,7 +20,7 @@ import { Caption } from "@preforms/ts";
     }
   `,
 })
-export class FormDescriptionComponent extends BaseFieldComponent<
+export class FormCaptionComponent extends BaseFieldComponent<
   never,
   Caption
 > {}

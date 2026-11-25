@@ -1,4 +1,4 @@
-import { InputField, TextFieldConfigDerived } from "../inputs";
+import { InputField, TextFieldConfig } from "../inputs";
 
 /**
  * Phone number input field.
@@ -13,16 +13,16 @@ import { InputField, TextFieldConfigDerived } from "../inputs";
  * This is a plain text box with no country picker and no format check. For a country
  * picker and E.164 validation, use {@link Phone} instead.
  */
-export class PhoneNumber extends InputField<string> {
+export class Telephone extends InputField<string> {
   /**
    * @param configOrValue - Initial phone number value or full field configuration
    * @param required - Whether the field is required (defaults to true)
    */
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = true,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

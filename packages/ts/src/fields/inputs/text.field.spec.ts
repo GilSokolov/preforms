@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TextField } from "./text-field";
+import { TextField } from "./text.field";
 
 describe("TextField", () => {
   it("defaults the input type to 'text'", () => {

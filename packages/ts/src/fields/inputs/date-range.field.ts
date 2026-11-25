@@ -1,6 +1,6 @@
 import {
   ComparisonOperator,
-  FormFieldEventType,
+  FieldEventType,
   FieldWrapper,
   FieldWrapperConfig,
 } from "../../core";
@@ -81,7 +81,7 @@ export class DateRange<T = unknown> extends FieldWrapper<T> {
         required: config?.required,
         triggers: [
           {
-            on: FormFieldEventType.BLUR,
+            on: FieldEventType.BLUR,
             do: "validate",
             validation: {
               compareTo: "start",

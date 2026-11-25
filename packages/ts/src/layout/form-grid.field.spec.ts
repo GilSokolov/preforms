@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FormGrid } from "./form-grid.field";
-import { TextField } from "../fields/inputs/text-field";
+import { TextField } from "../fields/inputs/text.field";
 
 describe("FormGrid", () => {
   it("sets component to 'form-grid'", () => {

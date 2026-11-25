@@ -2,7 +2,7 @@ import { getValue } from "../utils";
 import { shouldTrigger } from "../utils/run-triggers";
 import { FieldEventData } from "./events/field-event-data";
 import { TriggerContext } from "./interfaces/trigger-context";
-import { FormFieldTrigger, TriggerAction } from "./interfaces/triggers";
+import { FieldTrigger, TriggerAction } from "./interfaces/triggers";
 
 export class TriggerEngine {
   private firedSet = new Set<string>();
@@ -11,7 +11,7 @@ export class TriggerEngine {
   constructor(private context: TriggerContext) {}
 
   runFieldTriggers(
-    triggers: FormFieldTrigger[],
+    triggers: FieldTrigger[],
     event: FieldEventData,
     source?: string,
   ) {
@@ -33,7 +33,7 @@ export class TriggerEngine {
   }
 
   private scheduleOrRunTrigger<T>(
-    trigger: FormFieldTrigger<T>,
+    trigger: FieldTrigger<T>,
     event: FieldEventData,
     source?: string,
   ) {
@@ -60,7 +60,7 @@ export class TriggerEngine {
   }
 
   private getDebounceKey<T>(
-    trigger: FormFieldTrigger<T>,
+    trigger: FieldTrigger<T>,
     event: FieldEventData,
     source?: string,
   ) {
@@ -83,7 +83,7 @@ export class TriggerEngine {
    * the one still in flight. Built from the trigger's own text (the URL template,
    * not the substituted URL), so different values of one field share a key.
    */
-  private requestKey<T>(trigger: FormFieldTrigger<T>, event: FieldEventData) {
+  private requestKey<T>(trigger: FieldTrigger<T>, event: FieldEventData) {
     const target = Array.isArray(trigger.target) ? trigger.target.join(",") : (trigger.target ?? "");
     return [event.id, trigger.do, (trigger as any).fetchUrl ?? "", target].join("|");
   }
@@ -97,7 +97,7 @@ export class TriggerEngine {
   }
 
   private runFieldTrigger<T>(
-    trigger: FormFieldTrigger<T>,
+    trigger: FieldTrigger<T>,
     event: FieldEventData,
   ) {
     const firedKey = `${event.id}:${event.type}`;

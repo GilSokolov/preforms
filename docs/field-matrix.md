@@ -21,7 +21,7 @@ independent (registered by the core entry point).
 
 | Model | `component` | Native | Material | Notes |
 |---|---|:-:|:-:|---|
-| `TextField`, `Email`, `Password`, `Username`, `PhoneNumber`, name and address parts | `input` | ✅ | ✅ | Semantic fields only set defaults (`autocomplete`, `type`) |
+| `TextField`, `Email`, `Password`, `Username`, `Telephone`, name and address parts | `input` | ✅ | ✅ | Semantic fields only set defaults (`autocomplete`, `type`) |
 | `InputField` | `input` | ✅ | ✅ | Any `type` the browser supports |
 | `NumberField` | `number` | ✅ | ✅ | |
 | `DateField`, `DateOfBirth` | `input` | 🔁 | 🔁 | `type="date"`. Material also has a `datepicker` component, but no model selects it: set `component: "datepicker"` on a field yourself |

@@ -12,7 +12,7 @@ import {
   FieldEventData,
   FormElement,
   FormField,
-  FormFieldEventType,
+  FieldEventType,
 } from "@preforms/ts";
 import { EventService } from "../../services";
 import { FormService } from "../../services/form.service";
@@ -96,7 +96,7 @@ export class BaseFieldComponent<
 
     if (this.field) {
       setTimeout(() => {
-        this.emit(FormFieldEventType.INIT);
+        this.emit(FieldEventType.INIT);
       });
     }
   }
@@ -134,47 +134,47 @@ export class BaseFieldComponent<
     // Native checkboxes and radios have no `readonly`: cancel the click that toggles them.
     if (this.isReadonly && isChoiceControl(target)) event.preventDefault();
     if (target instanceof HTMLButtonElement)
-      this.emit(FormFieldEventType.CLICK, target);
+      this.emit(FieldEventType.CLICK, target);
   }
 
   @HostListener("input", ["$event.target"])
   protected handleInput(target: EventTarget | null) {
     if (!(target instanceof HTMLElement)) return;
-    this.emit(FormFieldEventType.INPUT, target);
+    this.emit(FieldEventType.INPUT, target);
   }
 
   @HostListener("focusout", ["$event.target"])
   protected handleBlur(target: EventTarget | null) {
     if (target instanceof HTMLButtonElement) return;
     if (target instanceof HTMLElement)
-      this.emit(FormFieldEventType.BLUR, target);
+      this.emit(FieldEventType.BLUR, target);
   }
 
   @HostListener("focusin", ["$event.target"])
   protected handleFocus(target: EventTarget | null) {
     if (target instanceof HTMLButtonElement) return;
     if (target instanceof HTMLElement)
-      this.emit(FormFieldEventType.FOCUS, target);
+      this.emit(FieldEventType.FOCUS, target);
   }
 
   @HostListener("change", ["$event.target"])
   protected handleChange(target: EventTarget | null) {
     if (target instanceof HTMLElement) {
-      this.emit(FormFieldEventType.CHANGE, target);
+      this.emit(FieldEventType.CHANGE, target);
       if (target instanceof HTMLInputElement && target.type === "checkbox") {
         const type = target.checked
-          ? FormFieldEventType.CHECK
-          : FormFieldEventType.UNCHECK;
+          ? FieldEventType.CHECK
+          : FieldEventType.UNCHECK;
         this.emit(type, target);
       }
 
       if (target instanceof HTMLSelectElement && target.selectedIndex >= 0)
-        this.emit(FormFieldEventType.SELECT, target);
+        this.emit(FieldEventType.SELECT, target);
     }
   }
 
   emit(
-    type: FormFieldEventType | `${FormFieldEventType}`,
+    type: FieldEventType | `${FieldEventType}`,
     target?: HTMLElement,
   ) {
     if (target) {

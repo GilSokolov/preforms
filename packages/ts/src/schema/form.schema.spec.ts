@@ -7,7 +7,7 @@ import {
   Captcha,
   FieldArray,
   FieldGroup,
-  FormFieldEventType,
+  FieldEventType,
   FieldOptionGroup,
   FormRow,
   FormSchema,
@@ -42,7 +42,7 @@ const fullForm = () =>
         options: ["a", { value: "b", label: "B" }, new FieldOptionGroup("More", ["c"])],
         triggers: [
           {
-            on: FormFieldEventType.INIT,
+            on: FieldEventType.INIT,
             do: TriggerAction.FETCH,
             fetchUrl: "/api/types",
             mode: "patch",

@@ -1,4 +1,4 @@
-import { FormFieldTrigger } from "./triggers";
+import { FieldTrigger } from "./triggers";
 
 /**
  * Base configuration for all form fields.
@@ -64,7 +64,7 @@ export interface AbstractFormElementConfig<T = unknown> {
    * Trigger definitions that react to field events
    * and update state, fetch data, or validate other fields.
    */
-  triggers?: FormFieldTrigger<T>[];
+  triggers?: FieldTrigger<T>[];
 
   /**
    * Whether the field is hidden from the UI.

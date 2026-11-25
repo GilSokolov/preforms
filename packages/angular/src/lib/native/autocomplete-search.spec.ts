@@ -9,7 +9,7 @@ import {
   Autocomplete,
   ComparisonOperator,
   FormElement,
-  FormFieldEventType,
+  FieldEventType,
   TriggerAction,
 } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -36,7 +36,7 @@ const fields = () => [
     label: "Country",
     triggers: [
       {
-        on: FormFieldEventType.INPUT,
+        on: FieldEventType.INPUT,
         do: TriggerAction.FETCH,
         fetchUrl: "/api/countries?q=$value",
         debounce: DEBOUNCE,

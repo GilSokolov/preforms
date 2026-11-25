@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
-import { flattenOptions, FormFieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
+import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
@@ -150,6 +150,6 @@ export class SelectFieldComponent
   remove(value: unknown) {
     this.control.setValue(this.chips.filter((c) => c.value !== value).map((c) => c.value));
     this.control.markAsDirty();
-    this.emit(FormFieldEventType.CHANGE);
+    this.emit(FieldEventType.CHANGE);
   }
 }

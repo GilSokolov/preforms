@@ -1,7 +1,7 @@
 import { Component, inject, OnDestroy } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 import { DomSanitizer } from "@angular/platform-browser";
-import { FormFieldEventType, transform } from "@preforms/ts";
+import { FieldEventType, transform } from "@preforms/ts";
 import { Iframe } from "@preforms/ts/external";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "../base";
@@ -35,7 +35,7 @@ export class IframeFieldComponent
       : event.data;
 
     this.control.setValue(value);
-    this.emit(FormFieldEventType.CHANGE);
+    this.emit(FieldEventType.CHANGE);
   };
 
   override afterFirstRender() {

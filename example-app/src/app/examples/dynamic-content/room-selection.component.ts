@@ -3,7 +3,7 @@ import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { Submit } from '@preforms/ts/buttons';
 import { SelectField } from '@preforms/ts/fields';
-import { Divider, Title, FormTitleLevel, Caption } from '@preforms/ts/layout';
+import { Divider, Title, TitleLevel, Caption } from '@preforms/ts/layout';
 
 @Component({
   selector: 'app-room-selection',
@@ -47,9 +47,9 @@ export class RoomSelectionComponent {
 
     new Divider({ label: 'Room Details' }),
 
-    new Title({ value: 'King Room', id: 'king-title' }, FormTitleLevel.H2),
-    new Title({ value: 'Queen Room', hidden: true, id: 'queen-title' }, FormTitleLevel.H2),
-    new Title({ value: 'Junior Room', hidden: true, id: 'junior-title' }, FormTitleLevel.H2),
+    new Title({ value: 'King Room', id: 'king-title' }, TitleLevel.H2),
+    new Title({ value: 'Queen Room', hidden: true, id: 'queen-title' }, TitleLevel.H2),
+    new Title({ value: 'Junior Room', hidden: true, id: 'junior-title' }, TitleLevel.H2),
 
     new Caption({
       value: `A majestic retreat designed for travelers who appreciate space and elegance. 

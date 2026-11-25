@@ -1,6 +1,6 @@
 import { ComparisonOperator } from "../comparison-operator";
 import { CrossFieldValidation } from "./cross-field-validation";
-import { FormFieldEventType } from "../events/field-event-data";
+import { FieldEventType } from "../events/field-event-data";
 import { FormElementConfig } from "./form-element";
 import { SchemaNode } from "../../utils/transform";
 import { FormEventType } from "../events";
@@ -50,8 +50,8 @@ export enum TriggerAction {
 }
 
 export type TriggerEvent =
-  | FormFieldEventType
-  | `${FormFieldEventType}`
+  | FieldEventType
+  | `${FieldEventType}`
   | FormEventType
   | `${FormEventType}`
   | `custom:${string}`;
@@ -191,7 +191,7 @@ export type LoadTrigger<T = unknown> =
 /**
  * Union of all possible triggers for a form field
  */
-export type FormFieldTrigger<T = any> =
+export type FieldTrigger<T = any> =
   | FetchTrigger<T>
   | UpdateTrigger<T>
   | ToggleTrigger<T>

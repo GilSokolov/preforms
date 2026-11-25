@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { Title, FormTitleLevel } from "@preforms/ts";
+import { Title, TitleLevel } from "@preforms/ts";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
@@ -8,22 +8,22 @@ import { BaseFieldComponent } from "..";
   selector: "preforms-form-title",
   template: `
     @switch (field.level) {
-      @case (FormTitleLevel.H1) {
+      @case (TitleLevel.H1) {
         <h1 [class]="field.className">{{ field.value }}</h1>
       }
-      @case (FormTitleLevel.H2) {
+      @case (TitleLevel.H2) {
         <h2 [class]="field.className">{{ field.value }}</h2>
       }
-      @case (FormTitleLevel.H3) {
+      @case (TitleLevel.H3) {
         <h3 [class]="field.className">{{ field.value }}</h3>
       }
-      @case (FormTitleLevel.H4) {
+      @case (TitleLevel.H4) {
         <h4 [class]="field.className">{{ field.value }}</h4>
       }
-      @case (FormTitleLevel.H5) {
+      @case (TitleLevel.H5) {
         <h5 [class]="field.className">{{ field.value }}</h5>
       }
-      @case (FormTitleLevel.H6) {
+      @case (TitleLevel.H6) {
         <h6 [class]="field.className">{{ field.value }}</h6>
       }
       @default {
@@ -33,5 +33,5 @@ import { BaseFieldComponent } from "..";
   `,
 })
 export class FormTitleComponent extends BaseFieldComponent<never, Title> {
-  FormTitleLevel = FormTitleLevel;
+  TitleLevel = TitleLevel;
 }

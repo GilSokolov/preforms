@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Textarea } from "./textarea-field";
+import { Textarea } from "./textarea.field";
 
 describe("Textarea", () => {
   it("sets component to 'textarea' and type to 'text'", () => {

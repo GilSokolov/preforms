@@ -1,5 +1,5 @@
-import { TextFieldConfigDerived } from "../inputs";
-import { Textarea } from "../inputs/textarea-field";
+import { TextFieldConfig } from "../inputs";
+import { Textarea } from "../inputs/textarea.field";
 
 /**
  * Multiline text field for longer free-form input such as descriptions,
@@ -14,10 +14,10 @@ export class Description extends Textarea {
    * @param required - Whether the field is required when a raw value is provided
    */
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = false,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

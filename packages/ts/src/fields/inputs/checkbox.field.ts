@@ -1,5 +1,5 @@
 import { FormField } from "../../core";
-import { InputFieldConfigDerived } from "./input.field";
+import { FixedTypeInputConfig } from "./input.field";
 
 /**
  * A single checkbox field
@@ -13,8 +13,8 @@ import { InputFieldConfigDerived } from "./input.field";
  * ```
  */
 export class Checkbox<T = boolean> extends FormField<T> {
-  constructor(keyOrConfig: string | InputFieldConfigDerived<T>, value?: T) {
-    const config: InputFieldConfigDerived<T> =
+  constructor(keyOrConfig: string | FixedTypeInputConfig<T>, value?: T) {
+    const config: FixedTypeInputConfig<T> =
       typeof keyOrConfig === "string"
         ? { key: keyOrConfig, value }
         : keyOrConfig;

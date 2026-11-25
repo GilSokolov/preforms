@@ -88,7 +88,7 @@ own email check.
 | `form.reset()` | A `Reset` field, a `reset` trigger, or a new `[value]` (reset goes back to the values passed through `[value]`) |
 | `form.disable()` | `[disabled]="saving"` on `<preforms>` |
 | `control.setErrors({...})` from a server reply | `f.setErrors({ email: "is already taken" })`, with `clearErrors()` |
-| `control.valueChanges.subscribe(...)` | A trigger, or `@FormFieldEvent({ type: "change", field: "email" })` inside a custom field |
+| `control.valueChanges.subscribe(...)` | A trigger, or `@FieldEvent({ type: "change", field: "email" })` inside a custom field |
 | `form.markAllAsTouched()` | `touchAll()` on the form handle or the service |
 | `ControlValueAccessor` | A custom field model plus component, or a control that follows the Signal Forms contract (a `value` `model()`) |
 

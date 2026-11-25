@@ -1,4 +1,4 @@
-import { TextField, TextFieldConfigDerived } from "../inputs";
+import { TextField, TextFieldConfig } from "../inputs";
 
 /**
  * Middle name field.
@@ -11,10 +11,10 @@ import { TextField, TextFieldConfigDerived } from "../inputs";
  */
 export class MiddleName extends TextField {
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = false,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

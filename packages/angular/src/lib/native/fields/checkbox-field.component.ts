@@ -35,7 +35,7 @@ import { CHOICE_STYLES } from "./native-styles";
   `,
   imports: [ReactiveFormsModule, FocusedDirective],
 })
-export class CheckboxComponent extends BaseFieldComponent<
+export class CheckboxFieldComponent extends BaseFieldComponent<
   FormControl,
   Checkbox<boolean>
 > {}

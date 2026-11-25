@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { List } from "./form-list.field";
+import { List } from "./list.field";
 
 describe("List", () => {
   it("sets component to 'form-list' and a default className", () => {

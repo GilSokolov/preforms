@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormFieldEventType, TextField, TriggerAction } from "@preforms/ts";
+import { FieldEventType, TextField, TriggerAction } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -28,7 +28,7 @@ class HostComponent {
       label: "C",
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.UPDATE,
           target: "a",
           state: { focused: true },

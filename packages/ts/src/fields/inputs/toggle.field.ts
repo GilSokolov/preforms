@@ -1,5 +1,5 @@
 import { FormField } from "../../core";
-import { InputFieldConfigDerived } from "./input.field";
+import { FixedTypeInputConfig } from "./input.field";
 
 /**
  * Toggle represents a boolean on/off switch.
@@ -21,10 +21,10 @@ import { InputFieldConfigDerived } from "./input.field";
  */
 export class Toggle extends FormField<boolean> {
   constructor(
-    keyOrConfig: string | InputFieldConfigDerived<boolean>,
+    keyOrConfig: string | FixedTypeInputConfig<boolean>,
     value = false,
   ) {
-    const config: InputFieldConfigDerived<boolean> =
+    const config: FixedTypeInputConfig<boolean> =
       typeof keyOrConfig === "string" ? { key: keyOrConfig } : keyOrConfig;
 
     super({

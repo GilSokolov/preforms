@@ -26,7 +26,7 @@ import {
   FormRow,
   FormImage,
   Title,
-  FormTitleLevel,
+  TitleLevel,
   Caption,
   Divider,
 } from '@preforms/ts/layout';
@@ -42,7 +42,7 @@ export const productForm = [
     width: '400px',
   }),
   new Title('Garlic Knot Chicken Breasts'),
-  new Title('$9.34 🏷️', FormTitleLevel.H2),
+  new Title('$9.34 🏷️', TitleLevel.H2),
   new Caption('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
 
   new Fieldset('Sides Dish', [

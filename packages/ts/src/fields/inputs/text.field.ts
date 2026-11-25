@@ -1,7 +1,7 @@
-import { InputField, InputFieldConfigDerived } from "./input.field";
+import { InputField, FixedTypeInputConfig } from "./input.field";
 
-export interface TextFieldConfigDerived extends Omit<
-  InputFieldConfigDerived<string>,
+export interface TextFieldConfig extends Omit<
+  FixedTypeInputConfig<string>,
   "key"
 > {
   key?: string;
@@ -37,11 +37,11 @@ export class TextField extends InputField<string> {
    * @param required - Whether the field is required (defaults to false)
    */
   constructor(
-    configOrKey: string | InputFieldConfigDerived<string>,
+    configOrKey: string | FixedTypeInputConfig<string>,
     value?: string,
     required = false,
   ) {
-    const config: InputFieldConfigDerived<string> =
+    const config: FixedTypeInputConfig<string> =
       typeof configOrKey === "string"
         ? { key: configOrKey, value, required }
         : configOrKey;

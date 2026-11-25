@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FormImage } from "./form-image";
+import { FormImage } from "./form-image.field";
 
 describe("FormImage", () => {
   it("sets component to 'form-image' and a default className", () => {

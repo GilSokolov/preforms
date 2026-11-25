@@ -2,7 +2,7 @@ import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/cor
 import { Preforms } from '@preforms/angular/core';
 import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FormElement, FormFieldEventType, TriggerAction } from '@preforms/ts';
+import { FormElement, FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import { NumberField, SelectField, TextField } from '@preforms/ts/fields';
 
@@ -31,7 +31,7 @@ import { Observable, of } from 'rxjs';
           ],
           triggers: [
             {
-              on: FormFieldEventType.CHANGE,
+              on: FieldEventType.CHANGE,
               do: TriggerAction.FETCH,
               fetchUrl: '/api/forms/$value',
               mode: 'replace', // replace the current form with fetched fields
@@ -93,7 +93,7 @@ export class DynamicFormFetchComponent {
       ],
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.FETCH,
           fetchUrl: '/api/forms/$value',
           mode: 'replace', // replace the current form with fetched fields

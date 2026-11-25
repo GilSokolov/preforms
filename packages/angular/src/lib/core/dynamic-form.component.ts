@@ -25,10 +25,10 @@ import {
   FieldEventData,
   FormElement,
   FormEventType,
-  FormFieldEventType,
+  FieldEventType,
   FormSchema,
 } from "@preforms/ts";
-import { FormEvent, FormFieldEvent } from "./decorators";
+import { FormEvent, FieldEvent } from "./decorators";
 import { deepEqual } from "./utils/deep-equal";
 import { reportFormIssues } from "./utils/form-diagnostics";
 import { DynamicFormRegistry } from "./registry";
@@ -435,7 +435,7 @@ export class Preforms<
     this.__eventService.emitFormEvent(FormEventType.SUBMIT, { type: FormEventType.SUBMIT });
   }
 
-  @FormFieldEvent({ field: "*", type: FormFieldEventType.CHANGE })
+  @FieldEvent({ field: "*", type: FieldEventType.CHANGE })
   onFieldChange(e: FieldEventData) {
     this.fieldChange.next(e);
   }

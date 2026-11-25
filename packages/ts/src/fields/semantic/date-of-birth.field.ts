@@ -1,4 +1,4 @@
-import { TextFieldConfigDerived } from "../inputs";
+import { TextFieldConfig } from "../inputs";
 import { DateField } from "../inputs/date.field";
 /**
  * Represents a "Date of Birth" input field.
@@ -24,10 +24,10 @@ import { DateField } from "../inputs/date.field";
  */
 export class DateOfBirth extends DateField {
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = true,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

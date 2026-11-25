@@ -14,8 +14,8 @@ import {
 } from "@preforms/angular/core";
 import {
   FormElement,
-  FormFieldEventType,
-  FormFieldTrigger,
+  FieldEventType,
+  FieldTrigger,
   LoadTrigger,
   TextField,
   TriggerAction,
@@ -58,7 +58,7 @@ class WebsocketStubAdapter implements LoadAdapter {
   }
 }
 
-async function render(trigger: FormFieldTrigger, providers: Provider[] = []) {
+async function render(trigger: FieldTrigger, providers: Provider[] = []) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
@@ -98,8 +98,8 @@ async function settle(fixture: { detectChanges(): void; whenStable(): Promise<un
   }
 }
 
-const onInit = (fetchUrl: string): FormFieldTrigger => ({
-  on: FormFieldEventType.INIT,
+const onInit = (fetchUrl: string): FieldTrigger => ({
+  on: FieldEventType.INIT,
   do: TriggerAction.FETCH,
   fetchUrl,
 });
@@ -161,8 +161,8 @@ describe("fetch safety", () => {
     });
 
     it("covers VALIDATE_ASYNC as well as FETCH", async () => {
-      const validate = (host: string): FormFieldTrigger => ({
-        on: FormFieldEventType.CHANGE,
+      const validate = (host: string): FieldTrigger => ({
+        on: FieldEventType.CHANGE,
         do: TriggerAction.VALIDATE_ASYNC,
         fetchUrl: `https://${host}/check/$value`,
       });
@@ -181,8 +181,8 @@ describe("fetch safety", () => {
     });
 
     it("covers network LOAD triggers", async () => {
-      const load = (url: string): FormFieldTrigger => ({
-        on: FormFieldEventType.INIT,
+      const load = (url: string): FieldTrigger => ({
+        on: FieldEventType.INIT,
         do: TriggerAction.LOAD,
         protocol: "http",
         url,
@@ -198,8 +198,8 @@ describe("fetch safety", () => {
     });
 
     it("covers websocket LOAD: wss to an allowed host works, other hosts do not", async () => {
-      const socket = (url: string): FormFieldTrigger => ({
-        on: FormFieldEventType.INIT,
+      const socket = (url: string): FieldTrigger => ({
+        on: FieldEventType.INIT,
         do: TriggerAction.LOAD,
         protocol: "websocket",
         url,
@@ -217,7 +217,7 @@ describe("fetch safety", () => {
     it("an http LOAD trigger cannot use a ws URL", async () => {
       await render(
         {
-          on: FormFieldEventType.INIT,
+          on: FieldEventType.INIT,
           do: TriggerAction.LOAD,
           protocol: "http",
           url: "wss://api.example.com/live",
@@ -231,7 +231,7 @@ describe("fetch safety", () => {
     it("a user-typed value cannot redirect an embedded placeholder to another host", async () => {
       const { type } = await render(
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.FETCH,
           fetchUrl: "https://api.example.com/users/$value",
         },
@@ -249,7 +249,7 @@ describe("fetch safety", () => {
 
   it("SAFE-6 end to end: a typed value is encoded into the request URL", async () => {
     const { type } = await render({
-      on: FormFieldEventType.CHANGE,
+      on: FieldEventType.CHANGE,
       do: TriggerAction.VALIDATE_ASYNC,
       fetchUrl: "/api/check-username/$value",
     });

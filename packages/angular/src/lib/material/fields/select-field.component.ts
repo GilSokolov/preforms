@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatSelectModule } from "@angular/material/select";
-import { flattenOptions, FormFieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
+import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 @DynamicFormElement({ component: "select" })
@@ -89,6 +89,6 @@ export class SelectFieldComponent
   remove(value: unknown) {
     this.control.setValue(this.chips.filter((c) => c.value !== value).map((c) => c.value));
     this.control.markAsDirty();
-    this.emit(FormFieldEventType.CHANGE);
+    this.emit(FieldEventType.CHANGE);
   }
 }

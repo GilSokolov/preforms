@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { Reset } from "./reset-button.field";
-import { Submit } from "./submit-button.field";
-import { Confirm } from "./confirm-button.field";
-import { CloseDialog } from "./close-dialog-button.field";
+import { Reset } from "./reset.field";
+import { Submit } from "./submit.field";
+import { Confirm } from "./confirm.field";
+import { CloseDialog } from "./close-dialog.field";
 import { TriggerAction } from "../core";
 
 describe("Reset", () => {

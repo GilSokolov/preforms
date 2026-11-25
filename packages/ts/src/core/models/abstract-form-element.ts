@@ -2,7 +2,7 @@ import { toTitleCase } from "../../utils";
 import { AbstractFormElementConfig } from "../interfaces";
 import { FieldErrors } from "../interfaces/field-error";
 import { FieldKind } from "../interfaces/field-kind";
-import { FormFieldTrigger } from "../interfaces/triggers";
+import { FieldTrigger } from "../interfaces/triggers";
 
 export abstract class AbstractFormElement<T = unknown> {
   abstract readonly kind: FieldKind;
@@ -42,7 +42,7 @@ export abstract class AbstractFormElement<T = unknown> {
   meta?: Record<string, any>;
   style?: Record<string, string>;
   errors?: FieldErrors | null;
-  triggers?: FormFieldTrigger<T>[];
+  triggers?: FieldTrigger<T>[];
 
   constructor(config: AbstractFormElementConfig<T>) {
     this.component = config.component;

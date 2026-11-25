@@ -4,7 +4,7 @@ import {
   Caption,
   List,
   Title,
-  FormTitleLevel,
+  TitleLevel,
 } from '@preforms/ts/layout';
 import { Password } from '@preforms/ts/semantic';
 
@@ -77,12 +77,12 @@ export const icons = [
     disabled: true,
     closeBtn: true,
     fields: [
-      new Title('What is SKU?', FormTitleLevel.H2),
+      new Title('What is SKU?', TitleLevel.H2),
       new Caption(
         `A SKU is a unique identifier for each product in your inventory. 
         It helps you track stock, manage orders, and avoid duplicate listings.`,
       ),
-      new Title('Tips for creating SKUs:', FormTitleLevel.H3),
+      new Title('Tips for creating SKUs:', TitleLevel.H3),
       new List([
         'Keep it short and consistent (e.g., EB-AP-2026)',
         'Avoid spaces or special characters',

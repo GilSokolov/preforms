@@ -36,6 +36,15 @@ changed: a renamed class takes the same options and produces the same form.
 | `FormFieldOptionGroupConfig` | `FieldOptionGroupConfig` |
 | `FormFieldOptionsInput` | `FieldOptionsInput` |
 | `MeterFieldConfig` (and the other configs of renamed classes, for example `PhoneFieldConfig`, `OtpFieldConfig`, `CurrencyFieldConfig`) | `MeterConfig`, `PhoneConfig`, `OtpConfig`, `CurrencyConfig` |
+| `FormListConfig` | `ListConfig` |
+| `FormTitleLevel` | `TitleLevel` |
+| `FormFieldTrigger` | `FieldTrigger` |
+| `FormFieldEventType` | `FieldEventType` |
+| `FormFieldEvent` (decorator) | `FieldEvent` |
+| `FormFieldEventOptions` | `FieldEventOptions` |
+| `InputFieldConfigDerived` | `FixedTypeInputConfig` |
+| `TextFieldConfigDerived` | `TextFieldConfig` |
+| `PhoneNumber` | `Telephone` |
 
 ## What kept its name
 
@@ -49,7 +58,8 @@ import (`Number`, `Text`, `Input`, `Select`, `Date`, `File`, `Image`, `Output`):
 
 The base classes (`FormField`, `FieldArray`, `FieldGroup`, `FieldWrapper`,
 `FieldButton`) and the Angular component classes (for example `OtpFieldComponent`,
-`FormDescriptionComponent`) are unchanged.
+`FormLinkComponent`) are unchanged, except `FormDescriptionComponent` →
+`FormCaptionComponent` and the native `CheckboxComponent` → `CheckboxFieldComponent`.
 
 ## Update your code
 

@@ -1,4 +1,4 @@
-import { TextFieldConfigDerived } from "../inputs";
+import { TextFieldConfig } from "../inputs";
 import { InputField } from "../inputs/input.field";
 
 /**
@@ -13,10 +13,10 @@ export class Email extends InputField<string> {
    * @param required - Whether the email field is required (defaults to true)
    */
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = true,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

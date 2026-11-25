@@ -6,7 +6,7 @@ import {
   FieldButton,
   FieldGroup,
   FieldWrapper,
-  FormFieldEventType,
+  FieldEventType,
   TriggerAction,
 } from '@preforms/ts';
 import {
@@ -68,7 +68,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
     ],
     triggers: [
       {
-        on: FormFieldEventType.SELECT,
+        on: FieldEventType.SELECT,
         do: TriggerAction.FETCH,
         fetchUrl: url,
         source: 'pokemon',
@@ -84,7 +84,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
         },
       },
       {
-        on: FormFieldEventType.SELECT,
+        on: FieldEventType.SELECT,
         do: TriggerAction.UPDATE,
         state: {
           hidden: false,
@@ -201,7 +201,7 @@ export class DynamicFormFetchRemoteComponent {
       options: [],
       triggers: [
         {
-          on: FormFieldEventType.INIT,
+          on: FieldEventType.INIT,
           do: TriggerAction.FETCH,
           fetchUrl: 'https://pokeapi.co/api/v2/type/',
           mode: 'patch',
@@ -223,7 +223,7 @@ export class DynamicFormFetchRemoteComponent {
       options: [],
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           source: 'type',
           do: TriggerAction.FETCH,
           fetchUrl: '$value',
@@ -238,7 +238,7 @@ export class DynamicFormFetchRemoteComponent {
           },
         },
         {
-          on: FormFieldEventType.SELECT,
+          on: FieldEventType.SELECT,
           source: 'type',
           do: TriggerAction.UPDATE,
           state: {

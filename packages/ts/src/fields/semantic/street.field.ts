@@ -1,4 +1,4 @@
-import { TextField, TextFieldConfigDerived } from "../inputs/text-field";
+import { TextField, TextFieldConfig } from "../inputs/text.field";
 
 /**
  * Street address text field.
@@ -14,10 +14,10 @@ export class Street extends TextField {
    * @param required - Whether the field is required (defaults to true)
    */
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = true,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

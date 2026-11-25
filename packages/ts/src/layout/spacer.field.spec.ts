@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Spacer } from "./form-spacer";
+import { Spacer } from "./spacer.field";
 
 describe("Spacer", () => {
   it("sets component to 'form-spacer'", () => {

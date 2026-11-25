@@ -7,7 +7,7 @@ import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-
 import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
 import {
   FormElement,
-  FormFieldEventType,
+  FieldEventType,
   Submit,
   TextField,
   TriggerAction,
@@ -35,7 +35,7 @@ const fields = (debounce?: number) => [
     label: "Username",
     triggers: [
       {
-        on: FormFieldEventType.CHANGE,
+        on: FieldEventType.CHANGE,
         do: TriggerAction.VALIDATE_ASYNC,
         fetchUrl: "/api/check-username/$value",
         debounce,

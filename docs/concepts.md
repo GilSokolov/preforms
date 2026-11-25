@@ -57,7 +57,7 @@ A trigger is `on` + `do`, with optional settings:
 new UserName({
   triggers: [
     {
-      on: FormFieldEventType.CHANGE,
+      on: FieldEventType.CHANGE,
       do: TriggerAction.VALIDATE_ASYNC,
       fetchUrl: "/api/check-username/$value",
       debounce: 300,
@@ -122,7 +122,7 @@ const fields = [
     options: [],
     triggers: [
       {
-        on: FormFieldEventType.CHANGE,            // event
+        on: FieldEventType.CHANGE,            // event
         source: "country",                        // ...of the country field
         do: TriggerAction.FETCH,                  // action
         fetchUrl: "/api/cities?country=$value",   // $value = the country just chosen

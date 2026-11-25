@@ -1,7 +1,7 @@
 import { FieldOption } from "../../core";
 import ISO_CURRENCIES from "../../../../data/iso-currencies.json";
 import { SelectField } from "../inputs/select.field";
-import { TextFieldConfigDerived } from "../inputs";
+import { TextFieldConfig } from "../inputs";
 
 export interface CurrencyOption {
   code: string; // ISO 4217 code (e.g. USD)
@@ -9,7 +9,7 @@ export interface CurrencyOption {
   symbol?: string; // Optional symbol ($, €, ¥)
 }
 
-export interface CurrencyConfig extends TextFieldConfigDerived {
+export interface CurrencyConfig extends TextFieldConfig {
   /**
    * Optional list of currency options.
    * Defaults to full ISO 4217 list.

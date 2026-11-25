@@ -1,8 +1,8 @@
 import { Component, inject, OnInit } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
-import { FieldEventData, FormFieldEventType, OutputField } from "@preforms/ts";
-import { DynamicFormElement, FormFieldEvent } from "@preforms/angular/core";
+import { FieldEventData, FieldEventType, OutputField } from "@preforms/ts";
+import { DynamicFormElement, FieldEvent } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { FormService } from "@preforms/angular/core";
 import { evaluateExpression } from "@preforms/angular/core";
@@ -44,7 +44,7 @@ export class OutputFieldComponent
     this.calculate();
   }
 
-  @FormFieldEvent({ type: FormFieldEventType.INPUT, field: "*" })
+  @FieldEvent({ type: FieldEventType.INPUT, field: "*" })
   onInput(e: FieldEventData): void {
     // ignore if not related to this output
 

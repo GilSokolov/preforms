@@ -12,7 +12,7 @@ import { AbstractControl } from "@angular/forms";
 import {
   FieldButton,
   FormField,
-  FormFieldEventType,
+  FieldEventType,
   FormFieldIcon,
   Link,
   SelectField,
@@ -89,7 +89,7 @@ export class FieldIconComponent implements OnInit, OnDestroy {
 
     if (this.control.value !== previousValue) {
       this.formService.emitFieldEvent(
-        FormFieldEventType.CHANGE,
+        FieldEventType.CHANGE,
         this.field,
         this.control,
       );

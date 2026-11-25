@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TriggerEngine } from "./trigger-engine";
 import { TriggerContext } from "./interfaces/trigger-context";
-import { FormFieldEventType, FieldEventData } from "./events/field-event-data";
-import { FormFieldTrigger, TriggerAction } from "./interfaces/triggers";
+import { FieldEventType, FieldEventData } from "./events/field-event-data";
+import { FieldTrigger, TriggerAction } from "./interfaces/triggers";
 
 function createContext(values: object = {}): TriggerContext {
   return {
@@ -21,7 +21,7 @@ function createContext(values: object = {}): TriggerContext {
 
 function createEvent(overrides: Partial<FieldEventData> = {}): FieldEventData {
   return {
-    type: FormFieldEventType.CHANGE,
+    type: FieldEventType.CHANGE,
     id: "field-1",
     name: "field-1",
     value: "hello",
@@ -40,12 +40,12 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.BLUR, do: TriggerAction.SUBMIT },
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.SUBMIT },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.BLUR, do: TriggerAction.SUBMIT },
+        { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT },
       ];
 
-      engine.runFieldTriggers(triggers, createEvent({ type: FormFieldEventType.CHANGE }));
+      engine.runFieldTriggers(triggers, createEvent({ type: FieldEventType.CHANGE }));
 
       expect(context.submit).toHaveBeenCalledTimes(1);
     });
@@ -56,8 +56,8 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.SUBMIT },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT },
       ];
 
       engine.runFieldTriggers(triggers, createEvent(), "some-source");
@@ -69,9 +69,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           source: "field-a",
         },
@@ -86,9 +86,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           source: ["field-a", "field-b"],
         },
@@ -103,9 +103,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           source: "field-a",
         },
@@ -120,9 +120,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           source: "field-a",
         },
@@ -139,9 +139,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           condition: "not-the-value",
         },
@@ -156,9 +156,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           condition: "hello",
         },
@@ -175,8 +175,8 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.SUBMIT, once: true },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT, once: true },
       ];
 
       engine.runFieldTriggers(triggers, createEvent());
@@ -189,8 +189,8 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.SUBMIT },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT },
       ];
 
       engine.runFieldTriggers(triggers, createEvent());
@@ -213,9 +213,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           debounce: 200,
         },
@@ -234,9 +234,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           debounce: 200,
         },
@@ -258,8 +258,8 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.SUBMIT, debounce: 0 },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT, debounce: 0 },
       ];
 
       engine.runFieldTriggers(triggers, createEvent());
@@ -274,9 +274,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.SUBMIT,
           debounce: 200,
         },
@@ -296,9 +296,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.UPDATE,
           target: "field-2",
           state: { disabled: true },
@@ -316,9 +316,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.UPDATE,
           state: { disabled: true },
         },
@@ -335,9 +335,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.TOGGLE,
           target: ["field-2", "field-3"],
           toggle: ["hidden"],
@@ -356,9 +356,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.FETCH,
           fetchUrl: "/api/items/$value",
         },
@@ -381,9 +381,9 @@ describe("TriggerEngine", () => {
       const engine = new TriggerEngine(context);
       const projection = { target: "out", select: "name" };
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.FETCH,
           fetchUrl: "/api/items",
           mode: "merge",
@@ -407,9 +407,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.VALIDATE_ASYNC,
           fetchUrl: "/api/validate/$value",
         },
@@ -431,8 +431,8 @@ describe("TriggerEngine", () => {
     it("names a request by its trigger, not by the value, so a newer one can replace it", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
-      const a: FormFieldTrigger = { on: FormFieldEventType.CHANGE, do: TriggerAction.FETCH, fetchUrl: "/api/a/$value" };
-      const b: FormFieldTrigger = { on: FormFieldEventType.CHANGE, do: TriggerAction.FETCH, fetchUrl: "/api/b/$value" };
+      const a: FieldTrigger = { on: FieldEventType.CHANGE, do: TriggerAction.FETCH, fetchUrl: "/api/a/$value" };
+      const b: FieldTrigger = { on: FieldEventType.CHANGE, do: TriggerAction.FETCH, fetchUrl: "/api/b/$value" };
 
       engine.runFieldTriggers([a, b], createEvent({ value: "1" }));
       engine.runFieldTriggers([a, b], createEvent({ value: "2" }));
@@ -448,9 +448,9 @@ describe("TriggerEngine", () => {
       const engine = new TriggerEngine(context);
       const validation = { rule: "required" } as any;
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.VALIDATE,
           target: "field-2",
           validation,
@@ -466,8 +466,8 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.SUBMIT },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT },
       ];
 
       engine.runFieldTriggers(triggers, createEvent());
@@ -479,8 +479,8 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
-        { on: FormFieldEventType.CHANGE, do: TriggerAction.RESET },
+      const triggers: FieldTrigger[] = [
+        { on: FieldEventType.CHANGE, do: TriggerAction.RESET },
       ];
 
       engine.runFieldTriggers(triggers, createEvent());
@@ -492,9 +492,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.OPEN_DIALOG,
           target: "my-dialog",
         },
@@ -509,9 +509,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.CLOSE_DIALOG,
           target: "my-dialog",
         },
@@ -526,9 +526,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.LOAD,
           protocol: "http",
           url: "/api/load/$value",
@@ -547,9 +547,9 @@ describe("TriggerEngine", () => {
       const context = createContext();
       const engine = new TriggerEngine(context);
 
-      const triggers: FormFieldTrigger[] = [
+      const triggers: FieldTrigger[] = [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.LOAD,
           protocol: "storage",
           key: "my-key",

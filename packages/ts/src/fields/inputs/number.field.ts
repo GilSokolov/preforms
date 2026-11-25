@@ -1,5 +1,5 @@
 import { FormField } from "../../core";
-import { InputField, InputFieldConfigDerived } from "./input.field";
+import { InputField, FixedTypeInputConfig } from "./input.field";
 
 /**
  * Input field specifically for numeric values.
@@ -30,11 +30,11 @@ export class NumberField extends FormField<number> {
    * @param required - Optional boolean to mark the field as required (default: false).
    */
   constructor(
-    configOrKey: string | InputFieldConfigDerived<number>,
+    configOrKey: string | FixedTypeInputConfig<number>,
     value?: number,
     required = false,
   ) {
-    const config: InputFieldConfigDerived<number> =
+    const config: FixedTypeInputConfig<number> =
       typeof configOrKey === "string"
         ? { key: configOrKey, value, required }
         : configOrKey;

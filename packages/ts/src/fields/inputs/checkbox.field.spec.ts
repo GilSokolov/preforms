@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Checkbox } from "./checkbox";
+import { Checkbox } from "./checkbox.field";
 
 describe("Checkbox", () => {
   it("sets component and type to 'checkbox'", () => {

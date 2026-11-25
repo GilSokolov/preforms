@@ -1,7 +1,7 @@
 import { SelectField } from "../inputs/select.field";
 
 import COUNTRY_LIST from "../../../../data/countries.json";
-import { TextFieldConfigDerived } from "../inputs";
+import { TextFieldConfig } from "../inputs";
 
 /**
  * A pre-configured select field for choosing a country.
@@ -28,10 +28,10 @@ import { TextFieldConfigDerived } from "../inputs";
  */
 export class Country extends SelectField<string> {
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = true,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;

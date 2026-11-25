@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NumberField } from "./number-field";
+import { NumberField } from "./number.field";
 
 describe("NumberField", () => {
   it("sets component and type to 'number'", () => {

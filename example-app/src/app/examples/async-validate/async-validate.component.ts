@@ -3,7 +3,7 @@ import { Preforms } from '@preforms/angular/core';
 
 import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FormFieldEventType, TriggerAction } from '@preforms/ts';
+import { FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import { UserName } from '@preforms/ts/semantic';
 import { of } from 'rxjs';
@@ -37,7 +37,7 @@ export class AsyncValidationComponent {
     new UserName({
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.VALIDATE_ASYNC,
           fetchUrl: '/api/check-username/$value',
         },

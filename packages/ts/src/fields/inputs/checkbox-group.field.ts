@@ -5,7 +5,7 @@ import {
   FieldOptionConfig,
 } from "../../core";
 
-import { Checkbox } from "./checkbox";
+import { Checkbox } from "./checkbox.field";
 
 export interface CheckboxGroupConfig<T> extends Partial<
   FieldArrayConfig<T>

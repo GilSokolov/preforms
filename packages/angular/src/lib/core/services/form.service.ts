@@ -12,8 +12,8 @@ import {
   FormElement,
   FormEventType,
   FormField,
-  FormFieldEventType,
-  FormFieldTrigger,
+  FieldEventType,
+  FieldTrigger,
   LoadTrigger,
   transform,
   TriggerContext,
@@ -178,7 +178,7 @@ export class FormService implements TriggerContext {
   /**
    * One field's state right now, found by `id` or, failing that, `name`: a plain copy, so
    * changing it does not touch the form. `undefined` when no field matches. It is a
-   * snapshot, not a stream: for changes use `@FormFieldEvent`.
+   * snapshot, not a stream: for changes use `@FieldEvent`.
    */
   fieldState(idOrName: string): FieldState | undefined {
     const hit =
@@ -460,7 +460,7 @@ export class FormService implements TriggerContext {
   }
 
   emitFieldEvent(
-    type: FormFieldEventType | `custom:${string}`,
+    type: FieldEventType | `custom:${string}`,
     field: FormElement,
     value: unknown,
   ) {
@@ -577,7 +577,7 @@ export class FormService implements TriggerContext {
       if (state["value"] !== undefined) control.patchValue(state["value"]);
 
       if (state.value !== undefined) {
-        this.emitFieldEvent(FormFieldEventType.INPUT, res.field, state.value);
+        this.emitFieldEvent(FieldEventType.INPUT, res.field, state.value);
       }
 
       control.updateValueAndValidity();
@@ -608,7 +608,7 @@ export class FormService implements TriggerContext {
         if (listeners) {
           listeners.forEach((l) => {
             this.triggerEngine.runFieldTriggers(
-              l.field.triggers as FormFieldTrigger[],
+              l.field.triggers as FieldTrigger[],
               { ...e, id: l.field.id },
               e.id,
             );
@@ -631,11 +631,11 @@ export class FormService implements TriggerContext {
    */
   private emitFormLevel(e: FieldEventData) {
     const type =
-      e.type === FormFieldEventType.INPUT
+      e.type === FieldEventType.INPUT
         ? FormEventType.CHANGE
-        : e.type === FormFieldEventType.FOCUS
+        : e.type === FieldEventType.FOCUS
           ? FormEventType.FOCUS
-          : e.type === FormFieldEventType.BLUR
+          : e.type === FieldEventType.BLUR
             ? FormEventType.BLUR
             : undefined;
     if (!type) return;

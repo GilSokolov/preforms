@@ -1,5 +1,5 @@
 import { FormField } from "../../core";
-import { InputFieldConfigDerived } from "./input.field";
+import { FixedTypeInputConfig } from "./input.field";
 
 /**
  * Multi-line text input field (textarea).
@@ -33,11 +33,11 @@ export class Textarea extends FormField<string> {
    * @param required - Whether the field is required (defaults to false)
    */
   constructor(
-    configOrKey: string | InputFieldConfigDerived<string>,
+    configOrKey: string | FixedTypeInputConfig<string>,
     value?: string,
     required = false,
   ) {
-    const config: InputFieldConfigDerived<string> =
+    const config: FixedTypeInputConfig<string> =
       typeof configOrKey === "string"
         ? { key: configOrKey, value, required }
         : configOrKey;

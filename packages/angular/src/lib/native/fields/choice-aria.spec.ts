@@ -8,7 +8,7 @@ import {
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { EventService } from "@preforms/angular/core";
-import { CheckboxComponent } from "./checkbox-field.component";
+import { CheckboxFieldComponent } from "./checkbox-field.component";
 import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
 
 // A11Y-3: a checkbox and a checkbox group show their hint and error, link them with
@@ -49,7 +49,7 @@ describe("native checkbox and checkbox group aria", () => {
 
   it("checkbox: links its hint, then shows and links a required error", () => {
     const control = new FormControl(false, Validators.requiredTrue);
-    const fixture = setup(CheckboxComponent, checkbox, control);
+    const fixture = setup(CheckboxFieldComponent, checkbox, control);
     const el = fixture.nativeElement as HTMLElement;
     const input = el.querySelector("input")!;
 

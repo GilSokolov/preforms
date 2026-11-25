@@ -1,4 +1,4 @@
-import type { FormFieldTrigger, ConditionValue, ConditionContext } from "../core/interfaces/triggers";
+import type { FieldTrigger, ConditionValue, ConditionContext } from "../core/interfaces/triggers";
 import { evaluateComparison } from "./evaluate-comparison";
 
 function isConditionFn<T>(
@@ -78,7 +78,7 @@ function isConditionFn<T>(
  * ```
  */
 export function shouldTrigger<T>(
-  trigger: FormFieldTrigger<T>,
+  trigger: FieldTrigger<T>,
   value: unknown,
   ctx: ConditionContext,
 ): boolean {

@@ -18,7 +18,7 @@ import {
   MiddleName,
   Name,
   Password,
-  PhoneNumber,
+  Telephone,
   PostalCode,
   State,
   Street,
@@ -43,7 +43,7 @@ export class CommonFieldsComponent {
     new UserName(),
     new Email(),
     new Password(),
-    new PhoneNumber(),
+    new Telephone(),
     new DateOfBirth(),
     new Gender(),
     new Fieldset({
