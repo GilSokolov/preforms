@@ -641,6 +641,9 @@ import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, n
 import { provideValueControls } from "@preforms/angular/value-control"; // optional
 import { PreformsControlValueAccessor } from "@preforms/angular/forms-interop"; // optional
 import { TextField, TriggerAction } from "@preforms/ts";
+// or from the narrowest path: /fields, /semantic, /buttons, /layout, /external
+import { Money, Otp } from "@preforms/ts/fields";
+import { Submit } from "@preforms/ts/buttons";
 ```
 
 `provideNativeForms()` and `provideMaterialForms()` register a renderer's field
@@ -668,6 +671,10 @@ pnpm --filter @preforms/ts test:coverage
 2026-11-20). CI fails if it drops below the thresholds in
 [packages/ts/vitest.config.ts](packages/ts/vitest.config.ts). The Angular package has no
 coverage report yet.
+
+## Upgrading
+
+Most field classes lost their `Field` suffix in `@preforms/ts` 0.2: the old and new names, and a command that updates your code, are in [docs/migrating-to-0.2.md](docs/migrating-to-0.2.md).
 
 ## Concepts
 

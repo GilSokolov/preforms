@@ -1,0 +1,97 @@
+# Migrating to `@preforms/ts` 0.2 and `@preforms/angular` 0.3
+
+This release renames most field classes. The import path already says "these are
+fields", so the `Field` suffix is gone wherever the bare name is safe. No behaviour
+changed: a renamed class takes the same options and produces the same form.
+
+## What was renamed
+
+| Before | After |
+| --- | --- |
+| `AutocompleteField` | `Autocomplete` |
+| `CaptchaField` | `Captcha` |
+| `CheckboxField` | `Checkbox` |
+| `CheckboxGroupField` | `CheckboxGroup` |
+| `DateRangeField` | `DateRange` |
+| `DetailsField` | `Details` |
+| `DialogField` | `Dialog` |
+| `IframeField` | `Iframe` |
+| `LinkField` | `Link` |
+| `MeterField` | `Meter` |
+| `MoneyField` | `Money` |
+| `OtpField` | `Otp` |
+| `PhoneField` | `Phone` |
+| `RadioField` | `Radio` |
+| `RatingField` | `Rating` |
+| `TextareaField` | `Textarea` |
+| `ToggleField` | `Toggle` |
+| `SubmitButton` | `Submit` |
+| `ResetButton` | `Reset` |
+| `ConfirmButton` | `Confirm` |
+| `CloseDialogButton` | `CloseDialog` |
+| `FormDescription` | `Caption` |
+| `FormFieldOption` | `FieldOption` |
+| `FormFieldOptionGroup` | `FieldOptionGroup` |
+
+## What kept its name
+
+These keep the suffix because the bare name would shadow a browser global or a common
+import (`Number`, `Text`, `Input`, `Select`, `Date`, `File`, `Image`, `Output`):
+
+`InputField`, `SelectField`, `TextField`, `NumberField`, `DateField`, `FileField`,
+`ImageField`, `OutputField`.
+
+The base classes (`FormField`, `FieldArray`, `FieldGroup`, `FieldWrapper`,
+`FieldButton`) and the Angular component classes (for example `OtpFieldComponent`,
+`FormDescriptionComponent`) are unchanged.
+
+## Update your code
+
+The renames are whole-word, so a search and replace with word boundaries is safe. From
+the root of your project (this edits files in place, so commit first):
+
+```sh
+find src -name '*.ts' -print0 | xargs -0 sed -i -E \
+  -e 's/\b(Autocomplete|Captcha|Checkbox|CheckboxGroup|DateRange|Details|Dialog|Iframe|Link|Meter|Money|Otp|Phone|Radio|Rating|Textarea|Toggle)Field\b/\1/g' \
+  -e 's/\b(Submit|Reset|Confirm|CloseDialog)Button\b/\1/g' \
+  -e 's/\bFormDescription\b/Caption/g' \
+  -e 's/\bFormFieldOption(Group)?\b/FieldOption\1/g'
+```
+
+Two things to check afterwards:
+
+- **Name clashes.** If your own code already has a class called `Link`, `Dialog`,
+  `Details` and so on, the import will now collide with it. Rename yours, or import the
+  preforms one with an alias: `import { Link as FormLink } from "@preforms/ts/layout"`.
+- **Angular components.** The command above does not touch names that continue past the
+  matched word (`OtpFieldComponent` stays as it is), which is what you want.
+
+## New import paths
+
+`@preforms/ts` gains a `semantic` subpath, and every subpath is now documented:
+
+| Path | Contains |
+| --- | --- |
+| `@preforms/ts/fields` | Input fields (`TextField`, `Money`, `Otp`, ...) and the semantic fields |
+| `@preforms/ts/semantic` | Only the semantic fields (`Email`, `Password`, `City`, `Country`, `Address`, ...) |
+| `@preforms/ts/buttons` | `Submit`, `Reset`, `Confirm`, `CloseDialog` |
+| `@preforms/ts/layout` | `Fieldset`, `FormGrid`, `FormRow`, `Title`, `Caption`, `Divider`, ... |
+| `@preforms/ts/external` | `Iframe` |
+| `@preforms/ts` | Everything above, plus the schema and core types |
+
+The root path still exports everything, so existing imports keep working after the
+rename. Importing from the narrowest path is optional but makes the code read better:
+
+```ts
+import { Email, Password } from "@preforms/ts/semantic";
+import { Money, Otp, TextField } from "@preforms/ts/fields";
+import { Submit } from "@preforms/ts/buttons";
+```
+
+## Renamed files
+
+If you import from internal file paths (not recommended, and not part of the public
+API), a few files were renamed to the `x.field.ts` pattern: `email-field.ts`,
+`password-field.ts`, `firstname-field.ts`, `output-field.ts`, `iframe-field.ts` and
+`form-description.field.ts` (now `caption.field.ts`), and
+`utils/form-field-option.ts` (now `utils/field-option.ts`).
