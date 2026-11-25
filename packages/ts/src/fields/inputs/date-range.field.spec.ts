@@ -17,8 +17,8 @@ describe("DateRangeField", () => {
   });
 
   it("seeds the default fields from a DateRangeValue", () => {
-    const start = new Date("2026-01-01");
-    const end = new Date("2026-01-10");
+    const start = "2026-01-01";
+    const end = "2026-01-10";
     const field = new DateRangeField({ value: { start, end } });
 
     expect(field.fields[0].value).toBe(start);

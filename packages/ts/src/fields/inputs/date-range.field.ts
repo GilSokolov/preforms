@@ -6,9 +6,10 @@ import {
 } from "../../core";
 import { DateField } from ".";
 
+/** The two dates as `"YYYY-MM-DD"` strings, which is what a date input gives. */
 export interface DateRangeValue {
-  start?: Date;
-  end?: Date;
+  start?: string;
+  end?: string;
 }
 
 export interface DateRangeFieldConfig extends Omit<

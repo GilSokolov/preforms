@@ -3,6 +3,7 @@ import { AutocompleteFieldComponent } from "./autocomplete-field.component";
 import { FieldButtonComponent } from "./button-field.component";
 import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
 import { FormDescriptionComponent } from "@preforms/angular/core";
+import { DateRangeFieldComponent } from "./date-range-field.component";
 import { DetailsFieldComponent } from "./details.field.component";
 import { DialogFieldComponent } from "./dialog.field.component";
 import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
@@ -29,6 +30,7 @@ export const NATIVE_FORM_ELEMENTS = [
   SelectFieldComponent,
   NumberInputComponent,
   DetailsFieldComponent,
+  DateRangeFieldComponent,
   TextareaFieldComponent,
   FieldsetFieldComponent,
   FileFieldComponent,
@@ -59,6 +61,7 @@ export * from "./autocomplete-field.component";
 export * from "./button-field.component";
 export * from "./checkbox-field.component";
 export * from "./checkbox-group-field.component";
+export * from "./date-range-field.component";
 export * from "./details.field.component";
 export * from "./dialog.field.component";
 export * from "./error-summary-field.component";
