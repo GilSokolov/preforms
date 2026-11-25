@@ -9,6 +9,9 @@ import { InputField, TextFieldConfigDerived } from "../inputs";
  * - Defaults `component` to `"input"`
  * - Is required by default
  * - Accepts either a raw string value or a full field configuration
+ *
+ * This is a plain text box with no country picker and no format check. For a country
+ * picker and E.164 validation, use {@link Phone} instead.
  */
 export class PhoneNumber extends InputField<string> {
   /**
