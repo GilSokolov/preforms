@@ -34,8 +34,8 @@ interface ArrayRow {
   selector: "preforms-array",
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, PreformsFieldGroupComponent],
-  templateUrl: "./form-array.component.html",
-  styleUrl: "./form-array.component.scss",
+  templateUrl: "./field-array.component.html",
+  styleUrl: "./field-array.component.scss",
 })
 export class FieldArrayComponent
   extends BaseFieldComponent<FormArray, FieldArray>

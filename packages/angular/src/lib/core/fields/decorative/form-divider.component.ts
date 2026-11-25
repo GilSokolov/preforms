@@ -5,7 +5,7 @@ import { Divider } from "@preforms/ts";
 
 @PreformsElement({ component: "divider" })
 @Component({
-  selector: "preforms-divider-field",
+  selector: "preforms-divider",
   template: `
     <div
       [class]="[field.className, 'form-divider']"

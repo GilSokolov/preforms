@@ -11,8 +11,8 @@ import {
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { FieldButton, FormRow, TextField, SelectField } from "@preforms/ts";
 import { InputFieldComponent } from "../../../native/fields/input-field.component";
-import { SelectFieldComponent } from "../../../native/fields/select.field.component";
-import { FieldButtonComponent } from "../../../native/fields/button-field.component";
+import { SelectFieldComponent } from "../../../native/fields/select-field.component";
+import { FieldButtonComponent } from "../../../native/fields/field-button.component";
 import { MatInputFieldComponent } from "../../../material/fields/input-field.component";
 import { SelectFieldComponent as MatSelect } from "../../../material/fields/select-field.component";
 import { EventService } from "../../services/event.service";

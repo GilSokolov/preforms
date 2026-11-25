@@ -10,7 +10,7 @@ import {
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { FieldButton, FormActions, FormElement, TextField } from "@preforms/ts";
 import { InputFieldComponent } from "../../../native/fields/input-field.component";
-import { FieldButtonComponent } from "../../../native/fields/button-field.component";
+import { FieldButtonComponent } from "../../../native/fields/field-button.component";
 import { PreformsRegistry } from "../../registry";
 import { EventService } from "../../services/event.service";
 import { FormFactoryService } from "../../services/form-factory.service";

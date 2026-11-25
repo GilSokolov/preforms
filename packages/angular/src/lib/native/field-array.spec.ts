@@ -13,7 +13,7 @@ import {
 import { Preforms } from "@preforms/angular/core";
 import { FieldArray, FormElement, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { FieldArrayComponent } from "../core/fields/advanced/form-array/form-array.component";
+import { FieldArrayComponent } from "../core/fields/advanced/field-array/field-array.component";
 import { inlineFieldArrayTemplate, stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 

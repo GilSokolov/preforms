@@ -9,7 +9,7 @@ import { Textarea } from "@preforms/ts";
 
 @PreformsElement({ component: "textarea" })
 @Component({
-  selector: "preforms-textarea",
+  selector: "preforms-mat-textarea",
   template: `
     <mat-form-field>
       <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>

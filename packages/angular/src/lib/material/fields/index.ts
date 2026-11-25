@@ -1,11 +1,11 @@
 import type { Provider } from "@angular/core";
 import { AutocompleteFieldComponent } from "./autocomplete-field.component";
-import { FieldButtonComponent } from "./button-field.component";
+import { FieldButtonComponent } from "./field-button.component";
 import { CheckboxFieldComponent } from "./checkbox-field.component";
 import { DateRangeFieldComponent } from "./date-range-field.component";
 import { DatepickerFieldComponent } from "./datepicker-field.component";
 import { DetailsFieldComponent } from "./details-field.component";
-import { DialogFieldComponent } from "./dialog.field.component";
+import { DialogFieldComponent } from "./dialog-field.component";
 import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
 import { MatFieldIconComponent } from "./field-icon.component";
 import { FileFieldComponent } from "./file-field.component";
@@ -49,17 +49,17 @@ export function provideMaterialForms(): Provider[] {
 
 
 export * from "./autocomplete-field.component";
-export * from "./button-field.component";
+export * from "./field-button.component";
 export * from "./checkbox-field.component";
 export * from "./checkbox-group-field.component";
 export * from "./datepicker-field.component";
 export * from "./date-range-field.component";
 export * from "./default-field.component";
 export * from "./details-field.component";
-export * from "./dialog.field.component";
+export * from "./dialog-field.component";
 export * from "./error-summary-field.component";
 export * from "./field-icon.component";
-export * from "./fieldset.field.component";
+export * from "./fieldset-field.component";
 export * from "./file-field.component";
 export * from "./input-field.component";
 export * from "./number-field.component";

@@ -6,7 +6,7 @@ import { AbstractControl } from "@angular/forms";
 
 @PreformsElement({ component: "form-image" })
 @Component({
-  selector: "preforms-image-field",
+  selector: "preforms-form-image",
   template: `
     <div class="preforms-image" [class]="field.className">
       <img

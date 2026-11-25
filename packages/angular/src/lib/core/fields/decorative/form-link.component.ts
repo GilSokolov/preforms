@@ -5,7 +5,7 @@ import { BaseFieldComponent, FieldIconComponent } from "..";
 
 @PreformsElement({ component: "link" })
 @Component({
-  selector: "preforms-link-field",
+  selector: "preforms-link",
   template: `
     <a
       [href]="field.href"

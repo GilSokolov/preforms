@@ -8,7 +8,7 @@ import { BaseFieldComponent } from "../base";
 
 @PreformsElement({ component: "iframe" })
 @Component({
-  selector: "preforms-iframe-field",
+  selector: "preforms-iframe",
   template: `
     <iframe
       [src]="safeSrc"

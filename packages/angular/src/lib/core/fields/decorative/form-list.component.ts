@@ -5,7 +5,7 @@ import { BaseFieldComponent } from "..";
 
 @PreformsElement({ component: "list" })
 @Component({
-  selector: "preforms-form-list",
+  selector: "preforms-list",
   template: `
     <ul class="preforms-form-list">
       @for (item of field.options; track $index) {

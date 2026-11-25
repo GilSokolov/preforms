@@ -5,7 +5,7 @@ import { BaseFieldComponent } from "..";
 
 @PreformsElement({ component: "title" })
 @Component({
-  selector: "preforms-form-title",
+  selector: "preforms-title",
   template: `
     @switch (field.level) {
       @case (TitleLevel.H1) {

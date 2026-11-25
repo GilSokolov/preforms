@@ -61,7 +61,7 @@ describe("theming tokens", () => {
 
   it("draws the array move buttons with currentColor and tokens", () => {
     const html = readFileSync(
-      join(lib, "core/fields/advanced/form-array/form-array.component.html"),
+      join(lib, "core/fields/advanced/field-array/field-array.component.html"),
       "utf8",
     );
     expect(html).toContain('stroke="currentColor"');
@@ -73,7 +73,7 @@ describe("theming tokens", () => {
 
   it("does not depend on @angular/cdk", () => {
     const html = readFileSync(
-      join(lib, "core/fields/advanced/form-array/form-array.component.html"),
+      join(lib, "core/fields/advanced/field-array/field-array.component.html"),
       "utf8",
     );
     expect(html).not.toMatch(/cdk/i);
@@ -95,7 +95,7 @@ describe("theming tokens", () => {
         if (/\banimation\s*:|\btransition\s*:|@keyframes/.test(css))
           expect(css, file).toMatch(/prefers-reduced-motion:\s*reduce/);
       }
-      const material = src("material/fields/dialog.field.component.ts");
+      const material = src("material/fields/dialog-field.component.ts");
       expect(material).toMatch(
         /prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.mat-like-dialog\[open\]\s*\{\s*animation:\s*none/,
       );
@@ -109,8 +109,8 @@ describe("theming tokens", () => {
 
     it("dialogs keep an outline in forced colors, where the shadow is dropped", () => {
       for (const rel of [
-        "native/fields/dialog.field.component.ts",
-        "material/fields/dialog.field.component.ts",
+        "native/fields/dialog-field.component.ts",
+        "material/fields/dialog-field.component.ts",
       ])
         expect(src(rel), rel).toMatch(
           /@media \(forced-colors: active\)\s*\{[^}]*\{[^}]*border:\s*1px solid CanvasText/,

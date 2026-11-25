@@ -1,3 +1,3 @@
-export * from "./form-events";
-export * from "./form-field-events";
+export * from "./form-event.decorator";
+export * from "./field-event.decorator";
 export * from "./preforms-element.decorator";

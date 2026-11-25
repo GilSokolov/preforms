@@ -101,6 +101,31 @@ find src -name '*.ts' -print0 | xargs -0 sed -i -E \
   -e 's/\bDYNAMIC_FORM_(FETCHER|ELEMENTS|LAZY_FIELDS)\b/PREFORMS_\1/g'
 ```
 
+## Element selectors
+
+The components are created by the renderer, so you rarely write their tags, but a CSS rule or a
+test that matches the tag name needs updating. A selector is now `preforms-` plus the
+component string (`preforms-mat-` for the Material ones). These changed:
+
+| Old | New |
+|---|---|
+| `preforms-description-field` | `preforms-caption` |
+| `preforms-divider-field` | `preforms-divider` |
+| `preforms-image-field` | `preforms-form-image` |
+| `preforms-link-field` | `preforms-link` |
+| `preforms-form-list` | `preforms-list` |
+| `preforms-form-title` | `preforms-title` |
+| `preforms-iframe-field` | `preforms-iframe` |
+| `preforms-radio-field` (native) | `preforms-radio` |
+| `preforms-field-field` (Material) | `preforms-mat-default` |
+| `preforms-details` (Material) | `preforms-mat-details` |
+| `preforms-dialog-field` (Material) | `preforms-mat-dialog` |
+| `preforms-fieldset-field` (Material) | `preforms-mat-fieldset` |
+| `preforms-textarea` (Material) | `preforms-mat-textarea` |
+
+The Material `details` and `textarea` components used the same tag as the native ones; they
+no longer do. CSS class names (for example `.preforms-textarea`) are unchanged.
+
 ## What kept its name
 
 These keep the suffix because the bare name would shadow a browser global or a common

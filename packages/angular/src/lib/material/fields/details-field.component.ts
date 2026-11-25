@@ -11,7 +11,7 @@ import { Details } from "@preforms/ts";
 
 @PreformsElement({ component: "details" })
 @Component({
-  selector: "preforms-details",
+  selector: "preforms-mat-details",
   template: `
     <mat-accordion>
       <mat-expansion-panel>

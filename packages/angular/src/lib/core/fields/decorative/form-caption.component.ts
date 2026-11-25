@@ -5,7 +5,7 @@ import { Caption } from "@preforms/ts";
 
 @PreformsElement({ component: "caption" })
 @Component({
-  selector: "preforms-description-field",
+  selector: "preforms-caption",
   template: `
     <p class="preforms-description" [class]="field.className">
       {{ field.value }}

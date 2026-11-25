@@ -8,7 +8,7 @@ import { CHOICE_STYLES } from "./native-styles";
 
 @PreformsElement({ component: "radio" })
 @Component({
-  selector: "preforms-radio-field",
+  selector: "preforms-radio",
   styles: CHOICE_STYLES,
   template: `
     <fieldset class="preforms-choice-group" [attr.aria-busy]="busy || null">

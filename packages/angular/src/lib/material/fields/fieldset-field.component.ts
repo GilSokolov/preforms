@@ -12,7 +12,7 @@ import { MatCardModule } from "@angular/material/card";
 
 @PreformsElement({ component: "fieldset" })
 @Component({
-  selector: "preforms-fieldset-field",
+  selector: "preforms-mat-fieldset",
   template: `
     <mat-card class="example-card" appearance="outlined">
       <mat-card-header>

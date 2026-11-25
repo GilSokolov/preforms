@@ -23,7 +23,7 @@ import {
 
 @PreformsElement({ component: "dialog" })
 @Component({
-  selector: "preforms-dialog-field",
+  selector: "preforms-mat-dialog",
   styles: `
     .mat-like-dialog {
       border: none;

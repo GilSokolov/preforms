@@ -12,7 +12,7 @@ import {
 } from "@preforms/angular/core";
 
 @Component({
-  selector: "preforms-field-field",
+  selector: "preforms-mat-default",
   template: `
     <mat-form-field [class]="['preforms-form-field', field.className]">
       @if (field.label) {

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Type } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { FieldArrayComponent } from "./core/fields/advanced/form-array/form-array.component";
+import { FieldArrayComponent } from "./core/fields/advanced/field-array/field-array.component";
 import { PreformsFieldGroupComponent } from "./core/fields/base/preforms-field-group.component";
 
 /**
@@ -27,7 +27,7 @@ export function stripExternalStyles(
 export function inlineFieldArrayTemplate(): void {
   const template = readFileSync(
     // Specs run with the package root as cwd (jsdom's import.meta.url is not a file URL).
-    join(process.cwd(), "src/lib/core/fields/advanced/form-array/form-array.component.html"),
+    join(process.cwd(), "src/lib/core/fields/advanced/field-array/field-array.component.html"),
     "utf-8",
   );
   TestBed.overrideComponent(FieldArrayComponent, {
