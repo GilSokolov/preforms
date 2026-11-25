@@ -14,3 +14,5 @@ Also adds a `@preforms/ts/semantic` entry point with only the semantic fields (`
 Further renames: `LinkField` → `Link`, `IframeField` → `Iframe`, `DialogField` → `Dialog`, `DetailsField` → `Details`, and `FormDescription` → `Caption` (this avoids a confusing near-duplicate of the `Description` text field). The Angular `FormDescriptionComponent` keeps its name.
 
 Also `FormFieldOption` → `FieldOption` and `FormFieldOptionGroup` → `FieldOptionGroup`.
+
+Field config types follow their class: `MeterFieldConfig` → `MeterConfig`, and likewise `AutocompleteConfig`, `CaptchaConfig`, `CheckboxGroupConfig`, `CurrencyConfig`, `DateRangeConfig`, `DialogConfig`, `IframeConfig`, `LinkConfig`, `MoneyConfig`, `OtpConfig`, `PhoneConfig`, `RadioConfig`, `RatingConfig`. Configs of classes that kept the suffix (`InputFieldConfig`, `FileFieldConfig`, `ImageFieldConfig`, `OutputFieldConfig`) and the base `FormFieldConfig` keep their names. Also `FormFieldOptionConfig` → `FieldOptionConfig`, `FormFieldOptionGroupConfig` → `FieldOptionGroupConfig` and `FormFieldOptionsInput` → `FieldOptionsInput`.

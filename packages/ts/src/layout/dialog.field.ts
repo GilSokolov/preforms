@@ -3,7 +3,7 @@ import { FieldWrapper, FieldWrapperConfig } from "../core";
 /**
  * Configuration for the Dialog.
  */
-export interface DialogFieldConfig<T> extends FieldWrapperConfig<T> {
+export interface DialogConfig<T> extends FieldWrapperConfig<T> {
   /** Whether the dialog should display a close button. Default: true */
   closeBtn?: boolean;
 
@@ -42,7 +42,7 @@ export class Dialog<T = unknown> extends FieldWrapper<T> {
 
   height?: string;
 
-  constructor(config: DialogFieldConfig<T>) {
+  constructor(config: DialogConfig<T>) {
     super({ ...config, component: "dialog" });
 
     this.closeBtn = config.closeBtn ?? true;

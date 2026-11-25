@@ -8,7 +8,7 @@ import { FormField, FormFieldConfig } from "../../core";
  * @property locale - BCP 47 tag that sets the decimal and grouping separators, e.g. `"de-DE"`.
  *   Default: the browser's.
  */
-export interface MoneyFieldConfig extends Omit<FormFieldConfig<string>, "component"> {
+export interface MoneyConfig extends Omit<FormFieldConfig<string>, "component"> {
   currency?: string;
   locale?: string;
 }
@@ -28,7 +28,7 @@ export class Money extends FormField<string> {
   currency: string;
   locale?: string;
 
-  constructor(config: MoneyFieldConfig) {
+  constructor(config: MoneyConfig) {
     super({
       ...config,
       value: config.value ?? "",

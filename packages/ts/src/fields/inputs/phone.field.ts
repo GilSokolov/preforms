@@ -6,7 +6,7 @@ import { FormField, FormFieldConfig } from "../../core";
  * @property defaultCountry - ISO 3166-1 alpha-2 code the country picker starts on, e.g. `"CY"`.
  * @property countries - Limits the picker to these country codes. Default: every country.
  */
-export interface PhoneFieldConfig extends Omit<FormFieldConfig<string>, "component"> {
+export interface PhoneConfig extends Omit<FormFieldConfig<string>, "component"> {
   defaultCountry?: string;
   countries?: string[];
 }
@@ -27,7 +27,7 @@ export class Phone extends FormField<string> {
   defaultCountry?: string;
   countries?: string[];
 
-  constructor(config: PhoneFieldConfig) {
+  constructor(config: PhoneConfig) {
     super({
       autocomplete: "tel",
       ...config,

@@ -5,7 +5,7 @@ import { FormField, FormFieldConfig } from "../../core";
  *
  * @property max - How many stars there are, and the highest rating. Default 5.
  */
-export interface RatingFieldConfig extends Omit<FormFieldConfig<number | null>, "component"> {
+export interface RatingConfig extends Omit<FormFieldConfig<number | null>, "component"> {
   max?: number;
 }
 
@@ -19,7 +19,7 @@ export interface RatingFieldConfig extends Omit<FormFieldConfig<number | null>, 
  * new Rating({ key: "score", label: "How was it?", max: 5, required: true });
  */
 export class Rating extends FormField<number | null> {
-  constructor(config: RatingFieldConfig) {
+  constructor(config: RatingConfig) {
     super({
       ...config,
       value: config.value ?? null,

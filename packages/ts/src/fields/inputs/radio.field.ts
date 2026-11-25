@@ -1,8 +1,8 @@
-import { FormField, FormFieldConfig, FormFieldOptionConfig } from "../../core";
+import { FormField, FormFieldConfig, FieldOptionConfig } from "../../core";
 
-export interface RadioFieldConfig<T> extends Partial<FormFieldConfig<T>> {
+export interface RadioConfig<T> extends Partial<FormFieldConfig<T>> {
   key: string;
-  options: FormFieldOptionConfig<T>;
+  options: FieldOptionConfig<T>;
 }
 
 /**
@@ -20,15 +20,15 @@ export interface RadioFieldConfig<T> extends Partial<FormFieldConfig<T>> {
  * ```
  */
 export class Radio<T = string> extends FormField<T> {
-  constructor(config: RadioFieldConfig<T>);
-  constructor(key: string, options: FormFieldOptionConfig<T>, value?: T);
+  constructor(config: RadioConfig<T>);
+  constructor(key: string, options: FieldOptionConfig<T>, value?: T);
 
   constructor(
-    keyOrConfig: string | RadioFieldConfig<T>,
-    options?: FormFieldOptionConfig<T>,
+    keyOrConfig: string | RadioConfig<T>,
+    options?: FieldOptionConfig<T>,
     value?: T,
   ) {
-    const config: RadioFieldConfig<T> =
+    const config: RadioConfig<T> =
       typeof keyOrConfig === "string"
         ? { key: keyOrConfig, options: options!, value }
         : keyOrConfig;

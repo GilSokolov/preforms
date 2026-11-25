@@ -1,7 +1,7 @@
 import type {
-  FormFieldOptionConfig,
-  FormFieldOptionGroupConfig,
-  FormFieldOptionsInput,
+  FieldOptionConfig,
+  FieldOptionGroupConfig,
+  FieldOptionsInput,
 } from "../core/interfaces/form-field-config";
 import { FieldOption } from "../core/models/field-option";
 import { FieldOptionGroup } from "../core/models/field-option-group";
@@ -50,9 +50,9 @@ export function isOptionGroup<T>(
  * ```
  */
 export function normalizeOptions<T>(
-  options: FormFieldOptionConfig<T> | FormFieldOptionsInput<T>,
+  options: FieldOptionConfig<T> | FieldOptionsInput<T>,
 ): (FieldOption<T> | FieldOptionGroup<T>)[] {
-  return (options as FormFieldOptionsInput<T>).map((opt) =>
+  return (options as FieldOptionsInput<T>).map((opt) =>
     normalizeOption<T>(opt),
   );
 }
@@ -63,7 +63,7 @@ export function normalizeOptions<T>(
  * becomes a `FieldOption`.
  */
 export function normalizeOption<T>(
-  opt: FormFieldOptionsInput<T>[number],
+  opt: FieldOptionsInput<T>[number],
 ): FieldOption<T> | FieldOptionGroup<T> {
   if (opt instanceof FieldOption || opt instanceof FieldOptionGroup) {
     return opt;
@@ -101,7 +101,7 @@ export function flattenOptions<T>(
 /** A plain `{ label, options: [...] }` object (no `value`) is a group. */
 export function isOptionGroupConfig<T>(
   opt: unknown,
-): opt is FormFieldOptionGroupConfig<T> {
+): opt is FieldOptionGroupConfig<T> {
   return (
     !!opt &&
     typeof opt === "object" &&

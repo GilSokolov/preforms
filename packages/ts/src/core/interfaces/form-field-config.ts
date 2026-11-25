@@ -25,7 +25,7 @@ export interface FormFieldConfig<
   /**
    * Options for selectable fields (select, radio, checkbox-group, etc.).
    */
-  options?: FormFieldOptionsInput<T>;
+  options?: FieldOptionsInput<T>;
 
   /**
    * Whether the field accepts multiple values.
@@ -105,13 +105,13 @@ export interface FormFieldConfig<
   icons?: FormFieldIcon[];
 }
 
-export type FormFieldOptionConfig<T> = T[] | { value: T; label: string }[];
+export type FieldOptionConfig<T> = T[] | { value: T; label: string }[];
 
 /**
  * A group of options as plain data, e.g. when a form is built from JSON.
  * Converted to a `FieldOptionGroup` by the field constructor.
  */
-export interface FormFieldOptionGroupConfig<T> {
+export interface FieldOptionGroupConfig<T> {
   label: string;
   options: (T | { value: T; label: string })[];
   disabled?: boolean;
@@ -122,9 +122,9 @@ export interface FormFieldOptionGroupConfig<T> {
  * objects, `FieldOption` / `FieldOptionGroup` instances, or plain
  * group objects, in any mix.
  */
-export type FormFieldOptionsInput<T> = (
+export type FieldOptionsInput<T> = (
   | T
   | { value: T; label: string }
   | FieldOptionGroup<T>
-  | FormFieldOptionGroupConfig<T>
+  | FieldOptionGroupConfig<T>
 )[];

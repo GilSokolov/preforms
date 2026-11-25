@@ -1,7 +1,7 @@
 import { FieldExternal, FieldExternalConfig } from "../core/models/field-external";
 import type { SchemaNode } from "../utils/transform";
 
-export interface IframeFieldConfig<T = unknown>
+export interface IframeConfig<T = unknown>
   extends Omit<FieldExternalConfig<T>, "provider" | "options"> {
   src: string;
   sandbox?: string;
@@ -35,7 +35,7 @@ export class Iframe<T = any> extends FieldExternal<T> {
   messageOrigin: string;
   transform?: SchemaNode;
 
-  constructor(config: IframeFieldConfig<T>) {
+  constructor(config: IframeConfig<T>) {
     super({ ...config, provider: "iframe" });
 
     this.src = config.src;

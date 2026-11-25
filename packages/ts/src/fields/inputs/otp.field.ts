@@ -7,7 +7,7 @@ import { FormField, FormFieldConfig } from "../../core";
  * @property numeric - Digits only (the default). `false` allows letters and digits.
  * @property masked - Hide the characters, for a PIN. Default `false`.
  */
-export interface OtpFieldConfig extends Omit<FormFieldConfig<string>, "component"> {
+export interface OtpConfig extends Omit<FormFieldConfig<string>, "component"> {
   length?: number;
   numeric?: boolean;
   masked?: boolean;
@@ -28,7 +28,7 @@ export class Otp extends FormField<string> {
   numeric: boolean;
   masked: boolean;
 
-  constructor(config: OtpFieldConfig) {
+  constructor(config: OtpConfig) {
     super({
       autocomplete: "one-time-code",
       ...config,

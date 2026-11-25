@@ -3,7 +3,7 @@ import { FieldOption, FormField, FormFieldConfig } from "../../core";
 /**
  * Configuration for Autocomplete
  */
-export interface AutocompleteFieldConfig extends FormFieldConfig<string> {
+export interface AutocompleteConfig extends FormFieldConfig<string> {
   /**
    * List of options to show in the autocomplete dropdown.
    * Can be a string array or FieldOption array.
@@ -33,7 +33,7 @@ export class Autocomplete extends FormField<string> {
   constructor(
     key: string,
     options: string[] | FieldOption[],
-    config: Partial<AutocompleteFieldConfig> = {},
+    config: Partial<AutocompleteConfig> = {},
   ) {
     super({
       ...config,

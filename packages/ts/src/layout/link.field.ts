@@ -1,7 +1,7 @@
 import { FieldDecorative, AbstractFormElementConfig } from "../core";
 import type { ButtonIcon } from "../core/interfaces/field-icon";
 
-export interface LinkFieldConfig extends Partial<AbstractFormElementConfig> {
+export interface LinkConfig extends Partial<AbstractFormElementConfig> {
   href: string;
   target?: "_blank" | "_self";
   rel?: string;
@@ -24,7 +24,7 @@ export class Link extends FieldDecorative {
   rel?: string;
   icons?: ButtonIcon[];
 
-  constructor(config: LinkFieldConfig) {
+  constructor(config: LinkConfig) {
     super({
       ...config,
       component: "form-link",

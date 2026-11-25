@@ -12,7 +12,7 @@ export interface DateRangeValue {
   end?: string;
 }
 
-export interface DateRangeFieldConfig extends Omit<
+export interface DateRangeConfig extends Omit<
   FieldWrapperConfig<DateRangeValue>,
   "fields"
 > {
@@ -65,7 +65,7 @@ export interface DateRangeFieldConfig extends Omit<
 
 export class DateRange<T = unknown> extends FieldWrapper<T> {
   override fields: [DateField, DateField];
-  constructor(config?: DateRangeFieldConfig) {
+  constructor(config?: DateRangeConfig) {
     const dateRangeValue = config?.value;
     const fields = config?.fields ?? [
       new DateField({

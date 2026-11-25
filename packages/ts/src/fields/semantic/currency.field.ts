@@ -9,7 +9,7 @@ export interface CurrencyOption {
   symbol?: string; // Optional symbol ($, €, ¥)
 }
 
-export interface CurrencyFieldConfig extends TextFieldConfigDerived {
+export interface CurrencyConfig extends TextFieldConfigDerived {
   /**
    * Optional list of currency options.
    * Defaults to full ISO 4217 list.
@@ -72,7 +72,7 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  * ```
  */
 export class Currency extends SelectField<string> {
-  constructor(config: CurrencyFieldConfig = {}) {
+  constructor(config: CurrencyConfig = {}) {
     const {
       currencies = ISO_CURRENCIES,
       labelFormat = "code-name",
@@ -95,7 +95,7 @@ export class Currency extends SelectField<string> {
 /** Internal label formatter */
 function formatCurrencyLabel(
   currency: CurrencyOption,
-  format: CurrencyFieldConfig["labelFormat"],
+  format: CurrencyConfig["labelFormat"],
 ): string {
   switch (format) {
     case "code":

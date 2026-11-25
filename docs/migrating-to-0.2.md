@@ -32,6 +32,10 @@ changed: a renamed class takes the same options and produces the same form.
 | `FormDescription` | `Caption` |
 | `FormFieldOption` | `FieldOption` |
 | `FormFieldOptionGroup` | `FieldOptionGroup` |
+| `FormFieldOptionConfig` | `FieldOptionConfig` |
+| `FormFieldOptionGroupConfig` | `FieldOptionGroupConfig` |
+| `FormFieldOptionsInput` | `FieldOptionsInput` |
+| `MeterFieldConfig` (and the other configs of renamed classes, for example `PhoneFieldConfig`, `OtpFieldConfig`, `CurrencyFieldConfig`) | `MeterConfig`, `PhoneConfig`, `OtpConfig`, `CurrencyConfig` |
 
 ## What kept its name
 
@@ -39,7 +43,9 @@ These keep the suffix because the bare name would shadow a browser global or a c
 import (`Number`, `Text`, `Input`, `Select`, `Date`, `File`, `Image`, `Output`):
 
 `InputField`, `SelectField`, `TextField`, `NumberField`, `DateField`, `FileField`,
-`ImageField`, `OutputField`.
+`ImageField`, `OutputField`. Their configs keep the suffix too (`InputFieldConfig`,
+`FileFieldConfig`, `ImageFieldConfig`, `OutputFieldConfig`), and so does the base
+`FormFieldConfig`.
 
 The base classes (`FormField`, `FieldArray`, `FieldGroup`, `FieldWrapper`,
 `FieldButton`) and the Angular component classes (for example `OtpFieldComponent`,
@@ -55,7 +61,10 @@ find src -name '*.ts' -print0 | xargs -0 sed -i -E \
   -e 's/\b(Autocomplete|Captcha|Checkbox|CheckboxGroup|DateRange|Details|Dialog|Iframe|Link|Meter|Money|Otp|Phone|Radio|Rating|Textarea|Toggle)Field\b/\1/g' \
   -e 's/\b(Submit|Reset|Confirm|CloseDialog)Button\b/\1/g' \
   -e 's/\bFormDescription\b/Caption/g' \
-  -e 's/\bFormFieldOption(Group)?\b/FieldOption\1/g'
+  -e 's/\bFormFieldOption(Group)?\b/FieldOption\1/g' \
+  -e 's/\b(Autocomplete|Captcha|CheckboxGroup|Currency|DateRange|Dialog|Iframe|Link|Meter|Money|Otp|Phone|Radio|Rating)FieldConfig\b/\1Config/g' \
+  -e 's/\bFormFieldOption(Group)?Config\b/FieldOption\1Config/g' \
+  -e 's/\bFormFieldOptionsInput\b/FieldOptionsInput/g'
 ```
 
 Two things to check afterwards:

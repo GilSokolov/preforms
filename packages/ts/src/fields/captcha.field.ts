@@ -1,6 +1,6 @@
 import { FormField, FormFieldConfig } from "../core";
 
-export interface CaptchaFieldConfig extends Omit<FormFieldConfig<string>, "key" | "component"> {
+export interface CaptchaConfig extends Omit<FormFieldConfig<string>, "key" | "component"> {
   /** Key of the token in the submitted values. Defaults to `captcha`. */
   key?: string;
   /**
@@ -40,7 +40,7 @@ export class Captcha extends FormField<string> {
   readonly action?: string;
   readonly providerOptions?: Record<string, unknown>;
 
-  constructor(config: CaptchaFieldConfig) {
+  constructor(config: CaptchaConfig) {
     super({
       label: "Verification",
       ...config,

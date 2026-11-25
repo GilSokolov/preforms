@@ -83,7 +83,7 @@ the same blind spot (its docs promise group support, but it throws on a group). 
 |---|---|---|---|---|
 | ✅ | BUG-A1 | Failing spec: `new SelectField(...)` / `new TextField({ options: [new FieldOptionGroup("Fruits", ["apple"])] })` keeps the group, label `"Fruits"` | XS | Spec fails with `[object Object]` today |
 | ✅ | BUG-A2 | In `form-field.ts`, pass `FieldOptionGroup` instances through unchanged (use `isOptionGroup`) | XS | A1 passes |
-| ✅ | BUG-A3 | Widen the types: `options` on `FormField` and `FormFieldOptionConfig` accept groups | S | Compiles without casts |
+| ✅ | BUG-A3 | Widen the types: `options` on `FormField` and `FieldOptionConfig` accept groups | S | Compiles without casts |
 | ✅ | BUG-A4 | Make `normalizeOptions` honor groups, as its docs say, and share one implementation with the constructor | S | Both paths covered by specs |
 | ✅ | BUG-A5 | Spec: plain-object groups (`{ label, options: [...] }`) from JSON are converted to `FieldOptionGroup` | S | JSON-built forms keep groups (matters for server-built forms) |
 | ✅ | BUG-A6 | Spec: the same group renders as an `<optgroup>` in the native and Material select | S | Renders with the group label |

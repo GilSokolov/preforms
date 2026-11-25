@@ -1,5 +1,5 @@
 import { isOptionObject } from "../../utils";
-import { FormFieldOptionConfig } from "../interfaces";
+import { FieldOptionConfig } from "../interfaces";
 import { FieldOption } from "./field-option";
 
 /**
@@ -35,7 +35,7 @@ export class FieldOptionGroup<T = any> {
    */
   constructor(
     label: string,
-    options: FormFieldOptionConfig<T> | (T | { value: T; label: string })[],
+    options: FieldOptionConfig<T> | (T | { value: T; label: string })[],
     disabled = false,
   ) {
     this.label = label;

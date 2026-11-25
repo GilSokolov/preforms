@@ -1,4 +1,4 @@
-import { FormField, FormFieldConfig, FormFieldOptionsInput } from "../../core";
+import { FormField, FormFieldConfig, FieldOptionsInput } from "../../core";
 
 type SelectConfig<T> = Omit<FormFieldConfig<T>, "component"> & {
   /**
@@ -36,11 +36,11 @@ export class SelectField<
   chips?: boolean;
 
   constructor(config: SelectConfig<T>, value?: T);
-  constructor(key: string, options: FormFieldOptionsInput<T>, value?: T);
+  constructor(key: string, options: FieldOptionsInput<T>, value?: T);
 
   constructor(
     keyOrConfig: string | SelectConfig<T>,
-    valueOrOptions?: T | FormFieldOptionsInput<T>,
+    valueOrOptions?: T | FieldOptionsInput<T>,
     value?: T,
   ) {
     const config: SelectConfig<T> =
@@ -48,7 +48,7 @@ export class SelectField<
         ? {
             key: keyOrConfig,
             value,
-            options: valueOrOptions as FormFieldOptionsInput<T>,
+            options: valueOrOptions as FieldOptionsInput<T>,
           }
         : keyOrConfig;
 

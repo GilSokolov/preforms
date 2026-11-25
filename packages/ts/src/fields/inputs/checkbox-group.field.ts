@@ -2,16 +2,16 @@ import {
   FieldArray,
   FieldArrayConfig,
   FieldOption,
-  FormFieldOptionConfig,
+  FieldOptionConfig,
 } from "../../core";
 
 import { Checkbox } from "./checkbox";
 
-export interface CheckboxGroupFieldConfig<T> extends Partial<
+export interface CheckboxGroupConfig<T> extends Partial<
   FieldArrayConfig<T>
 > {
   key: string;
-  options: FormFieldOptionConfig<T>;
+  options: FieldOptionConfig<T>;
   value?: T[];
 }
 
@@ -31,10 +31,10 @@ export interface CheckboxGroupFieldConfig<T> extends Partial<
  * ```
  */
 export class CheckboxGroup<T = string> extends FieldArray<T> {
-  constructor(config: CheckboxGroupFieldConfig<T>);
+  constructor(config: CheckboxGroupConfig<T>);
   constructor(key: string, options: string[] | FieldOption[], value?: T[]);
   constructor(
-    keyOrConfig: string | CheckboxGroupFieldConfig<T>,
+    keyOrConfig: string | CheckboxGroupConfig<T>,
     options?: string[] | FieldOption[],
     value?: T[],
   ) {

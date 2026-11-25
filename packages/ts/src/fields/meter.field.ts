@@ -12,7 +12,7 @@ import { FormField, FormFieldConfig } from "../core";
  * @property low - Lower bound of the meter (optional).
  * @property optimum - Ideal value within the range (optional).
  */
-export interface MeterFieldConfig extends FormFieldConfig<string> {
+export interface MeterConfig extends FormFieldConfig<string> {
   high?: number;
   low?: number;
   optimum?: number;
@@ -48,7 +48,7 @@ export class Meter extends FormField<string> {
    *
    * @param config - Configuration options for the meter field.
    */
-  constructor(config: MeterFieldConfig) {
+  constructor(config: MeterConfig) {
     super({
       ...config,
       component: "meter",
