@@ -16,7 +16,7 @@ const budgets = {
   // `[readonly]`, `[(value)]`, `setErrors`, the form events, `touchAll` and `fieldState`
   // added about 4 kB over 12 commits without a raise, so this one covers them all.
   "preforms-angular-core.mjs": 38 * 1024,
-  "preforms-angular-native.mjs": 13 * 1024, // 12.6 kB (the phone field added 1.2)
+  "preforms-angular-native.mjs": 13.5 * 1024, // 13.3 kB (the money field added 0.7)
   "preforms-angular-material.mjs": 10.5 * 1024, // 10.4 kB (select chips added 0.7)
 };
 

@@ -8,3 +8,4 @@ export * from "./evaluate-comparison";
 export * from "./fetch-projection";
 export * from "./transform";
 export * from "./phone";
+export * from "./money";

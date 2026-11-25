@@ -2,12 +2,14 @@ import { Injectable } from "@angular/core";
 import { AbstractControl, ValidatorFn, Validators } from "@angular/forms";
 import {
   CrossFieldValidation,
+  currencyDecimals,
   evaluateComparison,
   FieldArray,
   FieldKind,
   FileField,
   FormElement,
   FormField,
+  MoneyField,
 } from "@preforms/ts";
 import {
   acceptValidator,
@@ -17,6 +19,7 @@ import {
   maxItemsValidator,
   minFileSizeValidator,
   minItemsValidator,
+  moneyValidator,
   phoneValidator,
   requiredArrayValidator,
   stepValidator,
@@ -36,6 +39,10 @@ export class FormValidationService {
     if (field.minLength) v.push(Validators.minLength(field.minLength));
     // if (field.requiredTrue) v.push(Validators.requiredTrue);
     if (field.type === "email") v.push(Validators.email);
+    if (field.component === "money") {
+      const { currency = "USD", locale } = field as Partial<MoneyField>;
+      v.push(moneyValidator(currencyDecimals(currency, locale)));
+    }
     if (field.component === "phone") v.push(phoneValidator());
     if (field.type === "file") v.push(...this.getFileValidators(field as Partial<FileField>));
     if (typeof field.step === "number")
