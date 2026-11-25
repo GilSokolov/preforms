@@ -4,23 +4,21 @@ import { DYNAMIC_FORM_FETCHER, FIELD_ICON_TEMPLATES } from '@preforms/angular/co
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldIconEmojiComponent } from '@preforms/angular/native';
 import {
-  CheckboxField,
-  ConfirmButton,
-  Fieldset,
-  FormDescription,
   FormDivider,
   FormElement,
   FormField,
   FormFieldOption,
+  FormTitle,
+} from '@preforms/ts';
+import { Confirm, Submit } from '@preforms/ts/buttons';
+import { Checkbox, NumberField, Radio, Textarea } from '@preforms/ts/fields';
+import {
+  Fieldset,
+  Caption,
   FormImage,
   FormRow,
-  FormTitle,
   FormTitleLevel,
-  NumberField,
-  RadioField,
-  SubmitButton,
-  TextareaField,
-} from '@preforms/ts';
+} from '@preforms/ts/layout';
 import { Observable, of } from 'rxjs';
 
 @Component({
@@ -73,10 +71,10 @@ export class OrderFormDemoComponent {
     }),
     new FormTitle('Garlic Knot Chicken Breasts'),
     new FormTitle('$9.34 ðŸ·ï¸', FormTitleLevel.H2),
-    new FormDescription('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
+    new Caption('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
 
     new Fieldset('Sides Dish', [
-      new RadioField({
+      new Radio({
         key: 'side',
         options: [
           new FormFieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
@@ -89,14 +87,14 @@ export class OrderFormDemoComponent {
     ]),
 
     new Fieldset('Cutlery', [
-      new CheckboxField({
+      new Checkbox({
         key: 'cutlery',
         label: 'Add cutlery',
         className: 'app-selection',
       }),
     ]),
 
-    new TextareaField({
+    new Textarea({
       key: 'notes',
       placeholder: 'it may not be possible to meetall requests',
     }),
@@ -127,7 +125,7 @@ export class OrderFormDemoComponent {
           ],
           className: 'amount-control',
         }),
-        new SubmitButton({
+        new Submit({
           id: 'order-form-submit-btn',
           label: 'Add $9.34',
           className: 'primary',

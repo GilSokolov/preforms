@@ -3,7 +3,7 @@ import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 import { DynamicFormElement } from "@preforms/angular/core";
 
-import { DetailsField } from "@preforms/ts";
+import { Details } from "@preforms/ts";
 import {
   BaseFieldComponent,
   DynamicFieldGroupComponent,
@@ -43,5 +43,5 @@ import {
 })
 export class DetailsFieldComponent extends BaseFieldComponent<
   FormGroup,
-  DetailsField
+  Details
 > {}

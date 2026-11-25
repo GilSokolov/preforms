@@ -145,7 +145,7 @@ export interface ResetTrigger<T = any> extends BaseTrigger<T> {
 }
 
 /**
- * Trigger interface specific for DialogField
+ * Trigger interface specific for Dialog
  */
 export interface DialogTrigger<T = any> extends BaseTrigger<T> {
   do:

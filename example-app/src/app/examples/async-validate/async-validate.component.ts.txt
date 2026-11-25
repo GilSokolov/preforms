@@ -3,7 +3,9 @@ import { Preforms } from '@preforms/angular/core';
 
 import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FormFieldEventType, SubmitButton, TriggerAction, UserName } from '@preforms/ts';
+import { FormFieldEventType, TriggerAction } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { UserName } from '@preforms/ts/semantic';
 import { of } from 'rxjs';
 
 @Component({
@@ -42,7 +44,7 @@ export class AsyncValidationComponent {
       ],
       required: true,
     }),
-    new SubmitButton(),
+    new Submit(),
   ];
 
   logData(data: any) {

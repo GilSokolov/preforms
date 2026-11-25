@@ -38,8 +38,8 @@ No export carries an `@internal` tag today.
    `DYNAMIC_FORM_ELEMENTS` is an unused injection token (loading goes through the registry),
    so it is the clearest removal. The aggregate and array validator helpers are used only
    inside their own files.
-3. **Field models with no references anywhere**: `AutocompleteField`, `FileField`, `ToggleField`,
-   `MeterField`. They are real public fields, but nothing in the docs or example app uses them.
+3. **Field models with no references anywhere**: `Autocomplete`, `FileField`, `Toggle`,
+   `Meter`. They are real public fields, but nothing in the docs or example app uses them.
    FIELD-1 (the field matrix) should say which renderer supports each.
 4. **TSDoc is thin where applications look first.** `@preforms/angular/core` has 13% of its
    exports documented, native 6%, Material 0%, against 66 to 100% for `@preforms/ts`. This
@@ -60,17 +60,17 @@ Root entry. Re-exports `fields`, `buttons`, `layout` and everything else except 
 
 | Group | Tier | Exports |
 |---|---|---|
-| `buttons` | Public | `CloseDialogButton`, `ConfirmButton`, `ResetButton`, `SubmitButton` |
+| `buttons` | Public | `CloseDialog`, `Confirm`, `Reset`, `Submit` |
 | `core` | Public | `ComparisonOperator` |
 | `core` | Extension | `TriggerEngine` |
 | `core/events` | Public | `FieldEventData`&nbsp;<sub>type</sub>, `FormFieldEventType`, `FormEventData`&nbsp;<sub>type</sub>, `RequestDataEvent`&nbsp;<sub>type</sub>, `FormEventType` |
 | `core/interfaces` | Public | `Aggregate`, `ArrayAggregate`&nbsp;<sub>type</sub>, `ArrayAggregateOperator`&nbsp;<sub>type</sub>, `BaseArrayAggregate`&nbsp;<sub>type</sub>, `AbstractFormElementConfig`&nbsp;<sub>type</sub>, `CrossFieldValidation`&nbsp;<sub>type</sub>, `FieldArrayConfig`&nbsp;<sub>type</sub>, `FieldErrors`&nbsp;<sub>type</sub>, `FieldGroupConfig`&nbsp;<sub>type</sub>, `ButtonIcon`&nbsp;<sub>type</sub>, `FormFieldIcon`&nbsp;<sub>type</sub>, `FieldKind`&nbsp;<sub>type</sub>, `FormElement`&nbsp;<sub>type</sub>, `FormElementConfig`&nbsp;<sub>type</sub>, `FormFieldConfig`&nbsp;<sub>type</sub>, `FormFieldOptionConfig`&nbsp;<sub>type</sub>, `FormFieldOptionGroupConfig`&nbsp;<sub>type</sub>, `FormFieldOptionsInput`&nbsp;<sub>type</sub>, `PatternInput`&nbsp;<sub>type</sub>, `PatternRule`&nbsp;<sub>type</sub>, `BaseTrigger`&nbsp;<sub>type</sub>, `ConditionContext`&nbsp;<sub>type</sub>, `ConditionValue`&nbsp;<sub>type</sub>, `DialogTrigger`&nbsp;<sub>type</sub>, `FetchMode`&nbsp;<sub>type</sub>, `FetchProjection`&nbsp;<sub>type</sub>, `FetchTrigger`&nbsp;<sub>type</sub>, `FieldState`&nbsp;<sub>type</sub>, `FormFieldTrigger`&nbsp;<sub>type</sub>, `LoadTrigger`&nbsp;<sub>type</sub>, `LoadTriggerBase`&nbsp;<sub>type</sub>, `LocalLoadTrigger`&nbsp;<sub>type</sub>, `NetworkLoadTrigger`&nbsp;<sub>type</sub>, `OneOrMany`&nbsp;<sub>type</sub>, `ResetTrigger`&nbsp;<sub>type</sub>, `SubmitTrigger`&nbsp;<sub>type</sub>, `ToggleProps`&nbsp;<sub>type</sub>, `ToggleTrigger`&nbsp;<sub>type</sub>, `TriggerAction`, `TriggerEvent`&nbsp;<sub>type</sub>, `UpdateTrigger`&nbsp;<sub>type</sub>, `ValidateAsyncTrigger`&nbsp;<sub>type</sub>, `ValidateTrigger`&nbsp;<sub>type</sub>, `FieldWrapperConfig`&nbsp;<sub>type</sub> |
 | `core/interfaces` | Extension | `TriggerContext`&nbsp;<sub>type</sub> |
 | `core/models` | Public | `AbstractFormElement`, `FieldArray`, `FieldButton`, `FieldButtonConfig`&nbsp;<sub>type</sub>, `FieldDecorative`, `FieldExternal`, `FieldExternalConfig`&nbsp;<sub>type</sub>, `FieldGroup`, `FormFieldOptionGroup`, `FormFieldOption`, `FieldWrapper`, `FormField` |
-| `fields` | Public | `MeterField`, `MeterFieldConfig`&nbsp;<sub>type</sub>, `OutputField`, `OutputFieldConfig`&nbsp;<sub>type</sub> |
-| `fields/inputs` | Public | `AutocompleteField`, `AutocompleteFieldConfig`&nbsp;<sub>type</sub>, `CheckboxGroupField`, `CheckboxGroupFieldConfig`&nbsp;<sub>type</sub>, `CheckboxField`, `DateRangeField`, `DateRangeFieldConfig`&nbsp;<sub>type</sub>, `DateRangeValue`&nbsp;<sub>type</sub>, `DateField`, `FileField`, `FileFieldConfig`&nbsp;<sub>type</sub>, `Coordinates`&nbsp;<sub>type</sub>, `ImageField`, `ImageFieldConfig`&nbsp;<sub>type</sub>, `InputField`, `InputFieldConfig`&nbsp;<sub>type</sub>, `InputFieldConfigDerived`&nbsp;<sub>type</sub>, `NumberField`, `RadioField`, `RadioFieldConfig`&nbsp;<sub>type</sub>, `SelectField`, `TextField`, `TextFieldConfigDerived`&nbsp;<sub>type</sub>, `TextareaField`, `ToggleField` |
+| `fields` | Public | `Meter`, `MeterFieldConfig`&nbsp;<sub>type</sub>, `OutputField`, `OutputFieldConfig`&nbsp;<sub>type</sub> |
+| `fields/inputs` | Public | `Autocomplete`, `AutocompleteFieldConfig`&nbsp;<sub>type</sub>, `CheckboxGroup`, `CheckboxGroupFieldConfig`&nbsp;<sub>type</sub>, `Checkbox`, `DateRange`, `DateRangeFieldConfig`&nbsp;<sub>type</sub>, `DateRangeValue`&nbsp;<sub>type</sub>, `DateField`, `FileField`, `FileFieldConfig`&nbsp;<sub>type</sub>, `Coordinates`&nbsp;<sub>type</sub>, `ImageField`, `ImageFieldConfig`&nbsp;<sub>type</sub>, `InputField`, `InputFieldConfig`&nbsp;<sub>type</sub>, `InputFieldConfigDerived`&nbsp;<sub>type</sub>, `NumberField`, `Radio`, `RadioFieldConfig`&nbsp;<sub>type</sub>, `SelectField`, `TextField`, `TextFieldConfigDerived`&nbsp;<sub>type</sub>, `Textarea`, `Toggle` |
 | `fields/semantic` | Public | `Address`, `AddressValue`&nbsp;<sub>type</sub>, `City`, `Country`, `Currency`, `CurrencyFieldConfig`&nbsp;<sub>type</sub>, `CurrencyOption`&nbsp;<sub>type</sub>, `DateOfBirth`, `Description`, `Email`, `FirstName`, `FullName`, `Gender`, `LastName`, `MiddleName`, `Name`, `Password`, `PhoneNumber`, `PostalCode`, `State`, `Street`, `UserName` |
-| `layout` | Public | `DetailsField`, `DialogField`, `DialogFieldConfig`&nbsp;<sub>type</sub>, `Divider`, `Fieldset`, `FormDescription`, `FormGrid`, `FormGridConfig`&nbsp;<sub>type</sub>, `FormImage`, `FormImageConfig`&nbsp;<sub>type</sub>, `FormListConfig`&nbsp;<sub>type</sub>, `List`, `FormRow`, `FormRowConfig`&nbsp;<sub>type</sub>, `Spacer`, `FormTitleLevel`, `Title`, `LinkField`, `LinkFieldConfig`&nbsp;<sub>type</sub> |
+| `layout` | Public | `Details`, `Dialog`, `DialogFieldConfig`&nbsp;<sub>type</sub>, `Divider`, `Fieldset`, `Caption`, `FormGrid`, `FormGridConfig`&nbsp;<sub>type</sub>, `FormImage`, `FormImageConfig`&nbsp;<sub>type</sub>, `FormListConfig`&nbsp;<sub>type</sub>, `List`, `FormRow`, `FormRowConfig`&nbsp;<sub>type</sub>, `Spacer`, `FormTitleLevel`, `Title`, `Link`, `LinkFieldConfig`&nbsp;<sub>type</sub> |
 | `schema` | Public | `FormEnctype`&nbsp;<sub>type</sub>, `FormMethod`&nbsp;<sub>type</sub>, `FormSchema`, `FormSchemaConfig`&nbsp;<sub>type</sub> |
 | `utils` | Extension | `evaluateComparison`, `fetchProjection`, `flattenOptions`, `isOptionGroup`, `normalizeOptions`, `instantiateArrayRow`, `reindexArrayRow`, `resolveFieldId`, `shouldTrigger`, `SchemaNode`&nbsp;<sub>type</sub>, `transform` |
 | `utils` | Internal candidate | `getValue`, `isOptionGroupConfig`, `isOptionObject`, `normalizeOption`, `isArrayField`, `isEmpty`, `toTitleCase`, `ArrayNode`&nbsp;<sub>type</sub>, `compile`, `ComputedNode`&nbsp;<sub>type</sub>, `LiteralNode`&nbsp;<sub>type</sub>, `ObjectNode`&nbsp;<sub>type</sub>, `ValueNode`&nbsp;<sub>type</sub> |
@@ -81,7 +81,7 @@ Opt-in iframe field (not part of the root entry).
 
 | Group | Tier | Exports |
 |---|---|---|
-| `external` | Public | `IframeField`, `IframeFieldConfig`&nbsp;<sub>type</sub> |
+| `external` | Public | `Iframe`, `IframeFieldConfig`&nbsp;<sub>type</sub> |
 
 ## `@preforms/angular/core`
 

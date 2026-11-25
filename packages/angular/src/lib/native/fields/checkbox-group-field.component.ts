@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 
-import { CheckboxGroupField } from "@preforms/ts";
+import { CheckboxGroup } from "@preforms/ts";
 import { DynamicFormElement, FocusedDirective } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES } from "./native-styles";
@@ -45,7 +45,7 @@ import { CHOICE_STYLES } from "./native-styles";
   imports: [FocusedDirective],
 })
 export class CheckboxGroupFieldComponent
-  extends BaseFieldComponent<FormArray, CheckboxGroupField<string>>
+  extends BaseFieldComponent<FormArray, CheckboxGroup<string>>
   implements OnInit
 {
   ngOnInit(): void {

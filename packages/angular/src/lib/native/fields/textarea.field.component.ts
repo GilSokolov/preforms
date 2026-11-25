@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
-import { TextareaField } from "@preforms/ts";
+import { Textarea } from "@preforms/ts";
 import { CommonModule } from "@angular/common";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
@@ -36,5 +36,5 @@ import { CONTROL_STYLES } from "./native-styles";
 })
 export class TextareaFieldComponent extends BaseFieldComponent<
   FormControl,
-  TextareaField
+  Textarea
 > {}

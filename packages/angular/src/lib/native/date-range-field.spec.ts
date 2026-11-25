@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { DateField, DateRangeField, FormElement, ResetButton } from "@preforms/ts";
+import { DateField, DateRange, FormElement, Reset } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -71,7 +71,7 @@ describe("native date-range", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("renders a fieldset with the label as its legend and two date inputs", async () => {
-    const r = await render([new DateRangeField({ key: "trip", label: "Trip dates" })]);
+    const r = await render([new DateRange({ key: "trip", label: "Trip dates" })]);
     expect(r.el.querySelector("fieldset legend")?.textContent?.trim()).toBe("Trip dates");
     expect(r.input("start").type).toBe("date");
     expect(r.input("end").type).toBe("date");
@@ -79,14 +79,14 @@ describe("native date-range", () => {
   });
 
   it("nests the value under the key, as date strings", async () => {
-    const r = await render([new DateRangeField({ key: "trip" })]);
+    const r = await render([new DateRange({ key: "trip" })]);
     await r.type("start", "2026-01-01");
     await r.type("end", "2026-01-05");
     expect(r.value()["trip"]).toEqual({ start: "2026-01-01", end: "2026-01-05" });
   });
 
   it("shows the end-before-start message after the end date is left", async () => {
-    const r = await render([new DateRangeField({ key: "trip" })]);
+    const r = await render([new DateRange({ key: "trip" })]);
     await r.type("start", "2026-01-10");
     await r.type("end", "2026-01-05");
     await r.blur("end");
@@ -97,7 +97,7 @@ describe("native date-range", () => {
   });
 
   it("requires both dates when required", async () => {
-    const r = await render([new DateRangeField({ key: "trip", required: true })]);
+    const r = await render([new DateRange({ key: "trip", required: true })]);
     expect(r.preforms.form.valid).toBe(false);
     await r.type("start", "2026-01-01");
     expect(r.preforms.form.valid).toBe(false);
@@ -106,13 +106,13 @@ describe("native date-range", () => {
   });
 
   it("shows the hint under the fieldset", async () => {
-    const r = await render([new DateRangeField({ key: "trip", label: "Trip", hint: "Max 2 weeks" })]);
+    const r = await render([new DateRange({ key: "trip", label: "Trip", hint: "Max 2 weeks" })]);
     expect(r.el.querySelector(".preforms-field-hint")?.textContent?.trim()).toBe("Max 2 weeks");
   });
 
   it("uses custom child fields", async () => {
     const r = await render([
-      new DateRangeField({
+      new DateRange({
         key: "trip",
         fields: [new DateField({ key: "from", label: "From" }), new DateField({ key: "to", label: "To" })],
       }),
@@ -122,7 +122,7 @@ describe("native date-range", () => {
   });
 
   it("reset clears both dates", async () => {
-    const r = await render([new DateRangeField({ key: "trip" }), new ResetButton({ id: "reset" })]);
+    const r = await render([new DateRange({ key: "trip" }), new Reset({ id: "reset" })]);
     await r.type("start", "2026-01-01");
     await r.click('button[type="reset"]');
     expect(r.input("start").value).toBe("");

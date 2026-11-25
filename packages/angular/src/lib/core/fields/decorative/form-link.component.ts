@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { LinkField } from "@preforms/ts";
+import { Link } from "@preforms/ts";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent, FieldIconComponent } from "..";
 
@@ -25,7 +25,7 @@ import { BaseFieldComponent, FieldIconComponent } from "..";
   `,
   imports: [FieldIconComponent],
 })
-export class FormLinkComponent extends BaseFieldComponent<never, LinkField> {
+export class FormLinkComponent extends BaseFieldComponent<never, Link> {
   get leftIcons() {
     return this.field.icons?.filter((i) => i.side === "left") ?? [];
   }

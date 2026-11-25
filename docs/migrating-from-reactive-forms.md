@@ -60,7 +60,7 @@ export class LoginComponent {
   fields = [
     new Email(),
     new Password({ minLength: 8 }),
-    new SubmitButton("Sign in"),
+    new Submit("Sign in"),
   ];
 
   signIn(value: Record<string, unknown>) {
@@ -85,7 +85,7 @@ own email check.
 | `form.value` | `(submittedData)` on submit, `(valueChange)` or `[(value)]` while editing, `f.state.value()` as a signal |
 | `form.valid`, `dirty`, `touched`, `pending` | `f.state.valid()`, `dirty()`, `touched()`, `pending()` signals |
 | `form.patchValue({...})` / `setValue` | `[value]="{ city: 'Paris' }"`, or a trigger with `do: "update"` |
-| `form.reset()` | A `ResetButton` field, a `reset` trigger, or a new `[value]` (reset goes back to the values passed through `[value]`) |
+| `form.reset()` | A `Reset` field, a `reset` trigger, or a new `[value]` (reset goes back to the values passed through `[value]`) |
 | `form.disable()` | `[disabled]="saving"` on `<preforms>` |
 | `control.setErrors({...})` from a server reply | `f.setErrors({ email: "is already taken" })`, with `clearErrors()` |
 | `control.valueChanges.subscribe(...)` | A trigger, or `@FormFieldEvent({ type: "change", field: "email" })` inside a custom field |

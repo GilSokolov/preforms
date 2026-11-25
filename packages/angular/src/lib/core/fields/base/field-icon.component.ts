@@ -14,7 +14,7 @@ import {
   FormField,
   FormFieldEventType,
   FormFieldIcon,
-  LinkField,
+  Link,
   SelectField,
 } from "@preforms/ts";
 import { FieldActionService, FormService } from "../../services";
@@ -27,7 +27,7 @@ import { safeEval } from "../../utils";
 })
 export class FieldIconComponent implements OnInit, OnDestroy {
   @Input() icon!: FormFieldIcon;
-  @Input() field!: FormField | FieldButton | SelectField | LinkField;
+  @Input() field!: FormField | FieldButton | SelectField | Link;
   @Input() control!: AbstractControl;
 
   private readonly fieldActionService = inject(FieldActionService);

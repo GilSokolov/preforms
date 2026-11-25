@@ -1,37 +1,36 @@
 import {
-  Fieldset,
-  TextField,
-  Email,
-  Password,
-  TextareaField,
-  FormGrid,
-  InputField,
-  SelectField,
   FormFieldOption,
-  NumberField,
-  DetailsField,
-  DialogField,
-  FormRow,
   FormField,
-  OutputField,
-  Name,
-  SubmitButton,
-  CloseDialogButton,
   FieldArray,
   FieldGroup,
-  CheckboxField,
-  RadioField,
-  CheckboxGroupField,
+  FieldButton,
+} from '@preforms/ts';
+import { Submit, CloseDialog, Confirm } from '@preforms/ts/buttons';
+import {
+  TextField,
+  Textarea,
+  InputField,
+  SelectField,
+  NumberField,
+  OutputField,
+  Checkbox,
+  Radio,
+  CheckboxGroup,
   ImageField,
+} from '@preforms/ts/fields';
+import {
+  Fieldset,
+  FormGrid,
+  Details,
+  Dialog,
+  FormRow,
   FormImage,
   Title,
   FormTitleLevel,
-  FormDescription,
-  Description,
-  FieldButton,
-  ConfirmButton,
+  Caption,
   Divider,
-} from '@preforms/ts';
+} from '@preforms/ts/layout';
+import { Email, Password, Name, Description } from '@preforms/ts/semantic';
 
 const url =
   'https://www.simplyrecipes.com/thmb/qkRyHMXNtnytpTr9Jo7UPipJhT8=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/Simply-Recipes-Garlic-Knot-Chicken-LEAD-2-7d7087b6f7df4b688eb31739c801733e.jpg';
@@ -44,10 +43,10 @@ export const productForm = [
   }),
   new Title('Garlic Knot Chicken Breasts'),
   new Title('$9.34 🏷️', FormTitleLevel.H2),
-  new FormDescription('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
+  new Caption('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
 
   new Fieldset('Sides Dish', [
-    new RadioField({
+    new Radio({
       key: 'sideDish',
       label: '',
       options: [
@@ -60,14 +59,14 @@ export const productForm = [
   ]),
 
   new Fieldset('Cutlery', [
-    new CheckboxField({
+    new Checkbox({
       key: 'cutlery',
       label: 'Add cutlery',
       className: 'app-selection',
     }),
   ]),
 
-  new TextareaField({
+  new Textarea({
     key: 'notes',
     placeholder: 'it may not be possible to meetall requests',
   }),
@@ -96,7 +95,7 @@ export const productForm = [
         ],
         className: 'amount-control',
       }),
-      new ConfirmButton({ label: 'add to cart', type: 'submit', className: 'primary' }),
+      new Confirm({ label: 'add to cart', type: 'submit', className: 'primary' }),
     ],
   }),
 ];

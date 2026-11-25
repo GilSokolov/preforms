@@ -15,10 +15,10 @@ export interface LinkFieldConfig extends Partial<AbstractFormElementConfig> {
  * outside the form's own submit/trigger flow.
  *
  * @example
- * new LinkField({ href: "/auth/google", label: "Continue with Google", icons: [{ name: "google", side: "left" }] });
- * new LinkField({ href: "/terms", label: "Terms and conditions", target: "_blank" });
+ * new Link({ href: "/auth/google", label: "Continue with Google", icons: [{ name: "google", side: "left" }] });
+ * new Link({ href: "/terms", label: "Terms and conditions", target: "_blank" });
  */
-export class LinkField extends FieldDecorative {
+export class Link extends FieldDecorative {
   href: string;
   target?: string;
   rel?: string;

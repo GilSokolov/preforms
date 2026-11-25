@@ -3,25 +3,19 @@ import { Preforms } from '@preforms/angular/core';
 import { DYNAMIC_FORM_FETCHER, FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldIconEmojiComponent } from '@preforms/angular/native';
+import { FormElement, FormField, FormFieldOption } from '@preforms/ts';
+import { Confirm, Submit } from '@preforms/ts/buttons';
+import { Checkbox, NumberField, Radio, Textarea } from '@preforms/ts/fields';
 import {
-  CheckboxField,
-  ConfirmButton,
   Fieldset,
-  FormDescription,
+  Caption,
   Divider,
-  FormElement,
-  FormField,
-  FormFieldOption,
   FormImage,
   FormRow,
   Spacer,
   Title,
   FormTitleLevel,
-  NumberField,
-  RadioField,
-  SubmitButton,
-  TextareaField,
-} from '@preforms/ts';
+} from '@preforms/ts/layout';
 import { Observable, of } from 'rxjs';
 
 @Component({
@@ -73,10 +67,10 @@ export class OrderFormDemoComponent {
     }),
     new Title('Garlic Knot Chicken Breasts'),
     new Title('$9.34 🏷️', FormTitleLevel.H2),
-    new FormDescription('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
+    new Caption('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
 
     new Fieldset('Sides Dish', [
-      new RadioField({
+      new Radio({
         key: 'side',
         options: [
           new FormFieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
@@ -89,14 +83,14 @@ export class OrderFormDemoComponent {
     ]),
 
     new Fieldset('Cutlery', [
-      new CheckboxField({
+      new Checkbox({
         key: 'cutlery',
         label: 'Add cutlery',
         className: 'app-selection',
       }),
     ]),
 
-    new TextareaField({
+    new Textarea({
       key: 'notes',
       placeholder: 'it may not be possible to meet all requests',
     }),
@@ -128,7 +122,7 @@ export class OrderFormDemoComponent {
           ],
           className: 'amount-control',
         }),
-        new SubmitButton({
+        new Submit({
           label: 'Add $9.34',
           className: 'order-btn',
           triggers: [

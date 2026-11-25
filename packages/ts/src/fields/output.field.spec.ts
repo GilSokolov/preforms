@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OutputField } from "./output-field";
+import { OutputField } from "./output.field";
 
 describe("OutputField", () => {
   it("sets component to 'output'", () => {

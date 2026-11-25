@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { Password, SubmitButton } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { Password } from '@preforms/ts/semantic';
 import { PasswordStrengthField } from './PasswordStrengthField';
 import { PasswordStenghtFieldComponent } from './password-strength';
 
@@ -25,7 +26,7 @@ export class ExtensibleFormComponent {
       high: 4,
       optimum: 4,
     }),
-    new SubmitButton('Save'),
+    new Submit('Save'),
   ];
 
   logData(data: any) {

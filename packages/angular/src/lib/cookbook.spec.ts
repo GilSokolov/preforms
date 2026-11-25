@@ -16,7 +16,7 @@ import {
   Email,
   FieldArray,
   FieldButton,
-  CheckboxField,
+  Checkbox,
   FormElement,
   FormFieldEventType,
   FormSchema,
@@ -24,7 +24,7 @@ import {
   OutputField,
   Password,
   SelectField,
-  SubmitButton,
+  Submit,
   TextField,
   TriggerAction,
   UserName,
@@ -38,7 +38,7 @@ import { NATIVE_FORM_ELEMENTS } from "./native/fields";
 const loginFields = [
   new Email(),
   new Password({ minLength: 8 }),
-  new SubmitButton("Sign in"),
+  new Submit("Sign in"),
 ];
 //#endregion
 
@@ -77,7 +77,7 @@ const signupFields = [
       },
     ],
   }),
-  new SubmitButton("Create account"),
+  new Submit("Create account"),
 ];
 //#endregion
 
@@ -93,7 +93,7 @@ const usernameFields = [
       },
     ],
   }),
-  new SubmitButton("Register"),
+  new Submit("Register"),
 ];
 // The server answers with a patch for the field:
 // [{ id: "username", errors: { taken: { message: "already taken" } } }]
@@ -161,7 +161,7 @@ const accountFields = [
 
 //#region recipe state-flags
 const contactFields = [
-  new CheckboxField({
+  new Checkbox({
     key: "contactMe",
     label: "Contact me by email",
     triggers: [
@@ -191,7 +191,7 @@ const contactFields = [
       { on: "click", do: TriggerAction.TOGGLE, target: "notes", toggle: ["disabled"] },
     ],
   }),
-  new SubmitButton("Save"),
+  new Submit("Save"),
 ];
 //#endregion
 
@@ -221,7 +221,7 @@ const orderFields = [
       Aggregate.unique("name"),
     ],
   }),
-  new SubmitButton("Place order"),
+  new Submit("Place order"),
 ];
 //#endregion
 
@@ -239,7 +239,7 @@ export class EditProfilePage implements HasPreforms {
   fields = [
     new TextField({ key: "name", label: "Name" }),
     new Email({ key: "email", label: "Email" }),
-    new SubmitButton("Save"),
+    new Submit("Save"),
   ];
 }
 
@@ -266,7 +266,7 @@ async function save(form: Preforms, value: Record<string, unknown>) {
 // On the server
 const json = JSON.stringify(
   new FormSchema({
-    fields: [new Email(), new Password({ minLength: 8 }), new SubmitButton("Sign in")],
+    fields: [new Email(), new Password({ minLength: 8 }), new Submit("Sign in")],
   }),
 );
 

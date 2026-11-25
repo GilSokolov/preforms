@@ -12,12 +12,12 @@ your own renderer around the same field and trigger primitives.
 ## Quick Start
 
 ```ts
-import { Email, Password, SubmitButton } from "@preforms/ts";
+import { Email, Password, Submit } from "@preforms/ts";
 
 export const fields = [
   new Email(),
   new Password(),
-  new SubmitButton("Submit"),
+  new Submit("Submit"),
 ];
 ```
 

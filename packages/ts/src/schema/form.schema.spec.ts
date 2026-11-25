@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   Aggregate,
-  CaptchaField,
+  Captcha,
   FieldArray,
   FieldGroup,
   FormFieldEventType,
@@ -13,7 +13,7 @@ import {
   FormSchema,
   OutputField,
   SelectField,
-  SubmitButton,
+  Submit,
   TextField,
   TriggerAction,
   ValueControlField,
@@ -62,9 +62,9 @@ const fullForm = () =>
       }),
       new FormRow({ fields: [new TextField({ key: "a" }), new TextField({ key: "b" })] }),
       new OutputField({ key: "total", for: ["qty"], calculation: "qty * 2" }),
-      new CaptchaField({ provider: "turnstile", siteKey: "k" }),
+      new Captcha({ provider: "turnstile", siteKey: "k" }),
       new ValueControlField({ key: "stars", control: "star-rating", value: 3 }),
-      new SubmitButton({ label: "Send" }),
+      new Submit({ label: "Send" }),
     ],
     triggers: [{ on: "submit", do: "reset" }],
   });

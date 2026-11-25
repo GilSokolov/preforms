@@ -11,6 +11,7 @@ import { FieldsetFieldComponent } from "./fieldset.field.component";
 import { FileFieldComponent } from "./file-field.component";
 import { InputFieldComponent } from "./input-field.component";
 import { MoneyFieldComponent } from "./money-field.component";
+import { OtpFieldComponent } from "./otp-field.component";
 import { PhoneFieldComponent } from "./phone-field.component";
 import { RadioFieldComponent } from "./radio-field.component";
 import { RatingFieldComponent } from "./rating-field.component";
@@ -38,6 +39,7 @@ export const NATIVE_FORM_ELEMENTS = [
   FieldsetFieldComponent,
   FileFieldComponent,
   MoneyFieldComponent,
+  OtpFieldComponent,
   PhoneFieldComponent,
   RatingFieldComponent,
   FieldIconEmojiComponent,
@@ -78,6 +80,7 @@ export * from "./form-field.component";
 export * from "./input-field.component";
 export * from "./money-field.component";
 export * from "./number-field.component";
+export * from "./otp-field.component";
 export * from "./output-field.component";
 export * from "./phone-field.component";
 export * from "./radio-field.component";

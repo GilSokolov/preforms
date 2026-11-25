@@ -29,10 +29,10 @@ export interface CaptchaFieldConfig extends Omit<FormFieldConfig<string>, "key" 
  * verification endpoint, with your secret key, before it trusts the submission.
  *
  * @example
- * new CaptchaField({ provider: "turnstile", siteKey: "0x4AAAA..." })
- * new CaptchaField({ provider: "turnstile", siteKey, theme: "dark", action: "signup" })
+ * new Captcha({ provider: "turnstile", siteKey: "0x4AAAA..." })
+ * new Captcha({ provider: "turnstile", siteKey, theme: "dark", action: "signup" })
  */
-export class CaptchaField extends FormField<string> {
+export class Captcha extends FormField<string> {
   readonly provider: string;
   readonly siteKey: string;
   readonly theme?: "light" | "dark" | "auto";

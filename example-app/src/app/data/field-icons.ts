@@ -1,13 +1,12 @@
+import { NumberField, TextField } from '@preforms/ts/fields';
 import {
-  DialogField,
-  FormDescription,
+  Dialog,
+  Caption,
   List,
   Title,
   FormTitleLevel,
-  NumberField,
-  Password,
-  TextField,
-} from '@preforms/ts';
+} from '@preforms/ts/layout';
+import { Password } from '@preforms/ts/semantic';
 
 export const icons = [
   new Password({
@@ -73,13 +72,13 @@ export const icons = [
     ],
   }),
 
-  new DialogField({
+  new Dialog({
     key: 'sku-info',
     disabled: true,
     closeBtn: true,
     fields: [
       new Title('What is SKU?', FormTitleLevel.H2),
-      new FormDescription(
+      new Caption(
         `A SKU is a unique identifier for each product in your inventory. 
         It helps you track stock, manage orders, and avoid duplicate listings.`,
       ),

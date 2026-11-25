@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { SubmitButton, TextField } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { TextField } from '@preforms/ts/fields';
 
 @Component({
   selector: 'app-validation-form',
@@ -22,7 +23,7 @@ export class ValidationFormComponent {
       required: true,
     }),
 
-    new SubmitButton('Save'),
+    new Submit('Save'),
   ];
   logData(data: any) {
     this.formChange.emit(data);

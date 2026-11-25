@@ -5,7 +5,7 @@ import { MatInputModule } from "@angular/material/input";
 
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
-import { TextareaField } from "@preforms/ts";
+import { Textarea } from "@preforms/ts";
 
 @DynamicFormElement({ component: "textarea" })
 @Component({
@@ -34,5 +34,5 @@ import { TextareaField } from "@preforms/ts";
 })
 export class TextareaFieldComponent extends BaseFieldComponent<
   FormControl,
-  TextareaField
+  Textarea
 > {}

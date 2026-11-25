@@ -5,7 +5,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { FieldButton, SubmitButton, TextField } from "@preforms/ts";
+import { FieldButton, Submit, TextField } from "@preforms/ts";
 import { beforeAll, describe, expect, it } from "vitest";
 import { FormFactoryService } from "./form-factory.service";
 import { FormStateService } from "./state.service";
@@ -25,7 +25,7 @@ describe("FormFactoryService buttons", () => {
     const group = factory.build([
       new TextField({ key: "a" }),
       new FieldButton({ key: "save", type: "button" }),
-      new SubmitButton({ key: "go" }),
+      new Submit({ key: "go" }),
     ]);
 
     expect(Object.keys(group.controls)).toEqual(["a"]);

@@ -3,7 +3,8 @@
 // import { DynamicFormElement, FormFieldEvent } from '@preforms/angular/core';
 // import { BaseFieldComponent } from '@preforms/angular/core';
 // import { FormService } from '@preforms/angular/core';
-// import { FieldEventData, FormFieldEventType, OutputField } from '@preforms/ts';
+// import { FieldEventData, FormFieldEventType } from '@preforms/ts';
+import { OutputField } from '@preforms/ts/fields';
 
 // @DynamicFormElement({ component: 'output' })
 // @Component({

@@ -24,7 +24,7 @@ export interface DateRangeFieldConfig extends Omit<
 } //
 
 /**
- * DateRangeField represents a semantic date range composed of two DateField children.
+ * DateRange represents a semantic date range composed of two DateField children.
  *
  * ## Default fields
  * - `start` → Start date
@@ -42,7 +42,7 @@ export interface DateRangeFieldConfig extends Omit<
  * - `config.key` provided → value nested under that key in parent form
  * - `config.key` omitted → value attaches directly to parent form value
  *
- * new DateRangeField({ key: "vacation" });
+ * new DateRange({ key: "vacation" });
  *  // value in parent form: { vacation: { start: "...", end: "..." } }
  *
  * ## Field overrides
@@ -51,7 +51,7 @@ export interface DateRangeFieldConfig extends Omit<
  *
  * ## Example
  * ```ts
- * new DateRangeField({
+ * new DateRange({
  *   key: "vacation",
  *   required: true,
  *   fields: [
@@ -63,7 +63,7 @@ export interface DateRangeFieldConfig extends Omit<
  * value in parent form: { vacation: { from: "...", to: "..." } }
  */
 
-export class DateRangeField<T = unknown> extends FieldWrapper<T> {
+export class DateRange<T = unknown> extends FieldWrapper<T> {
   override fields: [DateField, DateField];
   constructor(config?: DateRangeFieldConfig) {
     const dateRangeValue = config?.value;

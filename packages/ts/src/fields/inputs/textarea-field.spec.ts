@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { TextareaField } from "./textarea-field";
+import { Textarea } from "./textarea-field";
 
-describe("TextareaField", () => {
+describe("Textarea", () => {
   it("sets component to 'textarea' and type to 'text'", () => {
-    const field = new TextareaField("bio");
+    const field = new Textarea("bio");
     expect(field.component).toBe("textarea");
     expect(field.type).toBe("text");
   });
 
   it("supports the (key, value, required) constructor overload", () => {
-    const field = new TextareaField("bio", "This is my bio.", true);
+    const field = new Textarea("bio", "This is my bio.", true);
 
     expect(field.key).toBe("bio");
     expect(field.value).toBe("This is my bio.");
@@ -17,7 +17,7 @@ describe("TextareaField", () => {
   });
 
   it("supports the full config object overload, including rows", () => {
-    const field = new TextareaField({
+    const field = new Textarea({
       key: "description",
       value: "Enter a detailed description",
       rows: 5,

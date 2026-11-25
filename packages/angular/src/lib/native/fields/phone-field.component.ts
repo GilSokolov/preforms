@@ -7,7 +7,7 @@ import {
   DynamicFormElement,
   FocusedDirective,
 } from "@preforms/angular/core";
-import { composePhone, parsePhone, PHONE_COUNTRIES, PhoneField } from "@preforms/ts";
+import { composePhone, parsePhone, PHONE_COUNTRIES, Phone } from "@preforms/ts";
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
@@ -72,7 +72,7 @@ import { CONTROL_STYLES } from "./native-styles";
   imports: [...FORM_FIELD_IMPORTS, AriaAttributesDirective, FocusedDirective],
 })
 export class PhoneFieldComponent
-  extends BaseFieldComponent<FormControl<string>, PhoneField>
+  extends BaseFieldComponent<FormControl<string>, Phone>
   implements OnInit
 {
   readonly country = signal("");

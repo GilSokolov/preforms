@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { TextField, InputField, OutputField, SubmitButton } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { TextField, InputField, OutputField } from '@preforms/ts/fields';
 
 @Component({
   selector: 'app-reactive-validation-form',
@@ -40,7 +41,7 @@ export class ReactiveValidationFormComponent {
       calculation: 'Number(price)+Number(tax)',
       for: ['price', 'tax'],
     }),
-    new SubmitButton('Save'),
+    new Submit('Save'),
   ];
 
   logData(data: any) {

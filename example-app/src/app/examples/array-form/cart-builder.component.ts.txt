@@ -1,20 +1,15 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { FieldArray, FieldButton, Aggregate } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
 import {
-  FieldArray,
-  FormRow,
   TextField,
   NumberField,
   OutputField,
-  Divider,
-  SubmitButton,
-  FieldButton,
-  DialogField,
-  TextareaField,
-  Aggregate,
-  FormGrid,
-} from '@preforms/ts';
+  Textarea,
+} from '@preforms/ts/fields';
+import { FormRow, Divider, Dialog, FormGrid } from '@preforms/ts/layout';
 
 @Component({
   selector: 'app-cart-builder',
@@ -83,18 +78,18 @@ export class CartBuilderComponent {
               className: 'subtotal',
             }),
 
-            new DialogField({
+            new Dialog({
               id: 'comment-dialog[$index]',
               width: '420px',
               height: '320px',
               fields: [
-                new TextareaField({
+                new Textarea({
                   key: 'comment',
                   rows: 5,
                 }),
 
                 new FormRow([
-                  new SubmitButton('Save'),
+                  new Submit('Save'),
 
                   new FieldButton({
                     label: 'Close',
@@ -136,7 +131,7 @@ export class CartBuilderComponent {
       for: ['price[*]', 'qty[*]', 'items'],
     }),
 
-    new SubmitButton({
+    new Submit({
       label: 'Checkout',
       className: 'checkout-btn',
     }),

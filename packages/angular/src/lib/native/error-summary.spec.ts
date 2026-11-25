@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { ErrorSummary, FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import { ErrorSummary, FormElement, Reset, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -41,8 +41,8 @@ async function settle(fixture: { detectChanges(): void; whenStable(): Promise<un
 const fields = () => [
   new TextField({ key: "name", label: "Name", required: true }),
   new TextField({ key: "email", label: "Email", required: true }),
-  new SubmitButton({ label: "Send" }),
-  new ResetButton({ label: "Reset" }),
+  new Submit({ label: "Send" }),
+  new Reset({ label: "Reset" }),
 ];
 
 async function render(

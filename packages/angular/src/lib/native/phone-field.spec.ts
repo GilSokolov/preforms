@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, PhoneField, SubmitButton } from "@preforms/ts";
+import { FormElement, Phone, Submit } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -34,8 +34,8 @@ async function render(config: Record<string, unknown> = {}) {
   stripExternalStyles();
   const fixture = TestBed.createComponent(HostComponent);
   fixture.componentInstance.fields = [
-    new PhoneField({ key: "mobile", label: "Mobile", ...config } as any),
-    new SubmitButton(),
+    new Phone({ key: "mobile", label: "Mobile", ...config } as any),
+    new Submit(),
   ];
   fixture.detectChanges();
   await settle(fixture);

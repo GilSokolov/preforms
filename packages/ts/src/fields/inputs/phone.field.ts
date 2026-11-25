@@ -1,7 +1,7 @@
 import { FormField, FormFieldConfig } from "../../core";
 
 /**
- * Configuration for a `PhoneField`.
+ * Configuration for a `Phone`.
  *
  * @property defaultCountry - ISO 3166-1 alpha-2 code the country picker starts on, e.g. `"CY"`.
  * @property countries - Limits the picker to these country codes. Default: every country.
@@ -21,9 +21,9 @@ export interface PhoneFieldConfig extends Omit<FormFieldConfig<string>, "compone
  * plan, which needs a large library; add a `pattern` for a stricter rule.
  *
  * @example
- * new PhoneField({ key: "mobile", label: "Mobile", defaultCountry: "CY", required: true });
+ * new Phone({ key: "mobile", label: "Mobile", defaultCountry: "CY", required: true });
  */
-export class PhoneField extends FormField<string> {
+export class Phone extends FormField<string> {
   defaultCountry?: string;
   countries?: string[];
 

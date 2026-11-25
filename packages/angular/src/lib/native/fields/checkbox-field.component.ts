@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
-import { CheckboxField } from "@preforms/ts";
+import { Checkbox } from "@preforms/ts";
 import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
@@ -37,5 +37,5 @@ import { CHOICE_STYLES } from "./native-styles";
 })
 export class CheckboxComponent extends BaseFieldComponent<
   FormControl,
-  CheckboxField<boolean>
+  Checkbox<boolean>
 > {}

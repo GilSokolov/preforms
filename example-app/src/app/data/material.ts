@@ -1,32 +1,32 @@
 import {
-  Fieldset,
-  TextField,
-  Email,
-  Password,
-  TextareaField,
-  FormGrid,
-  InputField,
-  SelectField,
   FormFieldOption,
-  NumberField,
-  DetailsField,
-  DialogField,
-  FormRow,
   FormField,
-  OutputField,
-  Name,
-  SubmitButton,
-  CloseDialogButton,
   FieldArray,
   FieldGroup,
-  DateRangeField,
+} from '@preforms/ts';
+import { Submit, CloseDialog } from '@preforms/ts/buttons';
+import {
+  TextField,
+  Textarea,
+  InputField,
+  SelectField,
+  NumberField,
+  OutputField,
+  DateRange,
   DateField,
+} from '@preforms/ts/fields';
+import {
+  Fieldset,
+  FormGrid,
+  Details,
+  Dialog,
+  FormRow,
   Title,
   FormTitleLevel,
-  Description,
-  FormDescription,
+  Caption,
   Divider,
-} from '@preforms/ts';
+} from '@preforms/ts/layout';
+import { Email, Password, Name, Description } from '@preforms/ts/semantic';
 
 export const material = [
   new SelectField({
@@ -65,18 +65,18 @@ export const material = [
   new Title({ value: 'King Room', hidden: true, id: 'king-title' }, FormTitleLevel.H2),
   new Title({ value: 'Queen Room', hidden: true, id: 'queen-title' }, FormTitleLevel.H2),
   new Title({ value: 'Junior Room', hidden: true, id: 'junior-title' }, FormTitleLevel.H2),
-  new FormDescription({
+  new Caption({
     value: `A majestic retreat designed for travelers who appreciate space and elegance. The King Room features a sprawling bed fit for royalty, panoramic city views, and an oversized lounge area perfect for relaxing after a day of adventure—or ruling your own empire. Guests often remark that the minibar feels more like a treasure chest than a snack station.`,
     hidden: true,
     id: 'king-description',
   }),
-  new FormDescription({
+  new Caption({
     value:
       'Comfort meets sophistication in the Queen Room. Cozy yet stylish, it boasts a plush queen-sized bed, ambient lighting, and a curated collection of faux-artifacts that make every stay Instagram-worthy. Ideal for solo travelers or couples who want a touch of luxury without the fuss of grandeur.',
     hidden: true,
     id: 'queen-description',
   }),
-  new FormDescription({
+  new Caption({
     value:
       'The Junior Room is small in size but big in personality. With smart, space-saving furniture and quirky design touches, it’s perfect for adventurers who want efficiency without compromising style. Think of it as a boutique hideaway where every corner has a story—some of them even self-writing.',
     hidden: true,

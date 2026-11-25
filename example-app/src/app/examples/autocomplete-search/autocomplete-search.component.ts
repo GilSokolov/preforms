@@ -4,12 +4,12 @@ import { Preforms } from '@preforms/angular/core';
 import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import {
-  AutocompleteField,
   ComparisonOperator,
   FormFieldEventType,
-  SubmitButton,
   TriggerAction,
 } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { Autocomplete } from '@preforms/ts/fields';
 import { of } from 'rxjs';
 
 const COUNTRIES = ['Cyprus', 'Czechia', 'France', 'Finland', 'Germany', 'Greece', 'Ireland'];
@@ -38,7 +38,7 @@ export class AutocompleteSearchComponent {
   @Output() formChange = new EventEmitter<any>();
 
   fields = [
-    new AutocompleteField('country', [], {
+    new Autocomplete('country', [], {
       label: 'Country',
       hint: 'Type two letters or more; suggestions come from the server.',
       triggers: [
@@ -58,7 +58,7 @@ export class AutocompleteSearchComponent {
         },
       ],
     }),
-    new SubmitButton(),
+    new Submit(),
   ];
 
   logData(data: any) {

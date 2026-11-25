@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldGroup, TextField } from '@preforms/ts';
+import { FieldGroup } from '@preforms/ts';
+import { TextField } from '@preforms/ts/fields';
 
 import { WizardFieldComponent } from './wizard.component';
 import { WizardField } from './wizard.field';

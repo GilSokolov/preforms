@@ -1,5 +1,5 @@
 import { FieldArray, FieldGroup, FormElement } from "../core";
-import { CheckboxField, InputField, NumberField, SelectField } from "../fields";
+import { Checkbox, InputField, NumberField, SelectField } from "../fields";
 
 /** The parts of a JSON Schema this reads. Anything else in a schema is ignored. */
 export interface JsonSchemaNode {
@@ -189,7 +189,7 @@ function fromProperty(
         ...extra,
       } as never));
     case "boolean":
-      return used(new CheckboxField({ ...base, ...extra } as never));
+      return used(new Checkbox({ ...base, ...extra } as never));
     case "object": {
       const fields = fromObject(node, path, dotted, ctx);
       if (!fields) return skip("an object needs properties");

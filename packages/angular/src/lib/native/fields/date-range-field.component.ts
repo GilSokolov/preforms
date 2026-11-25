@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 
-import { DateRangeField } from "@preforms/ts";
+import { DateRange } from "@preforms/ts";
 import {
   BaseFieldComponent,
   DynamicFieldGroupComponent,
@@ -61,4 +61,4 @@ import {
   `,
   imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
 })
-export class DateRangeFieldComponent extends BaseFieldComponent<FormGroup, DateRangeField> {}
+export class DateRangeFieldComponent extends BaseFieldComponent<FormGroup, DateRange> {}

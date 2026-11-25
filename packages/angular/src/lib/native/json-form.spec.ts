@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, SubmitButton, TextField } from "@preforms/ts";
+import { FormElement, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -70,7 +70,7 @@ describe("a form that went through JSON", () => {
   it("applies a pattern given as a string, as a server would send it", async () => {
     const { type, submit, host } = await render([
       { component: "input", key: "zip", id: "zip", label: "Zip", pattern: [zipRule] },
-      new SubmitButton({ label: "Go" }),
+      new Submit({ label: "Go" }),
     ]);
     await type("zip", "abc");
     await submit();
@@ -83,7 +83,7 @@ describe("a form that went through JSON", () => {
   it("behaves like the class form it came from", async () => {
     const make = () => [
       new TextField({ key: "zip", id: "zip", pattern: [[/^\d{5}$/, "Five digits"]] as never }),
-      new SubmitButton({ label: "Go" }),
+      new Submit({ label: "Go" }),
     ];
     const outcome = async (fields: unknown[]) => {
       const form = await render(fields);

@@ -4,12 +4,12 @@ import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
 import {
-  CloseDialogButton,
-  DialogField,
+  CloseDialog,
+  Dialog,
   FieldButton,
   FormElement,
   SelectField,
-  SubmitButton,
+  Submit,
   TextField,
   TriggerAction,
 } from "@preforms/ts";
@@ -80,7 +80,7 @@ describe("<preforms> development check", () => {
   it("stays quiet for a clean form", async () => {
     const error = spy();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    await render([new TextField({ key: "name" }), new SubmitButton("Go")]);
+    await render([new TextField({ key: "name" }), new Submit("Go")]);
     expect(error).not.toHaveBeenCalled();
     expect(warn).not.toHaveBeenCalled();
   });
@@ -128,7 +128,7 @@ describe("<preforms> development check", () => {
         label: "Open",
         triggers: [{ on: "click", do: TriggerAction.OPEN_DIALOG, target: "dlg" }],
       }),
-      new DialogField({ key: "dlg", id: "dlg", fields: [new CloseDialogButton("dlg")] }),
+      new Dialog({ key: "dlg", id: "dlg", fields: [new CloseDialog("dlg")] }),
     ]);
     expect(error).not.toHaveBeenCalled();
   });

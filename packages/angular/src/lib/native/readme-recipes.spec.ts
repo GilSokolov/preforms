@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { Email, Password, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import { Email, Password, Reset, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -15,8 +15,8 @@ import { NATIVE_FORM_ELEMENTS } from "./fields";
 const fields = () => [
   new TextField({ key: "name", label: "Name", value: "Ann" }),
   new TextField({ key: "city", label: "City" }),
-  new SubmitButton("Save"),
-  new ResetButton({ label: "Reset" }),
+  new Submit("Save"),
+  new Reset({ label: "Reset" }),
 ];
 
 @Component({
@@ -54,7 +54,7 @@ class ValueFirstHostComponent {
   template: `<preforms [fields]="fields" (submittedData)="saved = $event" />`,
 })
 class LoginComponent {
-  fields = [new Email("ann@example.com"), new Password(), new SubmitButton("Sign in")];
+  fields = [new Email("ann@example.com"), new Password(), new Submit("Sign in")];
   saved: unknown;
 }
 

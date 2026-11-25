@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { DialogField, FormEventData, FormEventType } from "@preforms/ts";
+import { Dialog, FormEventData, FormEventType } from "@preforms/ts";
 import { DynamicFormElement, FormEvent } from "@preforms/angular/core";
 import { Preforms } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
@@ -101,7 +101,7 @@ import { BaseFieldComponent } from "@preforms/angular/core";
 })
 export class DialogFieldComponent extends BaseFieldComponent<
   FormGroup,
-  DialogField
+  Dialog
 > {
   @ViewChild("dialog") dialog!: ElementRef<HTMLDialogElement>;
 

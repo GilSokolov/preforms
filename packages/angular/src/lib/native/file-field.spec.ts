@@ -10,7 +10,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FileField, FormElement, ResetButton, SubmitButton } from "@preforms/ts";
+import { FileField, FormElement, Reset, Submit } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -162,7 +162,7 @@ describe("native file field", () => {
   });
 
   it("reset clears the native input and the value", async () => {
-    const r = await render([new FileField({ key: "cv" }), new ResetButton({ id: "reset" })]);
+    const r = await render([new FileField({ key: "cv" }), new Reset({ id: "reset" })]);
     await r.choose(pdf());
     await r.click('button[type="reset"]');
     expect(r.value()["cv"]).toBeNull();
@@ -171,7 +171,7 @@ describe("native file field", () => {
 
   it("submits File objects in the form value", async () => {
     const file = pdf();
-    const r = await render([new FileField({ key: "cv" }), new SubmitButton({ id: "go" })]);
+    const r = await render([new FileField({ key: "cv" }), new Submit({ id: "go" })]);
     await r.choose(file);
     await r.click('button[type="submit"]');
     expect(r.host.submissions).toHaveLength(1);

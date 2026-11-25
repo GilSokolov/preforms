@@ -1,16 +1,16 @@
-import { RadioField, TextFieldConfigDerived } from "../inputs";
+import { Radio, TextFieldConfigDerived } from "../inputs";
 
 /**
  * Gender field.
  *
- * Pre-configured RadioField for user's gender.
+ * Pre-configured Radio for user's gender.
  * Default options: "male", "female".
  *
  * @example
  * const gender = new Gender("male");
  * console.log(gender.value); // "male"
  */
-export class Gender extends RadioField {
+export class Gender extends Radio {
   static OPTIONS = ["male", "female"];
 
   constructor(

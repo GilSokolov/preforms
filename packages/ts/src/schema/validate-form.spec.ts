@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   Aggregate,
-  CheckboxGroupField,
+  CheckboxGroup,
   Email,
   FieldArray,
   FieldGroup,
   FormSchema,
   Password,
   SelectField,
-  SubmitButton,
+  Submit,
   TextField,
 } from "..";
 import { validateForm } from "./validate-form";
@@ -18,13 +18,13 @@ const codes = (form: unknown, options?: Parameters<typeof validateForm>[1]) =>
 
 describe("validateForm: clean forms", () => {
   it("accepts a class-built form, as a list or as a FormSchema", () => {
-    const fields = [new Email(), new Password({ minLength: 8 }), new SubmitButton("Go")];
+    const fields = [new Email(), new Password({ minLength: 8 }), new Submit("Go")];
     expect(validateForm(fields)).toEqual([]);
     expect(validateForm(new FormSchema({ fields }))).toEqual([]);
   });
 
   it("accepts the same form after a JSON round trip", () => {
-    const json = JSON.parse(JSON.stringify(new FormSchema({ fields: [new Email(), new SubmitButton("Go")] })));
+    const json = JSON.parse(JSON.stringify(new FormSchema({ fields: [new Email(), new Submit("Go")] })));
     expect(validateForm(json)).toEqual([]);
   });
 
@@ -147,8 +147,8 @@ describe("validateForm: ids and keys", () => {
 
   it("does not mix the boxes of two checkbox groups that share option values", () => {
     const fields = [
-      new CheckboxGroupField({ key: "a", options: ["x", "y"] }),
-      new CheckboxGroupField({ key: "b", options: ["x", "y"] }),
+      new CheckboxGroup({ key: "a", options: ["x", "y"] }),
+      new CheckboxGroup({ key: "b", options: ["x", "y"] }),
     ];
     expect(validateForm(fields)).toEqual([]);
   });

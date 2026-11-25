@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { SubmitButton, TextField } from "@preforms/ts";
+import { Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -24,7 +24,7 @@ class HostComponent {
     new TextField({ key: "email", label: "Email" }),
     new TextField({ key: "city", label: "City", name: "address.city" }),
     new TextField({ key: "phone", label: "Phone", required: true }),
-    new SubmitButton({ label: "Send" }),
+    new Submit({ label: "Send" }),
   ];
 }
 

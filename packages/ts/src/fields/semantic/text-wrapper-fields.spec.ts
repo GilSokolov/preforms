@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FirstName } from "./firstname-field";
+import { FirstName } from "./firstname.field";
 import { LastName } from "./lastname.field";
 import { MiddleName } from "./middlename.field";
 import { Name } from "./name.field";
@@ -12,8 +12,8 @@ import { City } from "./city.field";
 import { Description } from "./description.field";
 import { PhoneNumber } from "./phone-number.field";
 import { DateOfBirth } from "./date-of-birth.field";
-import { Email } from "./email-field";
-import { Password } from "./password-field";
+import { Email } from "./email.field";
+import { Password } from "./password.field";
 
 describe.each([
   { Field: FirstName, key: "firstName", defaultRequired: true },

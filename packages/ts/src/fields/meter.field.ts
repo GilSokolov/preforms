@@ -1,7 +1,7 @@
 import { FormField, FormFieldConfig } from "../core";
 
 /**
- * Configuration options for a `MeterField`.
+ * Configuration options for a `Meter`.
  *
  * Extends `FieldConfigForDerived<number>` to inherit standard field properties
  * such as `key`, `label`, `value`, `required`, etc.
@@ -24,7 +24,7 @@ export interface MeterFieldConfig extends FormFieldConfig<string> {
  * Extends `FormField<number>` and enforces `component = "meter"`.
  *
  * @example
- * const cpuUsage = new MeterField({
+ * const cpuUsage = new Meter({
  *   key: "cpu",
  *   label: "CPU Usage",
  *   value: 65,
@@ -33,7 +33,7 @@ export interface MeterFieldConfig extends FormFieldConfig<string> {
  *   optimum: 50,
  * });
  */
-export class MeterField extends FormField<string> {
+export class Meter extends FormField<string> {
   /** Upper bound of the meter (optional) */
   readonly high?: number;
 
@@ -44,7 +44,7 @@ export class MeterField extends FormField<string> {
   readonly optimum?: number;
 
   /**
-   * Constructs a new `MeterField`.
+   * Constructs a new `Meter`.
    *
    * @param config - Configuration options for the meter field.
    */

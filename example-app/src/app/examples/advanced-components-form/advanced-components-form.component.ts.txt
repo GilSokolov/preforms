@@ -1,7 +1,11 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldArray, NumberField, DialogField, Email, SubmitButton } from '@preforms/ts';
+import { FieldArray } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { NumberField } from '@preforms/ts/fields';
+import { Dialog } from '@preforms/ts/layout';
+import { Email } from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-advanced-components-form',
@@ -22,12 +26,12 @@ export class AdvancedComponentsFormComponent {
       fields: [new NumberField({ key: 'price', min: 5 })],
       aggregates: [{ action: 'sum', field: 'price', operator: 'lte', value: 1000 }],
     }),
-    new DialogField({
+    new Dialog({
       key: 'newsletter',
       id: 'newsletter-dialog',
-      fields: [new Email({ key: 'email' }), new SubmitButton('Save')],
+      fields: [new Email({ key: 'email' }), new Submit('Save')],
     }),
-    new SubmitButton('Save All'),
+    new Submit('Save All'),
   ];
 
   logData(data: any) {

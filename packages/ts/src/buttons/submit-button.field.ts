@@ -7,12 +7,12 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  *
  * Examples:
  * ```ts
- * new SubmitButton(); // label defaults to "Submit"
- * new SubmitButton("Save"); // label set to "Save"
- * new SubmitButton({ key: "saveBtn", class: "primary" });
+ * new Submit(); // label defaults to "Submit"
+ * new Submit("Save"); // label set to "Save"
+ * new Submit({ key: "saveBtn", class: "primary" });
  * ```
  */
-export class SubmitButton extends FieldButton {
+export class Submit extends FieldButton {
   constructor(labelOrConfig: string | Partial<FieldButtonConfig> = "Submit") {
     const config: Partial<FieldButtonConfig> =
       typeof labelOrConfig === "string"

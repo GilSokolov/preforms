@@ -7,7 +7,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import { FormElement, Reset, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PreformsControlValueAccessor } from "../forms-interop";
 import { stripExternalStyles } from "../testing-utils";
@@ -72,8 +72,8 @@ afterEach(() => TestBed.resetTestingModule());
 
 const fields = (extra: Partial<ConstructorParameters<typeof TextField>[0]> = {}) => [
   new TextField({ key: "city", id: "city", label: "City", ...extra }),
-  new SubmitButton({ label: "Go" }),
-  new ResetButton({ label: "Reset" }),
+  new Submit({ label: "Go" }),
+  new Reset({ label: "Reset" }),
 ];
 
 describe("<preforms> as a form control", () => {

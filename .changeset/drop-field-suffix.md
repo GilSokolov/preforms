@@ -1,0 +1,14 @@
+---
+"@preforms/ts": minor
+"@preforms/angular": minor
+---
+
+**Breaking:** drop the `Field` suffix from most field classes, since the `@preforms/ts/fields` import path already says they are fields. Rename these imports:
+
+`AutocompleteField` → `Autocomplete`, `CaptchaField` → `Captcha`, `CheckboxField` → `Checkbox`, `CheckboxGroupField` → `CheckboxGroup`, `DateRangeField` → `DateRange`, `MeterField` → `Meter`, `MoneyField` → `Money`, `OtpField` → `Otp`, `PhoneField` → `Phone`, `RadioField` → `Radio`, `RatingField` → `Rating`, `TextareaField` → `Textarea`, `ToggleField` → `Toggle`. Buttons too: `SubmitButton` → `Submit`, `ResetButton` → `Reset`, `ConfirmButton` → `Confirm`, `CloseDialogButton` → `CloseDialog`.
+
+These keep the suffix because the bare name would shadow a global or a common import: `InputField`, `SelectField`, `TextField`, `NumberField`, `DateField`, `FileField`, `ImageField`, `OutputField`. The Angular component classes (for example `OtpFieldComponent`) are unchanged.
+
+Also adds a `@preforms/ts/semantic` entry point with only the semantic fields (`Email`, `Password`, `City`, `Country`, `Address` and so on). `@preforms/ts/fields` still exports them too, so existing imports keep working.
+
+Further renames: `LinkField` → `Link`, `IframeField` → `Iframe`, `DialogField` → `Dialog`, `DetailsField` → `Details`, and `FormDescription` → `Caption` (this avoids a confusing near-duplicate of the `Description` text field). The Angular `FormDescriptionComponent` keeps its name.

@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { CheckboxGroupField } from "@preforms/ts";
+import { CheckboxGroup } from "@preforms/ts";
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 // A fieldset groups the boxes for assistive tech; drop its default frame.
@@ -44,7 +44,7 @@ const CHOICE_GROUP_STYLES = `
 })
 export class CheckboxGroupFieldComponent extends BaseFieldComponent<
   FormArray,
-  CheckboxGroupField
+  CheckboxGroup
 > {
   update(checked: boolean, i: number, value: any) {
     if (checked) {

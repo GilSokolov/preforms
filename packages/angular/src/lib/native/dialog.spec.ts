@@ -4,11 +4,11 @@ import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
 import {
-  CloseDialogButton,
-  DialogField,
+  CloseDialog,
+  Dialog,
   FieldButton,
   FormElement,
-  SubmitButton,
+  Submit,
   TextField,
   TriggerAction,
 } from "@preforms/ts";
@@ -49,7 +49,7 @@ const opener = (id: string, target: string) =>
   });
 
 const dialog = (id: string, ...fields: FormElement[]) =>
-  new DialogField({ key: id, id, fields });
+  new Dialog({ key: id, id, fields });
 
 async function settle(fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) {
   for (let i = 0; i < 3; i++) {
@@ -99,8 +99,8 @@ describe("dialog triggers", () => {
   const fields = () => [
     opener("open-a", "dlg-a"),
     opener("open-b", "dlg-b"),
-    dialog("dlg-a", new TextField({ key: "note", id: "note" }), new CloseDialogButton("dlg-a")),
-    dialog("dlg-b", new CloseDialogButton("dlg-b")),
+    dialog("dlg-a", new TextField({ key: "note", id: "note" }), new CloseDialog("dlg-a")),
+    dialog("dlg-b", new CloseDialog("dlg-b")),
   ];
 
   it("renders dialogs closed", async () => {
@@ -126,7 +126,7 @@ describe("dialog triggers", () => {
     expect(isOpen("dlg-b")).toBe(false);
   });
 
-  it("closes through a CloseDialogButton inside the dialog", async () => {
+  it("closes through a CloseDialog inside the dialog", async () => {
     const { isOpen, clickOpener, click } = await render(fields());
 
     await clickOpener("open-a");
@@ -167,7 +167,7 @@ describe("dialog triggers", () => {
   it("saves the dialog's values into the form and closes on submit", async () => {
     const { host, isOpen, clickOpener, click, type } = await render([
       opener("open-a", "dlg-a"),
-      dialog("dlg-a", new TextField({ key: "note", id: "note" }), new SubmitButton("Save")),
+      dialog("dlg-a", new TextField({ key: "note", id: "note" }), new Submit("Save")),
     ]);
 
     await clickOpener("open-a");

@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms, provideFormTranslation } from "@preforms/angular/core";
-import { SelectField, SubmitButton, TextField, Title } from "@preforms/ts";
+import { SelectField, Submit, TextField, Title } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -29,7 +29,7 @@ const fields = [
   new Title({ key: "title", value: "Sign in" }),
   new TextField({ key: "name", label: "Name", placeholder: "Your name" }),
   new SelectField({ key: "country", label: "Country", options: ["fr", { value: "de", label: "Germany" }] }),
-  new SubmitButton({ key: "send", label: "Send" }),
+  new Submit({ key: "send", label: "Send" }),
 ];
 
 @Component({

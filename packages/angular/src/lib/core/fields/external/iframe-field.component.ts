@@ -2,7 +2,7 @@ import { Component, inject, OnDestroy } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 import { DomSanitizer } from "@angular/platform-browser";
 import { FormFieldEventType, transform } from "@preforms/ts";
-import { IframeField } from "@preforms/ts/external";
+import { Iframe } from "@preforms/ts/external";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "../base";
 
@@ -18,7 +18,7 @@ import { BaseFieldComponent } from "../base";
   `,
 })
 export class IframeFieldComponent
-  extends BaseFieldComponent<AbstractControl, IframeField>
+  extends BaseFieldComponent<AbstractControl, Iframe>
   implements OnDestroy
 {
   private sanitizer = inject(DomSanitizer);

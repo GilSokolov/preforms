@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, ResetButton, SubmitButton, ValueControlField } from "@preforms/ts";
+import { FormElement, Reset, Submit, ValueControlField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { provideValueControls } from "../value-control";
@@ -113,7 +113,7 @@ describe("value-control field (native)", () => {
   });
 
   it("writes a change made in the control to the form value, and marks the form dirty", async () => {
-    const { star, host, submit, fixture } = await render([rating(), new SubmitButton({ label: "Send" })]);
+    const { star, host, submit, fixture } = await render([rating(), new Submit({ label: "Send" })]);
     star().click();
     await settle(fixture);
     expect(star().textContent!.trim()).toBe("3");
@@ -122,7 +122,7 @@ describe("value-control field (native)", () => {
   });
 
   it("puts the control back on its initial value when the form is reset", async () => {
-    const { star, el, fixture } = await render([rating(), new ResetButton({ label: "Reset" })]);
+    const { star, el, fixture } = await render([rating(), new Reset({ label: "Reset" })]);
     star().click();
     await settle(fixture);
     expect(star().textContent!.trim()).toBe("3");
@@ -134,7 +134,7 @@ describe("value-control field (native)", () => {
   it("fills disabled, invalid and errors from the form control", async () => {
     const { flags, fixture, host, el } = await render([
       rating({ required: true, value: null }),
-      new SubmitButton({ label: "Send" }),
+      new Submit({ label: "Send" }),
     ]);
     expect(flags()).toBe("false|true|1");
     // a submit shows the error line too

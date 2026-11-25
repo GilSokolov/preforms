@@ -2,15 +2,9 @@ import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/cor
 import { Preforms } from '@preforms/angular/core';
 import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import {
-  FormElement,
-  FormFieldEventType,
-  NumberField,
-  SelectField,
-  SubmitButton,
-  TextField,
-  TriggerAction,
-} from '@preforms/ts';
+import { FormElement, FormFieldEventType, TriggerAction } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { NumberField, SelectField, TextField } from '@preforms/ts/fields';
 
 import { Observable, of } from 'rxjs';
 
@@ -118,7 +112,7 @@ export class DynamicFormFetchComponent {
       min: 1,
       value: 1,
     }),
-    new SubmitButton(),
+    new Submit(),
   ];
 
   logData(data: any) {

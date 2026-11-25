@@ -7,7 +7,7 @@ import {
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
 import { type CaptchaProvider, type CaptchaRenderOptions, provideCaptcha } from "../captcha";
-import { CaptchaField, FormElement, ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import { Captcha, FormElement, Reset, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -48,8 +48,8 @@ function fakeProvider() {
 
 const fields = () => [
   new TextField({ key: "name", label: "Name" }),
-  new CaptchaField({ provider: "fake", siteKey: "site", theme: "dark", action: "signup" }),
-  new SubmitButton({ label: "Send" }),
+  new Captcha({ provider: "fake", siteKey: "site", theme: "dark", action: "signup" }),
+  new Submit({ label: "Send" }),
 ];
 
 async function render(
@@ -139,9 +139,9 @@ describe("captcha field (native)", () => {
   it("resets the widget and drops the token when the form is reset", async () => {
     const { provider, calls } = fakeProvider();
     const { el, host, submit, fixture } = await render({ fake: provider }, [
-      new CaptchaField({ provider: "fake", siteKey: "site" }),
-      new ResetButton({ label: "Reset" }),
-      new SubmitButton({ label: "Send" }),
+      new Captcha({ provider: "fake", siteKey: "site" }),
+      new Reset({ label: "Reset" }),
+      new Submit({ label: "Send" }),
     ]);
 
     calls.render[0].onToken("tok-1");
@@ -157,8 +157,8 @@ describe("captcha field (native)", () => {
     const { provider, calls } = fakeProvider();
     const { host, submit } = await render({ fake: provider }, [
       new TextField({ key: "name", label: "Name", required: true }),
-      new CaptchaField({ provider: "fake", siteKey: "site" }),
-      new SubmitButton({ label: "Send" }),
+      new Captcha({ provider: "fake", siteKey: "site" }),
+      new Submit({ label: "Send" }),
     ]);
 
     calls.render[0].onToken("tok-1");

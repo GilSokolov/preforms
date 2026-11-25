@@ -21,14 +21,14 @@ export interface IframeFieldConfig<T = unknown>
  * (Calendly, DocuSign embedded signing, Typeform, ...) fits it directly.
  *
  * @example
- * new IframeField({
+ * new Iframe({
  *   key: "meeting",
  *   src: "https://calendly.com/your-org/intro-call",
  *   messageOrigin: "https://calendly.com",
  *   transform: { $: "payload.event.uri" },
  * });
  */
-export class IframeField<T = any> extends FieldExternal<T> {
+export class Iframe<T = any> extends FieldExternal<T> {
   src: string;
   sandbox?: string;
   allow?: string;

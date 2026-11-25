@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
 import { DynamicFormElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
-import { flattenOptions, RadioField } from "@preforms/ts";
+import { flattenOptions, Radio } from "@preforms/ts";
 import { CHOICE_STYLES } from "./native-styles";
 
 @DynamicFormElement({ component: "radio" })
@@ -51,7 +51,7 @@ import { CHOICE_STYLES } from "./native-styles";
 })
 export class RadioFieldComponent extends BaseFieldComponent<
   FormControl,
-  RadioField
+  Radio
 > {
   get flatOptions() {
     return flattenOptions(this.field.options);

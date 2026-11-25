@@ -7,11 +7,11 @@ import {
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
 import {
-  CheckboxField,
-  RadioField,
+  Checkbox,
+  Radio,
   SelectField,
-  SubmitButton,
-  TextareaField,
+  Submit,
+  Textarea,
   TextField,
 } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -38,11 +38,11 @@ class HostComponent {
   fields = [
     new TextField({ key: "name", label: "Name", value: "Ada" }),
     new TextField({ key: "locked", label: "Locked", value: "x", disabled: true }),
-    new TextareaField({ key: "bio", label: "Bio", value: "hi" }),
-    new CheckboxField({ key: "agree", label: "Agree", value: false }),
-    new RadioField({ key: "size", options: ["s", "m"], value: "s" }),
+    new Textarea({ key: "bio", label: "Bio", value: "hi" }),
+    new Checkbox({ key: "agree", label: "Agree", value: false }),
+    new Radio({ key: "size", options: ["s", "m"], value: "s" }),
     new SelectField({ key: "color", options: ["red", "blue"], value: "red" }),
-    new SubmitButton({ label: "Send" }),
+    new Submit({ label: "Send" }),
   ];
 }
 

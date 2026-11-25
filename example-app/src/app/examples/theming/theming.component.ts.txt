@@ -1,19 +1,15 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { FieldButton, FormFieldOption } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
 import {
-  CheckboxField,
-  DialogField,
-  Divider,
-  FieldButton,
-  Fieldset,
-  FormFieldOption,
-  FormRow,
+  Checkbox,
   SelectField,
-  SubmitButton,
-  TextareaField,
+  Textarea,
   TextField,
-} from '@preforms/ts';
+} from '@preforms/ts/fields';
+import { Dialog, Divider, Fieldset, FormRow } from '@preforms/ts/layout';
 
 type Tokens = Record<string, string>;
 
@@ -215,8 +211,8 @@ export class ThemingComponent {
           hint: 'Required: leave it empty and submit to see the invalid state',
           required: true,
         }),
-        new TextareaField({ key: 'notes', label: 'Notes', rows: 3 }),
-        new CheckboxField({ key: 'news', label: 'Send me product news' }),
+        new Textarea({ key: 'notes', label: 'Notes', rows: 3 }),
+        new Checkbox({ key: 'news', label: 'Send me product news' }),
       ],
     }),
     new Divider({ label: 'Actions' }),
@@ -227,16 +223,16 @@ export class ThemingComponent {
         command: 'show-modal',
         commandfor: 'theme-dialog',
       }),
-      new SubmitButton('Save'),
+      new Submit('Save'),
     ]),
-    new DialogField({
+    new Dialog({
       id: 'theme-dialog',
       width: '420px',
       height: '240px',
       closeBtn: true,
       fields: [
-        new TextareaField({ key: 'comment', label: 'Comment', rows: 3 }),
-        new FormRow([new SubmitButton('Save')]),
+        new Textarea({ key: 'comment', label: 'Comment', rows: 3 }),
+        new FormRow([new Submit('Save')]),
       ],
     }),
   ];

@@ -1,21 +1,21 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { FormFieldOption } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
 import {
-  CheckboxGroupField,
-  Email,
-  FormFieldOption,
+  CheckboxGroup,
   InputField,
   NumberField,
-  Password,
-  MoneyField,
-  PhoneField,
-  RatingField,
+  Money,
+  Otp,
+  Phone,
+  Rating,
   SelectField,
-  SubmitButton,
-  TextareaField,
+  Textarea,
   TextField,
-} from '@preforms/ts';
+} from '@preforms/ts/fields';
+import { Email, Password } from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-form-fields',
@@ -42,9 +42,10 @@ export class FormFieldsComponent {
         new FormFieldOption({ value: 'es', label: 'Spanish' }),
       ],
     }),
-    new RatingField({ key: 'score', label: 'Score', max: 5 }),
-    new MoneyField({ key: 'price', label: 'Price', currency: 'EUR', min: 0 }),
-    new PhoneField({ key: 'mobile', label: 'Mobile', defaultCountry: 'CY' }),
+    new Otp({ key: 'code', label: 'Verification code', length: 6 }),
+    new Rating({ key: 'score', label: 'Score', max: 5 }),
+    new Money({ key: 'price', label: 'Price', currency: 'EUR', min: 0 }),
+    new Phone({ key: 'mobile', label: 'Mobile', defaultCountry: 'CY' }),
     new SelectField({
       key: 'interests',
       label: 'Interests',
@@ -53,11 +54,11 @@ export class FormFieldsComponent {
       value: ['music'] as any,
       options: ['music', 'sport', 'travel'],
     }),
-    new CheckboxGroupField('notifications', ['email', 'sms'], ['email']),
+    new CheckboxGroup('notifications', ['email', 'sms'], ['email']),
     new InputField({ type: 'range', key: 'volume', min: 0, max: 100 }),
     new InputField({ type: 'file', key: 'upload' }),
-    new TextareaField({ key: 'bio', placeholder: 'Short bio', maxLength: 280 }),
-    new SubmitButton('Save'),
+    new Textarea({ key: 'bio', placeholder: 'Short bio', maxLength: 280 }),
+    new Submit('Save'),
   ];
 
   logData(data: any) {

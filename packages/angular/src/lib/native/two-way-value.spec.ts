@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { ResetButton, TextField } from "@preforms/ts";
+import { Reset, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -24,7 +24,7 @@ class HostComponent {
   data = signal<unknown>({ name: "Ada" });
   fields = [
     new TextField({ key: "name", label: "Name" }),
-    new ResetButton({ label: "Reset" }),
+    new Reset({ label: "Reset" }),
   ];
 }
 

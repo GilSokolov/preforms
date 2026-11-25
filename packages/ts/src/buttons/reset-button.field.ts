@@ -8,12 +8,12 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  *
  * Examples:
  * ```ts
- * new ResetButton(); // label: "Reset"
- * new ResetButton("Clear"); // label: "Clear"
- * new ResetButton({ key: "resetBtn", class: "secondary" });
+ * new Reset(); // label: "Reset"
+ * new Reset("Clear"); // label: "Clear"
+ * new Reset({ key: "resetBtn", class: "secondary" });
  * ```
  */
-export class ResetButton extends FieldButton {
+export class Reset extends FieldButton {
   constructor(labelOrConfig: string | Partial<FieldButtonConfig> = "Reset") {
     const config: Partial<FieldButtonConfig> =
       typeof labelOrConfig === "string"

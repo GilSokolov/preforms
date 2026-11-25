@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl } from "@angular/forms";
 import { BaseFieldComponent, DynamicFormElement } from "@preforms/angular/core";
-import { RatingField } from "@preforms/ts";
+import { Rating } from "@preforms/ts";
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
@@ -78,7 +78,7 @@ import { CONTROL_STYLES } from "./native-styles";
   imports: [...FORM_FIELD_IMPORTS],
 })
 export class RatingFieldComponent
-  extends BaseFieldComponent<FormControl<number | null>, RatingField>
+  extends BaseFieldComponent<FormControl<number | null>, Rating>
   implements OnInit
 {
   /** The rating, as a signal so the stars follow a value set from outside. */

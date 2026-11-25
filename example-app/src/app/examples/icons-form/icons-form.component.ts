@@ -4,17 +4,16 @@ import { FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldIconEmojiComponent } from '@preforms/angular/native';
 
+import { Submit } from '@preforms/ts/buttons';
+import { NumberField, TextField } from '@preforms/ts/fields';
 import {
-  DialogField,
-  FormDescription,
+  Dialog,
+  Caption,
   List,
   Title,
   FormTitleLevel,
-  NumberField,
-  Password,
-  SubmitButton,
-  TextField,
-} from '@preforms/ts';
+} from '@preforms/ts/layout';
+import { Password } from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-icons-form',
@@ -98,7 +97,7 @@ export class IconsFormComponent {
       ],
     }),
 
-    new DialogField({
+    new Dialog({
       key: 'sku-info',
       disabled: true,
       closeBtn: true,
@@ -106,7 +105,7 @@ export class IconsFormComponent {
       height: '350px',
       fields: [
         new Title('What is SKU?', FormTitleLevel.H2),
-        new FormDescription(
+        new Caption(
           `A SKU is a unique identifier for each product in your inventory. 
            It helps you track stock, manage orders, and avoid duplicate listings.`,
         ),
@@ -131,7 +130,7 @@ export class IconsFormComponent {
       ],
     }),
 
-    new SubmitButton(),
+    new Submit(),
   ];
 
   logData(data: any) {

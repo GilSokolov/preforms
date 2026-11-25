@@ -1,5 +1,5 @@
 import { FormControl } from "@angular/forms";
-import { MoneyField } from "@preforms/ts";
+import { Money } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
 import { FormValidationService } from "../services/validation.service";
 import { moneyValidator } from "./money.validator";
@@ -35,17 +35,17 @@ describe("moneyValidator", () => {
 
   it("is added for a money field, with the currency's decimals", () => {
     const service = new FormValidationService();
-    const fails = (field: MoneyField, value: string) =>
+    const fails = (field: Money, value: string) =>
       service.getValidators(field).some((v) => v(new FormControl(value)));
 
-    expect(fails(new MoneyField({ key: "p" }), "1.234")).toBe(true);
-    expect(fails(new MoneyField({ key: "p" }), "1.23")).toBe(false);
-    expect(fails(new MoneyField({ key: "p", currency: "JPY" }), "1.5")).toBe(true);
+    expect(fails(new Money({ key: "p" }), "1.234")).toBe(true);
+    expect(fails(new Money({ key: "p" }), "1.23")).toBe(false);
+    expect(fails(new Money({ key: "p", currency: "JPY" }), "1.5")).toBe(true);
   });
 
   it("works with min and max on the amount", () => {
     const service = new FormValidationService();
-    const validators = service.getValidators(new MoneyField({ key: "p", min: 10, max: 100 }));
+    const validators = service.getValidators(new Money({ key: "p", min: 10, max: 100 }));
     const errors = (value: string) =>
       validators.map((v) => v(new FormControl(value))).filter(Boolean);
 

@@ -1,7 +1,9 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldArray, Fieldset, SelectField, TextField } from '@preforms/ts';
+import { FieldArray } from '@preforms/ts';
+import { SelectField, TextField } from '@preforms/ts/fields';
+import { Fieldset } from '@preforms/ts/layout';
 
 /**
  * Scratch page: the same "select toggles a sibling" trigger, outside and inside

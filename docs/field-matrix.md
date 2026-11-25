@@ -25,27 +25,27 @@ independent (registered by the core entry point).
 | `InputField` | `input` | ✅ | ✅ | Any `type` the browser supports |
 | `NumberField` | `number` | ✅ | ✅ | |
 | `DateField`, `DateOfBirth` | `input` | 🔁 | 🔁 | `type="date"`. Material also has a `datepicker` component, but no model selects it: set `component: "datepicker"` on a field yourself |
-| `DateRangeField` | `date-range` | ➖ | ✅ | Native has no date-range component (FIELD-5) |
+| `DateRange` | `date-range` | ➖ | ✅ | Native has no date-range component (FIELD-5) |
 | `FileField` | `input` | 🔁 | 🔁 | `type="file"` and `accept`; no size or type validation, no progress (FIELD-2 to FIELD-4) |
 | `ImageField` | `input` | 🔁 | 🔁 | `type="image"` (a graphical submit button), not an image upload |
-| `TextareaField` | `textarea` | ✅ | ✅ | |
+| `Textarea` | `textarea` | ✅ | ✅ | |
 | `SelectField`, `Country`, `Currency` | `select` | ✅ | ✅ | |
-| `AutocompleteField` | `autocomplete` | ✅ | ✅ | |
-| `RadioField`, `Gender` | `radio` | ✅ | ✅ | |
-| `CheckboxField` | `checkbox` | ✅ | ✅ | |
-| `CheckboxGroupField` | `checkbox-group` | ✅ | ✅ | |
-| `ToggleField` | `toggle` | ➖ | ✅ | Native has no toggle component |
-| `MeterField` | `meter` | ➖ | ➖ | The model exists; neither renderer draws it |
+| `Autocomplete` | `autocomplete` | ✅ | ✅ | |
+| `Radio`, `Gender` | `radio` | ✅ | ✅ | |
+| `Checkbox` | `checkbox` | ✅ | ✅ | |
+| `CheckboxGroup` | `checkbox-group` | ✅ | ✅ | |
+| `Toggle` | `toggle` | ➖ | ✅ | Native has no toggle component |
+| `Meter` | `meter` | ➖ | ➖ | The model exists; neither renderer draws it |
 | `OutputField` | `output` | ✅ | ➖ | Read-only calculated value |
 | `Captcha` | `captcha` | 🧩 | 🧩 | From `@preforms/angular/captcha`, not the renderers |
 | `ValueControlField` | `value-control` | 🧩 | 🧩 | From `@preforms/angular/value-control`; wraps your own control |
-| `IframeField` | `iframe` | 🧩 | 🧩 | From `@preforms/ts/external`; list `EXTERNAL_FORM_ELEMENTS` yourself |
+| `Iframe` | `iframe` | 🧩 | 🧩 | From `@preforms/ts/external`; list `EXTERNAL_FORM_ELEMENTS` yourself |
 
 ## Buttons and containers
 
 | Model | `component` | Native | Material | Notes |
 |---|---|:-:|:-:|---|
-| `SubmitButton`, `ResetButton`, `FieldButton` | `button` | ✅ | ✅ | |
+| `Submit`, `Reset`, `FieldButton` | `button` | ✅ | ✅ | |
 | `FieldGroup`, `Address` | `group` | 🧩 | 🧩 | Object value |
 | `FieldArray` | `array` | 🧩 | 🧩 | Repeating rows, keyboard reorder |
 | `FieldWrapper` | `wrapper` | 🧩 | 🧩 | |
@@ -57,7 +57,7 @@ independent (registered by the core entry point).
 
 ## Decorative
 
-`FormTitle`, `FormDescription`, `Divider`, `Link`, `FormList`, `FormImage`, `FormSpacer`
+`FormTitle`, `Caption`, `Divider`, `Link`, `FormList`, `FormImage`, `FormSpacer`
 (`form-title`, `form-description`, `form-divider`, `form-link`, `form-list`, `form-image`,
 `form-spacer`) are drawn by the core entry point for both renderers 🧩. Field icons use
 `FieldIconEmojiComponent` (native) or `MatFieldIconComponent` (Material).
@@ -65,6 +65,6 @@ independent (registered by the core entry point).
 ## Gaps, as they stand
 
 - **Material**: no `OutputField` component.
-- **Native**: no `ToggleField` or `DateRangeField` component.
-- **Both**: no `MeterField` component; `FileField` and `ImageField` render a bare `<input>`.
+- **Native**: no `Toggle` or `DateRange` component.
+- **Both**: no `Meter` component; `FileField` and `ImageField` render a bare `<input>`.
 - Roadmap: FIELD-2 to FIELD-5 cover file and date range; the others have no step yet.

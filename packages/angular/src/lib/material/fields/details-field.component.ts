@@ -7,7 +7,7 @@ import {
   DynamicFieldGroupComponent,
 } from "@preforms/angular/core";
 
-import { DetailsField } from "@preforms/ts";
+import { Details } from "@preforms/ts";
 
 @DynamicFormElement({ component: "details" })
 @Component({
@@ -29,5 +29,5 @@ import { DetailsField } from "@preforms/ts";
 })
 export class DetailsFieldComponent extends BaseFieldComponent<
   FormGroup,
-  DetailsField
+  Details
 > {}

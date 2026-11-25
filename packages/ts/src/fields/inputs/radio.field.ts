@@ -12,14 +12,14 @@ export interface RadioFieldConfig<T> extends Partial<FormFieldConfig<T>> {
  *
  * Example:
  * ```ts
- * new RadioField("gender", ["male", "female"]);
- * new RadioField("gender", [
+ * new Radio("gender", ["male", "female"]);
+ * new Radio("gender", [
  *   { value: "male", label: "Male" },
  *   { value: "female", label: "Female" }
  * ]);
  * ```
  */
-export class RadioField<T = string> extends FormField<T> {
+export class Radio<T = string> extends FormField<T> {
   constructor(config: RadioFieldConfig<T>);
   constructor(key: string, options: FormFieldOptionConfig<T>, value?: T);
 

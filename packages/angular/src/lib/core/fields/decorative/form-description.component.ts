@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { DynamicFormElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
-import { FormDescription } from "@preforms/ts";
+import { Caption } from "@preforms/ts";
 
 @DynamicFormElement({ component: "form-description" })
 @Component({
@@ -22,5 +22,5 @@ import { FormDescription } from "@preforms/ts";
 })
 export class FormDescriptionComponent extends BaseFieldComponent<
   never,
-  FormDescription
+  Caption
 > {}

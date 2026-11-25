@@ -1,7 +1,7 @@
 import { FormField, FormFieldConfig } from "../../core";
 
 /**
- * Configuration for a `RatingField`.
+ * Configuration for a `Rating`.
  *
  * @property max - How many stars there are, and the highest rating. Default 5.
  */
@@ -16,9 +16,9 @@ export interface RatingFieldConfig extends Omit<FormFieldConfig<number | null>, 
  * `required` means "pick at least one star". Clicking the chosen star again clears it.
  *
  * @example
- * new RatingField({ key: "score", label: "How was it?", max: 5, required: true });
+ * new Rating({ key: "score", label: "How was it?", max: 5, required: true });
  */
-export class RatingField extends FormField<number | null> {
+export class Rating extends FormField<number | null> {
   constructor(config: RatingFieldConfig) {
     super({
       ...config,

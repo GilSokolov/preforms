@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { ResetButton, SubmitButton, TextField } from "@preforms/ts";
+import { Reset, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -25,8 +25,8 @@ class HostComponent {
   fields = [
     new TextField({ key: "name", label: "Name" }),
     new TextField({ key: "email", label: "Email" }),
-    new SubmitButton({ label: "Send" }),
-    new ResetButton({ label: "Reset" }),
+    new Submit({ label: "Send" }),
+    new Reset({ label: "Reset" }),
   ];
 }
 

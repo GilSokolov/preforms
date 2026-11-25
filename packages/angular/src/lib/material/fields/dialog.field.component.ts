@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { AfterViewInit, Component, ElementRef, ViewChild } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatInputModule } from "@angular/material/input";
-import { DialogField } from "@preforms/ts";
+import { Dialog } from "@preforms/ts";
 
 
 
@@ -123,7 +123,7 @@ import {
   ],
 })
 export class DialogFieldComponent
-  extends BaseFieldComponent<FormGroup, DialogField>
+  extends BaseFieldComponent<FormGroup, Dialog>
   implements AfterViewInit
 {
   @ViewChild("dialog", { static: true })

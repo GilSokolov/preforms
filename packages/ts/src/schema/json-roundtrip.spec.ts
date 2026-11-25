@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FormSchema, SelectField, SubmitButton, TextField, FieldArray, FieldGroup, FormFieldOptionGroup } from "../index";
+import { FormSchema, SelectField, Submit, TextField, FieldArray, FieldGroup, FormFieldOptionGroup } from "../index";
 
 const roundTrip = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
@@ -26,7 +26,7 @@ describe("JSON round trip of a form built from classes", () => {
       fields: [
         new FieldGroup({ key: "g", fields: [new TextField({ key: "a", pattern: [[/x/, "x"]] as never })] }),
         new FieldArray({ key: "rows", fields: [new TextField({ key: "b", pattern: [[/y/, "y"]] as never })] }),
-        new SubmitButton({ label: "Go" }),
+        new Submit({ label: "Go" }),
       ],
     });
     const json = roundTrip(form) as unknown as { fields: { fields: { pattern: { rule: string }[] }[] }[] };

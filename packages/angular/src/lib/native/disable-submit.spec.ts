@@ -8,7 +8,7 @@ import {
 import { DYNAMIC_FORM_FETCHER, Preforms } from "@preforms/angular/core";
 import {
   FormFieldEventType,
-  SubmitButton,
+  Submit,
   TextField,
   TriggerAction,
 } from "@preforms/ts";
@@ -46,7 +46,7 @@ class HostComponent {
         },
       ],
     }),
-    new SubmitButton({ label: "Send" }),
+    new Submit({ label: "Send" }),
   ];
 }
 

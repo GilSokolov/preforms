@@ -6,7 +6,7 @@ import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
 import {
-  AutocompleteField,
+  Autocomplete,
   ComparisonOperator,
   FormElement,
   FormFieldEventType,
@@ -32,7 +32,7 @@ class HostComponent {
 const DEBOUNCE = 200;
 
 const fields = () => [
-  new AutocompleteField("country", [], {
+  new Autocomplete("country", [], {
     label: "Country",
     triggers: [
       {

@@ -9,7 +9,8 @@ import {
   FileField,
   FormElement,
   FormField,
-  MoneyField,
+  Money,
+  Otp,
 } from "@preforms/ts";
 import {
   acceptValidator,
@@ -20,6 +21,7 @@ import {
   minFileSizeValidator,
   minItemsValidator,
   moneyValidator,
+  otpValidator,
   phoneValidator,
   requiredArrayValidator,
   stepValidator,
@@ -40,8 +42,12 @@ export class FormValidationService {
     // if (field.requiredTrue) v.push(Validators.requiredTrue);
     if (field.type === "email") v.push(Validators.email);
     if (field.component === "money") {
-      const { currency = "USD", locale } = field as Partial<MoneyField>;
+      const { currency = "USD", locale } = field as Partial<Money>;
       v.push(moneyValidator(currencyDecimals(currency, locale)));
+    }
+    if (field.component === "otp") {
+      const { length = 6, numeric = true } = field as Partial<Otp>;
+      v.push(otpValidator(length, numeric));
     }
     if (field.component === "phone") v.push(phoneValidator());
     if (field.type === "file") v.push(...this.getFileValidators(field as Partial<FileField>));

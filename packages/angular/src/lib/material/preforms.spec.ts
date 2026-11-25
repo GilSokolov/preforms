@@ -4,18 +4,18 @@ import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
 import {
-  CheckboxField,
-  CheckboxGroupField,
+  Checkbox,
+  CheckboxGroup,
   ErrorSummary,
   FormElement,
   NumberField,
-  RadioField,
-  ResetButton,
+  Radio,
+  Reset,
   SelectField,
-  SubmitButton,
-  TextareaField,
+  Submit,
+  Textarea,
   TextField,
-  ToggleField,
+  Toggle,
 } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
@@ -158,18 +158,18 @@ describe("<preforms> (material)", () => {
   describe("hint linking", () => {
     const cases: [string, () => FormElement][] = [
       ["input", () => new TextField({ key: "f", label: "F", hint: "Helpful" })],
-      ["textarea", () => new TextareaField({ key: "f", label: "F", hint: "Helpful" })],
+      ["textarea", () => new Textarea({ key: "f", label: "F", hint: "Helpful" })],
       [
         "select",
         () => new SelectField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
       ],
-      ["checkbox", () => new CheckboxField({ key: "f", label: "F", hint: "Helpful" })],
-      ["toggle", () => new ToggleField({ key: "f", label: "F", hint: "Helpful" })],
+      ["checkbox", () => new Checkbox({ key: "f", label: "F", hint: "Helpful" })],
+      ["toggle", () => new Toggle({ key: "f", label: "F", hint: "Helpful" })],
       [
         "checkbox group",
-        () => new CheckboxGroupField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
+        () => new CheckboxGroup({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
       ],
-      ["radio", () => new RadioField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] })],
+      ["radio", () => new Radio({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] })],
     ];
 
     it.each(cases)("%s control is described by its hint", async (_name, make) => {
@@ -186,7 +186,7 @@ describe("<preforms> (material)", () => {
   describe("choice controls", () => {
     it("a required radio group shows its error in a live region and flags the group", async () => {
       const { el, fixture, host } = await render([
-        new RadioField({ key: "size", label: "Size", required: true, options: ["s", "m"] }),
+        new Radio({ key: "size", label: "Size", required: true, options: ["s", "m"] }),
       ]);
       const group = el.querySelector("mat-radio-group")!;
       expect(group.getAttribute("aria-invalid")).toBeNull();
@@ -204,7 +204,7 @@ describe("<preforms> (material)", () => {
     it("lists the errors, takes focus, and a link focuses its Material input", async () => {
       const { el, input, click } = await render([
         new TextField({ key: "name", label: "Name", required: true }),
-        new SubmitButton({ label: "Send" }),
+        new Submit({ label: "Send" }),
       ]);
       await click('button[type="submit"]');
 
@@ -221,7 +221,7 @@ describe("<preforms> (material)", () => {
     it("renders the Material box where the definition puts it, once, with its title", async () => {
       const { el, click } = await render([
         new TextField({ key: "name", label: "Name", required: true }),
-        new SubmitButton({ label: "Send" }),
+        new Submit({ label: "Send" }),
         new ErrorSummary({ title: "Fix these" }),
       ]);
       await click('button[type="submit"]');
@@ -237,7 +237,7 @@ describe("<preforms> (material)", () => {
   describe("submit", () => {
     const fields = () => [
       new TextField({ key: "name", label: "Name", required: true }),
-      new SubmitButton("Save"),
+      new Submit("Save"),
     ];
 
     it("does not emit while the form is invalid, and reveals the errors", async () => {
@@ -273,7 +273,7 @@ describe("<preforms> (material)", () => {
     const fields = () => [
       new TextField({ key: "name", label: "Name", required: true, value: "Ann" }),
       new TextField({ key: "note" }),
-      new ResetButton(),
+      new Reset(),
     ];
 
     it("restores edited values to their initial values", async () => {

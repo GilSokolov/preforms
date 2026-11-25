@@ -9,11 +9,11 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  *
  * Examples:
  * ```ts
- * new CloseDialogButton("settingsDialog", "Cancel");
- * new CloseDialogButton("settingsDialog", { class: "danger" });
+ * new CloseDialog("settingsDialog", "Cancel");
+ * new CloseDialog("settingsDialog", { class: "danger" });
  * ```
  */
-export class CloseDialogButton extends FieldButton {
+export class CloseDialog extends FieldButton {
   target: string;
 
   constructor(target: string, labelOrConfig?: string | Partial<FieldButtonConfig>) {

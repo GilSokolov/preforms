@@ -1,10 +1,10 @@
 import { FormControl, FormGroup } from "@angular/forms";
 import {
-  CloseDialogButton,
-  ConfirmButton,
+  CloseDialog,
+  Confirm,
   FieldButton,
-  ResetButton,
-  SubmitButton,
+  Reset,
+  Submit,
   TextField,
 } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
@@ -28,12 +28,12 @@ describe("DynamicFieldGroupComponent.getControl", () => {
   });
 
   it.each([
-    ["SubmitButton", () => new SubmitButton({ key: "b" })],
-    ["ResetButton", () => new ResetButton({ key: "b", type: "reset" })],
-    ["ConfirmButton", () => new ConfirmButton({ key: "b", type: "button" })],
+    ["Submit", () => new Submit({ key: "b" })],
+    ["Reset", () => new Reset({ key: "b", type: "reset" })],
+    ["Confirm", () => new Confirm({ key: "b", type: "button" })],
     [
-      "CloseDialogButton",
-      () => new CloseDialogButton("dlg", { key: "b", type: "button" }),
+      "CloseDialog",
+      () => new CloseDialog("dlg", { key: "b", type: "button" }),
     ],
   ])("does not throw for a keyed %s", (_name, make) => {
     const cmp = new DynamicFieldGroupComponent();

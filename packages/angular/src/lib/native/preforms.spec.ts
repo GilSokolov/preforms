@@ -13,8 +13,8 @@ import { Preforms } from "@preforms/angular/core";
 import {
   FormElement,
   OutputField,
-  ResetButton,
-  SubmitButton,
+  Reset,
+  Submit,
   TextField,
 } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -135,7 +135,7 @@ describe("<preforms> (native)", () => {
   describe("submit", () => {
     const fields = () => [
       new TextField({ key: "name", label: "Name", required: true }),
-      new SubmitButton("Save"),
+      new Submit("Save"),
     ];
 
     it("does not emit while the form is invalid, and reveals the errors", async () => {
@@ -172,7 +172,7 @@ describe("<preforms> (native)", () => {
     const fields = () => [
       new TextField({ key: "name", label: "Name", required: true, value: "Ann" }),
       new TextField({ key: "note" }),
-      new ResetButton(),
+      new Reset(),
     ];
     const reset = async (
       el: HTMLElement,

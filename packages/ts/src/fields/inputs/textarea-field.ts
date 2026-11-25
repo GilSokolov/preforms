@@ -11,11 +11,11 @@ import { InputFieldConfigDerived } from "./input.field";
  *
  * @example
  * // Simple usage with just a string value
- * const bio = new TextareaField("bio", "This is my bio.", true);
+ * const bio = new Textarea("bio", "This is my bio.", true);
  *
  * @example
  * // Full configuration usage
- * const description = new TextareaField({
+ * const description = new Textarea({
  *   key: "description",
  *   value: "Enter a detailed description",
  *   required: true,
@@ -26,7 +26,7 @@ import { InputFieldConfigDerived } from "./input.field";
  *
  * @template T - The type of the field value (string by default)
  */
-export class TextareaField extends FormField<string> {
+export class Textarea extends FormField<string> {
   /**
    * @param configOrKey - The field key as a string or a full field configuration object
    * @param value - Optional initial value if `configOrKey` is a string

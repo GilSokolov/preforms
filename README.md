@@ -31,7 +31,7 @@ reorder with up and down buttons, so there is no extra dependency.
 import { Component } from "@angular/core";
 import { Preforms } from "@preforms/angular/core";
 import { provideNativeForms } from "@preforms/angular/native";
-import { Email, Password, SubmitButton } from "@preforms/ts";
+import { Email, Password, Submit } from "@preforms/ts";
 
 @Component({
   selector: "app-login",
@@ -40,7 +40,7 @@ import { Email, Password, SubmitButton } from "@preforms/ts";
   template: `<preforms [fields]="fields" />`,
 })
 export class LoginComponent {
-  fields = [new Email(), new Password(), new SubmitButton("Sign in")];
+  fields = [new Email(), new Password(), new Submit("Sign in")];
 }
 ```
 
@@ -57,7 +57,7 @@ only when the form is valid.
   template: `<preforms [fields]="fields" (submittedData)="signIn($event)" />`,
 })
 export class LoginComponent {
-  fields = [new Email(), new Password(), new SubmitButton("Sign in")];
+  fields = [new Email(), new Password(), new Submit("Sign in")];
 
   signIn(value: Record<string, unknown>) {
     console.log(value); // { email: "...", password: "..." }
@@ -83,12 +83,12 @@ When the form comes from a server, let the definition decide: add an `ErrorSumma
 Give a field its own `value`, or patch several at once with `[value]`:
 
 ```ts
-import { Email, SubmitButton, TextField } from "@preforms/ts";
+import { Email, Submit, TextField } from "@preforms/ts";
 
 fields = [
   new Email("ann@example.com"), // a field's own initial value
   new TextField({ key: "city" }),
-  new SubmitButton("Save"),
+  new Submit("Save"),
 ];
 ```
 
@@ -490,7 +490,7 @@ If your backend already describes a payload with JSON Schema, build the form fro
 import { fromJsonSchema } from "@preforms/ts";
 
 const { fields, warnings } = fromJsonSchema(schema);
-// <preforms [fields]="fields" />   (add a SubmitButton yourself)
+// <preforms [fields]="fields" />   (add a Submit yourself)
 ```
 
 It maps `string` (with `format`, `minLength`, `maxLength`, `pattern`), `number` and

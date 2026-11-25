@@ -2,24 +2,24 @@ import { FormField } from "../../core";
 import { InputFieldConfigDerived } from "./input.field";
 
 /**
- * ToggleField represents a boolean on/off switch.
+ * Toggle represents a boolean on/off switch.
  *
- * Semantically different from CheckboxField:
+ * Semantically different from Checkbox:
  * - Toggle → enable/disable, on/off
  * - Checkbox → accept/confirm
  *
  * Examples:
  * ```ts
- * new ToggleField("enableNotifications", setting?.enableNotifications);
+ * new Toggle("enableNotifications", setting?.enableNotifications);
  *
- * new ToggleField({
+ * new Toggle({
  *   key: "darkMode",
  *   label: "Dark mode",
  *   value: true,
  * });
  * ```
  */
-export class ToggleField extends FormField<boolean> {
+export class Toggle extends FormField<boolean> {
   constructor(
     keyOrConfig: string | InputFieldConfigDerived<boolean>,
     value = false,

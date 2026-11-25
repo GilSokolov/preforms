@@ -1,5 +1,5 @@
 import { FormControl } from "@angular/forms";
-import { PhoneField } from "@preforms/ts";
+import { Phone } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
 import { FormValidationService } from "../services/validation.service";
 import { phoneValidator } from "./phone.validator";
@@ -24,11 +24,11 @@ describe("phoneValidator", () => {
 
   it("is added for a phone field and not for a plain tel input", () => {
     const service = new FormValidationService();
-    const fails = (field: PhoneField, value: string) =>
+    const fails = (field: Phone, value: string) =>
       service.getValidators(field).some((v) => v(new FormControl(value)));
 
-    expect(fails(new PhoneField({ key: "p" }), "123")).toBe(true);
-    expect(fails(new PhoneField({ key: "p" }), "+35799123456")).toBe(false);
+    expect(fails(new Phone({ key: "p" }), "123")).toBe(true);
+    expect(fails(new Phone({ key: "p" }), "+35799123456")).toBe(false);
     expect(service.getValidators({ type: "tel", component: "input" } as any)).toHaveLength(0);
   });
 });

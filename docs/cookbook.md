@@ -37,7 +37,7 @@ valid data.
 const loginFields = [
   new Email(),
   new Password({ minLength: 8 }),
-  new SubmitButton("Sign in"),
+  new Submit("Sign in"),
 ];
 ```
 
@@ -92,7 +92,7 @@ const signupFields = [
       },
     ],
   }),
-  new SubmitButton("Create account"),
+  new Submit("Create account"),
 ];
 ```
 
@@ -120,7 +120,7 @@ const usernameFields = [
       },
     ],
   }),
-  new SubmitButton("Register"),
+  new Submit("Register"),
 ];
 // The server answers with a patch for the field:
 // [{ id: "username", errors: { taken: { message: "already taken" } } }]
@@ -223,7 +223,7 @@ The same two triggers drive `required` and `disabled`, not only `hidden`. The st
 <!-- recipe: state-flags -->
 ```ts
 const contactFields = [
-  new CheckboxField({
+  new Checkbox({
     key: "contactMe",
     label: "Contact me by email",
     triggers: [
@@ -253,7 +253,7 @@ const contactFields = [
       { on: "click", do: TriggerAction.TOGGLE, target: "notes", toggle: ["disabled"] },
     ],
   }),
-  new SubmitButton("Save"),
+  new Submit("Save"),
 ];
 ```
 
@@ -296,7 +296,7 @@ const orderFields = [
       Aggregate.unique("name"),
     ],
   }),
-  new SubmitButton("Place order"),
+  new Submit("Place order"),
 ];
 ```
 
@@ -327,7 +327,7 @@ export class EditProfilePage implements HasPreforms {
   fields = [
     new TextField({ key: "name", label: "Name" }),
     new Email({ key: "email", label: "Email" }),
-    new SubmitButton("Save"),
+    new Submit("Save"),
   ];
 }
 
@@ -389,7 +389,7 @@ example. It has no snippet here because it is a component, not a form definition
 // On the server
 const json = JSON.stringify(
   new FormSchema({
-    fields: [new Email(), new Password({ minLength: 8 }), new SubmitButton("Sign in")],
+    fields: [new Email(), new Password({ minLength: 8 }), new Submit("Sign in")],
   }),
 );
 
@@ -437,7 +437,7 @@ provideDynamicFormLazyFields([
 ]);
 ```
 
-`<preforms [fields]="[new EditorField('blogContent'), new SubmitButton('Save')]" />` now renders the
+`<preforms [fields]="[new EditorField('blogContent'), new Submit('Save')]" />` now renders the
 editor. The loader runs the first time a form contains an `editor` field, so a page without one
 never fetches Quill. In the example build, Quill is its own chunk of about 50 kB gzipped, kept out
 of the initial bundle.

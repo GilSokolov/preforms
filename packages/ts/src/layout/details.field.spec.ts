@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DetailsField } from "./details.field";
+import { Details } from "./details.field";
 import { TextField } from "../fields/inputs/text-field";
 
-describe("DetailsField", () => {
+describe("Details", () => {
   it("sets component to 'details'", () => {
-    const field = new DetailsField({
+    const field = new Details({
       key: "personalInfo",
       fields: [new TextField("name")],
     });
@@ -14,7 +14,7 @@ describe("DetailsField", () => {
 
   it("stores the nested fields", () => {
     const fields = [new TextField("name")];
-    const field = new DetailsField({ key: "personalInfo", fields });
+    const field = new Details({ key: "personalInfo", fields });
 
     expect(field.fields).toBe(fields);
   });

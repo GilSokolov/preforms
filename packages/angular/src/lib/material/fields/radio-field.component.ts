@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { flattenOptions, RadioField } from "@preforms/ts";
+import { flattenOptions, Radio } from "@preforms/ts";
 
 @DynamicFormElement({ component: "radio" })
 @Component({
@@ -37,7 +37,7 @@ import { flattenOptions, RadioField } from "@preforms/ts";
 })
 export class RadioFieldComponent extends BaseFieldComponent<
   FormControl,
-  RadioField
+  Radio
 > {
   get flatOptions() {
     return flattenOptions(this.field.options);

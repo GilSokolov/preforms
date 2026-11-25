@@ -8,7 +8,7 @@ import { Preforms, provideHttpFetcher } from "@preforms/angular/core";
 import {
   FormElement,
   FormFieldEventType,
-  SubmitButton,
+  Submit,
   TextField,
   TriggerAction,
 } from "@preforms/ts";
@@ -42,7 +42,7 @@ const fields = (debounce?: number) => [
       },
     ],
   }),
-  new SubmitButton("Save"),
+  new Submit("Save"),
 ];
 
 async function settle(fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) {

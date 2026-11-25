@@ -7,7 +7,7 @@ import {
   DynamicFormElement,
   FocusedDirective,
 } from "@preforms/angular/core";
-import { formatMoney, MoneyField, moneySymbol, parseMoney, plainMoney } from "@preforms/ts";
+import { formatMoney, Money, moneySymbol, parseMoney, plainMoney } from "@preforms/ts";
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
@@ -66,7 +66,7 @@ import { CONTROL_STYLES } from "./native-styles";
   imports: [...FORM_FIELD_IMPORTS, AriaAttributesDirective, FocusedDirective],
 })
 export class MoneyFieldComponent
-  extends BaseFieldComponent<FormControl<string>, MoneyField>
+  extends BaseFieldComponent<FormControl<string>, Money>
   implements OnInit
 {
   /** What the box shows. */

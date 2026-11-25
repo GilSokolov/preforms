@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { MeterField } from "./meter.field";
+import { Meter } from "./meter.field";
 
-describe("MeterField", () => {
+describe("Meter", () => {
   it("sets component to 'meter'", () => {
-    const field = new MeterField({ key: "cpu", value: "65" });
+    const field = new Meter({ key: "cpu", value: "65" });
     expect(field.component).toBe("meter");
   });
 
   it("stores low, high, and optimum bounds", () => {
-    const field = new MeterField({
+    const field = new Meter({
       key: "cpu",
       value: "65",
       low: 0,

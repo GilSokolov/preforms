@@ -1,28 +1,29 @@
 import {
-  Fieldset,
-  TextField,
-  Email,
-  Password,
-  TextareaField,
-  FormGrid,
-  InputField,
-  SelectField,
   FormFieldOption,
-  NumberField,
-  DetailsField,
-  DialogField,
-  FormRow,
   FormField,
-  OutputField,
-  Name,
-  SubmitButton,
-  CloseDialogButton,
   FieldArray,
   FieldGroup,
-  CheckboxField,
-  RadioField,
-  CheckboxGroupField,
 } from '@preforms/ts';
+import { Submit, CloseDialog } from '@preforms/ts/buttons';
+import {
+  TextField,
+  Textarea,
+  InputField,
+  SelectField,
+  NumberField,
+  OutputField,
+  Checkbox,
+  Radio,
+  CheckboxGroup,
+} from '@preforms/ts/fields';
+import {
+  Fieldset,
+  FormGrid,
+  Details,
+  Dialog,
+  FormRow,
+} from '@preforms/ts/layout';
+import { Email, Password, Name } from '@preforms/ts/semantic';
 
 export const smallForm = [
   new InputField({ key: 'test-checkbox', type: 'checkbox' }),
@@ -50,6 +51,6 @@ export const smallForm = [
       },
     ],
   }),
-  new RadioField('gender', ['male', 'female']),
-  new CheckboxGroupField('notifications', ['email', 'sms', 'push'], ['email']),
+  new Radio('gender', ['male', 'female']),
+  new CheckboxGroup('notifications', ['email', 'sms', 'push'], ['email']),
 ];

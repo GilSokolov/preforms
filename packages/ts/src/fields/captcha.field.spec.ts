@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { CaptchaField } from "./captcha.field";
+import { Captcha } from "./captcha.field";
 
-describe("CaptchaField", () => {
+describe("Captcha", () => {
   it("sets component to 'captcha' and keys the token as 'captcha'", () => {
-    const field = new CaptchaField({ provider: "turnstile", siteKey: "k" });
+    const field = new Captcha({ provider: "turnstile", siteKey: "k" });
     expect(field.component).toBe("captcha");
     expect(field.key).toBe("captcha");
   });
 
   it("is always required, even when the config says otherwise", () => {
-    const field = new CaptchaField({
+    const field = new Captcha({
       provider: "turnstile",
       siteKey: "k",
       required: false,
@@ -18,7 +18,7 @@ describe("CaptchaField", () => {
   });
 
   it("stores the provider settings", () => {
-    const field = new CaptchaField({
+    const field = new Captcha({
       key: "token",
       provider: "turnstile",
       siteKey: "k",

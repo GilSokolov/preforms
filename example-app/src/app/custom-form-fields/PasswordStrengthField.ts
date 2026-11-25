@@ -1,4 +1,5 @@
-// import { InputFieldConfigDerived, NumberField } from '@preforms/ts';
+// import { InputFieldConfigDerived } from '@preforms/ts';
+import { NumberField } from '@preforms/ts/fields';
 
 // interface PasswordStrengthFieldConfig extends InputFieldConfigDerived<number> {
 //   low: number;

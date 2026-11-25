@@ -8,12 +8,12 @@ import {
   signal,
 } from "@angular/core";
 import { FormControl } from "@angular/forms";
-import { CaptchaField, FormEventType } from "@preforms/ts";
+import { Captcha, FormEventType } from "@preforms/ts";
 import { BaseFieldComponent, DynamicFormElement, FormEvent } from "@preforms/angular/core";
 import { CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
 
 /**
- * The `CaptchaField` renderer: finds the provider the field names, lets it draw its
+ * The `Captcha` renderer: finds the provider the field names, lets it draw its
  * widget, and keeps the control's value equal to the current token (empty while there is
  * none, so the required rule holds submit back). Tokens are single-use, so the widget is
  * reset after every submit and every form reset.
@@ -40,7 +40,7 @@ import { CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
     }
   `,
 })
-export class CaptchaFieldComponent extends BaseFieldComponent<FormControl<string | null>, CaptchaField> {
+export class CaptchaFieldComponent extends BaseFieldComponent<FormControl<string | null>, Captcha> {
   private readonly providers = inject(CAPTCHA_PROVIDERS, { optional: true });
   private readonly lifetime = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

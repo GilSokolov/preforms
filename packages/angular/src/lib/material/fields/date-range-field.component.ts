@@ -3,7 +3,7 @@ import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
-import { DateField, DateRangeField } from "@preforms/ts";
+import { DateField, DateRange } from "@preforms/ts";
 import { MatInputModule } from "@angular/material/input";
 
 @DynamicFormElement({ component: "date-range" })
@@ -55,7 +55,7 @@ import { MatInputModule } from "@angular/material/input";
 })
 export class DateRangeFieldComponent extends BaseFieldComponent<
   FormGroup,
-  DateRangeField
+  DateRange
 > {
   get isMobile() {
     return typeof window !== "undefined" && window.innerWidth < 641;

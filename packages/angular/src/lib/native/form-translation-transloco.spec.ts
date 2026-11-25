@@ -8,7 +8,7 @@ import {
 } from "@angular/platform-browser/testing";
 import { provideTransloco, TRANSLOCO_LOADER, TranslocoService } from "@jsverse/transloco";
 import { Preforms, provideFormTranslation } from "@preforms/angular/core";
-import { SelectField, SubmitButton, TextField } from "@preforms/ts";
+import { SelectField, Submit, TextField } from "@preforms/ts";
 import { delay, of } from "rxjs";
 import { map, switchMap } from "rxjs/operators";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -30,7 +30,7 @@ const files: Record<string, object> = {
 const fields = [
   new TextField({ key: "name", label: "Name" }),
   new SelectField({ key: "country", label: "Country", options: ["fr"] }),
-  new SubmitButton({ key: "send", label: "Send" }),
+  new Submit({ key: "send", label: "Send" }),
 ];
 
 @Component({

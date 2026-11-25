@@ -1,7 +1,7 @@
 import { FormField, FormFieldConfig } from "../../core";
 
 /**
- * Configuration for a `MoneyField`.
+ * Configuration for a `Money`.
  *
  * @property currency - ISO 4217 code, e.g. `"EUR"`. It sets the symbol and the number of
  *   decimals (2 for USD, 0 for JPY). Default `"USD"`.
@@ -22,9 +22,9 @@ export interface MoneyFieldConfig extends Omit<FormFieldConfig<string>, "compone
  * amount grouped and padded (`1,234.50`) while the field is not focused.
  *
  * @example
- * new MoneyField({ key: "price", label: "Price", currency: "EUR", min: 0 });
+ * new Money({ key: "price", label: "Price", currency: "EUR", min: 0 });
  */
-export class MoneyField extends FormField<string> {
+export class Money extends FormField<string> {
   currency: string;
   locale?: string;
 

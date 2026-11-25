@@ -3,20 +3,19 @@ import { Preforms } from '@preforms/angular/core';
 import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import {
-  DialogField,
   FieldButton,
   FieldGroup,
   FieldWrapper,
-  Divider,
   FormFieldEventType,
-  FormImage,
-  Title,
+  TriggerAction,
+} from '@preforms/ts';
+import {
   InputField,
   NumberField,
   OutputField,
   SelectField,
-  TriggerAction,
-} from '@preforms/ts';
+} from '@preforms/ts/fields';
+import { Dialog, Divider, FormImage, Title } from '@preforms/ts/layout';
 
 import { from } from 'rxjs';
 
@@ -157,7 +156,7 @@ export class DynamicFormFetchRemoteComponent {
       for: ['p1', 'p2'],
       hidden: true,
     }),
-    new DialogField({
+    new Dialog({
       key: 'popup',
       fields: [],
       triggers: [

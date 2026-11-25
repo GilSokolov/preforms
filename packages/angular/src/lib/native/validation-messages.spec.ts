@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms, provideValidationMessages } from "@preforms/angular/core";
-import { SubmitButton, TextField } from "@preforms/ts";
+import { Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -22,7 +22,7 @@ class HostComponent {
   fields = [
     new TextField({ key: "name", label: "Name", required: true }),
     new TextField({ key: "code", label: "Code", minLength: 5, value: "abc" }),
-    new SubmitButton({ label: "Send" }),
+    new Submit({ label: "Send" }),
   ];
 }
 

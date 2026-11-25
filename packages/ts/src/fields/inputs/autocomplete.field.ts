@@ -1,7 +1,7 @@
 import { FormFieldOption, FormField, FormFieldConfig } from "../../core";
 
 /**
- * Configuration for AutocompleteField
+ * Configuration for Autocomplete
  */
 export interface AutocompleteFieldConfig extends FormFieldConfig<string> {
   /**
@@ -15,19 +15,19 @@ export interface AutocompleteFieldConfig extends FormFieldConfig<string> {
 }
 
 /**
- * AutocompleteField allows the user to type freely and see a filtered list of options.
+ * Autocomplete allows the user to type freely and see a filtered list of options.
  *
  * Example:
  * ```ts
- * new AutocompleteField("country", ["Cyprus", "France", "Germany"]);
+ * new Autocomplete("country", ["Cyprus", "France", "Germany"]);
  *
- * new AutocompleteField("country", [
+ * new Autocomplete("country", [
  *   { value: "CY", label: "Cyprus" },
  *   { value: "FR", label: "France" },
  * ]);
  * ```
  */
-export class AutocompleteField extends FormField<string> {
+export class Autocomplete extends FormField<string> {
   maxSuggestions?: number;
 
   constructor(

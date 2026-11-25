@@ -27,6 +27,16 @@
         "default": "./dist/fields/index.cjs"
       }
     },
+    "./semantic": {
+      "import": {
+        "types": "./dist/fields/semantic/index.d.ts",
+        "default": "./dist/fields/semantic/index.js"
+      },
+      "require": {
+        "types": "./dist/fields/semantic/index.d.cts",
+        "default": "./dist/fields/semantic/index.cjs"
+      }
+    },
     "./buttons": {
       "import": {
         "types": "./dist/buttons/index.d.ts",
@@ -88,7 +98,7 @@
   "author": "Gil Sokolov",
   "license": "MIT",
   "scripts": {
-    "build": "tsup src/index.ts src/fields/index.ts src/buttons/index.ts src/layout/index.ts src/external/index.ts --format esm,cjs --dts --clean",
+    "build": "tsup src/index.ts src/fields/index.ts src/fields/semantic/index.ts src/buttons/index.ts src/layout/index.ts src/external/index.ts --format esm,cjs --dts --clean",
     "dev": "tsup --watch",
     "lint": "eslint .",
     "test": "vitest run",

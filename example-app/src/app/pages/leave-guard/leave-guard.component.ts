@@ -3,7 +3,9 @@ import { RouterLink } from '@angular/router';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { HasPreforms } from '@preforms/angular/router';
-import { Email, SubmitButton, TextField } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { TextField } from '@preforms/ts/fields';
+import { Email } from '@preforms/ts/semantic';
 
 /**
  * Leaving with unsaved changes: edit a field, then follow the link, or reload the tab.
@@ -46,6 +48,6 @@ export class LeaveGuardComponent implements HasPreforms {
   fields = [
     new TextField({ key: 'name', label: 'Name' }),
     new Email({ key: 'email', label: 'Email' }),
-    new SubmitButton('Save'),
+    new Submit('Save'),
   ];
 }

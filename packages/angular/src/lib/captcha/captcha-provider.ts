@@ -1,7 +1,7 @@
 import { InjectionToken, type Provider } from "@angular/core";
 import { CaptchaFieldComponent } from "./captcha-field.component";
 
-/** What a `CaptchaField` asks a provider to draw. */
+/** What a `Captcha` asks a provider to draw. */
 export interface CaptchaRenderOptions {
   siteKey: string;
   theme?: "light" | "dark" | "auto";
@@ -36,7 +36,7 @@ export interface CaptchaProvider {
   render(el: HTMLElement, options: CaptchaRenderOptions): Promise<CaptchaWidget>;
 }
 
-/** The registered providers by name; the name is the `provider` of a `CaptchaField`. */
+/** The registered providers by name; the name is the `provider` of a `Captcha`. */
 export const CAPTCHA_PROVIDERS = new InjectionToken<Record<string, CaptchaProvider>>(
   "PREFORMS_CAPTCHA_PROVIDERS",
 );
