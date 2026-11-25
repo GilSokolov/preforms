@@ -1,13 +1,14 @@
 # Cookbook
 
-Ten recipes for forms people actually build. Each one is a problem, the code, and why it works.
+Eleven recipes for forms people actually build. Each one is a problem, the code, and why it works.
 Read [Concepts](concepts.md) first if "trigger" and "projection" are new words.
 
 The code on this page is the code in
 [`packages/angular/src/lib/cookbook.spec.ts`](../packages/angular/src/lib/cookbook.spec.ts). That
 file is type-checked (`pnpm --filter @preforms/angular typecheck:cookbook`), most recipes are run
 in it, and a second spec fails if this page and that file disagree. The edit form (recipe 7) is
-compiled but not run, and the wizard (recipe 9) has no snippet here.
+compiled but not run, the wizard (recipe 9) has no snippet here, and the rich-text field (recipe 11)
+is a component that lives in the example app, which builds it.
 
 Every snippet assumes the imports a form needs: field classes and `TriggerAction` from
 `@preforms/ts`, `Preforms` from `@preforms/angular/core`, and `provideNativeForms()` (or the
@@ -24,6 +25,7 @@ example app (`pnpm start:example`, folder `example-app/src/app/examples`).
 8. [Show a server's errors after submit](#8-show-a-servers-errors-after-submit)
 9. [A multi-step wizard](#9-a-multi-step-wizard)
 10. [A form that comes from a server as JSON](#10-a-form-that-comes-from-a-server-as-json)
+11. [A rich-text field, loaded only when used](#11-a-rich-text-field-loaded-only-when-used)
 
 ## 1. Login form
 
@@ -400,6 +402,59 @@ and the parsed result renders as it is, with no rebuilding step. Two things do n
 regular expression flags and function conditions (use an operator condition, and an ISO string for
 a date). `@preforms/ts` ships a JSON Schema (`form.schema.json`) to check a definition before it is
 sent. See "Forms as JSON" in the [README](../README.md).
+
+## 11. A rich-text field, loaded only when used
+
+**Problem:** one form needs a rich-text editor, but the editor is large and most pages never show it.
+
+Preforms ships no rich-text field, and should not: an editor is tens of kilobytes the library
+cannot spare. Build it as a custom field and register it lazily, so its code is a separate chunk
+that downloads only when a form with that field is rendered. This is the `lazy-loading` example
+(`example-app/src/app/examples/lazy-loading`), with [Quill](https://quilljs.com) through `ngx-quill`.
+
+```ts
+// 1. The field model: a name for the component, nothing else.
+export class EditorField extends FormField<string> {
+  constructor(key: string) {
+    super({ component: "editor", key });
+  }
+}
+
+// 2. The component. It extends BaseFieldComponent, so it gets `control` and `field`.
+@Component({
+  selector: "app-editor",
+  imports: [QuillModule, ReactiveFormsModule],
+  template: `<quill-editor [formControl]="control" />`,
+})
+export class EditorComponent extends BaseFieldComponent<FormControl<string>, EditorField> {}
+
+// 3. Register it with a loader, once, in the application providers.
+provideDynamicFormLazyFields([
+  {
+    type: "editor",
+    loader: () => import("./editor.component").then((m) => m.EditorComponent),
+  },
+]);
+```
+
+`<preforms [fields]="[new EditorField('blogContent'), new SubmitButton('Save')]" />` now renders the
+editor. The loader runs the first time a form contains an `editor` field, so a page without one
+never fetches Quill. In the example build, Quill is its own chunk of about 50 kB gzipped, kept out
+of the initial bundle.
+
+Three things to know before you ship it:
+
+- **The value is HTML.** Quill gives the form a string of markup. Treat it as untrusted on the
+  server and sanitize it there, and sanitize it again before showing it anywhere; the form does not.
+- **Styles are yours to load.** The example adds Quill's stylesheet from a CDN when the component
+  starts, which is fine for a demo. In an app, import the stylesheet in `angular.json` or from a
+  lazy route instead, so nothing is fetched from a third-party host at run time.
+- **It sits outside the built-in field chrome.** The component above shows no label, hint or error.
+  Wrap it in `<preforms-form-field [field]="field" [control]="control" [error]="error">` (exported by
+  `@preforms/angular/native`) to get them. Its label points at an element with the field's id, and
+  Quill's editor has none, so also give the editor an `aria-label` for screen readers.
+
+Only components you registered can be loaded this way; see [Security](security.md).
 
 ## Where next
 
