@@ -685,6 +685,11 @@ that is compiled and run in the test suite: [docs/cookbook.md](docs/cookbook.md)
 Which field models the native and Material renderers can draw, and the gaps:
 [docs/field-matrix.md](docs/field-matrix.md).
 
+## Translating a form
+
+Translating labels and the built-in validation messages, with `$localize` or a runtime library:
+[docs/i18n.md](docs/i18n.md).
+
 ## Migrating from Reactive Forms
 
 Validators, cross-field rules, `valueChanges`, arrays and server errors side by side, and

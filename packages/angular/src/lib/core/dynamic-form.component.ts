@@ -1,9 +1,11 @@
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   computed,
   DestroyRef,
+  effect,
   EventEmitter,
   inject,
   Input,
@@ -11,6 +13,7 @@ import {
   Output,
   signal,
   Signal,
+  untracked,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import type { ErrorTiming } from "./utils/validation-helpers";
@@ -35,6 +38,8 @@ import { DynamicFormSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
 import { FieldState, FormService } from "./services";
 import { LoaderService } from "./services/loader.service";
+import { FORM_TRANSLATION } from "./tokens/form-translation.token";
+import { retranslateFields, translateFields } from "./utils/translate-fields";
 
 /** Set by Angular: false in a production build, so the check below is dropped. */
 declare const ngDevMode: unknown;
@@ -300,9 +305,24 @@ export class Preforms<
   private applying = false;
   private stateSub?: Subscription;
 
+  private readonly translation = inject(FORM_TRANSLATION, { optional: true });
+  private readonly changeDetector = inject(ChangeDetectorRef);
+
   constructor() {
     super();
     this.destroy.onDestroy(() => this.window?.removeEventListener("beforeunload", this.onBeforeUnload));
+    // A language change translates the fields on screen again, in place: no rebuild, so
+    // nothing the user typed is lost.
+    effect(() => {
+      this.translation?.language?.();
+      untracked(() => {
+        if (!this.ready || !this.translation) return;
+        retranslateFields(this.formService.fields, this.translation.translate, this.formSchema.id);
+        this.tick.update((n) => n + 1);
+        // `<preforms>` is OnPush: without this the fields keep showing the old texts.
+        this.changeDetector.markForCheck();
+      });
+    });
   }
 
   /** Listens for unload only while `warnOnUnload` is on and the form is dirty. */
@@ -465,6 +485,9 @@ export class Preforms<
       fields = [new ErrorSummary({ title: this.summaryTitle }), ...fields];
     }
 
+    if (this.translation) {
+      fields = translateFields(fields, this.translation.translate, this.formSchema.id);
+    }
     this.formService.init(fields);
 
     // Keep a shown summary current: a fixed error drops out of it.
