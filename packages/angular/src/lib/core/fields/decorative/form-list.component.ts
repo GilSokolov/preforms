@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
 import { List } from "@preforms/ts";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
-@DynamicFormElement({ component: "list" })
+@PreformsElement({ component: "list" })
 @Component({
   selector: "preforms-form-list",
   template: `

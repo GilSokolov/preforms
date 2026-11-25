@@ -2,11 +2,11 @@ import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { DateField, DateRange } from "@preforms/ts";
 import { MatInputModule } from "@angular/material/input";
 
-@DynamicFormElement({ component: "date-range" })
+@PreformsElement({ component: "date-range" })
 @Component({
   selector: "preforms-mat-date-range",
   template: `

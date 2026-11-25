@@ -68,6 +68,39 @@ there for the transition, not forever.
 `Meter` is now `FormField<number>`, and `MeterConfig` no longer asks for a `component`.
 If you passed a string `value`, pass a number.
 
+## `@preforms/angular` names from before the rename to Preforms
+
+The component is `Preforms`, so the old `DynamicForm*` names now say `Preforms`:
+
+| Old | New |
+|---|---|
+| `DynamicFormElement` | `PreformsElement` |
+| `DynamicFormElementConfig` | `PreformsElementConfig` |
+| `DynamicFormRegistry` | `PreformsRegistry` |
+| `DynamicFormField` | `PreformsField` |
+| `ResolvedDynamicFormField` | `ResolvedPreformsField` |
+| `DynamicFieldLoader` | `PreformsFieldLoader` |
+| `DynamicFormSubmitEvent` | `PreformsSubmitEvent` |
+| `DynamicFormFetcher` | `PreformsFetcher` |
+| `DynamicFieldComponent` | `PreformsFieldComponent` |
+| `DynamicFieldGroupComponent` | `PreformsFieldGroupComponent` |
+| `provideDynamicFormLazyFields` | `providePreformsLazyFields` |
+| `DYNAMIC_FORM_FETCHER` | `PREFORMS_FETCHER` |
+| `DYNAMIC_FORM_ELEMENTS` | `PREFORMS_ELEMENTS` |
+| `DYNAMIC_FORM_LAZY_FIELDS` | `PREFORMS_LAZY_FIELDS` |
+
+The `@DynamicFormElement` decorator is now `@PreformsElement`, and the generated default `formId` starts with `preforms-` instead of `dynamic-form-`. Search and replace with word boundaries:
+
+```sh
+find src -name '*.ts' -print0 | xargs -0 sed -i -E \
+  -e 's/\bDynamicForm(Element|Registry|Field|SubmitEvent|Fetcher)(Config)?\b/Preforms\1\2/g' \
+  -e 's/\bResolvedDynamicFormField\b/ResolvedPreformsField/g' \
+  -e 's/\bDynamicFieldLoader\b/PreformsFieldLoader/g' \
+  -e 's/\bDynamic(Field|FieldGroup)Component\b/Preforms\1Component/g' \
+  -e 's/\bprovideDynamicFormLazyFields\b/providePreformsLazyFields/g' \
+  -e 's/\bDYNAMIC_FORM_(FETCHER|ELEMENTS|LAZY_FIELDS)\b/PREFORMS_\1/g'
+```
+
 ## What kept its name
 
 These keep the suffix because the bare name would shadow a browser global or a common

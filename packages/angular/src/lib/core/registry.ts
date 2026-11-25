@@ -1,13 +1,13 @@
 import { ValidatorFn, AsyncValidatorFn } from "@angular/forms";
 import { canonicalComponent } from "@preforms/ts";
-import { DynamicFieldLoader, DynamicFormField } from "./models";
+import { PreformsFieldLoader, PreformsField } from "./models";
 
-export class DynamicFormRegistry {
-  private static registry = new Map<string, DynamicFormField>();
+export class PreformsRegistry {
+  private static registry = new Map<string, PreformsField>();
 
   static register(
     type: string,
-    loader: DynamicFieldLoader,
+    loader: PreformsFieldLoader,
     options: {
       validators?: ValidatorFn[];
       asyncValidators?: AsyncValidatorFn[];
@@ -15,14 +15,14 @@ export class DynamicFormRegistry {
   ) {
     if (this.registry.has(type)) {
       console.warn(
-        `DynamicFormField '${type}' is already registered. Overwriting.`,
+        `PreformsField '${type}' is already registered. Overwriting.`,
       );
     }
 
     this.registry.set(type, { type, loader, ...options });
   }
 
-  static resolve(type: string): DynamicFormField | undefined {
+  static resolve(type: string): PreformsField | undefined {
     return this.registry.get(type) ?? this.registry.get(canonicalComponent(type));
   }
 
@@ -30,7 +30,7 @@ export class DynamicFormRegistry {
     this.registry.clear();
   }
 
-  static list(): DynamicFormField[] {
+  static list(): PreformsField[] {
     return Array.from(this.registry.values());
   }
 }

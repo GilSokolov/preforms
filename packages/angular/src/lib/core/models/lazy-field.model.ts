@@ -1,20 +1,20 @@
 import { Type } from "@angular/core";
 import { ValidatorFn, AsyncValidatorFn } from "@angular/forms";
 
-export type DynamicFieldLoader = () => Promise<Type<any>>;
+export type PreformsFieldLoader = () => Promise<Type<any>>;
 
 /**
  * Represents a lazy-loadable form field.
- * Use `provideDynamicFormLazyFields` to register these with DI.
+ * Use `providePreformsLazyFields` to register these with DI.
  */
-export interface DynamicFormField {
+export interface PreformsField {
   type: string;
-  loader: DynamicFieldLoader;
+  loader: PreformsFieldLoader;
   validators?: ValidatorFn[];
   asyncValidators?: AsyncValidatorFn[];
 }
 
-export interface ResolvedDynamicFormField {
+export interface ResolvedPreformsField {
   type: string;
   component: Type<any> | null;
   validators?: ValidatorFn[];

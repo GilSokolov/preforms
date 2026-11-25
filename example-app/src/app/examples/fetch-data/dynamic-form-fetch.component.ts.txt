@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FormElement, FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
@@ -16,7 +16,7 @@ import { Observable, of } from 'rxjs';
   providers: [
     NATIVE_FORM_ELEMENTS,
     {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string): Observable<Partial<FormElement>[]> => {
         // simulate API returning fields based on selection
         const selection = url.split('/').pop();

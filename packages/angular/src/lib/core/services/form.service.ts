@@ -20,10 +20,10 @@ import {
   TriggerEngine,
 } from "@preforms/ts";
 
-import { DynamicFormSubmitEvent } from "../models/submit-payload.model";
+import { PreformsSubmitEvent } from "../models/submit-payload.model";
 
 import { SubmitMetadata } from "../models/submit-metadata";
-import { DYNAMIC_FORM_FETCHER, FETCH_POLICY } from "../tokens";
+import { PREFORMS_FETCHER, FETCH_POLICY } from "../tokens";
 import { isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
 import { untilDestroyed } from "../utils";
 import { convertToNestedObject } from "../utils/convertToNestedObject.util";
@@ -71,7 +71,7 @@ const SERVER_ERROR = "server";
 
 @Injectable()
 export class FormService implements TriggerContext {
-  formId = `dynamic-form-${crypto.randomUUID()}`;
+  formId = `preforms-${crypto.randomUUID()}`;
   fields!: FormElement[];
   form!: FormGroup;
 
@@ -143,7 +143,7 @@ export class FormService implements TriggerContext {
   private adapterRegistry = inject(LoadAdapterRegistry);
 
   private triggerEngine = new TriggerEngine(this);
-  private readonly fetcher = inject(DYNAMIC_FORM_FETCHER, { optional: true });
+  private readonly fetcher = inject(PREFORMS_FETCHER, { optional: true });
   private readonly fetchPolicy = inject(FETCH_POLICY, { optional: true });
   private readonly messages = inject(VALIDATION_MESSAGES, { optional: true });
   private cd = inject(ChangeDetectorRef);
@@ -449,7 +449,7 @@ export class FormService implements TriggerContext {
 
   getEventPayload<T = Record<string, undefined>>(
     meta: SubmitMetadata = {},
-  ): DynamicFormSubmitEvent<T> {
+  ): PreformsSubmitEvent<T> {
     const { action, method, buttonData } = meta;
     return {
       data: this.getFormData(buttonData),

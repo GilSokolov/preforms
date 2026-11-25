@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import {
-  DYNAMIC_FORM_FETCHER,
+  PREFORMS_FETCHER,
   LoadAdapter,
   Preforms,
   provideFetchPolicy,
@@ -62,7 +62,7 @@ async function render(trigger: FieldTrigger, providers: Provider[] = []) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      { provide: DYNAMIC_FORM_FETCHER, useValue: fetcher },
+      { provide: PREFORMS_FETCHER, useValue: fetcher },
       provideLoadAdapter(HttpStubAdapter),
       provideLoadAdapter(WebsocketStubAdapter),
       ...providers,

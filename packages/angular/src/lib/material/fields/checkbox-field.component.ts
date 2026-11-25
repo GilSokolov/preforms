@@ -1,10 +1,10 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 
-@DynamicFormElement({ component: "checkbox" })
+@PreformsElement({ component: "checkbox" })
 @Component({
   selector: "preforms-mat-checkbox",
   template: `

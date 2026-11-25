@@ -4,8 +4,8 @@ import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { DateRange } from "@preforms/ts";
 import {
   BaseFieldComponent,
-  DynamicFieldGroupComponent,
-  DynamicFormElement,
+  PreformsFieldGroupComponent,
+  PreformsElement,
 } from "@preforms/angular/core";
 
 /**
@@ -13,7 +13,7 @@ import {
  * inputs side by side (stacked when narrow). Each child is an ordinary field, so it keeps its
  * own label, error and ARIA wiring, and the end-after-start check lands on the end date.
  */
-@DynamicFormElement({ component: "date-range" })
+@PreformsElement({ component: "date-range" })
 @Component({
   selector: "preforms-date-range",
   styles: `
@@ -59,6 +59,6 @@ import {
       }
     </fieldset>
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class DateRangeFieldComponent extends BaseFieldComponent<FormGroup, DateRange> {}

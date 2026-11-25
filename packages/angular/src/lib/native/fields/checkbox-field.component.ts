@@ -3,11 +3,11 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
 import { Checkbox } from "@preforms/ts";
 import { FocusedDirective } from "@preforms/angular/core";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES } from "./native-styles";
 
-@DynamicFormElement({ component: "checkbox" })
+@PreformsElement({ component: "checkbox" })
 @Component({
   selector: "preforms-checkbox",
   styles: CHOICE_STYLES,

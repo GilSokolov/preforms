@@ -4,9 +4,9 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
 import { InputField } from "@preforms/ts";
 
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "toggle" })
+@PreformsElement({ component: "toggle" })
 @Component({
   selector: "preforms-mat-toggle",
   template: `

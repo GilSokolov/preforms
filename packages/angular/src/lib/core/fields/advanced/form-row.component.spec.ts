@@ -17,11 +17,11 @@ import { MatInputFieldComponent } from "../../../material/fields/input-field.com
 import { SelectFieldComponent as MatSelect } from "../../../material/fields/select-field.component";
 import { EventService } from "../../services/event.service";
 import { LoaderService } from "../../services/loader.service";
-import { DynamicFieldGroupComponent } from "../base/dynamic-field-group.component";
+import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FormRowComponent } from "./form-row.component";
 
 const rowStyles = readFileSync(
-  resolve(__dirname, "../base/dynamic-field-group.component.css"),
+  resolve(__dirname, "../base/preforms-field-group.component.css"),
   "utf8",
 );
 
@@ -45,7 +45,7 @@ async function render(field: FormRow, material = false, row = true) {
     ],
   });
   // Vitest does not load Angular external component resources.
-  TestBed.overrideComponent(DynamicFieldGroupComponent, {
+  TestBed.overrideComponent(PreformsFieldGroupComponent, {
     set: { styleUrl: undefined, styles: [rowStyles] },
   });
   const control = new FormGroup(
@@ -62,7 +62,7 @@ async function render(field: FormRow, material = false, row = true) {
     fixture.detectChanges();
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
-  const fixture = TestBed.createComponent(DynamicFieldGroupComponent);
+  const fixture = TestBed.createComponent(PreformsFieldGroupComponent);
   fixture.componentInstance.fields = field.fields;
   fixture.componentInstance.control = control;
   fixture.detectChanges();

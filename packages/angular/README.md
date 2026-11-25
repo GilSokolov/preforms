@@ -152,7 +152,7 @@ export class EditorField extends FormField<string> {
 ```
 
 ```ts
-provideDynamicFormLazyFields([
+providePreformsLazyFields([
   {
     type: "editor",
     loader: () => import("./editor.component").then((m) => m.EditorComponent),

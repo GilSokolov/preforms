@@ -3,11 +3,11 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 import { flattenOptions, InputField } from "@preforms/ts";
 
-@DynamicFormElement({ component: "autocomplete" })
+@PreformsElement({ component: "autocomplete" })
 @Component({
   selector: "preforms-mat-autocomplete",
   template: `

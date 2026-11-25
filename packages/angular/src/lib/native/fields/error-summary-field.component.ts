@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { ErrorSummary } from "@preforms/ts";
 import {
   BaseFieldComponent,
-  DynamicFormElement,
+  PreformsElement,
   ErrorSummaryComponent,
   FormService,
 } from "@preforms/angular/core";
@@ -12,7 +12,7 @@ import {
  * failed submit, as links to the fields. It renders nothing until a submit fails.
  * Styled by the `--preforms-*` tokens.
  */
-@DynamicFormElement({ component: "error-summary" })
+@PreformsElement({ component: "error-summary" })
 @Component({
   selector: "preforms-error-summary-field",
   changeDetection: ChangeDetectionStrategy.OnPush,

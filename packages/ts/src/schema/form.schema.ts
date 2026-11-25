@@ -15,7 +15,7 @@ export type FormEnctype =
   | "text/plain";
 
 /**
- * Configuration object for DynamicForm.
+ * Configuration object for Preforms.
  */
 export interface FormSchemaConfig {
   /** List of fields in this form */
@@ -64,7 +64,7 @@ export interface FormSchemaConfig {
 }
 
 /**
- * DynamicForm
+ * Preforms
  *
  * A headless, framework-agnostic form schema.
  * Responsible for describing form structure, metadata, and behavior.

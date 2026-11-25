@@ -18,7 +18,7 @@ import { LoaderService } from "./services/loader.service";
   selector: "preforms-field",
   template: "",
 })
-export class DynamicFieldComponent implements OnInit, OnDestroy {
+export class PreformsFieldComponent implements OnInit, OnDestroy {
   @Input() field!: FormElement;
   @Input() control!: AbstractControl;
   @Output() events = new EventEmitter<FieldEventData>();

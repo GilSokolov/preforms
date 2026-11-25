@@ -9,7 +9,7 @@ import {
 } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { Captcha, FormEventType } from "@preforms/ts";
-import { BaseFieldComponent, DynamicFormElement, FormEvent } from "@preforms/angular/core";
+import { BaseFieldComponent, PreformsElement, FormEvent } from "@preforms/angular/core";
 import { CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
 
 /**
@@ -18,7 +18,7 @@ import { CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
  * none, so the required rule holds submit back). Tokens are single-use, so the widget is
  * reset after every submit and every form reset.
  */
-@DynamicFormElement({ component: "captcha" })
+@PreformsElement({ component: "captcha" })
 @Component({
   selector: "preforms-captcha",
   changeDetection: ChangeDetectionStrategy.OnPush,

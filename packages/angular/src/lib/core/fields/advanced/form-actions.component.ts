@@ -1,16 +1,16 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 
-import { DynamicFieldGroupComponent } from "../base/dynamic-field-group.component";
+import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FormActions } from "@preforms/ts";
 import { BaseFieldComponent } from "../base/base-field.component";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 
 /**
  * A form's action buttons, drawn at the inline end in DOM order. The only
  * styling hook is the `form-actions` class and `--preforms-form-actions-gap`.
  */
-@DynamicFormElement({ component: "form-actions" })
+@PreformsElement({ component: "form-actions" })
 @Component({
   selector: "preforms-form-actions",
   styles: `
@@ -32,7 +32,7 @@ import { DynamicFormElement } from "../../decorators";
       [style]="field.style"
     />
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class FormActionsComponent extends BaseFieldComponent<
   FormGroup,

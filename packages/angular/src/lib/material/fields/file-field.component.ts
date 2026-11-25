@@ -7,7 +7,7 @@ import { MatInputModule } from "@angular/material/input";
 
 import {
   AriaAttributesDirective,
-  DynamicFormElement,
+  PreformsElement,
   FileFieldBase,
   FocusedDirective,
 } from "@preforms/angular/core";
@@ -17,7 +17,7 @@ import {
  * (and a Clear button once something is chosen) driving a hidden native file input. The control
  * holds the chosen `File` (or `File[]` when the field is `multiple`).
  */
-@DynamicFormElement({ component: "file" })
+@PreformsElement({ component: "file" })
 @Component({
   selector: "preforms-mat-file",
   template: `

@@ -34,8 +34,8 @@ No export carries an `@internal` tag today.
    An app that imports from both entry points (to mix renderers, or migrate) must alias
    them. Decide before 1.0.0 whether to prefix them (Material already does for two:
    `MatInputFieldComponent`, `MatFieldIconComponent`).
-2. **Value exports referenced nowhere** (not in the library, README, docs or example app): `isOptionGroupConfig`, `isArrayField`, `compile`, `EXTERNAL_FORM_ELEMENTS`, `DYNAMIC_FORM_ELEMENTS`, `FETCH_SCHEMES`, `computeAggregate`, `formatAggregateErrorMessage`, `hasDuplicates`, `operatorLabels`, `buildUniqueByErrorMessage`, `uniqueByValidator`.
-   `DYNAMIC_FORM_ELEMENTS` is an unused injection token (loading goes through the registry),
+2. **Value exports referenced nowhere** (not in the library, README, docs or example app): `isOptionGroupConfig`, `isArrayField`, `compile`, `EXTERNAL_FORM_ELEMENTS`, `PREFORMS_ELEMENTS`, `FETCH_SCHEMES`, `computeAggregate`, `formatAggregateErrorMessage`, `hasDuplicates`, `operatorLabels`, `buildUniqueByErrorMessage`, `uniqueByValidator`.
+   `PREFORMS_ELEMENTS` is an unused injection token (loading goes through the registry),
    so it is the clearest removal. The aggregate and array validator helpers are used only
    inside their own files.
 3. **Field models with no references anywhere**: `Autocomplete`, `FileField`, `Toggle`,
@@ -90,24 +90,24 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | Group | Tier | Exports |
 |---|---|---|
 | `core` | Public | `Preforms` |
-| `core` | Extension | `DynamicFieldComponent` |
+| `core` | Extension | `PreformsFieldComponent` |
 | `core` | Internal candidate | `FormHost` |
-| `core/decorators` | Extension | `DynamicFormElement`, `FormEvent`, `FieldEvent`, `FieldEventOptions`&nbsp;<sub>type</sub> |
+| `core/decorators` | Extension | `PreformsElement`, `FormEvent`, `FieldEvent`, `FieldEventOptions`&nbsp;<sub>type</sub> |
 | `core/directives` | Extension | `AriaAttributesDirective` |
 | `core/fields/advanced` | Extension | `FieldArrayComponent`, `FormGridComponent`, `FormGroupComponent`, `FormRowComponent`, `FieldWrapperComponent` |
 | `core/fields/advanced` | Internal candidate | `ADVANCED_ELEMENTS` |
-| `core/fields/base` | Extension | `BaseFieldComponent`, `DynamicFieldGroupComponent`, `FieldIconComponent` |
+| `core/fields/base` | Extension | `BaseFieldComponent`, `PreformsFieldGroupComponent`, `FieldIconComponent` |
 | `core/fields/decorative` | Extension | `FormCaptionComponent`, `FormLinkComponent` |
 | `core/fields/decorative` | Internal candidate | `DECORATIVE_FORM_ELEMENTS` |
 | `core/fields/external` | Public | `EXTERNAL_FORM_ELEMENTS` |
 | `core/fields/external` | Extension | `IframeFieldComponent` |
-| `core/models` | Public | `FieldIcon`, `DynamicFieldLoader`&nbsp;<sub>type</sub>, `DynamicFormField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `DynamicFormSubmitEvent`&nbsp;<sub>type</sub> |
-| `core/models` | Extension | `DynamicFormElementConfig`&nbsp;<sub>type</sub>, `ResolvedDynamicFormField`&nbsp;<sub>type</sub> |
-| `core/providers` | Public | `provideFetchPolicy`, `provideHttpFetcher`, `provideDynamicFormLazyFields`, `provideLoadAdapter` |
+| `core/models` | Public | `FieldIcon`, `PreformsFieldLoader`&nbsp;<sub>type</sub>, `PreformsField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `PreformsSubmitEvent`&nbsp;<sub>type</sub> |
+| `core/models` | Extension | `PreformsElementConfig`&nbsp;<sub>type</sub>, `ResolvedPreformsField`&nbsp;<sub>type</sub> |
+| `core/providers` | Public | `provideFetchPolicy`, `provideHttpFetcher`, `providePreformsLazyFields`, `provideLoadAdapter` |
 | `core/providers` | Internal candidate | `preformsProviders` |
 | `core/services` | Extension | `EventService`, `FieldActionContext`&nbsp;<sub>type</sub>, `FieldActionService`, `FormService`, `FormValidationService` |
-| `core/tokens` | Public | `DYNAMIC_FORM_FETCHER`, `DynamicFormFetcher`&nbsp;<sub>type</sub>, `FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `FIELD_ICON_TEMPLATES` |
-| `core/tokens` | Internal candidate | `DYNAMIC_FORM_ELEMENTS`, `FETCH_POLICY`, `DYNAMIC_FORM_LAZY_FIELDS` |
+| `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `FIELD_ICON_TEMPLATES` |
+| `core/tokens` | Internal candidate | `PREFORMS_ELEMENTS`, `FETCH_POLICY`, `PREFORMS_LAZY_FIELDS` |
 | `core/utils` | Public | `evaluateExpression`, `ExpressionError`, `ExpressionOptions`&nbsp;<sub>type</sub>, `FetchPolicyOptions`&nbsp;<sub>type</sub> |
 | `core/utils` | Internal candidate | `deepMerge`, `FETCH_SCHEMES`, `isFetchAllowed`, `WEBSOCKET_SCHEMES`, `safeEval`, `untilDestroyed` |
 | `core/validators` | Internal candidate | `AggregateError`&nbsp;<sub>type</sub>, `ArrayAggregateValidationErrors`&nbsp;<sub>type</sub>, `arrayAggregateValidator`, `computeAggregate`, `formatAggregateErrorMessage`, `hasDuplicates`, `operatorLabels`, `operators`, `buildUniqueByErrorMessage`, `maxItemsValidator`, `minItemsValidator`, `requiredArrayValidator`, `uniqueByValidator`, `stepValidator` |

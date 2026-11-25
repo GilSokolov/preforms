@@ -3,11 +3,11 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 import { Textarea } from "@preforms/ts";
 
-@DynamicFormElement({ component: "textarea" })
+@PreformsElement({ component: "textarea" })
 @Component({
   selector: "preforms-textarea",
   template: `

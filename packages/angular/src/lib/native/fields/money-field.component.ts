@@ -4,7 +4,7 @@ import { FormControl } from "@angular/forms";
 import {
   AriaAttributesDirective,
   BaseFieldComponent,
-  DynamicFormElement,
+  PreformsElement,
   FocusedDirective,
 } from "@preforms/angular/core";
 import { formatMoney, Money, moneySymbol, parseMoney, plainMoney } from "@preforms/ts";
@@ -17,7 +17,7 @@ import { CONTROL_STYLES } from "./native-styles";
  * (`1,234.50`) while the box is not focused. What is typed is never rewritten under the
  * cursor: the box is formatted on blur and goes back to plain digits on focus.
  */
-@DynamicFormElement({ component: "money" })
+@PreformsElement({ component: "money" })
 @Component({
   selector: "preforms-money",
   styles: [

@@ -1,16 +1,16 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { DynamicFormElement } from "../../decorators";
-import { DynamicFieldGroupComponent } from "../base/dynamic-field-group.component";
+import { PreformsElement } from "../../decorators";
+import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { BaseFieldComponent } from "../base/base-field.component";
 
 import { FieldGroup } from "@preforms/ts";
 
-@DynamicFormElement({ component: "group" })
+@PreformsElement({ component: "group" })
 @Component({
   selector: "preforms-form-group",
   template: ` <preforms-group [fields]="field.fields" [control]="control" /> `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class FormGroupComponent extends BaseFieldComponent<
   FormGroup,

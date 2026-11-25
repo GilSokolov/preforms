@@ -8,7 +8,7 @@ How to read it: every model sets a `component` name, and a renderer draws it onl
 registers a component under that name. A model with no matching component fails at render
 with `Unknown field type: <name>`.
 
-Built by reading the models in `@preforms/ts` and the `@DynamicFormElement` registrations in
+Built by reading the models in `@preforms/ts` and the `@PreformsElement` registrations in
 `@preforms/angular`. It was not checked by rendering every row in both renderers, so treat a
 ✅ as "a component is registered", not "fully tested". See the
 [API surface audit](api-surface.md) for the models nothing else in the repository uses.

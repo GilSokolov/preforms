@@ -1,11 +1,11 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { flattenOptions, Radio } from "@preforms/ts";
 
-@DynamicFormElement({ component: "radio" })
+@PreformsElement({ component: "radio" })
 @Component({
   selector: "preforms-mat-radio",
   template: `

@@ -5,9 +5,9 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatSelectModule } from "@angular/material/select";
 import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "select" })
+@PreformsElement({ component: "select" })
 @Component({
   selector: "preforms-mat-select",
   template: `

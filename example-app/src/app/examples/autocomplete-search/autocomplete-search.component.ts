@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
-import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import {
   ComparisonOperator,
@@ -22,7 +22,7 @@ const COUNTRIES = ['Cyprus', 'Czechia', 'France', 'Finland', 'Germany', 'Greece'
     NATIVE_FORM_ELEMENTS,
     {
       // Stands in for a real endpoint. A server would do the filtering.
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string) => {
         const q = decodeURIComponent(url.split('q=')[1] ?? '').toLowerCase();
         const results = COUNTRIES.filter((c) => c.toLowerCase().includes(q)).map((name) => ({

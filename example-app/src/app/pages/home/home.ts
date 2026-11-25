@@ -68,7 +68,7 @@ export class Home {
     { n: 6, html: '}' },
     { n: 7, html: '&nbsp;' },
     { n: 8, html: '<span class="cm">// 2. Register with lazy loader</span>' },
-    { n: 9, html: '<span class="fn">provideDynamicFormLazyFields</span>([{' },
+    { n: 9, html: '<span class="fn">providePreformsLazyFields</span>([{' },
     { n: 10, html: '  <span class="prop">type</span><span class="op">:</span> <span class="str">"editor"</span>,' },
     { n: 11, html: '  <span class="prop">loader</span><span class="op">:</span> () <span class="op">=&gt;</span>' },
     { n: 12, html: '    <span class="kw">import</span>(<span class="str">"./editor.component"</span>)' },

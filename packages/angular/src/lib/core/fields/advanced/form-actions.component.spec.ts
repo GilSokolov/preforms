@@ -11,17 +11,17 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { FieldButton, FormActions, FormElement, TextField } from "@preforms/ts";
 import { InputFieldComponent } from "../../../native/fields/input-field.component";
 import { FieldButtonComponent } from "../../../native/fields/button-field.component";
-import { DynamicFormRegistry } from "../../registry";
+import { PreformsRegistry } from "../../registry";
 import { EventService } from "../../services/event.service";
 import { FormFactoryService } from "../../services/form-factory.service";
 import { FormStateService } from "../../services/state.service";
 import { FormValidationService } from "../../services/validation.service";
 import { LoaderService } from "../../services/loader.service";
-import { DynamicFieldGroupComponent } from "../base/dynamic-field-group.component";
+import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FormActionsComponent } from "./form-actions.component";
 
 const groupStyles = readFileSync(
-  resolve(__dirname, "../base/dynamic-field-group.component.css"),
+  resolve(__dirname, "../base/preforms-field-group.component.css"),
   "utf8",
 );
 
@@ -48,7 +48,7 @@ async function render(field: FormActions) {
       },
     ],
   });
-  TestBed.overrideComponent(DynamicFieldGroupComponent, {
+  TestBed.overrideComponent(PreformsFieldGroupComponent, {
     set: { styleUrl: undefined, styles: [groupStyles] },
   });
   const control = TestBed.inject(FormFactoryService).build(field.fields);
@@ -69,9 +69,9 @@ describe("FormActions", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("is registered for 'form-actions' and unknown components still fail", async () => {
-    const loaded = await DynamicFormRegistry.resolve("form-actions")!.loader();
+    const loaded = await PreformsRegistry.resolve("form-actions")!.loader();
     expect(loaded).toBe(FormActionsComponent);
-    expect(DynamicFormRegistry.resolve("no-such-component")).toBeUndefined();
+    expect(PreformsRegistry.resolve("no-such-component")).toBeUndefined();
   });
 
   it("lays out at the inline end, wrapping, with a 20px gap", async () => {

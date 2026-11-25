@@ -9,7 +9,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideNativeDateAdapter(),
     provideRouter(routes),
-    provideDynamicFormLazyFields([
+    providePreformsLazyFields([
       {
         type: 'editor',
         loader: () => import('./custom-form-fields/editor/editor.component')

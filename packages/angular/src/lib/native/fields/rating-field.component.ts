@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl } from "@angular/forms";
-import { BaseFieldComponent, DynamicFormElement } from "@preforms/angular/core";
+import { BaseFieldComponent, PreformsElement } from "@preforms/angular/core";
 import { Rating } from "@preforms/ts";
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
@@ -12,7 +12,7 @@ import { CONTROL_STYLES } from "./native-styles";
  * semantics are the browser's own. The value is a whole number or `null`; clicking the
  * chosen star again clears it.
  */
-@DynamicFormElement({ component: "rating" })
+@PreformsElement({ component: "rating" })
 @Component({
   selector: "preforms-rating",
   styles: [

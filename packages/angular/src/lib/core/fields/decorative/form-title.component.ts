@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
 import { Title, TitleLevel } from "@preforms/ts";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
-@DynamicFormElement({ component: "title" })
+@PreformsElement({ component: "title" })
 @Component({
   selector: "preforms-form-title",
   template: `

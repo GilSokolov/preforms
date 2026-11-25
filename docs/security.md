@@ -85,7 +85,7 @@ example a select option whose value is an API link. Pair this with a fetch polic
 
 ## Sending requests through HttpClient
 
-By default a form does not fetch anything: you provide a `DYNAMIC_FORM_FETCHER`. To use
+By default a form does not fetch anything: you provide a `PREFORMS_FETCHER`. To use
 Angular's `HttpClient`, so that your interceptors, auth, base URL, test backend and
 SSR transfer cache apply, add:
 
@@ -126,7 +126,7 @@ server, a user or a model.
 
 - **Custom load adapters.** The policy checks the `url` before your adapter runs, but a
   `LoadAdapter` is your code and can reach anything it wants.
-- **Lazy custom fields** (`provideDynamicFormLazyFields`) load components you registered.
+- **Lazy custom fields** (`providePreformsLazyFields`) load components you registered.
   A form can only select from that list, so keep it to components you trust.
 - **Server-side checks.** Client-side validation and the host allowlist are conveniences.
   Validate and authorise everything again on the server.

@@ -7,13 +7,13 @@ import { FocusedDirective } from "@preforms/angular/core";
 import {
   AriaAttributesDirective,
   BaseFieldComponent,
-  DynamicFormElement,
+  PreformsElement,
 } from "@preforms/angular/core";
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
-@DynamicFormElement({ component: "autocomplete" })
+@PreformsElement({ component: "autocomplete" })
 @Component({
   selector: "preforms-autocomplete",
   styles: CONTROL_STYLES,

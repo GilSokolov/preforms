@@ -1,12 +1,12 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 
-import { DynamicFieldGroupComponent } from "../base/dynamic-field-group.component";
+import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FieldWrapper } from "@preforms/ts";
 import { BaseFieldComponent } from "../base/base-field.component";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 
-@DynamicFormElement({ component: "wrapper" })
+@PreformsElement({ component: "wrapper" })
 @Component({
   selector: "preforms-wrapper",
   template: `
@@ -16,7 +16,7 @@ import { DynamicFormElement } from "../../decorators";
       [class]="[field.className, 'wrapper']"
     />
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class FieldWrapperComponent extends BaseFieldComponent<
   FormGroup,

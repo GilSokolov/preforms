@@ -1,16 +1,16 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import {
-  DynamicFormElement,
+  PreformsElement,
   BaseFieldComponent,
-  DynamicFieldGroupComponent,
+  PreformsFieldGroupComponent,
 } from "@preforms/angular/core";
 
 import { Fieldset } from "@preforms/ts";
 
 import { MatCardModule } from "@angular/material/card";
 
-@DynamicFormElement({ component: "fieldset" })
+@PreformsElement({ component: "fieldset" })
 @Component({
   selector: "preforms-fieldset-field",
   template: `
@@ -23,7 +23,7 @@ import { MatCardModule } from "@angular/material/card";
       </mat-card-content>
     </mat-card>
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent, MatCardModule],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent, MatCardModule],
 })
 export class FieldsetFieldComponent extends BaseFieldComponent<
   FormGroup,

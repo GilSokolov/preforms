@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from "@angular/common
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { DYNAMIC_FORM_FETCHER } from "../tokens";
+import { PREFORMS_FETCHER } from "../tokens";
 import { provideHttpFetcher } from "./http-fetcher.provider";
 
 // SAFE-7: form requests go through HttpClient, so interceptors apply.
@@ -33,7 +33,7 @@ describe("provideHttpFetcher", () => {
       ],
     });
 
-    const fetcher = TestBed.inject(DYNAMIC_FORM_FETCHER);
+    const fetcher = TestBed.inject(PREFORMS_FETCHER);
     const results: unknown[] = [];
     fetcher("/api/forms/42").subscribe((r) => results.push(r));
 
@@ -52,7 +52,7 @@ describe("provideHttpFetcher", () => {
     });
 
     let status = 0;
-    TestBed.inject(DYNAMIC_FORM_FETCHER)("/api/x").subscribe({
+    TestBed.inject(PREFORMS_FETCHER)("/api/x").subscribe({
       error: (e) => (status = e.status),
     });
     TestBed.inject(HttpTestingController)

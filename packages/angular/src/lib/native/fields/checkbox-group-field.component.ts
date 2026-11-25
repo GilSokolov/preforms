@@ -2,11 +2,11 @@ import { Component, OnInit } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 
 import { CheckboxGroup } from "@preforms/ts";
-import { DynamicFormElement, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, FocusedDirective } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES } from "./native-styles";
 
-@DynamicFormElement({ component: "checkbox-group" })
+@PreformsElement({ component: "checkbox-group" })
 @Component({
   selector: "preforms-checkbox-group",
   styles: CHOICE_STYLES,

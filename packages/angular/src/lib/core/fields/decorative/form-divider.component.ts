@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 import { Divider } from "@preforms/ts";
 
-@DynamicFormElement({ component: "divider" })
+@PreformsElement({ component: "divider" })
 @Component({
   selector: "preforms-divider-field",
   template: `

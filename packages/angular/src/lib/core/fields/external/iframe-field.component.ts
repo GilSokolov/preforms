@@ -3,10 +3,10 @@ import { AbstractControl } from "@angular/forms";
 import { DomSanitizer } from "@angular/platform-browser";
 import { FieldEventType, transform } from "@preforms/ts";
 import { Iframe } from "@preforms/ts/external";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "../base";
 
-@DynamicFormElement({ component: "iframe" })
+@PreformsElement({ component: "iframe" })
 @Component({
   selector: "preforms-iframe-field",
   template: `

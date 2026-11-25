@@ -130,7 +130,7 @@ const usernameFields = [
 waits until the user stops typing. A newer request cancels one still in flight, so a slow old
 answer cannot overwrite a newer one, and the form is not valid while a check is pending. The
 fetcher is `HttpClient` through `provideHttpFetcher()` or your own function under
-`DYNAMIC_FORM_FETCHER`. An empty array, or `errors: null`, means the value is fine.
+`PREFORMS_FETCHER`. An empty array, or `errors: null`, means the value is fine.
 
 Live example: `async-validation`.
 
@@ -429,7 +429,7 @@ export class EditorField extends FormField<string> {
 export class EditorComponent extends BaseFieldComponent<FormControl<string>, EditorField> {}
 
 // 3. Register it with a loader, once, in the application providers.
-provideDynamicFormLazyFields([
+providePreformsLazyFields([
   {
     type: "editor",
     loader: () => import("./editor.component").then((m) => m.EditorComponent),

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
-import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
@@ -15,7 +15,7 @@ import { of } from 'rxjs';
   providers: [
     NATIVE_FORM_ELEMENTS,
     {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string) => {
         if (url.includes('/check-username/')) {
           const value = url.split('/').pop();

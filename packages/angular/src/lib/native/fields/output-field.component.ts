@@ -2,7 +2,7 @@ import { Component, inject, OnInit } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
 import { FieldEventData, FieldEventType, OutputField } from "@preforms/ts";
-import { DynamicFormElement, FieldEvent } from "@preforms/angular/core";
+import { PreformsElement, FieldEvent } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { FormService } from "@preforms/angular/core";
 import { evaluateExpression } from "@preforms/angular/core";
@@ -21,7 +21,7 @@ function matchesFieldPattern(pattern: string, id: string): boolean {
   return false;
 }
 
-@DynamicFormElement({ component: "output" })
+@PreformsElement({ component: "output" })
 @Component({
   selector: "preforms-output",
   template: `

@@ -8,14 +8,14 @@ import {
   instantiateArrayRow,
   reindexArrayRow,
 } from "@preforms/ts";
-import { DynamicFormElement } from "../../../decorators";
+import { PreformsElement } from "../../../decorators";
 import {
   FieldRegistration,
   FormFactoryService,
 } from "../../../services/form-factory.service";
 import { FormStateService } from "../../../services/state.service";
 import { BaseFieldComponent } from "../../base/base-field.component";
-import { DynamicFieldGroupComponent } from "../../base/dynamic-field-group.component";
+import { PreformsFieldGroupComponent } from "../../base/preforms-field-group.component";
 
 /** Moves the item at `from` to `to`, in place. */
 function moveItem<T>(items: T[], from: number, to: number): void {
@@ -29,11 +29,11 @@ interface ArrayRow {
   index: number;
 }
 
-@DynamicFormElement({ component: "array" })
+@PreformsElement({ component: "array" })
 @Component({
   selector: "preforms-array",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [CommonModule, ReactiveFormsModule, PreformsFieldGroupComponent],
   templateUrl: "./form-array.component.html",
   styleUrl: "./form-array.component.scss",
 })

@@ -13,7 +13,7 @@ import {
   type Binding,
 } from "@angular/core";
 import { type AbstractControl } from "@angular/forms";
-import { BaseFieldComponent, DynamicFormElement } from "@preforms/angular/core";
+import { BaseFieldComponent, PreformsElement } from "@preforms/angular/core";
 import { ValueControlField } from "@preforms/ts";
 import { VALUE_CONTROLS } from "./provide-value-controls";
 
@@ -28,7 +28,7 @@ export interface ValueControlError {
  * control's `value` model is kept equal to the form control's value in both directions,
  * and each optional input the component declares is filled from the control's state.
  */
-@DynamicFormElement({ component: "value-control" })
+@PreformsElement({ component: "value-control" })
 @Component({
   selector: "preforms-value-control",
   changeDetection: ChangeDetectionStrategy.OnPush,

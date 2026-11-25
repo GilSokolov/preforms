@@ -7,14 +7,14 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 
 import {
-  DynamicFormElement,
+  PreformsElement,
   FieldIconComponent,
   AriaAttributesDirective,
   FormService,
   FocusedDirective,
 } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "number" })
+@PreformsElement({ component: "number" })
 @Component({
   selector: "preforms-mat-number",
   template: `

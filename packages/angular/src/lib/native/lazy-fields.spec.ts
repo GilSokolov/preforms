@@ -5,9 +5,9 @@ import { ReactiveFormsModule, Validators } from "@angular/forms";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import {
   BaseFieldComponent,
-  DynamicFormField,
+  PreformsField,
   Preforms,
-  provideDynamicFormLazyFields,
+  providePreformsLazyFields,
 } from "@preforms/angular/core";
 import { FormElement, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
@@ -41,9 +41,9 @@ const uniqueType = () => `lazy-test-${++counter}`;
 const lazyField = (type: string, key: string) =>
   Object.assign(new TextField({ key }), { component: type });
 
-function configure(...lazy: DynamicFormField[]) {
+function configure(...lazy: PreformsField[]) {
   TestBed.configureTestingModule({
-    providers: [provideZonelessChangeDetection(), provideDynamicFormLazyFields(lazy)],
+    providers: [provideZonelessChangeDetection(), providePreformsLazyFields(lazy)],
   });
   stripExternalStyles();
 }

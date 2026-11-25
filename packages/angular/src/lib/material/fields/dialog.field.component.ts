@@ -16,12 +16,12 @@ import { MatIconModule } from "@angular/material/icon";
 import {
   Preforms,
   untilDestroyed,
-  DynamicFormElement,
+  PreformsElement,
   BaseFieldComponent,
-  DynamicFormSubmitEvent,
+  PreformsSubmitEvent,
 } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "dialog" })
+@PreformsElement({ component: "dialog" })
 @Component({
   selector: "preforms-dialog-field",
   styles: `
@@ -138,7 +138,7 @@ export class DialogFieldComponent
     });
   }
 
-  setValue(data: DynamicFormSubmitEvent) {
+  setValue(data: PreformsSubmitEvent) {
     if (this.dialogRef.nativeElement.returnValue) {
       this.control.patchValue(data.data);
     }

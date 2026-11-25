@@ -3,13 +3,13 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 
 import { InputField } from "@preforms/ts";
 import { FocusedDirective } from "@preforms/angular/core";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 import { AriaAttributesDirective } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
-@DynamicFormElement({ component: "number" })
+@PreformsElement({ component: "number" })
 @Component({
   selector: "preforms-number",
   styles: CONTROL_STYLES,

@@ -8,7 +8,7 @@ import { generatePassword } from './utils/generate-password';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
 import { provideMarkdown } from 'ngx-markdown';
-import { provideDynamicFormLazyFields, provideLoadAdapter } from '@preforms/angular/core';
+import { providePreformsLazyFields, provideLoadAdapter } from '@preforms/angular/core';
 import { HttpFetchAdapter } from './services/fetch';
 
 export const appConfig: ApplicationConfig = {
@@ -20,7 +20,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideNativeDateAdapter(),
     provideRouter(routes),
-    provideDynamicFormLazyFields([
+    providePreformsLazyFields([
       {
         type: 'editor',
         loader: () =>

@@ -1,12 +1,12 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { flattenOptions, Radio } from "@preforms/ts";
 import { CHOICE_STYLES } from "./native-styles";
 
-@DynamicFormElement({ component: "radio" })
+@PreformsElement({ component: "radio" })
 @Component({
   selector: "preforms-radio-field",
   styles: CHOICE_STYLES,

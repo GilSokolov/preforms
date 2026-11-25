@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
 import { ErrorSummary } from "@preforms/ts";
 import {
   BaseFieldComponent,
-  DynamicFormElement,
+  PreformsElement,
   ErrorSummaryComponent,
   FormService,
 } from "@preforms/angular/core";
@@ -12,7 +12,7 @@ import {
  * Material system colors (`--mat-sys-*`, set by the Material theme) in place of the
  * `--preforms-*` tokens. It renders nothing until a submit fails.
  */
-@DynamicFormElement({ component: "error-summary" })
+@PreformsElement({ component: "error-summary" })
 @Component({
   selector: "preforms-mat-error-summary-field",
   changeDetection: ChangeDetectionStrategy.OnPush,

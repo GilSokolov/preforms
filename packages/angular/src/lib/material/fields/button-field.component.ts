@@ -2,9 +2,9 @@ import { Component, inject } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonAppearance, MatButtonModule } from "@angular/material/button";
 import { FieldButton } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent, FormService, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FormService, FocusedDirective } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "button" })
+@PreformsElement({ component: "button" })
 @Component({
   selector: "preforms-mat-button",
   template: `

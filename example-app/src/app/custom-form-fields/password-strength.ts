@@ -1,12 +1,12 @@
 ﻿// import { Component } from '@angular/core';
 // import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
-// import { DynamicFormElement, FieldEvent } from '@preforms/angular/core';
+// import { PreformsElement, FieldEvent } from '@preforms/angular/core';
 // import { BaseFieldComponent } from '@preforms/angular/core';
 // import { FieldEventData, FieldEventType } from '@preforms/ts';
 // import { PasswordStrengthField } from './PasswordStrengthField';
 
-// @DynamicFormElement({
+// @PreformsElement({
 //   component: 'password-strength',
 // })
 // @Component({

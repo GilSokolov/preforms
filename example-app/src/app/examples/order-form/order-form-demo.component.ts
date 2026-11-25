@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { DYNAMIC_FORM_FETCHER, FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
+import { PREFORMS_FETCHER, FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldIconEmojiComponent } from '@preforms/angular/native';
 import { FormElement, FormField, FieldOption } from '@preforms/ts';
@@ -35,7 +35,7 @@ import { Observable, of } from 'rxjs';
       useValue: FieldIconEmojiComponent,
     },
     {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string): Observable<Partial<FormElement>[]> => {
         const params = new URLSearchParams(url.split('?')[1]);
 

@@ -1,10 +1,10 @@
 import { Component, inject } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { DynamicFormElement, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, FocusedDirective } from "@preforms/angular/core";
 import { BaseFieldComponent, FieldIconComponent, FormService } from "@preforms/angular/core";
 import { FieldButton } from "@preforms/ts";
 
-@DynamicFormElement({ component: "button" })
+@PreformsElement({ component: "button" })
 @Component({
   selector: "preforms-button",
   styles: `

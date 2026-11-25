@@ -1,24 +1,24 @@
 import { inject, Injectable, Type } from "@angular/core";
-import { ResolvedDynamicFormField } from "../models";
-import { DynamicFormRegistry } from "../registry";
-import { DYNAMIC_FORM_LAZY_FIELDS } from "../tokens";
+import { ResolvedPreformsField } from "../models";
+import { PreformsRegistry } from "../registry";
+import { PREFORMS_LAZY_FIELDS } from "../tokens";
 
 @Injectable({ providedIn: "root" })
 export class LoaderService {
-  private cache = new Map<string, ResolvedDynamicFormField>();
+  private cache = new Map<string, ResolvedPreformsField>();
   /** Loads in flight, so fields resolving at the same time share one loader call. */
-  private pending = new Map<string, Promise<ResolvedDynamicFormField>>();
-  private readonly lazy = inject(DYNAMIC_FORM_LAZY_FIELDS, {
+  private pending = new Map<string, Promise<ResolvedPreformsField>>();
+  private readonly lazy = inject(PREFORMS_LAZY_FIELDS, {
     optional: true,
   });
 
   constructor() {
     this.lazy?.forEach(({ loader, type, ...options }) => {
-      DynamicFormRegistry.register(type, loader, options);
+      PreformsRegistry.register(type, loader, options);
     });
   }
 
-  resolve(type: string): Promise<ResolvedDynamicFormField> {
+  resolve(type: string): Promise<ResolvedPreformsField> {
     const cached = this.cache.get(type);
     if (cached) return Promise.resolve(cached);
 
@@ -30,8 +30,8 @@ export class LoaderService {
     return load;
   }
 
-  private async load(type: string): Promise<ResolvedDynamicFormField> {
-    const metadata = DynamicFormRegistry.resolve(type);
+  private async load(type: string): Promise<ResolvedPreformsField> {
+    const metadata = PreformsRegistry.resolve(type);
 
     if (!metadata) return { type, component: null };
 
@@ -44,7 +44,7 @@ export class LoaderService {
       return { type, component: null };
     }
 
-    const resolved: ResolvedDynamicFormField = {
+    const resolved: ResolvedPreformsField = {
       component,
       type,
       validators: metadata.validators ?? [],

@@ -1,12 +1,12 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 
-import { DynamicFieldGroupComponent } from "../base/dynamic-field-group.component";
+import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FormRow } from "@preforms/ts";
 import { BaseFieldComponent } from "../base/base-field.component";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 
-@DynamicFormElement({ component: "form-row" })
+@PreformsElement({ component: "form-row" })
 @Component({
   selector: "preforms-form-row",
   template: `
@@ -21,6 +21,6 @@ import { DynamicFormElement } from "../../decorators";
       [style]="field.style"
     />
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class FormRowComponent extends BaseFieldComponent<FormGroup, FormRow> {}

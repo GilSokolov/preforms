@@ -5,7 +5,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { DYNAMIC_FORM_FETCHER, Preforms } from "@preforms/angular/core";
+import { PREFORMS_FETCHER, Preforms } from "@preforms/angular/core";
 import {
   FieldEventType,
   Submit,
@@ -24,7 +24,7 @@ const fetcher = (): Observable<unknown> => (pending = new Subject());
 @Component({
   selector: "app-host",
   imports: [Preforms],
-  providers: [NATIVE_FORM_ELEMENTS, { provide: DYNAMIC_FORM_FETCHER, useValue: fetcher }],
+  providers: [NATIVE_FORM_ELEMENTS, { provide: PREFORMS_FETCHER, useValue: fetcher }],
   template: `<preforms
     [fields]="fields"
     [disableSubmitWhilePending]="hold"

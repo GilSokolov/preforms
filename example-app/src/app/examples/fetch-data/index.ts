@@ -14,7 +14,7 @@ This demo shows how to build a **multi-step / conditional form** that completely
 - Starts with a single **product selector** dropdown.
 - When the user picks "Product A" or "Product B":
   - A \`fetch\` trigger fires on \`CHANGE\`.
-  - The custom \`DYNAMIC_FORM_FETCHER\` simulates an API call to \`/api/forms/{selectedValue}\`.
+  - The custom \`PREFORMS_FETCHER\` simulates an API call to \`/api/forms/{selectedValue}\`.
   - It returns a new array of fields tailored to the chosen product.
   - \`mode: 'replace'\` **overwrites the entire form content** with the returned fields.
 - Result: The form dynamically switches between different input sets (e.g. "Feature A + Quantity" vs "Color + Units").

@@ -2,14 +2,14 @@ import { Component } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatExpansionModule } from "@angular/material/expansion";
 import {
-  DynamicFormElement,
+  PreformsElement,
   BaseFieldComponent,
-  DynamicFieldGroupComponent,
+  PreformsFieldGroupComponent,
 } from "@preforms/angular/core";
 
 import { Details } from "@preforms/ts";
 
-@DynamicFormElement({ component: "details" })
+@PreformsElement({ component: "details" })
 @Component({
   selector: "preforms-details",
   template: `
@@ -25,7 +25,7 @@ import { Details } from "@preforms/ts";
       </mat-expansion-panel>
     </mat-accordion>
   `,
-  imports: [MatExpansionModule, DynamicFieldGroupComponent],
+  imports: [MatExpansionModule, PreformsFieldGroupComponent],
 })
 export class DetailsFieldComponent extends BaseFieldComponent<
   FormGroup,

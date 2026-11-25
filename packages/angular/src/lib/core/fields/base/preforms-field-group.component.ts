@@ -5,7 +5,7 @@ import {
   ReactiveFormsModule,
 } from "@angular/forms";
 import { FormElement } from "@preforms/ts";
-import { DynamicFieldComponent } from "../../dynamic-field.component";
+import { PreformsFieldComponent } from "../../preforms-field.component";
 
 @Component({
   selector: "preforms-group",
@@ -13,7 +13,7 @@ import { DynamicFieldComponent } from "../../dynamic-field.component";
   // Row sizing crosses the dynamically created renderer hosts. Every rule is
   // scoped to this explicit layout class so ordinary groups are unaffected.
   encapsulation: ViewEncapsulation.None,
-  styleUrl: "./dynamic-field-group.component.css",
+  styleUrl: "./preforms-field-group.component.css",
   template: `
     @for (field of fields; track field) {
       <div
@@ -26,9 +26,9 @@ import { DynamicFieldComponent } from "../../dynamic-field.component";
       </div>
     }
   `,
-  imports: [ReactiveFormsModule, DynamicFieldComponent],
+  imports: [ReactiveFormsModule, PreformsFieldComponent],
 })
-export class DynamicFieldGroupComponent {
+export class PreformsFieldGroupComponent {
   @Input() className = "";
   @Input() rowLayout = false;
   @Input() fields: FormElement[] = [];

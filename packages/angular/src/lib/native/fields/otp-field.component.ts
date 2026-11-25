@@ -10,7 +10,7 @@ import {
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl } from "@angular/forms";
-import { BaseFieldComponent, DynamicFormElement } from "@preforms/angular/core";
+import { BaseFieldComponent, PreformsElement } from "@preforms/angular/core";
 import { Otp } from "@preforms/ts";
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
@@ -22,7 +22,7 @@ import { CONTROL_STYLES } from "./native-styles";
  * Backspace on an empty box goes back, the arrow keys move, and a pasted or auto-filled code is
  * spread over the boxes.
  */
-@DynamicFormElement({ component: "otp" })
+@PreformsElement({ component: "otp" })
 @Component({
   selector: "preforms-otp",
   styles: [

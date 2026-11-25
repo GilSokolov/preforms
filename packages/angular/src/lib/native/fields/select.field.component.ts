@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
@@ -16,7 +16,7 @@ import { CONTROL_STYLES } from "./native-styles";
  * multiple accessor and turn its value into a one-element array. Hence the two
  * branches below: one carries a static `multiple`, the other carries none.
  */
-@DynamicFormElement({ component: "select" })
+@PreformsElement({ component: "select" })
 @Component({
   selector: "preforms-select",
   styles: [

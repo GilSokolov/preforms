@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { Spacer } from "@preforms/ts";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 
-@DynamicFormElement({ component: "spacer" })
+@PreformsElement({ component: "spacer" })
 @Component({
   selector: "preforms-spacer",
   changeDetection: ChangeDetectionStrategy.OnPush,

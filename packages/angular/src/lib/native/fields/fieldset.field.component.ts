@@ -2,12 +2,12 @@ import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import {
   BaseFieldComponent,
-  DynamicFieldGroupComponent,
+  PreformsFieldGroupComponent,
 } from "@preforms/angular/core";
 import { Fieldset } from "@preforms/ts";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "fieldset" })
+@PreformsElement({ component: "fieldset" })
 @Component({
   selector: "preforms-fieldset",
   styles: `
@@ -29,7 +29,7 @@ import { DynamicFormElement } from "@preforms/angular/core";
       <preforms-group [fields]="field.fields" [control]="control" />
     </fieldset>
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class FieldsetFieldComponent extends BaseFieldComponent<
   FormGroup,

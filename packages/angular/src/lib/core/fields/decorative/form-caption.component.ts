@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 import { Caption } from "@preforms/ts";
 
-@DynamicFormElement({ component: "caption" })
+@PreformsElement({ component: "caption" })
 @Component({
   selector: "preforms-description-field",
   template: `

@@ -31,10 +31,10 @@ import {
 import { FormEvent, FieldEvent } from "./decorators";
 import { deepEqual } from "./utils/deep-equal";
 import { reportFormIssues } from "./utils/form-diagnostics";
-import { DynamicFormRegistry } from "./registry";
-import { DynamicFieldGroupComponent } from "./fields/base/dynamic-field-group.component";
+import { PreformsRegistry } from "./registry";
+import { PreformsFieldGroupComponent } from "./fields/base/preforms-field-group.component";
 import { FormHost } from "./form-host";
-import { DynamicFormSubmitEvent } from "./models";
+import { PreformsSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
 import { FieldState, FormService } from "./services";
 import { LoaderService } from "./services/loader.service";
@@ -57,7 +57,7 @@ function hasErrorSummary(fields: FormElement[]): boolean {
   selector: "preforms",
   exportAs: "preforms",
   providers: [preformsProviders()],
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (embedded) {
@@ -106,7 +106,7 @@ export class Preforms<
     e.returnValue = "";
   };
 
-  @Input() formId = `dynamic-form-${crypto.randomUUID()}`;
+  @Input() formId = `preforms-${crypto.randomUUID()}`;
   @Input() className = "";
 
   /**
@@ -242,7 +242,7 @@ export class Preforms<
    */
   @Output() valueChange = new EventEmitter<T>();
 
-  @Output() submitted = new EventEmitter<DynamicFormSubmitEvent<T>>();
+  @Output() submitted = new EventEmitter<PreformsSubmitEvent<T>>();
 
   @Output() submittedData = new EventEmitter<T>();
 
@@ -475,7 +475,7 @@ export class Preforms<
     if (this.validate && !this.parentForm && (typeof ngDevMode === "undefined" || ngDevMode)) {
       reportFormIssues(
         this.formSchema,
-        DynamicFormRegistry.list().map((f) => f.type),
+        PreformsRegistry.list().map((f) => f.type),
         this.reportedIssues,
       );
     }

@@ -8,7 +8,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { Routes } from "@angular/router";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import { DYNAMIC_FORM_FETCHER, Preforms } from "@preforms/angular/core";
+import { PREFORMS_FETCHER, Preforms } from "@preforms/angular/core";
 import { canDeactivatePreforms, HasPreforms } from "@preforms/angular/router";
 import {
   Aggregate,
@@ -298,7 +298,7 @@ async function render(fields: FormElement[], fetcher?: (url: string) => unknown)
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      ...(fetcher ? [{ provide: DYNAMIC_FORM_FETCHER, useValue: fetcher }] : []),
+      ...(fetcher ? [{ provide: PREFORMS_FETCHER, useValue: fetcher }] : []),
     ],
   });
   stripExternalStyles();

@@ -5,14 +5,14 @@ import { MatInputModule } from "@angular/material/input";
 import { InputField } from "@preforms/ts";
 
 import {
-  DynamicFormElement,
+  PreformsElement,
   BaseFieldComponent,
   FieldIconComponent,
   AriaAttributesDirective,
   FocusedDirective,
 } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "input" })
+@PreformsElement({ component: "input" })
 @Component({
   selector: "preforms-mat-input",
   template: `

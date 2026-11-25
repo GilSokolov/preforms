@@ -4,7 +4,7 @@ import { FormControl } from "@angular/forms";
 import {
   AriaAttributesDirective,
   BaseFieldComponent,
-  DynamicFormElement,
+  PreformsElement,
   FocusedDirective,
 } from "@preforms/angular/core";
 import { composePhone, parsePhone, PHONE_COUNTRIES, Phone } from "@preforms/ts";
@@ -17,7 +17,7 @@ import { CONTROL_STYLES } from "./native-styles";
  * holds `"+35799123456"`; the picker and the box are this component's own state, kept in
  * step with it both ways.
  */
-@DynamicFormElement({ component: "phone" })
+@PreformsElement({ component: "phone" })
 @Component({
   selector: "preforms-phone",
   styles: [

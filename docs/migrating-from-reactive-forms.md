@@ -170,7 +170,7 @@ error key to map in a template.
 
 A validator function has no field setting. There are two routes: a `validate_async` trigger that asks
 your server, or a custom field type registered with `validators` or `asyncValidators`
-(`DynamicFormRegistry.register(type, loader, { validators })`), which takes Angular `ValidatorFn`s. If you have many of these, say so in an issue: it would shape what Preforms
+(`PreformsRegistry.register(type, loader, { validators })`), which takes Angular `ValidatorFn`s. If you have many of these, say so in an issue: it would shape what Preforms
 adds.
 
 ## Reacting to changes

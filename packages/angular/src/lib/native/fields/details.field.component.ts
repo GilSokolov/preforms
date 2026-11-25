@@ -1,15 +1,15 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 
 import { Details } from "@preforms/ts";
 import {
   BaseFieldComponent,
-  DynamicFieldGroupComponent,
+  PreformsFieldGroupComponent,
 } from "@preforms/angular/core";
 
-@DynamicFormElement({ component: "details" })
+@PreformsElement({ component: "details" })
 @Component({
   selector: "preforms-details",
   styles: `
@@ -39,7 +39,7 @@ import {
       <preforms-group [fields]="field.fields" [control]="control" />
     </details>
   `,
-  imports: [ReactiveFormsModule, DynamicFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class DetailsFieldComponent extends BaseFieldComponent<
   FormGroup,

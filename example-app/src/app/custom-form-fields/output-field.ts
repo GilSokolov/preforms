@@ -1,12 +1,12 @@
 ﻿// import { Component, inject, OnInit } from '@angular/core';
 // import { FormControl, ReactiveFormsModule } from '@angular/forms';
-// import { DynamicFormElement, FieldEvent } from '@preforms/angular/core';
+// import { PreformsElement, FieldEvent } from '@preforms/angular/core';
 // import { BaseFieldComponent } from '@preforms/angular/core';
 // import { FormService } from '@preforms/angular/core';
 // import { FieldEventData, FieldEventType } from '@preforms/ts';
 import { OutputField } from '@preforms/ts/fields';
 
-// @DynamicFormElement({ component: 'output' })
+// @PreformsElement({ component: 'output' })
 // @Component({
 //   selector: 'app-output-field',
 //   template: `

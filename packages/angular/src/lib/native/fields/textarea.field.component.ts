@@ -1,14 +1,14 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
-import { DynamicFormElement } from "@preforms/angular/core";
+import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { Textarea } from "@preforms/ts";
 import { CommonModule } from "@angular/common";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
-@DynamicFormElement({ component: "textarea" })
+@PreformsElement({ component: "textarea" })
 @Component({
   selector: "preforms-textarea",
   styles: CONTROL_STYLES,

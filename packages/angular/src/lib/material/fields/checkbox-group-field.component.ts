@@ -3,7 +3,7 @@ import { FormArray, FormControl } from "@angular/forms";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { CheckboxGroup } from "@preforms/ts";
-import { DynamicFormElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 
 // A fieldset groups the boxes for assistive tech; drop its default frame.
 const CHOICE_GROUP_STYLES = `
@@ -11,7 +11,7 @@ const CHOICE_GROUP_STYLES = `
 .preforms-choice-group > legend { padding: 0; }
 `;
 
-@DynamicFormElement({ component: "checkbox-group" })
+@PreformsElement({ component: "checkbox-group" })
 @Component({
   selector: "preforms-mat-checkbox-group",
   template: `

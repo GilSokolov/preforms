@@ -1,9 +1,9 @@
 import { Component } from "@angular/core";
 import { Link } from "@preforms/ts";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent, FieldIconComponent } from "..";
 
-@DynamicFormElement({ component: "link" })
+@PreformsElement({ component: "link" })
 @Component({
   selector: "preforms-link-field",
   template: `
