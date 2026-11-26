@@ -1,5 +1,5 @@
 export * from "./lazy-fields";
-export * from "./performs-providers";
+export * from "./preforms-providers";
 export * from "./provide-load-adapter";
 export * from "./fetch-policy.provider";
 export * from "./http-fetcher.provider";

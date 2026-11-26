@@ -1,7 +1,7 @@
 import { FormControl } from "@angular/forms";
 import { Money } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
-import { FormValidationService } from "../services/validation.service";
+import { FormValidationService } from "../services/form-validation.service";
 import { moneyValidator } from "./money.validator";
 
 const run = (decimals: number, value: unknown) => moneyValidator(decimals)(new FormControl(value));

@@ -128,9 +128,48 @@ const prefixedCssClasses = {
   },
 };
 
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+
+/**
+ * File names are kebab-case, with the role as a dotted suffix (`.component`, `.service`,
+ * `.token`). A service class lives in `<kebab-class-name>.service.ts`, a token file ends in
+ * `.token.ts` (singular), and plain helpers carry no `.util` suffix.
+ */
+const fileNaming = {
+  meta: {
+    type: "problem",
+    schema: [],
+    messages: {
+      kebab: "File name `{{name}}` must be kebab-case.",
+      suffix: "File name `{{name}}` must not end in `{{suffix}}`; use `{{better}}`.",
+      service: "`{{cls}}` must live in `{{expected}}`.",
+    },
+  },
+  create(context) {
+    const name = path.basename(context.filename);
+    return {
+      Program(node) {
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*\.ts$/.test(name)) {
+          context.report({ node, messageId: "kebab", data: { name } });
+        }
+        for (const [suffix, better] of [[".util.ts", ".ts"], [".tokens.ts", ".token.ts"]]) {
+          if (name.endsWith(suffix)) context.report({ node, messageId: "suffix", data: { name, suffix, better } });
+        }
+      },
+      ClassDeclaration(node) {
+        const cls = node.id?.name;
+        if (!cls?.endsWith("Service") || name.endsWith(".spec.ts")) return;
+        const expected = `${kebab(cls.slice(0, -"Service".length))}.service.ts`;
+        if (name !== expected) context.report({ node: node.id, messageId: "service", data: { cls, expected } });
+      },
+    };
+  },
+};
+
 export default {
   rules: {
     "element-naming": elementNaming,
     "prefixed-css-classes": prefixedCssClasses,
+    "file-naming": fileNaming,
   },
 };

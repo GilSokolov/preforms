@@ -13,8 +13,8 @@ import {
   FormElement,
   FormField,
 } from "@preforms/ts";
-import { FormValidationService } from "./validation.service";
-import { FormStateService } from "./state.service";
+import { FormValidationService } from "./form-validation.service";
+import { FormStateService } from "./form-state.service";
 
 /** A field and the control it was registered with. */
 export interface FieldRegistration {

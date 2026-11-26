@@ -35,7 +35,7 @@ import { PreformsRegistry } from "./registry";
 import { PreformsFieldGroupComponent } from "./fields/base/preforms-field-group.component";
 import { FormHost } from "./form-host";
 import { PreformsSubmitEvent } from "./models";
-import { preformsProviders } from "./providers/performs-providers";
+import { preformsProviders } from "./providers/preforms-providers";
 import { FieldState, FormService } from "./services";
 import { PreformsLoaderService } from "./services/preforms-loader.service";
 import { PREFORMS_FORM_TRANSLATION } from "./tokens/form-translation.token";

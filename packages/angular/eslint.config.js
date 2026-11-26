@@ -56,6 +56,7 @@ export default [
       ],
       "preforms/element-naming": "error",
       "preforms/prefixed-css-classes": "error",
+      "preforms/file-naming": "error",
     },
   },
 ];

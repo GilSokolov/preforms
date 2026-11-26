@@ -13,7 +13,7 @@ import {
   FieldRegistration,
   FormFactoryService,
 } from "../../../services/form-factory.service";
-import { FormStateService } from "../../../services/state.service";
+import { FormStateService } from "../../../services/form-state.service";
 import { BaseFieldComponent } from "../../base/base-field.component";
 import { PreformsFieldGroupComponent } from "../../base/preforms-field-group.component";
 

@@ -2,7 +2,7 @@ import { ExampleDefinition } from 'src/app/example-registry';
 
 import ts from './extensible-form.component.ts.txt';
 import password from './password-strength.ts.txt';
-import field from './PasswordStrengthField.ts.txt';
+import field from './password-strength.field.ts.txt';
 
 import { ExtensibleFormComponent } from './extensible-form.component';
 

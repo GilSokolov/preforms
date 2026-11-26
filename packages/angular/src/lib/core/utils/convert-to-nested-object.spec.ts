@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { convertToNestedObject } from "./convertToNestedObject.util";
+import { convertToNestedObject } from "./convert-to-nested-object";
 
 describe("convertToNestedObject", () => {
   it("returns flat primitives unchanged", () => {

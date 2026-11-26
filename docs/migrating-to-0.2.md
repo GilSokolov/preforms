@@ -122,7 +122,13 @@ component string (`preforms-mat-` for the Material ones). These changed:
 | `preforms-dialog-field` (Material) | `preforms-mat-dialog` |
 | `preforms-fieldset-field` (Material) | `preforms-mat-fieldset` |
 | `preforms-textarea` (Material) | `preforms-mat-textarea` |
+| `preforms-error-summary-field` (native) | `preforms-error-summary` |
+| `preforms-mat-error-summary-field` (Material) | `preforms-mat-error-summary` |
+| `preforms-form-group` | `preforms-group` |
 
+`<preforms-group>` used to be the internal helper that lays out a list of fields. That helper is now
+`<preforms-field-group>`, and the core error list is `<preforms-error-summary-panel>`. A CSS rule that
+targets `preforms-group` for the helper needs the new tag.
 The Material `details` and `textarea` components used the same tag as the native ones; they
 no longer do. CSS class names (for example `.preforms-textarea`) are unchanged.
 
@@ -195,6 +201,10 @@ matches. If you style or query one of these, update the selector:
 | `form-field-hint` | `preforms-field-hint` |
 | `dialog-container` (Material) | `preforms-dialog-container` |
 | `close-btn` (Material) | `preforms-dialog-close-btn` |
+| `mat-like-dialog` (Material) | `preforms-mat-dialog` |
+| `dialog-title`, `dialog-content`, `dialog-actions` (Material) | `preforms-dialog-title`, `preforms-dialog-content`, `preforms-dialog-actions` |
+| `dialog-close-btn` on the Material close button | `preforms-dialog-close-icon` |
+| `form-divider__label` | `preforms-divider-label` |
 | `form-image` (default `className`) | `preforms-form-image` |
 | `form-list` (default `className`) | `preforms-form-list` |
 | `form-title` (default `className`) | `preforms-form-title` |
@@ -237,10 +247,94 @@ import (`Number`, `Text`, `Input`, `Select`, `Date`, `File`, `Image`, `Output`):
 `FileFieldConfig`, `ImageFieldConfig`, `OutputFieldConfig`), and so does the base
 `FormFieldConfig`.
 
-The base classes (`FormField`, `FieldArray`, `FieldGroup`, `FieldWrapper`,
-`FieldButton`) and the Angular component classes (for example `OtpFieldComponent`,
-`FormLinkComponent`) are unchanged, except `FormDescriptionComponent` →
-`FormCaptionComponent` and the native `CheckboxComponent` → `CheckboxFieldComponent`.
+The base classes (`FormField`, `FieldArray`, `FieldGroup`, `FieldWrapper`, `FieldButton`) keep their names.
+The Angular component classes were renamed afterwards, in the next section.
+
+## Angular component classes, files and directives
+
+The class, selector and file of every element component now come from its `component` string, and
+the Material classes carry a `Mat` prefix. Native and Material no longer share a class name, so an
+app that imports both no longer needs aliases. `FormRowComponent`, `FormGridComponent`,
+`FormActionsComponent` and `FormImageComponent` keep their names, because their component strings
+start with `form-`.
+
+A search and replace cannot do this one: the native and the Material component had the same old name,
+so the new name depends on the entry point you import from. Rename them by hand, or with your editor's
+rename-symbol. The files are `<component>.component.ts` in the same folders (`otp-field.component.ts`
+became `otp.component.ts`), which only matters if you import by deep path.
+
+`@preforms/angular/core`:
+
+| Old | New |
+|---|---|
+| `FieldArrayComponent` | `ArrayComponent` |
+| `FieldWrapperComponent` | `WrapperComponent` |
+| `FormGroupComponent` | `GroupComponent` |
+| `FormCaptionComponent` | `CaptionComponent` |
+| `FormDividerComponent` | `DividerComponent` |
+| `FormLinkComponent` | `LinkComponent` |
+| `FormListComponent` | `ListComponent` |
+| `FormSpacerComponent` | `SpacerComponent` |
+| `FormTitleComponent` | `TitleComponent` |
+| `IframeFieldComponent` | `IframeComponent` |
+| `ErrorSummaryComponent` (the error list) | `ErrorSummaryPanelComponent` |
+
+`@preforms/angular/native`:
+
+| Old | New |
+|---|---|
+| `AutocompleteFieldComponent` | `AutocompleteComponent` |
+| `CheckboxFieldComponent` | `CheckboxComponent` |
+| `CheckboxGroupFieldComponent` | `CheckboxGroupComponent` |
+| `DateRangeFieldComponent` | `DateRangeComponent` |
+| `DetailsFieldComponent` | `DetailsComponent` |
+| `DialogFieldComponent` | `DialogComponent` |
+| `ErrorSummaryFieldComponent` | `ErrorSummaryComponent` |
+| `FieldButtonComponent` | `ButtonComponent` |
+| `FieldsetFieldComponent` | `FieldsetComponent` |
+| `FileFieldComponent` | `FileComponent` |
+| `InputFieldComponent` | `InputComponent` |
+| `MoneyFieldComponent` | `MoneyComponent` |
+| `NumberInputComponent` | `NumberComponent` |
+| `OtpFieldComponent` | `OtpComponent` |
+| `OutputFieldComponent` | `OutputComponent` |
+| `PhoneFieldComponent` | `PhoneComponent` |
+| `RadioFieldComponent` | `RadioComponent` |
+| `RatingFieldComponent` | `RatingComponent` |
+| `SelectFieldComponent` | `SelectComponent` |
+| `TextareaFieldComponent` | `TextareaComponent` |
+
+`@preforms/angular/material`:
+
+| Old | New |
+|---|---|
+| `AutocompleteFieldComponent` | `MatAutocompleteComponent` |
+| `CheckboxFieldComponent` | `MatCheckboxComponent` |
+| `CheckboxGroupFieldComponent` | `MatCheckboxGroupComponent` |
+| `DateRangeFieldComponent` | `MatDateRangeComponent` |
+| `DatepickerFieldComponent` | `MatDatepickerComponent` |
+| `DetailsFieldComponent` | `MatDetailsComponent` |
+| `DialogFieldComponent` | `MatDialogComponent` |
+| `ErrorSummaryFieldComponent` | `MatErrorSummaryComponent` |
+| `FieldButtonComponent` | `MatButtonComponent` |
+| `FieldsetFieldComponent` | `MatFieldsetComponent` |
+| `FileFieldComponent` | `MatFileComponent` |
+| `MatInputFieldComponent` | `MatInputComponent` |
+| `NumberFieldComponent` | `MatNumberComponent` |
+| `RadioFieldComponent` | `MatRadioComponent` |
+| `SelectFieldComponent` | `MatSelectComponent` |
+| `TextareaFieldComponent` | `MatTextareaComponent` |
+| `ToggleFieldComponent` | `MatToggleComponent` |
+
+Other renames in the same change:
+
+- `CaptchaFieldComponent` → `CaptchaComponent` (`@preforms/angular/captcha`) and
+  `ValueControlFieldComponent` → `ValueControlComponent` (`@preforms/angular/value-control`).
+- The `[pfFocused]` and `[pfAria]` directives are `[preformsFocused]` and `[preformsAria]`.
+- `component` strings did not change, so stored forms keep working.
+
+To keep this from drifting, `packages/angular/eslint-rules` checks the selector, class and file name
+against the component string. See [api-decisions.md](api-decisions.md#lint).
 
 ## Update your code
 
@@ -264,7 +358,8 @@ Two things to check afterwards:
   `Details` and so on, the import will now collide with it. Rename yours, or import the
   preforms one with an alias: `import { Link as FormLink } from "@preforms/ts/layout"`.
 - **Angular components.** The command above does not touch names that continue past the
-  matched word (`OtpFieldComponent` stays as it is), which is what you want.
+  matched word, so `OtpFieldComponent` stays as it is. Rename the component classes by hand,
+  as described in [Angular component classes](#angular-component-classes-files-and-directives).
 
 ## New import paths
 
@@ -295,3 +390,8 @@ API), a few files were renamed to the `x.field.ts` pattern: `email-field.ts`,
 `password-field.ts`, `firstname-field.ts`, `output-field.ts`, `iframe-field.ts` and
 `form-description.field.ts` (now `caption.field.ts`), and
 `utils/form-field-option.ts` (now `utils/field-option.ts`).
+
+In `@preforms/angular`, `state.service.ts` and `validation.service.ts` are now `form-state.service.ts` and
+`form-validation.service.ts`, `performs-providers.ts` is `preforms-providers.ts`, the `*.tokens.ts` files are
+`*.token.ts`, and `convertToNestedObject.util.ts` and `replace-placeholders.util.ts` lost their `.util`
+suffix (the latter also in `@preforms/ts`).

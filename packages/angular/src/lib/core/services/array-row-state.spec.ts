@@ -5,8 +5,8 @@ import type { FormElement } from "@preforms/ts";
 import { instantiateArrayRow, reindexArrayRow } from "@preforms/ts";
 
 import { FormFactoryService } from "./form-factory.service";
-import { FormStateService } from "./state.service";
-import { FormValidationService } from "./validation.service";
+import { FormStateService } from "./form-state.service";
+import { FormValidationService } from "./form-validation.service";
 
 /**
  * One array row template: a select that listens on its own row, a sibling

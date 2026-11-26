@@ -4,7 +4,7 @@
 // import { PreformsElement, FieldEvent } from '@preforms/angular/core';
 // import { BaseFieldComponent } from '@preforms/angular/core';
 // import { FieldEventData, FieldEventType } from '@preforms/ts';
-// import { PasswordStrengthField } from './PasswordStrengthField';
+// import { PasswordStrengthField } from './password-strength.field';
 
 // @PreformsElement({
 //   component: 'password-strength',

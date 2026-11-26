@@ -8,7 +8,7 @@ import {
 import { FieldButton, Submit, TextField } from "@preforms/ts";
 import { beforeAll, describe, expect, it } from "vitest";
 import { FormFactoryService } from "./form-factory.service";
-import { FormStateService } from "./state.service";
+import { FormStateService } from "./form-state.service";
 
 // A button's key must never leak into the form value.
 describe("FormFactoryService buttons", () => {

@@ -24,7 +24,7 @@
 //   Caption,
 // } from '@preforms/ts';
 
-// import { PasswordStrengthField } from '../custom-form-fields/PasswordStrengthField';
+// import { PasswordStrengthField } from '../custom-form-fields/password-strength.field';
 
 // export const extensiveForm = [
 //   new Fieldset({

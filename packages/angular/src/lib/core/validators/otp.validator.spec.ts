@@ -1,7 +1,7 @@
 import { FormControl } from "@angular/forms";
 import { Otp } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
-import { FormValidationService } from "../services/validation.service";
+import { FormValidationService } from "../services/form-validation.service";
 import { otpValidator } from "./otp.validator";
 
 const run = (value: unknown, length = 6, numeric = true) =>

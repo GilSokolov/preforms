@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
-import { PREFORMS_FIELD_ACTIONS } from "../tokens/field-icon-action.tokens";
+import { PREFORMS_FIELD_ACTIONS } from "../tokens/field-icon-action.token";
 
 export interface FieldActionContext {
   field: any; // your AbstractFormElement

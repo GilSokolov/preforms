@@ -26,13 +26,13 @@ import { SubmitMetadata } from "../models/submit-metadata";
 import { PREFORMS_FETCHER, PREFORMS_FETCH_POLICY } from "../tokens";
 import { isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
 import { untilDestroyed } from "../utils";
-import { convertToNestedObject } from "../utils/convertToNestedObject.util";
+import { convertToNestedObject } from "../utils/convert-to-nested-object";
 import { deepMerge } from "../utils/deep-merge";
 import { PreformsEventService } from "./preforms-event.service";
 import { FormFactoryService } from "./form-factory.service";
 import { PreformsLoadAdapterRegistry } from "./preforms-load-adapter-registry";
-import { FieldLookupResult, FormStateService } from "./state.service";
-import { FormValidationService } from "./validation.service";
+import { FieldLookupResult, FormStateService } from "./form-state.service";
+import { FormValidationService } from "./form-validation.service";
 import { PREFORMS_VALIDATION_MESSAGES } from "../tokens/validation-messages.token";
 import { describeErrors, ErrorTiming } from "../utils/validation-helpers";
 

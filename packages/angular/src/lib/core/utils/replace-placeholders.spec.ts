@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { replacePlaceholders } from "./replace-placeholders.util";
+import { replacePlaceholders } from "./replace-placeholders";
 
 describe("replacePlaceholders", () => {
   it("replaces a simple placeholder", () => {

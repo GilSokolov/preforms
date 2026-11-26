@@ -24,6 +24,7 @@ Decided 2026-11-25, before 1.0, while a rename was still cheap.
 | Angular service | `Form*` for form-level services, `Preforms*` for generic ones. | `FormService`, `PreformsEventService` |
 | Source file | `<class-name>.field.ts`, kebab-case, matching the class. | `first-name.field.ts` |
 | Angular source file | `<component>.component.ts`, the component string. | `date-range.component.ts` |
+| Angular service, token and helper files | Kebab-case. A service lives in `<class-name>.service.ts`, a token file ends in `.token.ts`, and helpers have no `.util` suffix. | `form-state.service.ts`, `field-icon.token.ts` |
 | Directive selector | Attribute, camelCase, `preforms` prefix. | `preformsFocused` |
 
 Why these:
@@ -102,6 +103,8 @@ public names, so neither is renamed there.
   string.
 - `preforms/prefixed-css-classes` rejects a bare class in an inline template, `styles` or `host`.
   `mat-*`, `mdc-*`, `cdk-*` and `ng-*` are allowed.
+- `preforms/file-naming` requires kebab-case file names, `<class-name>.service.ts` for services, `.token.ts`
+  for token files and no `.util.ts` suffix.
 - `@angular-eslint/component-selector` and `directive-selector` require the `preforms` prefix. Three
   selectors opt out with a comment: `<preforms>`, the `preforms[formControl]` value accessor, and the
   native `input[formControl]` aria directive.
