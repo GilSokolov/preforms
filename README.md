@@ -348,7 +348,7 @@ still validate the whole array.
 A component that follows the Signal Forms control contract (a `value` `model()`, plus any
 of the optional `disabled`, `readonly`, `errors`, `invalid`, `touched`, `required` and
 `name` inputs) works as a Preforms field without knowing about Preforms. Register it by
-name, then point a `ValueControlField` at that name:
+name, then point a `ValueControl` at that name:
 
 ```ts
 @Component({ selector: "star-rating", template: `...` })
@@ -363,7 +363,7 @@ import { providePreformsValueControls } from "@preforms/angular/value-control";
 providePreformsValueControls({ "star-rating": StarRating });
 
 // fields
-new ValueControlField({ key: "stars", label: "Rating", control: "star-rating", value: 3 });
+new ValueControl({ key: "stars", label: "Rating", control: "star-rating", value: 3 });
 ```
 
 The form value goes into `value`, and a change made in the component is written back and
@@ -464,7 +464,7 @@ A form built from classes can be sent as JSON and rendered from the parsed resul
 no rebuilding step:
 
 ```ts
-const json = JSON.stringify(new FormSchema({ fields: [/* TextField, SelectField, ... */] }));
+const json = JSON.stringify(new FormSchema({ fields: [/* TextField, Select, ... */] }));
 
 // elsewhere, in the browser
 const form = JSON.parse(json); // <preforms [schema]="form" />  or  [fields]="form.fields"

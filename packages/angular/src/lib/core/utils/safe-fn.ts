@@ -4,7 +4,7 @@ import {
   FormField,
   FormFieldIcon,
   Link,
-  SelectField,
+  Select,
 } from "@preforms/ts";
 import { evaluateExpression } from "./expression";
 
@@ -17,7 +17,7 @@ import { evaluateExpression } from "./expression";
  * allowed here (`field.value++`, `field.value = null`) because icon actions edit it.
  */
 export function safeEval(
-  field: FormField | FieldButton | SelectField | Link,
+  field: FormField | FieldButton | Select | Link,
   icon: FormFieldIcon,
   control: AbstractControl,
   expr: string,

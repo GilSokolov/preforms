@@ -1,6 +1,6 @@
 import { FormField, FormFieldConfig } from "../core";
 
-export interface ValueControlFieldConfig<T = unknown> extends Omit<FormFieldConfig<T>, "component"> {
+export interface ValueControlConfig<T = unknown> extends Omit<FormFieldConfig<T>, "component"> {
   /**
    * Which registered control draws this field, for example `star-rating`. It is a name,
    * so a form built on a server can pick one without shipping code.
@@ -14,12 +14,12 @@ export interface ValueControlFieldConfig<T = unknown> extends Omit<FormFieldConf
  * `required` inputs. Register the component by name with `providePreformsValueControls()`.
  *
  * @example
- * new ValueControlField({ key: "stars", label: "Rating", control: "star-rating", value: 3 })
+ * new ValueControl({ key: "stars", label: "Rating", control: "star-rating", value: 3 })
  */
-export class ValueControlField<T = unknown> extends FormField<T> {
+export class ValueControl<T = unknown> extends FormField<T> {
   readonly control: string;
 
-  constructor(config: ValueControlFieldConfig<T>) {
+  constructor(config: ValueControlConfig<T>) {
     super({ ...config, component: "value-control" });
     this.control = config.control;
   }

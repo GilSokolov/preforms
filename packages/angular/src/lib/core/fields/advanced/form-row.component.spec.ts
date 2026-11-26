@@ -9,7 +9,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { FieldButton, FormRow, TextField, SelectField } from "@preforms/ts";
+import { FieldButton, FormRow, TextField, Select } from "@preforms/ts";
 import { InputComponent } from "../../../native/fields/input.component";
 import { SelectComponent } from "../../../native/fields/select.component";
 import { ButtonComponent } from "../../../native/fields/button.component";
@@ -81,7 +81,7 @@ describe("FormRow layout", () => {
     it(`${material ? "Material" : "native"}: sizes the actual wrappers around loaded controls`, async () => {
       const { el } = await render(
         new FormRow([
-          new SelectField({ key: "method", options: [] }),
+          new Select({ key: "method", options: [] }),
           new TextField({ key: "url", className: "url-field" }),
           new FieldButton({ type: "button", label: "Reset" }),
         ]),

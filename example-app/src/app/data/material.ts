@@ -9,7 +9,7 @@ import {
   TextField,
   Textarea,
   InputField,
-  SelectField,
+  Select,
   NumberField,
   OutputField,
   DateRange,
@@ -29,7 +29,7 @@ import {
 import { Email, Password, Name, Description } from '@preforms/ts/semantic';
 
 export const material = [
-  new SelectField({
+  new Select({
     key: 'rooms',
     options: ['king', 'queen', 'junior'],
     required: true,

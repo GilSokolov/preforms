@@ -5,7 +5,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms, providePreformsHttpFetcher } from "@preforms/angular/core";
-import { FormElement, FieldEventType, SelectField, TriggerAction } from "@preforms/ts";
+import { FormElement, FieldEventType, Select, TriggerAction } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -24,7 +24,7 @@ class HostComponent {
 }
 
 const fields = () => [
-  new SelectField({
+  new Select({
     key: "type",
     label: "Type",
     options: [],
@@ -42,7 +42,7 @@ const fields = () => [
       },
     ],
   }),
-  new SelectField({
+  new Select({
     key: "pokemon",
     label: "Pokemon",
     options: [],

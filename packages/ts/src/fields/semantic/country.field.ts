@@ -1,4 +1,4 @@
-import { SelectField } from "../inputs/select.field";
+import { Select } from "../inputs/select.field";
 
 import COUNTRY_LIST from "../../../../data/countries.json";
 import { TextFieldConfig } from "../inputs";
@@ -6,7 +6,7 @@ import { TextFieldConfig } from "../inputs";
 /**
  * A pre-configured select field for choosing a country.
  *
- * Extends `SelectField<string>` and enforces:
+ * Extends `Select<string>` and enforces:
  * - `key = "country"`
  * - Options defaulting to a predefined `COUNTRY_LIST`
  *
@@ -26,7 +26,7 @@ import { TextFieldConfig } from "../inputs";
  * The field value is a string representing the selected country code or name.
  * You can override the default `COUNTRY_LIST` by providing your own `options`.
  */
-export class Country extends SelectField<string> {
+export class Country extends Select<string> {
   constructor(
     configOrValue: string | TextFieldConfig = "",
     required = true,

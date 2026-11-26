@@ -187,7 +187,7 @@ form.controls.type.valueChanges.subscribe((type) => {
 
 ```ts
 // Preforms
-new SelectField({
+new Select({
   key: "type",
   options: [{ value: "personal", label: "Personal" }, { value: "business", label: "Business" }],
   triggers: [

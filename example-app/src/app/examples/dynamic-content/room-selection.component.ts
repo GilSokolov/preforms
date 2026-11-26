@@ -2,7 +2,7 @@ import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/cor
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { Submit } from '@preforms/ts/buttons';
-import { SelectField } from '@preforms/ts/fields';
+import { Select } from '@preforms/ts/fields';
 import { Divider, Title, TitleLevel, Caption } from '@preforms/ts/layout';
 
 @Component({
@@ -16,7 +16,7 @@ export class RoomSelectionComponent {
   @Output() formChange = new EventEmitter<any>();
 
   fields = [
-    new SelectField({
+    new Select({
       key: 'room',
       value: 'king',
       label: 'Choose a room',

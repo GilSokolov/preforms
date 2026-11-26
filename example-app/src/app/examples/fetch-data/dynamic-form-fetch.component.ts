@@ -4,7 +4,7 @@ import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FormElement, FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
-import { NumberField, SelectField, TextField } from '@preforms/ts/fields';
+import { NumberField, Select, TextField } from '@preforms/ts/fields';
 
 import { Observable, of } from 'rxjs';
 
@@ -21,7 +21,7 @@ import { Observable, of } from 'rxjs';
         // simulate API returning fields based on selection
         const selection = url.split('/').pop();
 
-        const selectField = new SelectField({
+        const selectField = new Select({
           key: 'product',
           label: 'Select Product',
           value: selection,
@@ -84,7 +84,7 @@ export class DynamicFormFetchComponent {
   @Output() formChange = new EventEmitter<any>();
 
   fields = [
-    new SelectField({
+    new Select({
       key: 'product',
       label: 'Select Product',
       options: [

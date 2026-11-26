@@ -8,7 +8,7 @@ import {
   Dialog,
   FieldButton,
   FormElement,
-  SelectField,
+  Select,
   Submit,
   TextField,
   TriggerAction,
@@ -112,7 +112,7 @@ describe("<preforms> development check", () => {
   it("warns, not errors, about a choice field with no options", async () => {
     const error = spy();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    await render([new SelectField({ key: "city", options: [] })]);
+    await render([new Select({ key: "city", options: [] })]);
     expect(error).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledTimes(1);
     expect(String(warn.mock.calls[0]![0])).toContain("empty-options");

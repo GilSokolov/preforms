@@ -16,10 +16,10 @@ type SelectConfig<T> = Omit<FormFieldConfig<T>, "component"> & {
  *
  * @example
  * // Using a key string
- * const countrySelect = new SelectField("country", "USA", true);
+ * const countrySelect = new Select("country", "USA", true);
  *
  * // Using full configuration
- * const ratingSelect = new SelectField<number>({
+ * const ratingSelect = new Select<number>({
  *   key: "rating",
  *   label: "Rating",
  *   value: 3,
@@ -29,7 +29,7 @@ type SelectConfig<T> = Omit<FormFieldConfig<T>, "component"> & {
  *
  * @template T - Type of the selectable values (`string` or `number`).
  */
-export class SelectField<
+export class Select<
   T extends string | number = string,
 > extends FormField<T> {
   /** Show each chosen value as a removable chip (with `multiple`). */

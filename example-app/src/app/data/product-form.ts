@@ -10,7 +10,7 @@ import {
   TextField,
   Textarea,
   InputField,
-  SelectField,
+  Select,
   NumberField,
   OutputField,
   Checkbox,

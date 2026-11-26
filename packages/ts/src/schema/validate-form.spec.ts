@@ -7,7 +7,7 @@ import {
   FieldGroup,
   FormSchema,
   Password,
-  SelectField,
+  Select,
   Submit,
   TextField,
 } from "..";
@@ -30,8 +30,8 @@ describe("validateForm: clean forms", () => {
 
   it("accepts a dependent select whose trigger sits on the receiving field", () => {
     const fields = [
-      new SelectField({ key: "country", options: ["us", "fr"] }),
-      new SelectField({
+      new Select({ key: "country", options: ["us", "fr"] }),
+      new Select({
         key: "city",
         options: [],
         triggers: [
@@ -205,7 +205,7 @@ describe("validateForm: triggers", () => {
 
   it("catches the dependent select written the wrong way round", () => {
     const wrong = [
-      new SelectField({
+      new Select({
         key: "country",
         options: ["us"],
         triggers: [
@@ -218,7 +218,7 @@ describe("validateForm: triggers", () => {
           },
         ],
       }),
-      new SelectField({ key: "city", options: [] }),
+      new Select({ key: "city", options: [] }),
     ];
     expect(codes(wrong).map(([c]) => c)).toEqual(["fetch-target-ignored", "empty-options"]);
   });
@@ -244,7 +244,7 @@ describe("validateForm: triggers", () => {
 
 describe("validateForm: options", () => {
   it("warns about a choice field with no options and nothing to fill them", () => {
-    expect(codes([new SelectField({ key: "s", options: [] })])).toEqual([["empty-options", "fields[0].options"]]);
+    expect(codes([new Select({ key: "s", options: [] })])).toEqual([["empty-options", "fields[0].options"]]);
     expect(codes([{ component: "radio", id: "r", key: "r" }])).toEqual([["empty-options", "fields[0].options"]]);
   });
 

@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldArray } from '@preforms/ts';
-import { SelectField, TextField } from '@preforms/ts/fields';
+import { Select, TextField } from '@preforms/ts/fields';
 import { Fieldset } from '@preforms/ts/layout';
 
 /**
@@ -93,7 +93,7 @@ export class ArrayTriggerBugComponent {
   ];
 
   plain = [
-    new SelectField({
+    new Select({
       key: 'type',
       label: 'Type',
       value: 'value',
@@ -112,7 +112,7 @@ export class ArrayTriggerBugComponent {
       removeButton: true,
       value: [{ type: 'value' }],
       fields: [
-        new SelectField({
+        new Select({
           key: 'type',
           label: 'Type',
           value: 'value',
@@ -126,7 +126,7 @@ export class ArrayTriggerBugComponent {
   ];
 
   multi = [
-    new SelectField({
+    new Select({
       key: 'tags',
       label: 'Tags',
       multiple: true,
@@ -142,7 +142,7 @@ export class ArrayTriggerBugComponent {
       removeButton: true,
       value: [{ type: 'value' }],
       fields: [
-        new SelectField({
+        new Select({
           key: 'type',
           label: 'Type',
           value: 'value',

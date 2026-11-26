@@ -6,7 +6,7 @@
 //   Textarea,
 //   FormGrid,
 //   InputField,
-//   SelectField,
+//   Select,
 //   FieldOption,
 //   NumberField,
 //   Details,
@@ -127,7 +127,7 @@
 //             options: ['Europe/Nicosia', 'Europe/London', 'America/New_York', 'Asia/Tokyo'],
 //             placeholder: 'e.g. Europe/Nicosia',
 //           }),
-//           new SelectField({
+//           new Select({
 //             key: 'language',
 //             value: 'en',
 //             options: [

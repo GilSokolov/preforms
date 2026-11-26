@@ -23,7 +23,7 @@ import {
   NumberField,
   OutputField,
   Password,
-  SelectField,
+  Select,
   Submit,
   TextField,
   TriggerAction,
@@ -101,7 +101,7 @@ const usernameFields = [
 
 //#region recipe dependent-select
 const locationFields = [
-  new SelectField({
+  new Select({
     key: "country",
     label: "Country",
     options: [
@@ -109,7 +109,7 @@ const locationFields = [
       { value: "fr", label: "France" },
     ],
   }),
-  new SelectField({
+  new Select({
     key: "city",
     label: "City",
     options: [],
@@ -133,7 +133,7 @@ const locationFields = [
 
 //#region recipe show-hide
 const accountFields = [
-  new SelectField({
+  new Select({
     key: "type",
     label: "Account type",
     value: "personal",

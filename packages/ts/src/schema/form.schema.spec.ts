@@ -12,11 +12,11 @@ import {
   FormRow,
   FormSchema,
   OutputField,
-  SelectField,
+  Select,
   Submit,
   TextField,
   TriggerAction,
-  ValueControlField,
+  ValueControl,
 } from "../index";
 
 const schema = JSON.parse(readFileSync(join(process.cwd(), "schema/form.schema.json"), "utf-8"));
@@ -37,7 +37,7 @@ const fullForm = () =>
     action: "/api/orders",
     fields: [
       new TextField({ key: "name", label: "Name", required: true, minLength: 2 }),
-      new SelectField({
+      new Select({
         key: "type",
         options: ["a", { value: "b", label: "B" }, new FieldOptionGroup("More", ["c"])],
         triggers: [
@@ -63,7 +63,7 @@ const fullForm = () =>
       new FormRow({ fields: [new TextField({ key: "a" }), new TextField({ key: "b" })] }),
       new OutputField({ key: "total", for: ["qty"], calculation: "qty * 2" }),
       new Captcha({ provider: "turnstile", siteKey: "k" }),
-      new ValueControlField({ key: "stars", control: "star-rating", value: 3 }),
+      new ValueControl({ key: "stars", control: "star-rating", value: 3 }),
       new Submit({ label: "Send" }),
     ],
     triggers: [{ on: "submit", do: "reset" }],

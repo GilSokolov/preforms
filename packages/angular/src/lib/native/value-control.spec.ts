@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, Reset, Submit, ValueControlField } from "@preforms/ts";
+import { FormElement, Reset, Submit, ValueControl } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { providePreformsValueControls } from "../value-control";
@@ -103,7 +103,7 @@ afterEach(() => {
 });
 
 const rating = (extra: object = {}) =>
-  new ValueControlField<number>({ key: "stars", label: "Rating", control: "star-rating", value: 2, ...extra });
+  new ValueControl<number>({ key: "stars", label: "Rating", control: "star-rating", value: 2, ...extra });
 
 describe("value-control field (native)", () => {
   it("shows the form value in the control's model and the label above it", async () => {
@@ -151,14 +151,14 @@ describe("value-control field (native)", () => {
 
   it("works for a control that declares only `value`", async () => {
     const { el } = await render([
-      new ValueControlField({ key: "t", control: "bare", value: "hi" }),
+      new ValueControl({ key: "t", control: "bare", value: "hi" }),
     ]);
     expect(el.querySelector(".bare")!.textContent).toBe("hi");
   });
 
   it("says so when the control name is not registered", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    const { el } = await render([new ValueControlField({ key: "x", control: "nope" })]);
+    const { el } = await render([new ValueControl({ key: "x", control: "nope" })]);
     expect(el.querySelector(".preforms-value-control-error")!.textContent).toContain("nope");
     expect(error).toHaveBeenCalled();
   });

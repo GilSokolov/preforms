@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SelectField } from "../../fields/inputs/select.field";
+import { Select } from "../../fields/inputs/select.field";
 import { isOptionGroup, normalizeOptions } from "../../utils/field-option";
 import { FieldOption } from "./field-option";
 import { FieldOptionGroup } from "./field-option-group";
@@ -9,7 +9,7 @@ import { FieldOptionGroup } from "./field-option-group";
 describe("option groups passed through the constructor", () => {
   it("keeps a FieldOptionGroup instance with its label and options", () => {
     const group = new FieldOptionGroup("Fruits", ["apple", "banana"]);
-    const field = new SelectField("food", [group]);
+    const field = new Select("food", [group]);
 
     expect(field.options?.[0]).toBe(group);
     expect(isOptionGroup(field.options![0])).toBe(true);
@@ -17,7 +17,7 @@ describe("option groups passed through the constructor", () => {
   });
 
   it("keeps groups through the config-object constructor", () => {
-    const field = new SelectField({
+    const field = new Select({
       key: "food",
       options: [new FieldOptionGroup("Fruits", ["apple"])],
     });
@@ -26,7 +26,7 @@ describe("option groups passed through the constructor", () => {
   });
 
   it("converts plain-object groups (as built from JSON) into groups", () => {
-    const field = new SelectField({
+    const field = new Select({
       key: "food",
       options: [
         { label: "Fruits", options: ["apple", { value: "b", label: "Banana" }] },
@@ -40,7 +40,7 @@ describe("option groups passed through the constructor", () => {
   });
 
   it("supports ungrouped options mixed with groups", () => {
-    const field = new SelectField({
+    const field = new Select({
       key: "food",
       options: [
         "none",
@@ -55,7 +55,7 @@ describe("option groups passed through the constructor", () => {
   });
 
   it("never produces a [object Object] label", () => {
-    const field = new SelectField({
+    const field = new Select({
       key: "food",
       options: [
         new FieldOptionGroup("Fruits", ["apple"]),

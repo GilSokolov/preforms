@@ -9,7 +9,7 @@ import {
   TextField,
   Textarea,
   InputField,
-  SelectField,
+  Select,
   NumberField,
   OutputField,
   Checkbox,
@@ -29,7 +29,7 @@ export const smallForm = [
   new InputField({ key: 'test-checkbox', type: 'checkbox' }),
   new InputField({ key: 'test-radio', type: 'radio', id: 'test-radio1', value: 'M' }),
   new InputField({ key: 'test-radio', type: 'radio', id: 'test-radio2', value: 'F' }),
-  new SelectField({ key: 'list', options: ['a', 'b'] }),
+  new Select({ key: 'list', options: ['a', 'b'] }),
   new Password({
     hint: 'At least 8 characters. Use a mix of letters and numbers.',
     minLength: 8,

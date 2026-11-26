@@ -114,8 +114,10 @@ public names, so neither is renamed there.
 Decided 2026-11-26.
 
 - **Icons sit beside the control, on a `side`.** A field's `icons` (`left` or `right`) are drawn by
-  `ControlIconsComponent`. Two other designs were tried and dropped: a `slot` for every place (it
-  routed every text through an icon component) and an inline `{icon:name}` in text.
+  `ControlIconsComponent`. Two other designs were tried and dropped: a `slot` that routed every
+  text through an icon component, and an inline `{icon:name}` in text. What stayed beside text is
+  plain icons only: an icon with `slot: "label" | "title" | "hint" | "description"`, drawn by the
+  `preformsIconSlot` attribute on the element that holds the text.
 - **Logic and look are separate.** `ControlIconsComponent` decides visibility and runs the action;
   `IconView` only draws. A view gets `name`, `title`, `interactive`, `command` and `commandFor`, never
   the field or control, so the host app can pick `<mat-icon>` or anything else without being able to touch

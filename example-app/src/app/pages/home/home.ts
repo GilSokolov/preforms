@@ -22,7 +22,7 @@ export class Home {
     { n: 9, html: '  ],' },
     { n: 10, html: '})' },
     { n: 11, html: '&nbsp;' },
-    { n: 12, html: '<span class="kw">new</span> <span class="fn">SelectField</span>({' },
+    { n: 12, html: '<span class="kw">new</span> <span class="fn">Select</span>({' },
     { n: 13, html: '  <span class="prop">key</span><span class="op">:</span> <span class="str">"region"</span>,' },
     { n: 14, html: '  <span class="prop">triggers</span><span class="op">:</span> [{' },
     { n: 15, html: '    <span class="prop">on</span><span class="op">:</span> <span class="cls">FieldEventType</span><span class="op">.</span><span class="prop">INIT</span>, <span class="annot annot-amber">fires on load</span>' },
@@ -47,7 +47,7 @@ export class Home {
   ];
 
   readonly selectSnippet = [
-    { n: 1, html: '<span class="kw">new</span> <span class="fn">SelectField</span>({' },
+    { n: 1, html: '<span class="kw">new</span> <span class="fn">Select</span>({' },
     { n: 2, html: '  <span class="prop">key</span><span class="op">:</span> <span class="str">"city"</span>,' },
     { n: 3, html: '  <span class="prop">triggers</span><span class="op">:</span> [{' },
     { n: 4, html: '    <span class="prop">on</span><span class="op">:</span>     <span class="cls">FieldEventType</span><span class="op">.</span><span class="prop">CHANGE</span>,' },

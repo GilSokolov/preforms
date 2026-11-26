@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
 import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
-import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
+import { flattenOptions, FieldEventType, isOptionGroup, Select } from "@preforms/ts";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
@@ -124,7 +124,7 @@ import { CONTROL_STYLES } from "./native-styles";
   imports: [ReactiveFormsModule, ...FORM_FIELD_IMPORTS, FocusedDirective],
 })
 export class SelectComponent
-  extends BaseFieldComponent<FormControl, SelectField>
+  extends BaseFieldComponent<FormControl, Select>
   implements OnInit
 {
   /** Bumped on every value change, so the chips (read from the control) re-render. */

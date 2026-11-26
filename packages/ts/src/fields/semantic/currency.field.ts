@@ -1,6 +1,6 @@
 import { FieldOption } from "../../core";
 import ISO_CURRENCIES from "../../../../data/iso-currencies.json";
-import { SelectField } from "../inputs/select.field";
+import { Select } from "../inputs/select.field";
 import { TextFieldConfig } from "../inputs";
 
 export interface CurrencyOption {
@@ -30,7 +30,7 @@ export interface CurrencyConfig extends TextFieldConfig {
 /**
  * Currency
  *
- * A SelectField preconfigured with ISO 4217 currency codes.
+ * A Select preconfigured with ISO 4217 currency codes.
  *
  * ## Value
  * The field value is always the ISO currency code (e.g. "USD").
@@ -71,7 +71,7 @@ export interface CurrencyConfig extends TextFieldConfig {
  * });
  * ```
  */
-export class Currency extends SelectField<string> {
+export class Currency extends Select<string> {
   constructor(config: CurrencyConfig = {}) {
     const {
       currencies = ISO_CURRENCIES,

@@ -9,7 +9,7 @@ import { Preforms } from "@preforms/angular/core";
 import {
   Checkbox,
   Radio,
-  SelectField,
+  Select,
   Submit,
   Textarea,
   TextField,
@@ -41,7 +41,7 @@ class HostComponent {
     new Textarea({ key: "bio", label: "Bio", value: "hi" }),
     new Checkbox({ key: "agree", label: "Agree", value: false }),
     new Radio({ key: "size", options: ["s", "m"], value: "s" }),
-    new SelectField({ key: "color", options: ["red", "blue"], value: "red" }),
+    new Select({ key: "color", options: ["red", "blue"], value: "red" }),
     new Submit({ label: "Send" }),
   ];
 }

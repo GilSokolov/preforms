@@ -1,5 +1,5 @@
 import { FieldArray, FieldGroup, FormElement } from "../core";
-import { Checkbox, InputField, NumberField, SelectField } from "../fields";
+import { Checkbox, InputField, NumberField, Select } from "../fields";
 
 /** The parts of a JSON Schema this reads. Anything else in a schema is ignored. */
 export interface JsonSchemaNode {
@@ -159,7 +159,7 @@ function fromProperty(
   };
 
   const list = choices(node);
-  if (list) return used(new SelectField({ ...base, options: toOptions(list), ...extra } as never));
+  if (list) return used(new Select({ ...base, options: toOptions(list), ...extra } as never));
 
   const types = (Array.isArray(node.type) ? node.type : [node.type]).filter((t) => t !== "null");
   if (types.length !== 1 || !types[0]) {
@@ -200,7 +200,7 @@ function fromProperty(
       if (!items) return skip("an array needs items");
       const itemChoices = choices(items);
       if (itemChoices) {
-        return used(new SelectField({ ...base, multiple: true, options: toOptions(itemChoices), ...extra } as never));
+        return used(new Select({ ...base, multiple: true, options: toOptions(itemChoices), ...extra } as never));
       }
       const fields = fromObject(items, `${path}/items`, dotted, ctx);
       if (!fields) return skip("only arrays of objects or of enum values are supported");

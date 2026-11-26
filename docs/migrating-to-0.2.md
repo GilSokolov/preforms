@@ -22,6 +22,7 @@ changed: a renamed class takes the same options and produces the same form.
 | `OtpField` | `Otp` |
 | `PhoneField` | `Phone` |
 | `RadioField` | `Radio` |
+| `SelectField` | `Select` |
 | `RatingField` | `Rating` |
 | `TextareaField` | `Textarea` |
 | `ToggleField` | `Toggle` |
@@ -240,9 +241,9 @@ find src -name '*.ts' -print0 | xargs -0 sed -i -E \
 ## What kept its name
 
 These keep the suffix because the bare name would shadow a browser global or a common
-import (`Number`, `Text`, `Input`, `Select`, `Date`, `File`, `Image`, `Output`):
+import (`Number`, `Text`, `Input`, `Date`, `File`, `Image`, `Output`):
 
-`InputField`, `SelectField`, `TextField`, `NumberField`, `DateField`, `FileField`,
+`InputField`, `TextField`, `NumberField`, `DateField`, `FileField`,
 `ImageField`, `OutputField`. Their configs keep the suffix too (`InputFieldConfig`,
 `FileFieldConfig`, `ImageFieldConfig`, `OutputFieldConfig`), and so does the base
 `FormFieldConfig`.
@@ -343,7 +344,7 @@ the root of your project (this edits files in place, so commit first):
 
 ```sh
 find src -name '*.ts' -print0 | xargs -0 sed -i -E \
-  -e 's/\b(Autocomplete|Captcha|Checkbox|CheckboxGroup|DateRange|Details|Dialog|Iframe|Link|Meter|Money|Otp|Phone|Radio|Rating|Textarea|Toggle)Field\b/\1/g' \
+  -e 's/\b(Autocomplete|Captcha|Checkbox|CheckboxGroup|DateRange|Details|Dialog|Iframe|Link|Meter|Money|Otp|Phone|Radio|Rating|Select|Textarea|Toggle)Field\b/\1/g' \
   -e 's/\b(Submit|Reset|Confirm|CloseDialog)Button\b/\1/g' \
   -e 's/\bFormDescription\b/Caption/g' \
   -e 's/\bFormFieldOption(Group)?\b/FieldOption\1/g' \

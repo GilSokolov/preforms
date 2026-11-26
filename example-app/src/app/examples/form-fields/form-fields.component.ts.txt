@@ -11,7 +11,7 @@ import {
   Otp,
   Phone,
   Rating,
-  SelectField,
+  Select,
   Textarea,
   TextField,
 } from '@preforms/ts/fields';
@@ -35,7 +35,7 @@ export class FormFieldsComponent {
       hint: 'At least 8 characters',
     }),
     new NumberField({ key: 'age', min: 1, max: 120 }),
-    new SelectField({
+    new Select({
       key: 'language',
       options: [
         new FieldOption({ value: 'en', label: 'English' }),
@@ -46,7 +46,7 @@ export class FormFieldsComponent {
     new Rating({ key: 'score', label: 'Score', max: 5 }),
     new Money({ key: 'price', label: 'Price', currency: 'EUR', min: 0 }),
     new Phone({ key: 'mobile', label: 'Mobile', defaultCountry: 'CY' }),
-    new SelectField({
+    new Select({
       key: 'interests',
       label: 'Interests',
       multiple: true,

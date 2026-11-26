@@ -141,7 +141,7 @@ Live example: `async-validation`.
 <!-- recipe: dependent-select -->
 ```ts
 const locationFields = [
-  new SelectField({
+  new Select({
     key: "country",
     label: "Country",
     options: [
@@ -149,7 +149,7 @@ const locationFields = [
       { value: "fr", label: "France" },
     ],
   }),
-  new SelectField({
+  new Select({
     key: "city",
     label: "City",
     options: [],
@@ -186,7 +186,7 @@ Live example: `dynamic-select-fetch`.
 <!-- recipe: show-hide -->
 ```ts
 const accountFields = [
-  new SelectField({
+  new Select({
     key: "type",
     label: "Account type",
     value: "personal",

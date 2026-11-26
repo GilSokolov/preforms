@@ -1,7 +1,7 @@
 import { InjectionToken, type Provider, type Type } from "@angular/core";
 import { ValueControlComponent } from "./value-control.component";
 
-/** The registered control components by name; the name is the `control` of a `ValueControlField`. */
+/** The registered control components by name; the name is the `control` of a `ValueControl`. */
 export const PREFORMS_VALUE_CONTROLS = new InjectionToken<Record<string, Type<unknown>>>(
   "PREFORMS_VALUE_CONTROLS",
 );

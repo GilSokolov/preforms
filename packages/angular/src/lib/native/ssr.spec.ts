@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection, type ApplicationConfig, type
 import { bootstrapApplication } from "@angular/platform-browser";
 import { renderApplication } from "@angular/platform-server";
 import { Preforms, providePreformsHttpFetcher } from "@preforms/angular/core";
-import { FieldEventType, SelectField, TextField, TriggerAction } from "@preforms/ts";
+import { FieldEventType, Select, TextField, TriggerAction } from "@preforms/ts";
 import { of } from "rxjs";
 import { describe, expect, it } from "vitest";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -18,7 +18,7 @@ import { NATIVE_FORM_ELEMENTS } from "./fields";
 class AppComponent {
   fields = [
     new TextField({ key: "name", label: "Name", value: "Ada" }),
-    new SelectField({
+    new Select({
       key: "type",
       label: "Type",
       options: [],

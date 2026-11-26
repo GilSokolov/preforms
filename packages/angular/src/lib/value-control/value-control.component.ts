@@ -14,7 +14,7 @@ import {
 } from "@angular/core";
 import { type AbstractControl } from "@angular/forms";
 import { BaseFieldComponent, PreformsElement } from "@preforms/angular/core";
-import { ValueControlField } from "@preforms/ts";
+import { ValueControl } from "@preforms/ts";
 import { PREFORMS_VALUE_CONTROLS } from "./provide-value-controls";
 
 /** An error as the Signal Forms contract hands it to a control: a kind and an optional message. */
@@ -54,7 +54,7 @@ export interface ValueControlError {
   `,
   host: { "(focusout)": "control.markAsTouched()" },
 })
-export class ValueControlComponent extends BaseFieldComponent<AbstractControl, ValueControlField> {
+export class ValueControlComponent extends BaseFieldComponent<AbstractControl, ValueControl> {
   private readonly controls = inject(PREFORMS_VALUE_CONTROLS, { optional: true });
   private readonly container = inject(ViewContainerRef);
 

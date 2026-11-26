@@ -23,14 +23,14 @@ This demo shows how to build a **multi-step / conditional form** that completely
 
 - **Form-level replacement** via \`mode: 'replace'\` on fetch trigger
 - Returning **full field definitions** from the fetcher (not just patches)
-- Self-referencing trigger on the \`SelectField\` (\`fetchUrl: '/api/forms/$value'\`)
-- Keeping the selected value preserved by including the \`SelectField\` in every response
+- Self-referencing trigger on the \`Select\` (\`fetchUrl: '/api/forms/$value'\`)
+- Keeping the selected value preserved by including the \`Select\` in every response
 - Clean simulation of backend-driven conditional forms
 
 ### Code Highlights
 
 \`\`\`ts
-// Trigger on the initial SelectField
+// Trigger on the initial Select
 triggers: [{
   on: FieldEventType.CHANGE,
   do: TriggerAction.FETCH,

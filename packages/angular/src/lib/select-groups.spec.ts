@@ -6,7 +6,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { FieldOptionGroup, SelectField } from "@preforms/ts";
+import { FieldOptionGroup, Select } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PreformsEventService } from "@preforms/angular/core";
 import { MatSelectComponent as MaterialSelect } from "./material/fields/select.component";
@@ -14,7 +14,7 @@ import { SelectComponent as NativeSelect } from "./native/fields/select.componen
 
 // Regression: groups passed through the constructor rendered as "[object Object]"
 // (native) or as an option with no value (Material, which never rendered groups).
-const field = new SelectField({
+const field = new Select({
   key: "food",
   options: [
     "none",

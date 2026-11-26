@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { FormElement, SelectField } from "@preforms/ts";
+import { FormElement, Select } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -29,7 +29,7 @@ async function settle(fixture: { detectChanges(): void; whenStable(): Promise<un
 }
 
 const tags = (config: Record<string, unknown> = {}) =>
-  new SelectField({
+  new Select({
     key: "tags",
     label: "Tags",
     multiple: true,
@@ -43,7 +43,7 @@ const tags = (config: Record<string, unknown> = {}) =>
     ...config,
   } as any);
 
-async function render(field: SelectField<any>) {
+async function render(field: Select<any>) {
   TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
   stripExternalStyles();
   const fixture = TestBed.createComponent(HostComponent);

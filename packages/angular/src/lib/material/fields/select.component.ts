@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatSelectModule } from "@angular/material/select";
-import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
+import { flattenOptions, FieldEventType, isOptionGroup, Select } from "@preforms/ts";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
@@ -70,7 +70,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
   imports: [IconSlotComponent, MatChipsModule, MatSelectModule, MatFormFieldModule, ReactiveFormsModule, FocusedDirective],
 })
 export class MatSelectComponent
-  extends BaseFieldComponent<FormControl, SelectField>
+  extends BaseFieldComponent<FormControl, Select>
   implements OnInit
 {
   isOptionGroup = isOptionGroup;

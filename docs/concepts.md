@@ -32,7 +32,7 @@ the rows together and reports one error for the array.
 
 ## Field
 
-A field is a model such as `TextField`, `SelectField` or `NumberField`. It has a `key` (its
+A field is a model such as `TextField`, `Select` or `NumberField`. It has a `key` (its
 name in the form value), its settings (`label`, `required`, `hidden`, `options`...) and
 optionally its triggers. Field state is live: a trigger can change any of it after the form
 has rendered.
@@ -108,7 +108,7 @@ to more than $2000.
 
 ```ts
 const fields = [
-  new SelectField({
+  new Select({
     key: "country",
     label: "Country",
     options: [
@@ -116,7 +116,7 @@ const fields = [
       { value: "fr", label: "France" },
     ],
   }),
-  new SelectField({
+  new Select({
     key: "city",
     label: "City",
     options: [],

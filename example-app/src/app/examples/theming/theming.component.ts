@@ -5,7 +5,7 @@ import { FieldButton, FieldOption } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import {
   Checkbox,
-  SelectField,
+  Select,
   Textarea,
   TextField,
 } from '@preforms/ts/fields';
@@ -196,7 +196,7 @@ export class ThemingComponent {
             description: 'As shown on your profile',
             required: true,
           }),
-          new SelectField({
+          new Select({
             key: 'plan',
             label: 'Plan',
             options: [

@@ -13,7 +13,7 @@ import {
   InputField,
   NumberField,
   OutputField,
-  SelectField,
+  Select,
 } from '@preforms/ts/fields';
 import { Dialog, Divider, FormImage, Title } from '@preforms/ts/layout';
 
@@ -195,7 +195,7 @@ export class DynamicFormFetchRemoteComponent {
       ],
     }),
     new Divider({ label: 'Play!' }),
-    new SelectField({
+    new Select({
       key: 'type',
       label: 'Select Pokemon Type',
       options: [],
@@ -216,7 +216,7 @@ export class DynamicFormFetchRemoteComponent {
         },
       ],
     }),
-    new SelectField({
+    new Select({
       key: 'pokemon',
       label: 'Select Pokemon',
       hidden: true,

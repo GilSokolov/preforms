@@ -6,7 +6,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { Preforms, provideFormTranslation } from "@preforms/angular/core";
-import { SelectField, Submit, TextField, Title } from "@preforms/ts";
+import { Select, Submit, TextField, Title } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -28,7 +28,7 @@ const translate = (key: string) => dictionary[lang()]?.[key];
 const fields = [
   new Title({ key: "title", value: "Sign in" }),
   new TextField({ key: "name", label: "Name", placeholder: "Your name" }),
-  new SelectField({ key: "country", label: "Country", options: ["fr", { value: "de", label: "Germany" }] }),
+  new Select({ key: "country", label: "Country", options: ["fr", { value: "de", label: "Germany" }] }),
   new Submit({ key: "send", label: "Send" }),
 ];
 

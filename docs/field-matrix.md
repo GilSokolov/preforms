@@ -29,7 +29,7 @@ independent (registered by the core entry point).
 | `FileField` | `input` | 🔁 | 🔁 | `type="file"` and `accept`; no size or type validation, no progress (FIELD-2 to FIELD-4) |
 | `ImageField` | `input` | 🔁 | 🔁 | `type="image"` (a graphical submit button), not an image upload |
 | `Textarea` | `textarea` | ✅ | ✅ | |
-| `SelectField`, `Country`, `Currency` | `select` | ✅ | ✅ | |
+| `Select`, `Country`, `Currency` | `select` | ✅ | ✅ | |
 | `Autocomplete` | `autocomplete` | ✅ | ✅ | |
 | `Radio`, `Gender` | `radio` | ✅ | ✅ | |
 | `Checkbox` | `checkbox` | ✅ | ✅ | |
@@ -38,7 +38,7 @@ independent (registered by the core entry point).
 | `Meter` | `meter` | ➖ | ➖ | The model exists; neither renderer draws it |
 | `OutputField` | `output` | ✅ | ➖ | Read-only calculated value |
 | `Captcha` | `captcha` | 🧩 | 🧩 | From `@preforms/angular/captcha`, not the renderers |
-| `ValueControlField` | `value-control` | 🧩 | 🧩 | From `@preforms/angular/value-control`; wraps your own control |
+| `ValueControl` | `value-control` | 🧩 | 🧩 | From `@preforms/angular/value-control`; wraps your own control |
 | `Iframe` | `iframe` | 🧩 | 🧩 | From `@preforms/ts/external`; list `EXTERNAL_FORM_ELEMENTS` yourself |
 
 ## Buttons and containers

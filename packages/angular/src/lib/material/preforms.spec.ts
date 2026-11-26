@@ -11,7 +11,7 @@ import {
   NumberField,
   Radio,
   Reset,
-  SelectField,
+  Select,
   Submit,
   Textarea,
   TextField,
@@ -161,7 +161,7 @@ describe("<preforms> (material)", () => {
       ["textarea", () => new Textarea({ key: "f", label: "F", hint: "Helpful" })],
       [
         "select",
-        () => new SelectField({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
+        () => new Select({ key: "f", label: "F", hint: "Helpful", options: ["a", "b"] }),
       ],
       ["checkbox", () => new Checkbox({ key: "f", label: "F", hint: "Helpful" })],
       ["toggle", () => new Toggle({ key: "f", label: "F", hint: "Helpful" })],
