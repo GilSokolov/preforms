@@ -73,11 +73,22 @@ depended on `hint`.
 Until the change, the Material renderer drew only `hint` (and `description` only in `Details`),
 so a `description` silently disappeared under Material. Every Material field now draws it.
 
+## `submitted` and `submittedData`
+
+Decided 2026-11-26: keep both outputs of `<preforms>`, with these names.
+
+- **`submitted`** emits `PreformsSubmitEvent<T>`: the values plus metadata such as which button
+  was pressed. Use it when the handler needs to know how the form was submitted.
+- **`submittedData`** emits only the values as `T`, with the pressed button's data merged in. Use
+  it for the common `(submittedData)="save($event)"` case.
+
+They look like duplicates but carry different amounts of information, so they are not merged
+the way `description` and `hint` could have been. The signals migration (ROADMAP SIG-3) keeps
+public names, so neither is renamed there.
+
 ## Still open
 
 - The enums (`FieldEventType`, `FormEventType`, `TriggerAction`, `TitleLevel`, `ComparisonOperator`) and the
   string unions (`FieldKind`, `FormMethod`, `FetchMode`) are mixed. Harmless in JSON; settle on one style if it
   ever matters.
-- The `<preforms>` outputs `submitted` and `submittedData` overlap. Decide their names before the signals
-  migration (ROADMAP SIG-3) so they are not renamed twice.
 - `docs/api-surface.md` is generated; regenerate it after any export change.
