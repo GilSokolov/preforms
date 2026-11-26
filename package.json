@@ -2,10 +2,6 @@
   "name": "preforms",
   "type": "module",
   "version": "0.1.0",
-  "workspaces": [
-    "packages/*",
-    "example-app"
-  ],
   "description": "Type-safe dynamic form models and Angular renderers.",
   "scripts": {
     "build": "pnpm -r build",
