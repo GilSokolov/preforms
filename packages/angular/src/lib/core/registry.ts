@@ -13,7 +13,10 @@ export class PreformsRegistry {
       asyncValidators?: AsyncValidatorFn[];
     } = {},
   ) {
-    if (this.registry.has(type)) {
+    // The same loader again is not a conflict: server rendering builds a new application per
+    // page, and each one registers its lazy fields into this process-wide map.
+    const existing = this.registry.get(type);
+    if (existing && existing.loader !== loader) {
       console.warn(
         `PreformsField '${type}' is already registered. Overwriting.`,
       );
