@@ -12,7 +12,7 @@ import { PREFORMS_ICON_VIEW } from "../tokens";
  *
  * The icons come from the field's `icons` whose `slot` matches. They are decoration only: no
  * action, no `visible`, no expressions. The look comes from the `IconView` registered with
- * `PREFORMS_ICON_VIEW`. The host element is yours and the component adds none of its own, so a
+ * `PREFORMS_ICON_VIEW`. The gap beside the text is `--preforms-icon-gap` (default `0.35em`). The host element is yours and the component adds none of its own, so a
  * field with no icons renders exactly its text.
  */
 @Component({
@@ -21,19 +21,26 @@ import { PREFORMS_ICON_VIEW } from "../tokens";
   selector: "[preformsIconSlot]",
   imports: [NgComponentOutlet],
   styles: `
+    /* The gap between an icon and its text; a host sets --preforms-icon-gap to change it. */
     .preforms-icon-slot-host {
-      display: contents;
+      display: inline-block;
+    }
+    .preforms-icon-slot-left {
+      margin-inline-end: var(--preforms-icon-gap, 0.35em);
+    }
+    .preforms-icon-slot-right {
+      margin-inline-start: var(--preforms-icon-gap, 0.35em);
     }
   `,
   template: `
     @for (icon of left; track icon) {
-      <span class="preforms-icon-slot-host">
+      <span class="preforms-icon-slot-host preforms-icon-slot-left">
         <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
       </span>
     }
     <ng-content />
     @for (icon of right; track icon) {
-      <span class="preforms-icon-slot-host">
+      <span class="preforms-icon-slot-host preforms-icon-slot-right">
         <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
       </span>
     }

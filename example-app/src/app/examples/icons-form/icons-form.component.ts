@@ -124,6 +124,20 @@ export class IconsFormComponent {
       ],
     }),
 
+    // Plain icons beside the label, description and hint: `slot` says where. Decoration only.
+    new TextField({
+      key: 'company',
+      label: 'Company',
+      description: 'Shown on your invoices.',
+      hint: 'You can change this later.',
+      icons: [
+        { name: '🏢', side: 'left', slot: 'label' },
+        { name: '⚠️', side: 'right', slot: 'label', title: 'Required for invoicing' },
+        { name: '📄', side: 'left', slot: 'description' },
+        { name: '💡', side: 'left', slot: 'hint' },
+      ],
+    }),
+
     new Submit(),
   ];
 

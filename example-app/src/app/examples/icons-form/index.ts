@@ -12,6 +12,7 @@ Demonstrates interactive field icons. Includes:
 - Number increment/decrement icons
 - Clearable text field
 - Info icon triggering a dialog
+- Plain icons beside a label, description and hint
 - Custom event triggers
 `,
   category: 'Form Fields',

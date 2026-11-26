@@ -63,6 +63,9 @@ decoration only: `action`, `visible` and `expressions` are not allowed on them. 
 them for the label, hint and description of the native wrapper and the Material input, number,
 textarea, select, autocomplete, datepicker and file fields.
 
+The gap between a text icon and its text is `--preforms-icon-gap` (default `0.35em`). Set it on the
+form, a wrapper or `:root`; `0` removes it.
+
 In your own components, put `preformsIconSlot` on the element that holds the text:
 
 ```html
