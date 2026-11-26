@@ -2,11 +2,11 @@
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import { Preforms } from "@preforms/angular/core";
+import { Preforms, PREFORMS_ICON_VIEW } from "@preforms/angular/core";
 import { TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
-import { NATIVE_FORM_ELEMENTS, provideNativeForms } from "./fields";
+import { NATIVE_FORM_ELEMENTS, provideNativeForms, IconViewComponent } from "./fields";
 
 // API-2: one call instead of listing NATIVE_FORM_ELEMENTS by hand. Components register
 // themselves in a process-wide registry when their module is imported, so this file
@@ -29,7 +29,8 @@ describe("provideNativeForms", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("returns the native elements", () => {
-    expect(provideNativeForms()).toEqual([NATIVE_FORM_ELEMENTS]);
+    expect(provideNativeForms()[0]).toEqual(NATIVE_FORM_ELEMENTS);
+    expect(provideNativeForms()).toContainEqual({ provide: PREFORMS_ICON_VIEW, useValue: IconViewComponent });
   });
 
   it("is enough to render a native field", async () => {

@@ -2,11 +2,11 @@
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import { Preforms } from "@preforms/angular/core";
+import { Preforms, PREFORMS_ICON_VIEW } from "@preforms/angular/core";
 import { TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
-import { MATERIAL_FORM_ELEMENTS, provideMaterialForms } from "./fields";
+import { MATERIAL_FORM_ELEMENTS, provideMaterialForms, MatIconViewComponent } from "./fields";
 
 // API-2: one call instead of listing MATERIAL_FORM_ELEMENTS by hand. Components register
 // themselves in a process-wide registry when their module is imported, so this file
@@ -29,7 +29,8 @@ describe("provideMaterialForms", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("returns the Material elements", () => {
-    expect(provideMaterialForms()).toEqual([MATERIAL_FORM_ELEMENTS]);
+    expect(provideMaterialForms()[0]).toEqual(MATERIAL_FORM_ELEMENTS);
+    expect(provideMaterialForms()).toContainEqual({ provide: PREFORMS_ICON_VIEW, useValue: MatIconViewComponent });
   });
 
   it("is enough to render a Material field", async () => {

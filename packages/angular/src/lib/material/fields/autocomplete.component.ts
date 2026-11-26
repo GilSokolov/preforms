@@ -3,7 +3,11 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
-import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import {
+  PreformsElement,
+  BaseFieldComponent,
+  FocusedDirective,
+  } from "@preforms/angular/core";
 
 import { flattenOptions, InputField } from "@preforms/ts";
 import { DESCRIPTION_STYLES } from "./description-styles";
@@ -42,7 +46,9 @@ import { DESCRIPTION_STYLES } from "./description-styles";
     ReactiveFormsModule,
     MatAutocompleteModule,
     MatFormFieldModule,
-    MatInputModule, FocusedDirective],
+    MatInputModule,
+    FocusedDirective,
+  ],
 })
 export class MatAutocompleteComponent extends BaseFieldComponent<
   FormControl,

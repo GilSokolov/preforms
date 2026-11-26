@@ -588,7 +588,7 @@ actually needs them.
 - Projection helpers for turning API responses into field state
 - Calculated `OutputField`s that react to other fields
 - Aggregate validation for dynamic arrays
-- Field icons that can run actions, commands, or expressions
+- Field icons that can run actions, commands, or expressions, drawn by an icon view you choose ([docs/icons.md](docs/icons.md))
 - Custom Angular field components
 - Lazy-loaded field components
 

@@ -2,7 +2,7 @@ import type { Provider } from "@angular/core";
 import { AutocompleteComponent } from "./autocomplete.component";
 import { ButtonComponent } from "./button.component";
 import { CheckboxGroupComponent } from "./checkbox-group.component";
-import { CaptionComponent } from "@preforms/angular/core";
+import { CaptionComponent, PREFORMS_ICON_VIEW } from "@preforms/angular/core";
 import { DateRangeComponent } from "./date-range.component";
 import { DetailsComponent } from "./details.component";
 import { DialogComponent } from "./dialog.component";
@@ -18,7 +18,7 @@ import { RatingComponent } from "./rating.component";
 import { SelectComponent } from "./select.component";
 import { TextareaComponent } from "./textarea.component";
 
-import { FieldIconEmojiComponent } from "./field-icon-emoji.component";
+import { IconViewComponent } from "./icon-view.component";
 import { CheckboxComponent } from "./checkbox.component";
 import { NumberComponent } from "./number.component";
 import { OutputComponent } from "./output.component";
@@ -42,7 +42,6 @@ export const NATIVE_FORM_ELEMENTS = [
   OtpComponent,
   PhoneComponent,
   RatingComponent,
-  FieldIconEmojiComponent,
   CaptionComponent,
   CheckboxGroupComponent,
   ErrorSummaryComponent,
@@ -61,7 +60,7 @@ export const NATIVE_FORM_ELEMENTS = [
  * export class LoginComponent {}
  */
 export function provideNativeForms(): Provider[] {
-  return [NATIVE_FORM_ELEMENTS];
+  return [NATIVE_FORM_ELEMENTS, { provide: PREFORMS_ICON_VIEW, useValue: IconViewComponent }];
 }
 
 
@@ -73,7 +72,7 @@ export * from "./date-range.component";
 export * from "./details.component";
 export * from "./dialog.component";
 export * from "./error-summary.component";
-export * from "./field-icon-emoji.component";
+export * from "./icon-view.component";
 export * from "./fieldset.component";
 export * from "./file.component";
 export * from "./form-field.component";

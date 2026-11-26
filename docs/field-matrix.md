@@ -60,7 +60,7 @@ independent (registered by the core entry point).
 `Title`, `Caption`, `Divider`, `Link`, `List`, `FormImage`, `Spacer`
 (`title`, `caption`, `divider`, `link`, `list`, `form-image`,
 `spacer`) are drawn by the core entry point for both renderers 🧩. Field icons use
-`FieldIconEmojiComponent` (native) or `MatFieldIconComponent` (Material).
+`IconViewComponent` (native) or `MatIconViewComponent` (Material).
 
 ## Gaps, as they stand
 

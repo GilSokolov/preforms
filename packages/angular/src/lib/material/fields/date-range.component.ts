@@ -53,8 +53,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       }
     </mat-form-field>
   `,
-  imports: [
-    ReactiveFormsModule,
+  imports: [ReactiveFormsModule,
     MatFormFieldModule,
     MatDatepickerModule,
     MatInputModule, FocusedDirective],

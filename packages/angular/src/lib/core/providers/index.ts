@@ -5,3 +5,4 @@ export * from "./fetch-policy.provider";
 export * from "./http-fetcher.provider";
 export * from "./validation-messages.provider";
 export * from "./form-translation.provider";
+export * from "./icon-view.provider";

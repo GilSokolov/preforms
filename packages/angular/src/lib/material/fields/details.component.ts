@@ -4,8 +4,7 @@ import { MatExpansionModule } from "@angular/material/expansion";
 import {
   PreformsElement,
   BaseFieldComponent,
-  PreformsFieldGroupComponent,
-} from "@preforms/angular/core";
+  PreformsFieldGroupComponent } from "@preforms/angular/core";
 
 import { Details } from "@preforms/ts";
 
@@ -16,7 +15,7 @@ import { Details } from "@preforms/ts";
     <mat-accordion>
       <mat-expansion-panel>
         <mat-expansion-panel-header>
-          <mat-panel-title> {{ field.label }} </mat-panel-title>
+          <mat-panel-title>{{ field.label }}</mat-panel-title>
           <mat-panel-description>
             {{ field.description }}
           </mat-panel-description>

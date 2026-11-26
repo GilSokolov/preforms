@@ -9,8 +9,7 @@ import {
   AriaAttributesDirective,
   PreformsElement,
   FileFieldBase,
-  FocusedDirective,
-} from "@preforms/angular/core";
+  FocusedDirective } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
 /**
@@ -79,8 +78,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       }
     </mat-form-field>
   `,
-  imports: [
-    MatButtonModule,
+  imports: [MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
     ReactiveFormsModule,

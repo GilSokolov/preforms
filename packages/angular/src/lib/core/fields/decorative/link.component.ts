@@ -1,7 +1,8 @@
 import { Component } from "@angular/core";
 import { Link } from "@preforms/ts";
 import { PreformsElement } from "../../decorators";
-import { BaseFieldComponent, FieldIconComponent } from "..";
+import { BaseFieldComponent } from "..";
+import { ControlIconsComponent } from "../../icons";
 
 @PreformsElement({ component: "link" })
 @Component({
@@ -14,23 +15,13 @@ import { BaseFieldComponent, FieldIconComponent } from "..";
       [class]="['preforms-link', field.className]"
       [style]="field.style"
     >
-      @for (icon of leftIcons; track $index) {
-        <preforms-field-icon [icon]="icon" [field]="field" [control]="control" />
-      }
+      <preforms-control-icons side="left" [field]="field" [control]="control" />
       {{ field.label }}
-      @for (icon of rightIcons; track $index) {
-        <preforms-field-icon [icon]="icon" [field]="field" [control]="control" />
-      }
+      <preforms-control-icons side="right" [field]="field" [control]="control" />
     </a>
   `,
-  imports: [FieldIconComponent],
+  imports: [ControlIconsComponent],
 })
 export class LinkComponent extends BaseFieldComponent<never, Link> {
-  get leftIcons() {
-    return this.field.icons?.filter((i) => i.side === "left") ?? [];
-  }
 
-  get rightIcons() {
-    return this.field.icons?.filter((i) => i.side === "right") ?? [];
-  }
 }

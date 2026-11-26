@@ -8,11 +8,10 @@ import { MatInputModule } from "@angular/material/input";
 
 import {
   PreformsElement,
-  FieldIconComponent,
+  ControlIconsComponent,
   AriaAttributesDirective,
   FormService,
-  FocusedDirective,
-} from "@preforms/angular/core";
+  FocusedDirective } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "number" })
@@ -28,14 +27,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
       }
 
-      @for (icon of leftIcons; track $index) {
-        <preforms-field-icon
-          matPrefix
-          [icon]="icon"
-          [field]="field"
-          [control]="control"
-        />
-      }
+      <preforms-control-icons matPrefix side="left" [field]="field" [control]="control" />
 
       <input
         matInput
@@ -51,14 +43,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [attr.autocomplete]="field.autocomplete"
       />
 
-      @for (icon of rightIcons; track $index) {
-        <preforms-field-icon
-          matSuffix
-          [icon]="icon"
-          [field]="field"
-          [control]="control"
-        />
-      }
+      <preforms-control-icons matSuffix side="right" [field]="field" [control]="control" />
 
       @if (field.hint) {
         <mat-hint>{{ field.hint }}</mat-hint>
@@ -70,7 +55,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
   `,
   imports: [
     MatInputModule,
-    FieldIconComponent,
+    ControlIconsComponent,
     MatFormFieldModule,
     AriaAttributesDirective,
     ReactiveFormsModule, FocusedDirective],
@@ -95,11 +80,5 @@ export class MatNumberComponent {
     return `${this.field.id}-list`;
   }
 
-  get leftIcons() {
-    return this.field.icons?.filter((i) => i.side === "left") ?? [];
-  }
 
-  get rightIcons() {
-    return this.field.icons?.filter((i) => i.side === "right") ?? [];
-  }
 }

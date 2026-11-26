@@ -3,7 +3,7 @@ import { AbstractControl } from "@angular/forms";
 
 import { FormField } from "@preforms/ts";
 
-import { FieldIconComponent, FormService } from "@preforms/angular/core";
+import { ControlIconsComponent, FormService } from "@preforms/angular/core";
 import { FORM_FIELD_STYLES } from "./native-styles";
 
 /** Announced in the field's live region while a `validateAsync` check is in flight. */
@@ -15,41 +15,23 @@ const DEFAULT_CHECKING_MESSAGE = "Checking…";
   template: `
     <div [class]="['preforms-form-field', field.className]">
       @if (field.label) {
-        <label class="preforms-form-field-label" [for]="field.id">
-          {{ field.label }}
-        </label>
+        <label class="preforms-form-field-label" [for]="field.id">{{ field.label }}</label>
       }
 
       @if (field.description) {
-        <small class="preforms-field-description" [id]="descriptionId">
-          {{ field.description }}
-        </small>
+        <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
       }
 
       <div class="preforms-form-field-row">
-        @for (icon of leftIcons; track $index) {
-          <preforms-field-icon
-            [icon]="icon"
-            [field]="field"
-            [control]="control"
-          />
-        }
+        <preforms-control-icons side="left" [field]="field" [control]="control" />
 
         <ng-content></ng-content>
 
-        @for (icon of rightIcons; track $index) {
-          <preforms-field-icon
-            [icon]="icon"
-            [field]="field"
-            [control]="control"
-          />
-        }
+        <preforms-control-icons side="right" [field]="field" [control]="control" />
       </div>
 
       @if (field.hint) {
-        <small class="preforms-field-hint" [id]="hintId">
-          {{ field.hint }}
-        </small>
+        <small class="preforms-field-hint" [id]="hintId">{{ field.hint }}</small>
       }
 
       <!-- The live region is always in the DOM: screen readers announce changes
@@ -65,7 +47,7 @@ const DEFAULT_CHECKING_MESSAGE = "Checking…";
       </span>
     </div>
   `,
-  imports: [FieldIconComponent],
+  imports: [ControlIconsComponent],
 })
 export class FormFieldComponent {
   @Input() field!: FormField<any>;
@@ -98,13 +80,7 @@ export class FormFieldComponent {
     return `${this.field.id}-error`;
   }
 
-  get leftIcons() {
-    return this.field.icons?.filter((i) => i.side === "left") ?? [];
-  }
 
-  get rightIcons() {
-    return this.field.icons?.filter((i) => i.side === "right") ?? [];
-  }
 }
 
 /** Field ids already warned about, so a re-render does not repeat the message. */

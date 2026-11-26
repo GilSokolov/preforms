@@ -93,17 +93,18 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | `core/directives` | Extension | `AriaAttributesDirective` |
 | `core/fields/advanced` | Extension | `ArrayComponent`, `FormGridComponent`, `GroupComponent`, `FormRowComponent`, `WrapperComponent` |
 | `core/fields/advanced` | Internal candidate | `ADVANCED_ELEMENTS` |
-| `core/fields/base` | Extension | `BaseFieldComponent`, `PreformsFieldGroupComponent`, `FieldIconComponent` |
+| `core/fields/base` | Extension | `BaseFieldComponent`, `PreformsFieldGroupComponent` |
+| `core/icons` | Public | `IconView`, `ControlIconsComponent` |
 | `core/fields/decorative` | Extension | `CaptionComponent`, `LinkComponent` |
 | `core/fields/decorative` | Internal candidate | `DECORATIVE_FORM_ELEMENTS` |
 | `core/fields/external` | Public | `EXTERNAL_FORM_ELEMENTS` |
 | `core/fields/external` | Extension | `IframeComponent` |
-| `core/models` | Public | `FieldIcon`, `PreformsFieldLoader`&nbsp;<sub>type</sub>, `PreformsField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `PreformsSubmitEvent`&nbsp;<sub>type</sub> |
+| `core/models` | Public | `PreformsFieldLoader`&nbsp;<sub>type</sub>, `PreformsField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `PreformsSubmitEvent`&nbsp;<sub>type</sub> |
 | `core/models` | Extension | `PreformsElementConfig`&nbsp;<sub>type</sub>, `ResolvedPreformsField`&nbsp;<sub>type</sub> |
 | `core/providers` | Public | `providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLazyFields`, `providePreformsLoadAdapter` |
 | `core/providers` | Internal candidate | `preformsProviders` |
 | `core/services` | Extension | `PreformsEventService`, `FieldActionContext`&nbsp;<sub>type</sub>, `FieldActionService`, `FormService`, `FormValidationService` |
-| `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `PREFORMS_FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `PREFORMS_FIELD_ICON_TEMPLATES` |
+| `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `PREFORMS_FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `PREFORMS_ICON_VIEW` |
 | `core/tokens` | Internal candidate | `PREFORMS_ELEMENTS`, `PREFORMS_FETCH_POLICY`, `PREFORMS_LAZY_FIELDS` |
 | `core/utils` | Public | `evaluateExpression`, `ExpressionError`, `ExpressionOptions`&nbsp;<sub>type</sub>, `FetchPolicyOptions`&nbsp;<sub>type</sub> |
 | `core/utils` | Internal candidate | `deepMerge`, `FETCH_SCHEMES`, `isFetchAllowed`, `WEBSOCKET_SCHEMES`, `safeEval`, `untilDestroyed` |
@@ -115,7 +116,7 @@ Native HTML renderer components and `NATIVE_FORM_ELEMENTS`.
 
 | Group | Tier | Exports |
 |---|---|---|
-| `native` | Public | `AutocompleteComponent`, `ButtonComponent`, `CheckboxComponent`, `CheckboxGroupComponent`, `DetailsComponent`, `DialogComponent`, `FieldIconEmojiComponent`, `FieldsetComponent`, `FormFieldComponent`, `NATIVE_FORM_ELEMENTS`, `InputComponent`, `NumberComponent`, `OutputComponent`, `RadioComponent`, `SelectComponent`, `TextareaComponent` |
+| `native` | Public | `AutocompleteComponent`, `ButtonComponent`, `CheckboxComponent`, `CheckboxGroupComponent`, `DetailsComponent`, `DialogComponent`, `IconViewComponent`, `FieldsetComponent`, `FormFieldComponent`, `NATIVE_FORM_ELEMENTS`, `InputComponent`, `NumberComponent`, `OutputComponent`, `RadioComponent`, `SelectComponent`, `TextareaComponent` |
 
 ## `@preforms/angular/material`
 
@@ -123,7 +124,7 @@ Angular Material renderer components and `MATERIAL_FORM_ELEMENTS`.
 
 | Group | Tier | Exports |
 |---|---|---|
-| `material` | Public | `MatAutocompleteComponent`, `MatButtonComponent`, `MatCheckboxComponent`, `MatCheckboxGroupComponent`, `MatDateRangeComponent`, `MatDatepickerComponent`, `MatDetailsComponent`, `MatDialogComponent`, `MatFieldIconComponent`, `MatFieldsetComponent`, `MATERIAL_FORM_ELEMENTS`, `MatInputComponent`, `MatNumberComponent`, `MatRadioComponent`, `MatSelectComponent`, `MatTextareaComponent`, `MatToggleComponent` |
+| `material` | Public | `MatAutocompleteComponent`, `MatButtonComponent`, `MatCheckboxComponent`, `MatCheckboxGroupComponent`, `MatDateRangeComponent`, `MatDatepickerComponent`, `MatDetailsComponent`, `MatDialogComponent`, `MatIconViewComponent`, `MatFieldsetComponent`, `MATERIAL_FORM_ELEMENTS`, `MatInputComponent`, `MatNumberComponent`, `MatRadioComponent`, `MatSelectComponent`, `MatTextareaComponent`, `MatToggleComponent` |
 
 ## Method and limits
 

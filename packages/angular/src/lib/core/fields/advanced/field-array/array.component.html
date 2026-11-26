@@ -62,6 +62,7 @@
         @if (field.removeButton) {
           <button
             [disabled]="removeBtnDisabled"
+            [attr.aria-label]="'Remove item ' + (i + 1)"
             class="preforms-array-remove"
             type="button"
             (click)="remove(i)"

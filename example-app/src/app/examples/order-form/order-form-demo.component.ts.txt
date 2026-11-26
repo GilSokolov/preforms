@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { PREFORMS_FETCHER, PREFORMS_FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldIconEmojiComponent } from '@preforms/angular/native';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FormElement, FormField, FieldOption } from '@preforms/ts';
 import { Confirm, Submit } from '@preforms/ts/buttons';
 import { Checkbox, NumberField, Radio, Textarea } from '@preforms/ts/fields';
@@ -29,11 +28,7 @@ import { Observable, of } from 'rxjs';
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
   providers: [
-    NATIVE_FORM_ELEMENTS,
-    {
-      provide: PREFORMS_FIELD_ICON_TEMPLATES,
-      useValue: FieldIconEmojiComponent,
-    },
+    provideNativeForms(),
     {
       provide: PREFORMS_FETCHER,
       useValue: (url: string): Observable<Partial<FormElement>[]> => {

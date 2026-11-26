@@ -40,8 +40,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       }
     </mat-form-field>
   `,
-  imports: [
-    MatInputModule,
+  imports: [MatInputModule,
     MatFormFieldModule,
     ReactiveFormsModule,
     MatDatepickerModule, FocusedDirective],

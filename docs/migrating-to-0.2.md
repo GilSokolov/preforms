@@ -395,3 +395,19 @@ In `@preforms/angular`, `state.service.ts` and `validation.service.ts` are now `
 `form-validation.service.ts`, `performs-providers.ts` is `preforms-providers.ts`, the `*.tokens.ts` files are
 `*.token.ts`, and `convertToNestedObject.util.ts` and `replace-placeholders.util.ts` lost their `.util`
 suffix (the latter also in `@preforms/ts`).
+
+## Icons
+
+The icon components were renamed. See [icons.md](icons.md).
+
+| Old | New |
+|---|---|
+| `FieldIconComponent` | `ControlIconsComponent` (`<preforms-control-icons side="left" [field] [control]>`) |
+| `FieldIcon` (abstract view) | `IconView` |
+| `PREFORMS_FIELD_ICON_TEMPLATES` | `PREFORMS_ICON_VIEW`, or `providePreformsIconView(view)` |
+| `FieldIconEmojiComponent` | `IconViewComponent` |
+| `MatFieldIconComponent` | `MatIconViewComponent` |
+
+A custom view no longer receives `field`, `control`, `handler` or `visible`. It gets `name`, `title`,
+`interactive`, `command` and `commandFor`, and draws a `<button>` when `interactive` is true. `ControlIconsComponent` does
+the rest. `provideNativeForms()` and `provideMaterialForms()` register a default view.

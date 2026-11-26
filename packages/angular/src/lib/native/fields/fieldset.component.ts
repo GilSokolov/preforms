@@ -2,8 +2,7 @@ import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import {
   BaseFieldComponent,
-  PreformsFieldGroupComponent,
-} from "@preforms/angular/core";
+  PreformsFieldGroupComponent } from "@preforms/angular/core";
 import { Fieldset } from "@preforms/ts";
 import { PreformsElement } from "@preforms/angular/core";
 

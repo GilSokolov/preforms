@@ -3,6 +3,7 @@ export * from "./directives";
 export * from "./preforms-field.component";
 export * from "./preforms.component";
 export * from "./fields";
+export * from "./icons";
 export * from "./form-host";
 export * from "./models";
 export * from "./providers";

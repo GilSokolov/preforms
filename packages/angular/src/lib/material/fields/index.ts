@@ -1,4 +1,5 @@
 import type { Provider } from "@angular/core";
+import { PREFORMS_ICON_VIEW } from "@preforms/angular/core";
 import { MatAutocompleteComponent } from "./autocomplete.component";
 import { MatButtonComponent } from "./button.component";
 import { MatCheckboxComponent } from "./checkbox.component";
@@ -7,7 +8,7 @@ import { MatDatepickerComponent } from "./datepicker.component";
 import { MatDetailsComponent } from "./details.component";
 import { MatDialogComponent } from "./dialog.component";
 import { MatErrorSummaryComponent } from "./error-summary.component";
-import { MatFieldIconComponent } from "./field-icon.component";
+import { MatIconViewComponent } from "./icon-view.component";
 import { MatFileComponent } from "./file.component";
 import { MatInputComponent } from "./input.component";
 import { MatSelectComponent } from "./select.component";
@@ -20,7 +21,6 @@ export const MATERIAL_FORM_ELEMENTS = [
   MatToggleComponent,
   MatSelectComponent,
   MatDetailsComponent,
-  MatFieldIconComponent,
   MatTextareaComponent,
   MatCheckboxComponent,
   MatInputComponent,
@@ -44,7 +44,7 @@ export const MATERIAL_FORM_ELEMENTS = [
  * export class LoginComponent {}
  */
 export function provideMaterialForms(): Provider[] {
-  return [MATERIAL_FORM_ELEMENTS];
+  return [MATERIAL_FORM_ELEMENTS, { provide: PREFORMS_ICON_VIEW, useValue: MatIconViewComponent }];
 }
 
 
@@ -57,7 +57,7 @@ export * from "./date-range.component";
 export * from "./details.component";
 export * from "./dialog.component";
 export * from "./error-summary.component";
-export * from "./field-icon.component";
+export * from "./icon-view.component";
 export * from "./fieldset.component";
 export * from "./file.component";
 export * from "./input.component";

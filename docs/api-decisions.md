@@ -109,6 +109,18 @@ public names, so neither is renamed there.
   selectors opt out with a comment: `<preforms>`, the `preforms[formControl]` value accessor, and the
   native `input[formControl]` aria directive.
 
+## Icons
+
+Decided 2026-11-26.
+
+- **Icons sit beside the control, on a `side`.** A field's `icons` (`left` or `right`) are drawn by
+  `ControlIconsComponent`. Two other designs were tried and dropped: a `slot` for every place (it
+  routed every text through an icon component) and an inline `{icon:name}` in text.
+- **Logic and look are separate.** `ControlIconsComponent` decides visibility and runs the action;
+  `IconView` only draws. A view gets `name`, `title`, `interactive`, `command` and `commandFor`, never
+  the field or control, so the host app can pick `<mat-icon>` or anything else without being able to touch
+  form state. The library handles the click, so the view adds no handler.
+
 ## Still open
 
 - The enums (`FieldEventType`, `FormEventType`, `TriggerAction`, `TitleLevel`, `ComparisonOperator`) and the
