@@ -5,7 +5,6 @@ import { FieldOptionGroup } from "./field-option-group";
 import { normalizeOption } from "../../utils/field-option";
 import { PatternRule } from "../interfaces/pattern-rule";
 import { normalizePattern } from "../../utils/normalize-pattern";
-import { Icon } from "../interfaces";
 
 export class FormField<T = unknown> extends AbstractFormElement<T> {
   kind = "field" as const;
@@ -31,7 +30,6 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
 
   size?: number;
   checked?: boolean;
-  icons?: Icon[];
 
   constructor(config: FormFieldConfig<T>) {
     super(config);
@@ -54,7 +52,6 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
     this.autocomplete = config.autocomplete;
     this.size = config.size;
     this.checked = config.checked;
-    this.icons = config.icons;
 
     // options normalization
     if (config.options) {

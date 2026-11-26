@@ -94,7 +94,7 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | `core/fields/advanced` | Extension | `ArrayComponent`, `FormGridComponent`, `GroupComponent`, `FormRowComponent`, `WrapperComponent` |
 | `core/fields/advanced` | Internal candidate | `ADVANCED_ELEMENTS` |
 | `core/fields/base` | Extension | `BaseFieldComponent`, `PreformsFieldGroupComponent` |
-| `core/icons` | Public | `IconView`, `ControlIconsComponent` |
+| `core/icons` | Public | `IconView`, `ControlIconsComponent`, `IconSlotComponent`, `SvgIconView`, `PREFORMS_SVG_ICONS`, `PreformsSvgIcons`&nbsp;<sub>type</sub>, `providePreformsSvgIcons` |
 | `core/fields/decorative` | Extension | `CaptionComponent`, `LinkComponent` |
 | `core/fields/decorative` | Internal candidate | `DECORATIVE_FORM_ELEMENTS` |
 | `core/fields/external` | Public | `EXTERNAL_FORM_ELEMENTS` |

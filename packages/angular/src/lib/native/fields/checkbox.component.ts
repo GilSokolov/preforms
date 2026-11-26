@@ -12,7 +12,7 @@ import { CHOICE_STYLES } from "./native-styles";
   selector: "preforms-checkbox",
   styles: CHOICE_STYLES,
   template: `
-    <label [class]="field.className">
+    <label [class]="['preforms-choice', field.className]">
       <input
         type="checkbox"
         [formControl]="control"

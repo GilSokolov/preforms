@@ -1,3 +1,4 @@
+import { Icon } from "./field-icon";
 import { FieldTrigger } from "./triggers";
 
 /**
@@ -47,6 +48,13 @@ export interface AbstractFormElementConfig<T = unknown> {
    * CSS class or classes applied to the rendered field.
    */
   className?: string;
+
+  /**
+   * Icons around the element. A plain one with a `slot` (`"label"`, `"hint"`...) sits beside that
+   * text on any element whose renderer draws it. One without a `slot` sits beside the control, so
+   * it only shows on a field with a control; `action`, `visible` and `expressions` make it a button.
+   */
+  icons?: Icon[];
 
   /**
    * Custom data attributes for analytics, testing, or renderer-specific logic.

@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { FocusedDirective } from "@preforms/angular/core";
+import { FocusedDirective, IconSlotComponent } from "@preforms/angular/core";
 import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { flattenOptions, Radio } from "@preforms/ts";
@@ -11,12 +11,12 @@ import { CHOICE_STYLES } from "./native-styles";
   selector: "preforms-radio",
   styles: CHOICE_STYLES,
   template: `
-    <fieldset class="preforms-choice-group" [attr.aria-busy]="busy || null">
-    <legend class="preforms-radio-field-header">
+    <fieldset class="preforms-radio-group preforms-choice-group" [attr.aria-busy]="busy || null">
+    <legend class="preforms-radio-field-header" preformsIconSlot="label" [field]="field">
       {{ field.label }}
     </legend>
     @for (option of flatOptions; track $index) {
-      <label [class]="field.className">
+      <label [class]="['preforms-choice', field.className]">
         <input
           type="radio"
           [preformsFocused]="$first ? field : null"
@@ -47,7 +47,7 @@ import { CHOICE_STYLES } from "./native-styles";
     </span>
     </fieldset>
   `,
-  imports: [ReactiveFormsModule, FocusedDirective],
+  imports: [ReactiveFormsModule, FocusedDirective, IconSlotComponent],
 })
 export class RadioComponent extends BaseFieldComponent<
   FormControl,

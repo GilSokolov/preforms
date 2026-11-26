@@ -92,7 +92,9 @@ describe("FormRow layout", () => {
         .toEqual(["select", "grow", "compact"]);
       expect(items[0].querySelector(material ? "mat-select" : "select")).not.toBeNull();
       expect(items[1].querySelector("input")).not.toBeNull();
-      expect(items[1].classList.contains("url-field")).toBe(true);
+      expect(items[1].classList.contains("url-field")).toBe(false); // the class styles the field, not the cell
+      expect(items[1].querySelector(".url-field")).not.toBeNull();
+      expect(items[1].getAttribute("data-preforms-field")).toBe("url"); // the cell has its own hook
       expect(items[2].querySelector("button")?.textContent).toContain("Reset");
     });
   }

@@ -64,30 +64,48 @@ export class OrderFormDemoComponent {
     new Title('$9.34 🏷️', TitleLevel.H2),
     new Caption('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
 
-    new Fieldset('Sides Dish', [
+    new Fieldset({
+      label: 'Sides Dish',
+      className: 'preforms-card',
+      icons: [{ name: '🥗', side: 'left', slot: 'label' }],
+      fields: [
       new Radio({
         key: 'side',
+        label: '',
         options: [
           new FieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
           new FieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
           new FieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
         ],
-        className: 'app-selection',
         required: true,
       }),
-    ]),
+      ],
+    }),
 
-    new Fieldset('Cutlery', [
-      new Checkbox({
-        key: 'cutlery',
-        label: 'Add cutlery',
-        className: 'app-selection',
-      }),
-    ]),
+    new Fieldset({
+      label: 'Cutlery',
+      className: 'preforms-card',
+      icons: [{ name: '🍴', side: 'left', slot: 'label' }],
+      fields: [
+        new Checkbox({
+          key: 'cutlery',
+          label: 'Add cutlery',
+        }),
+      ],
+    }),
 
-    new Textarea({
-      key: 'notes',
-      placeholder: 'it may not be possible to meet all requests',
+    new Fieldset({
+      label: 'Notes',
+      className: 'preforms-card',
+      icons: [{ name: '📝', side: 'left', slot: 'label' }],
+      fields: [
+        new Textarea({
+          key: 'notes',
+          label: '',
+          aria: { 'aria-label': 'Notes' },
+          placeholder: 'it may not be possible to meet all requests',
+        }),
+      ],
     }),
 
     new Spacer(),

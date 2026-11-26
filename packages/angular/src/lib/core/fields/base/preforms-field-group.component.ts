@@ -18,7 +18,8 @@ import { PreformsFieldComponent } from "../../preforms-field.component";
     @for (field of fields; track field) {
       <div
         [hidden]="field.hidden"
-        [class]="rowLayout ? [className, field.className] : className"
+        [class]="className"
+        [attr.data-preforms-field]="rowLayout ? field.id : null"
         [class.preforms-row-item]="rowLayout"
         [attr.data-preforms-row-size]="rowLayout ? rowSize(field) : null"
       >

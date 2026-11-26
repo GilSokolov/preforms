@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { FormArray, FormControl } from "@angular/forms";
 
 import { CheckboxGroup } from "@preforms/ts";
-import { PreformsElement, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, FocusedDirective, IconSlotComponent } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES } from "./native-styles";
 
@@ -12,11 +12,11 @@ import { CHOICE_STYLES } from "./native-styles";
   styles: CHOICE_STYLES,
   template: `
     <fieldset class="preforms-checkbox-group preforms-choice-group" [attr.aria-busy]="busy || null">
-      <legend class="preforms-checkbox-group-header">
+      <legend class="preforms-checkbox-group-header" preformsIconSlot="label" [field]="field">
         {{ field.label }}
       </legend>
       @for (option of field.fields; track $index; let i = $index) {
-        <label [class]="field.className">
+        <label [class]="['preforms-choice', field.className]">
           <input
             type="checkbox"
             [preformsFocused]="$first ? field : null"
@@ -42,7 +42,7 @@ import { CHOICE_STYLES } from "./native-styles";
       </span>
     </fieldset>
   `,
-  imports: [FocusedDirective],
+  imports: [FocusedDirective, IconSlotComponent],
 })
 export class CheckboxGroupComponent
   extends BaseFieldComponent<FormArray, CheckboxGroup<string>>

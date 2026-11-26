@@ -41,6 +41,9 @@ has rendered.
 new TextField({ key: "email", label: "Email", required: true });
 ```
 
+A field with no `label` gets one made from its `key` (`notes` becomes "Notes"). Pass
+`label: ""` for none.
+
 ## Trigger
 
 A trigger is `on` + `do`, with optional settings:

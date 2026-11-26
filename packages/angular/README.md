@@ -200,8 +200,13 @@ new FormRow([methodField, urlField], {
 ```
 
 Use `"1 1 0"` for equally growing selects. `--preforms-row-field-flex`
-controls the other growing fields (default `1 1 0`). Field `className` values
-are also applied to the row item wrapper for individual sizing overrides.
+controls the other growing fields (default `1 1 0`).
+
+A field's `className` goes on the field itself, not on the cell the row draws around it. To
+style or size a cell, target it with `.preforms-row-item` and the field's id in
+`data-preforms-field`, for example a submit button whose label changes can keep a stable width
+with `.preforms-row-item[data-preforms-field="submit"] { min-width: 10rem; }` (or
+`.preforms-row-item:has(.my-class)` when the field has no key).
 Existing `gap` and `position` options still apply; justification distributes
 space only when the fields have not already consumed it.
 
@@ -222,6 +227,12 @@ ancestor, so one form can be themed differently from another.
 | `--preforms-danger` | `.preforms-field-error`, invalid borders | `#dc2626` |
 | `--preforms-accent` | focus ring, primary button, checked controls | `AccentColor` |
 | `--preforms-on-accent` | text on accent | `AccentColorText` |
+| `--preforms-focus-outline` | the focus ring on inputs, selects and textareas; `none` when a wrapper draws the ring | `2px solid var(--preforms-accent)` |
+| `--preforms-choice-pad` | padding of one radio/checkbox option | `0` |
+| `--preforms-choice-checked` | background of a checked radio/checkbox option | `transparent` |
+| `--preforms-card-header` | background of a `preforms-card` fieldset's header | `color-mix(in srgb, currentColor 5%, transparent)` |
+| `--preforms-card-header-pad` | padding of that header | `0.7rem 1rem` |
+| `--preforms-card-body-pad` | padding of that fieldset's fields | `0.75rem` |
 | `--preforms-gap` | space between fields, inside groups and rows | `1rem` |
 | `--preforms-control-pad` | padding inside inputs | `0.5rem` |
 | `--preforms-dialog-radius` | dialog corners | `var(--preforms-radius)` |

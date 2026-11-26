@@ -4,6 +4,7 @@ import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { DateRange } from "@preforms/ts";
 import {
   BaseFieldComponent,
+  IconSlotComponent,
   PreformsFieldGroupComponent,
   PreformsElement,
 } from "@preforms/angular/core";
@@ -41,7 +42,7 @@ import {
       [attr.aria-describedby]="field.hint ? hintId : null"
     >
       @if (field.label) {
-        <legend>{{ field.label }}</legend>
+        <legend preformsIconSlot="label" [field]="field">{{ field.label }}</legend>
       }
 
       <preforms-field-group
@@ -59,6 +60,6 @@ import {
       }
     </fieldset>
   `,
-  imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
+  imports: [ReactiveFormsModule, PreformsFieldGroupComponent, IconSlotComponent],
 })
 export class DateRangeComponent extends BaseFieldComponent<FormGroup, DateRange> {}

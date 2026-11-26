@@ -1,5 +1,5 @@
 import { toTitleCase } from "../../utils";
-import { AbstractFormElementConfig } from "../interfaces";
+import { AbstractFormElementConfig, Icon } from "../interfaces";
 import { FieldErrors } from "../interfaces/field-error";
 import { FieldKind } from "../interfaces/field-kind";
 import { FieldTrigger } from "../interfaces/triggers";
@@ -42,6 +42,7 @@ export abstract class AbstractFormElement<T = unknown> {
   data?: Record<string, string>;
   meta?: Record<string, any>;
   style?: Record<string, string>;
+  icons?: Icon[];
   errors?: FieldErrors | null;
   triggers?: FieldTrigger<T>[];
 
@@ -86,6 +87,7 @@ export abstract class AbstractFormElement<T = unknown> {
     this.data = config.data;
     this.meta = config.meta;
     this.style = config.style;
+    this.icons = config.icons;
     this.errors = config.errors;
     this.triggers = config.triggers;
   }

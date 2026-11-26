@@ -16,10 +16,14 @@
   font: inherit;
 }
 
+.preforms-textarea {
+  width: 100%;
+}
+
 .preforms-input:focus-visible,
 .preforms-select-field:focus-visible,
 .preforms-textarea:focus-visible {
-  outline: 2px solid var(--preforms-accent, AccentColor);
+  outline: var(--preforms-focus-outline, 2px solid var(--preforms-accent, AccentColor));
   outline-offset: 1px;
 }
 
@@ -62,6 +66,29 @@ input[type="radio"] {
   accent-color: var(--preforms-accent, AccentColor);
   color: inherit;
   font: inherit;
+}
+
+/* One option of a radio or checkbox group: the control, its label, and a description pushed to
+   the far side. Padding and the checked highlight are off until a token turns them on. */
+.preforms-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--preforms-choice-pad, 0);
+  border-radius: var(--preforms-radius, 0.5rem);
+}
+
+.preforms-choice > input {
+  margin: 0;
+}
+
+.preforms-choice:has(> input:checked) {
+  background: var(--preforms-choice-checked, transparent);
+}
+
+.preforms-choice > .preforms-radio-description,
+.preforms-choice > .preforms-checkbox-description {
+  margin-inline-start: auto;
 }
 
 .preforms-checkbox-description,
