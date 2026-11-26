@@ -268,6 +268,9 @@ Array rows expose `.preforms-array-move`, `.preforms-array-move-up` and
 `demo/theming.html` shows light, dark and overridden themes side by side,
 including an open dialog and an array item mid-drag.
 
+Every token, with its default and what it controls, is listed in
+[docs/theming.md](../../docs/theming.md).
+
 ## License
 
 MIT
