@@ -4,7 +4,7 @@ import { TestBed } from "@angular/core/testing";
 import { FormControl } from "@angular/forms";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
+import { PreformsEventService } from "@preforms/angular/core";
 import { getValidationMessage } from "./core/utils/validation-helpers";
 import { MatInputFieldComponent } from "./material/fields/input-field.component";
 import { NumberFieldComponent as MatNumber } from "./material/fields/number-field.component";
@@ -27,7 +27,7 @@ const field = {
 };
 
 function render(component: Type<any>) {
-  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), EventService] });
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
   const fixture = TestBed.createComponent(component);
   fixture.componentInstance.field = field;
   fixture.componentInstance.control = new FormControl("");
@@ -75,7 +75,7 @@ describe("Material renderer draws description", () => {
   });
 
   it("draws nothing extra when there is no description", () => {
-    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), EventService] });
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
     const fixture = TestBed.createComponent(MatInputFieldComponent);
     fixture.componentInstance.field = { ...field, description: undefined };
     fixture.componentInstance.control = new FormControl("");

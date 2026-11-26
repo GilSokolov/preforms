@@ -11,7 +11,7 @@ import { BaseFieldComponent } from "../base/base-field.component";
   selector: "preforms-form-grid",
   template: `
     <preforms-group
-      class="form-grid"
+      class="preforms-form-grid"
       [style.display]="'grid'"
       [style.gridTemplateColumns]="field.columns"
       [style.gridTemplateRows]="field.rows"

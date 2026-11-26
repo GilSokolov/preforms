@@ -169,7 +169,8 @@
         "do": {
           "enum": [
             "update", "fetch", "submit", "reset", "validate", "load",
-            "validate_async", "toggle", "open_dialog", "close_dialog", "emit"
+            "validateAsync", "toggle", "openDialog", "closeDialog", "emit",
+            "validate_async", "open_dialog", "close_dialog"
           ]
         },
         "target": { "$ref": "#/$defs/oneOrMany" },
@@ -226,12 +227,12 @@
       },
       "allOf": [
         { "if": { "properties": { "do": { "const": "fetch" } } }, "then": { "required": ["fetchUrl"] } },
-        { "if": { "properties": { "do": { "const": "validate_async" } } }, "then": { "required": ["fetchUrl"] } },
+        { "if": { "properties": { "do": { "enum": ["validateAsync", "validate_async"] } } }, "then": { "required": ["fetchUrl"] } },
         { "if": { "properties": { "do": { "const": "update" } } }, "then": { "required": ["state"] } },
         { "if": { "properties": { "do": { "const": "toggle" } } }, "then": { "required": ["toggle"] } },
         { "if": { "properties": { "do": { "const": "validate" } } }, "then": { "required": ["validation"] } },
         {
-          "if": { "properties": { "do": { "enum": ["open_dialog", "close_dialog"] } } },
+          "if": { "properties": { "do": { "enum": ["openDialog", "closeDialog", "open_dialog", "close_dialog"] } } },
           "then": { "required": ["target"], "properties": { "target": { "type": "string" } } }
         },
         {

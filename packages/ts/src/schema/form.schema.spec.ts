@@ -113,7 +113,7 @@ describe("form.schema.json", () => {
     expect(errorsOf(field({ on: "init", do: "fetch" }))).not.toEqual([]);
     expect(errorsOf(field({ on: "init", do: "fetch", fetchUrl: "/a" }))).toEqual([]);
     expect(errorsOf(field({ on: "change", do: "toggle" }))).not.toEqual([]);
-    expect(errorsOf(field({ on: "click", do: "open_dialog" }))).not.toEqual([]);
+    expect(errorsOf(field({ on: "click", do: "openDialog" }))).not.toEqual([]);
     expect(errorsOf(field({ on: "init", do: "load", protocol: "http" }))).not.toEqual([]);
     expect(errorsOf(field({ on: "init", do: "load", protocol: "http", url: "/a" }))).toEqual([]);
     expect(errorsOf(field({ on: "init", do: "load", protocol: "storage", key: "k" }))).toEqual([]);

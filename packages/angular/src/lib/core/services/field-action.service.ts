@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
-import { FIELD_ACTIONS } from "../tokens/field-icon-action.tokens";
+import { PREFORMS_FIELD_ACTIONS } from "../tokens/field-icon-action.tokens";
 
 export interface FieldActionContext {
   field: any; // your AbstractFormElement
@@ -10,7 +10,7 @@ export interface FieldActionContext {
 
 @Injectable({ providedIn: "root" })
 export class FieldActionService {
-  private readonly customActions = inject(FIELD_ACTIONS, { optional: true });
+  private readonly customActions = inject(PREFORMS_FIELD_ACTIONS, { optional: true });
   /**
    * Execute an action on a field
    * Can be overridden or extended by developers

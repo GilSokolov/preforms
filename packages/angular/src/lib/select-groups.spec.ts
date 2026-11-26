@@ -8,7 +8,7 @@ import {
 } from "@angular/platform-browser/testing";
 import { FieldOptionGroup, SelectField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
+import { PreformsEventService } from "@preforms/angular/core";
 import { SelectFieldComponent as MaterialSelect } from "./material/fields/select-field.component";
 import { SelectFieldComponent as NativeSelect } from "./native/fields/select-field.component";
 
@@ -25,7 +25,7 @@ const field = new SelectField({
 
 function render(component: Type<any>) {
   TestBed.configureTestingModule({
-    providers: [provideZonelessChangeDetection(), EventService],
+    providers: [provideZonelessChangeDetection(), PreformsEventService],
   });
   const fixture = TestBed.createComponent(component);
   fixture.componentInstance.field = field;

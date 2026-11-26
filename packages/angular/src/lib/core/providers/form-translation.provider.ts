@@ -1,6 +1,6 @@
 import { Provider } from "@angular/core";
 import {
-  FORM_TRANSLATION,
+  PREFORMS_FORM_TRANSLATION,
   FormTranslation,
 } from "../tokens/form-translation.token";
 
@@ -30,6 +30,6 @@ export function provideFormTranslation(
   options: FormTranslation | (() => FormTranslation),
 ): Provider {
   return typeof options === "function"
-    ? { provide: FORM_TRANSLATION, useFactory: options }
-    : { provide: FORM_TRANSLATION, useValue: options };
+    ? { provide: PREFORMS_FORM_TRANSLATION, useFactory: options }
+    : { provide: PREFORMS_FORM_TRANSLATION, useValue: options };
 }

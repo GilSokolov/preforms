@@ -12,7 +12,7 @@ export class List extends FieldDecorative {
       : optionsOrConfig;
 
     super({
-      className: config.className || "form-list",
+      className: config.className || "preforms-form-list",
       ...config,
       component: "list",
     });

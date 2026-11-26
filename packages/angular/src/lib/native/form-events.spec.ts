@@ -11,7 +11,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
-// INTEROP-2: the form events `@FormEvent` documents (change, become_dirty, become_pristine,
+// INTEROP-2: the form events `@FormEvent` documents (change, becomeDirty, becomePristine,
 // focus, blur) were declared but never emitted. `init` is not specced: it fires in ngOnInit,
 // before any field or listener exists, so nothing could observe it.
 @Component({
@@ -45,7 +45,7 @@ async function render() {
   fixture.detectChanges();
   const log: { event: string; payload: any }[] = [];
   const events = (fixture.componentInstance.form as any).__eventService;
-  for (const name of ["change", "become_dirty", "become_pristine", "focus", "blur"])
+  for (const name of ["change", "becomeDirty", "becomePristine", "focus", "blur"])
     events.subscribe(`form:${name}`, (payload: any) => log.push({ event: name, payload }));
   await settle(fixture);
   const el = fixture.nativeElement as HTMLElement;
@@ -99,26 +99,26 @@ describe("form events", () => {
     expect(f.of("blur")[0]?.payload).toMatchObject({ type: "blur", fieldKey: "email" });
   });
 
-  it("become_dirty fires once, on the first edit only", async () => {
+  it("becomeDirty fires once, on the first edit only", async () => {
     const f = await render();
-    expect(f.of("become_dirty")).toHaveLength(0);
+    expect(f.of("becomeDirty")).toHaveLength(0);
     await f.type("name", "a");
     await f.type("name", "ab");
-    expect(f.of("become_dirty")).toHaveLength(1);
+    expect(f.of("becomeDirty")).toHaveLength(1);
   });
 
-  it("become_pristine fires after a reset, not before", async () => {
+  it("becomePristine fires after a reset, not before", async () => {
     const f = await render();
     await f.type("name", "a");
-    expect(f.of("become_pristine")).toHaveLength(0);
+    expect(f.of("becomePristine")).toHaveLength(0);
     await f.click('button[type="reset"]');
-    expect(f.of("become_pristine")).toHaveLength(1);
+    expect(f.of("becomePristine")).toHaveLength(1);
   });
 
-  it("become_pristine fires after a successful submit", async () => {
+  it("becomePristine fires after a successful submit", async () => {
     const f = await render();
     await f.type("name", "a");
     await f.click('button[type="submit"]');
-    expect(f.of("become_pristine")).toHaveLength(1);
+    expect(f.of("becomePristine")).toHaveLength(1);
   });
 });

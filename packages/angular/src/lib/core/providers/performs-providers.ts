@@ -1,9 +1,9 @@
 import { Optional, SkipSelf, Provider, FactoryProvider } from "@angular/core";
 import { ADVANCED_ELEMENTS, DECORATIVE_FORM_ELEMENTS } from "../fields";
-import { FormService, EventService } from "../services";
+import { FormService, PreformsEventService } from "../services";
 import { FormFactoryService } from "../services/form-factory.service";
 import { FormStateService } from "../services/state.service";
-import { LoadAdapterRegistry } from "../services/load-adapter-registry";
+import { PreformsLoadAdapterRegistry } from "../services/preforms-load-adapter-registry";
 
 export function preformsProviders(): Provider[] {
   return [
@@ -12,11 +12,11 @@ export function preformsProviders(): Provider[] {
     FormService,
     FormStateService,
     FormFactoryService,
-    LoadAdapterRegistry,
+    PreformsLoadAdapterRegistry,
     {
-      provide: EventService,
-      useFactory: (parent: EventService | null) => parent ?? new EventService(),
-      deps: [[new Optional(), new SkipSelf(), EventService]],
+      provide: PreformsEventService,
+      useFactory: (parent: PreformsEventService | null) => parent ?? new PreformsEventService(),
+      deps: [[new Optional(), new SkipSelf(), PreformsEventService]],
     },
   ];
 }

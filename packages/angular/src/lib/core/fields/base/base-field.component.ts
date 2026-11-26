@@ -14,9 +14,9 @@ import {
   FormField,
   FieldEventType,
 } from "@preforms/ts";
-import { EventService } from "../../services";
+import { PreformsEventService } from "../../services";
 import { FormService } from "../../services/form.service";
-import { VALIDATION_MESSAGES } from "../../tokens/validation-messages.token";
+import { PREFORMS_VALIDATION_MESSAGES } from "../../tokens/validation-messages.token";
 import { describeErrors } from "../../utils/validation-helpers";
 
 /** True for a native checkbox or radio. */
@@ -39,7 +39,7 @@ export class BaseFieldComponent<
   @Input() control!: T;
 
   private readonly formState = inject(FormService, { optional: true });
-  private readonly messages = inject(VALIDATION_MESSAGES, { optional: true });
+  private readonly messages = inject(PREFORMS_VALIDATION_MESSAGES, { optional: true });
 
   get error(): string {
     return describeErrors(
@@ -86,7 +86,7 @@ export class BaseFieldComponent<
     return ids.length ? ids.join(" ") : null;
   }
 
-  readonly __eventService = inject(EventService);
+  readonly __eventService = inject(PreformsEventService);
 
   private destroyRef = inject(DestroyRef);
 

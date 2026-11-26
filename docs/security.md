@@ -70,7 +70,7 @@ logs it and shows nothing; an icon that cannot be evaluated stays hidden.
 - `{key}` and `{path.to.key}` are other fields' values.
 
 ```ts
-{ on: "change", do: "validate_async", fetchUrl: "/api/check-username/$value" }
+{ on: "change", do: "validateAsync", fetchUrl: "/api/check-username/$value" }
 { on: "change", do: "fetch", fetchUrl: "/api/price?amount={amount}&side={side}" }
 ```
 

@@ -11,6 +11,6 @@ export type ValidationMessages = Partial<Record<string, ValidationMessage>>;
  * Overrides for the built-in validation messages. Set it with `providePreformsValidationMessages`.
  * A key that is not listed keeps its English default.
  */
-export const VALIDATION_MESSAGES = new InjectionToken<ValidationMessages>(
-  "VALIDATION_MESSAGES",
+export const PREFORMS_VALIDATION_MESSAGES = new InjectionToken<ValidationMessages>(
+  "PREFORMS_VALIDATION_MESSAGES",
 );

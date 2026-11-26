@@ -37,7 +37,7 @@ export interface CaptchaProvider {
 }
 
 /** The registered providers by name; the name is the `provider` of a `Captcha`. */
-export const CAPTCHA_PROVIDERS = new InjectionToken<Record<string, CaptchaProvider>>(
+export const PREFORMS_CAPTCHA_PROVIDERS = new InjectionToken<Record<string, CaptchaProvider>>(
   "PREFORMS_CAPTCHA_PROVIDERS",
 );
 
@@ -52,7 +52,7 @@ export const CAPTCHA_PROVIDERS = new InjectionToken<Record<string, CaptchaProvid
  * });
  */
 export function providePreformsCaptcha(providers: Record<string, CaptchaProvider>): Provider[] {
-  return [{ provide: CAPTCHA_PROVIDERS, useValue: providers }, CaptchaFieldComponent];
+  return [{ provide: PREFORMS_CAPTCHA_PROVIDERS, useValue: providers }, CaptchaFieldComponent];
 }
 
 const scripts = new Map<string, Promise<void>>();

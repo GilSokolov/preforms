@@ -7,7 +7,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
+import { PreformsEventService } from "@preforms/angular/core";
 import { CheckboxFieldComponent } from "./checkbox-field.component";
 import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
 
@@ -27,7 +27,7 @@ const group = {
 };
 
 function setup<T>(type: new (...args: any[]) => T, field: object, control: any) {
-  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), EventService] });
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
   const fixture = TestBed.createComponent(type as any) as any;
   fixture.componentInstance.field = field;
   fixture.componentInstance.control = control;

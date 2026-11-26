@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
+import { PREFORMS_FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import { FieldIconEmojiComponent } from '@preforms/angular/native';
 
@@ -23,7 +23,7 @@ import { Password } from '@preforms/ts/semantic';
   providers: [
     NATIVE_FORM_ELEMENTS,
     {
-      provide: FIELD_ICON_TEMPLATES,
+      provide: PREFORMS_FIELD_ICON_TEMPLATES,
       useValue: FieldIconEmojiComponent,
     },
   ],

@@ -18,6 +18,10 @@ Decided 2026-11-25, before 1.0, while a rename was still cheap.
 | Angular component class | `<Name>FieldComponent` or `Form<Name>Component`. Keeps the `Component` suffix. | `OtpFieldComponent` |
 | Provider | The name contains `Preforms` or `Forms`. | `providePreformsFetchPolicy`, `provideNativeForms` |
 | Library-wide names | `Preforms*`, never `DynamicForm*`. | `PreformsElement`, `PREFORMS_FETCHER` |
+| JSON strings (`do`, `on`, `component`) | camelCase for action and event names, kebab-case for component names, `kind` values as is. Never snake_case. | `validateAsync`, `becomeDirty`; `form-row` |
+| CSS class | Always `preforms-` plus a name. Never a bare class: it collides with the host app's CSS. | `preforms-wrapper`, `preforms-form-row` |
+| Injection token | `PREFORMS_` plus a name. | `PREFORMS_FETCH_POLICY` |
+| Angular service | `Form*` for form-level services, `Preforms*` for generic ones. | `FormService`, `PreformsEventService` |
 | Source file | `<class-name>.field.ts`, kebab-case, matching the class. | `first-name.field.ts` |
 
 Why these:
@@ -38,6 +42,14 @@ Why these:
   `provideFormTranslation`) kept their names; the six bare ones got a `Preforms` prefix
   (`providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLoadAdapter`,
   `providePreformsValidationMessages`, `providePreformsCaptcha`, `providePreformsValueControls`).
+
+- **Old wire strings keep working.** `validate_async`, `open_dialog`, `close_dialog`, `become_dirty` and
+  `become_pristine` still run and validate, through `ACTION_ALIASES` and `EVENT_ALIASES`
+  (`trigger-aliases.ts`). `request:submit` and `custom:` keep their colon: it is a namespace, not a word
+  separator. As with component strings, never rename one without an alias.
+- **`FormService`, `FormStateService`, `FormValidationService`, `FormFactoryService` and
+  `FieldActionService` kept their names**; only the generic `EventService`, `LoaderService` and
+  `LoadAdapterRegistry` were prefixed, because those would clash with names in an application.
 
 ## `description`, `hint` and `patternMessage`
 
@@ -63,8 +75,11 @@ so a `description` silently disappeared under Material. Every Material field now
 
 ## Still open
 
+- The enums (`FieldEventType`, `FormEventType`, `TriggerAction`, `TitleLevel`, `ComparisonOperator`) and the
+  string unions (`FieldKind`, `FormMethod`, `FetchMode`) are mixed. Harmless in JSON; settle on one style if it
+  ever matters.
+- The `<preforms>` outputs `submitted` and `submittedData` overlap. Decide their names before the signals
+  migration (ROADMAP SIG-3) so they are not renamed twice.
 - `DefaultFieldComponent` (`material/fields/default-field.component.ts`) is not registered or
   imported anywhere. It looks like dead code; delete it or wire it up.
-- `FieldUIState` (`core/interfaces/ui-config.ts`) still has `description` and `hint` but no
-  `patternMessage`.
 - `docs/api-surface.md` is generated; regenerate it after any export change.

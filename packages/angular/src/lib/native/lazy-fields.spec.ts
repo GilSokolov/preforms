@@ -11,7 +11,7 @@ import {
 } from "@preforms/angular/core";
 import { FormElement, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { LoaderService } from "../core/services/loader.service";
+import { PreformsLoaderService } from "../core/services/preforms-loader.service";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
@@ -137,7 +137,7 @@ describe("lazy fields", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     configure({ type, loader: () => Promise.reject(new Error("chunk failed")) });
 
-    const resolved = await TestBed.inject(LoaderService).resolve(type);
+    const resolved = await TestBed.inject(PreformsLoaderService).resolve(type);
 
     expect(resolved.component).toBeNull();
     expect(warn).toHaveBeenCalledWith(

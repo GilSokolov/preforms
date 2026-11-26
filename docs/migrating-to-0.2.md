@@ -163,6 +163,70 @@ new TextField({ key: "code", pattern: /^\d+$/, patternMessage: "Digits only", hi
 The Material renderer now draws `description` (above the control, with an id in
 `aria-describedby`), as the native one already did. Text you set there and never saw will now appear.
 
+## Trigger actions and form events: camelCase
+
+These strings are in a form's JSON, so they now match the camelCase of every other key. The old
+snake_case strings still work: the trigger engine, `@FormEvent` and `validateForm` accept both
+(`canonicalAction`, `canonicalEvent`, `ACTION_ALIASES` and `EVENT_ALIASES` are exported from
+`@preforms/ts`), and the form JSON Schema allows both. Update stored forms when convenient.
+
+| Kind | Old | New |
+|---|---|---|
+| action | `validate_async` | `validateAsync` |
+| action | `open_dialog` | `openDialog` |
+| action | `close_dialog` | `closeDialog` |
+| event | `become_dirty` | `becomeDirty` |
+| event | `become_pristine` | `becomePristine` |
+| event | `open_dialog` | `openDialog` |
+| event | `close_dialog` | `closeDialog` |
+
+## CSS classes
+
+Every class the renderers add now starts with `preforms-`, so a bare `.wrapper` in your CSS no longer
+matches. If you style or query one of these, update the selector:
+
+| Old class | New class |
+|---|---|
+| `wrapper` | `preforms-wrapper` |
+| `form-row` | `preforms-form-row` |
+| `form-grid` | `preforms-form-grid` |
+| `form-actions` | `preforms-form-actions` |
+| `form-divider` | `preforms-divider` |
+| `form-field-hint` | `preforms-field-hint` |
+| `dialog-container` (Material) | `preforms-dialog-container` |
+| `close-btn` (Material) | `preforms-dialog-close-btn` |
+| `form-image` (default `className`) | `preforms-form-image` |
+| `form-list` (default `className`) | `preforms-form-list` |
+| `form-title` (default `className`) | `preforms-form-title` |
+
+## Tokens and services in `@preforms/angular`
+
+Injection tokens now start with `PREFORMS_` and the generic service names with `Preforms`:
+
+| Old | New |
+|---|---|
+| `FIELD_ACTIONS` | `PREFORMS_FIELD_ACTIONS` |
+| `FETCH_POLICY` | `PREFORMS_FETCH_POLICY` |
+| `FORM_TRANSLATION` | `PREFORMS_FORM_TRANSLATION` |
+| `VALIDATION_MESSAGES` | `PREFORMS_VALIDATION_MESSAGES` |
+| `VALUE_CONTROLS` | `PREFORMS_VALUE_CONTROLS` |
+| `LOAD_ADAPTERS` | `PREFORMS_LOAD_ADAPTERS` |
+| `CAPTCHA_PROVIDERS` | `PREFORMS_CAPTCHA_PROVIDERS` |
+| `FIELD_ICON_TEMPLATES` | `PREFORMS_FIELD_ICON_TEMPLATES` |
+| `EventService` | `PreformsEventService` |
+| `LoaderService` | `PreformsLoaderService` |
+| `LoadAdapterRegistry` | `PreformsLoadAdapterRegistry` |
+
+To update the identifiers:
+
+```sh
+find src -name '*.ts' -print0 | xargs -0 sed -i -E \
+  -e 's/\b(FIELD_ACTIONS|FETCH_POLICY|FORM_TRANSLATION|VALIDATION_MESSAGES|VALUE_CONTROLS|LOAD_ADAPTERS|CAPTCHA_PROVIDERS|FIELD_ICON_TEMPLATES)\b/PREFORMS_\1/g' \
+  -e 's/\b(EventService|LoaderService|LoadAdapterRegistry)\b/Preforms\1/g'
+```
+
+`ImageFieldConfig` no longer asks for a `component`, like the other configs.
+
 ## What kept its name
 
 These keep the suffix because the bare name would shadow a browser global or a common

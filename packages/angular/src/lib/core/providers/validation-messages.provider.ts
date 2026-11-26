@@ -1,6 +1,6 @@
 import { Provider } from "@angular/core";
 import {
-  VALIDATION_MESSAGES,
+  PREFORMS_VALIDATION_MESSAGES,
   ValidationMessages,
 } from "../tokens/validation-messages.token";
 
@@ -18,5 +18,5 @@ import {
  * })
  */
 export function providePreformsValidationMessages(messages: ValidationMessages): Provider {
-  return { provide: VALIDATION_MESSAGES, useValue: messages };
+  return { provide: PREFORMS_VALIDATION_MESSAGES, useValue: messages };
 }

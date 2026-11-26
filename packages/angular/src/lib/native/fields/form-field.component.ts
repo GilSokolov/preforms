@@ -6,7 +6,7 @@ import { FormField } from "@preforms/ts";
 import { FieldIconComponent, FormService } from "@preforms/angular/core";
 import { FORM_FIELD_STYLES } from "./native-styles";
 
-/** Announced in the field's live region while a `validate_async` check is in flight. */
+/** Announced in the field's live region while a `validateAsync` check is in flight. */
 const DEFAULT_CHECKING_MESSAGE = "Checking…";
 
 @Component({
@@ -79,7 +79,7 @@ export class FormFieldComponent {
     return this.forms?.isBusy(this.field.id) ?? false;
   }
 
-  /** True while a `validate_async` started by a change to this field is in flight. */
+  /** True while a `validateAsync` started by a change to this field is in flight. */
   get checking(): boolean {
     return this.forms?.isValidating(this.field.id) ?? false;
   }

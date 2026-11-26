@@ -34,6 +34,6 @@ describe("Title", () => {
       level: TitleLevel.H3,
     });
 
-    expect(field.className).toBe(`form-title ${TitleLevel.H3}`);
+    expect(field.className).toBe(`preforms-form-title ${TitleLevel.H3}`);
   });
 });

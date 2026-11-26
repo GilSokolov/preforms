@@ -3,7 +3,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { FieldActionContext } from '@preforms/angular/core';
-import { FIELD_ACTIONS } from '@preforms/angular/core';
+import { PREFORMS_FIELD_ACTIONS } from '@preforms/angular/core';
 import { generatePassword } from './utils/generate-password';
 
 export const appConfig: ApplicationConfig = {
@@ -12,7 +12,7 @@ export const appConfig: ApplicationConfig = {
     provideNativeDateAdapter(),
     provideRouter(routes),
     {
-      provide: FIELD_ACTIONS,
+      provide: PREFORMS_FIELD_ACTIONS,
       useValue: {
         randomize: (ctx: FieldActionContext) => {
           // Example: set a random value

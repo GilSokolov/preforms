@@ -7,7 +7,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
+import { PreformsEventService } from "@preforms/angular/core";
 import { CheckboxGroupFieldComponent as MaterialCheckboxGroup } from "./material/fields/checkbox-group-field.component";
 import { CheckboxGroupFieldComponent as NativeCheckboxGroup } from "./native/fields/checkbox-group-field.component";
 
@@ -26,7 +26,7 @@ const field = {
 
 function render(component: Type<any>, values: string[]) {
   const control = new FormArray(values.map((v) => new FormControl(v)));
-  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), EventService] });
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
   const fixture = TestBed.createComponent(component);
   fixture.componentInstance.field = field;
   fixture.componentInstance.control = control;

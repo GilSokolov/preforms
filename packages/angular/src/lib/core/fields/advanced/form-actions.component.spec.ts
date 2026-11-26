@@ -12,11 +12,11 @@ import { FieldButton, FormActions, FormElement, TextField } from "@preforms/ts";
 import { InputFieldComponent } from "../../../native/fields/input-field.component";
 import { FieldButtonComponent } from "../../../native/fields/field-button.component";
 import { PreformsRegistry } from "../../registry";
-import { EventService } from "../../services/event.service";
+import { PreformsEventService } from "../../services/preforms-event.service";
 import { FormFactoryService } from "../../services/form-factory.service";
 import { FormStateService } from "../../services/state.service";
 import { FormValidationService } from "../../services/validation.service";
-import { LoaderService } from "../../services/loader.service";
+import { PreformsLoaderService } from "../../services/preforms-loader.service";
 import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FormActionsComponent } from "./form-actions.component";
 
@@ -34,12 +34,12 @@ async function render(field: FormActions) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      EventService,
+      PreformsEventService,
       FormStateService,
       FormValidationService,
       FormFactoryService,
       {
-        provide: LoaderService,
+        provide: PreformsLoaderService,
         useValue: {
           resolve: async (type: string) => ({
             component: { input: InputFieldComponent, button: FieldButtonComponent }[type],
@@ -59,7 +59,7 @@ async function render(field: FormActions) {
   await fixture.whenStable();
   fixture.detectChanges();
   const el = fixture.nativeElement as HTMLElement;
-  return { fixture, el, group: el.querySelector<HTMLElement>("preforms-group.form-actions")! };
+  return { fixture, el, group: el.querySelector<HTMLElement>("preforms-group.preforms-form-actions")! };
 }
 
 describe("FormActions", () => {

@@ -11,4 +11,4 @@ export interface FormTranslation {
   language?: Signal<unknown> | (() => unknown);
 }
 
-export const FORM_TRANSLATION = new InjectionToken<FormTranslation>("FORM_TRANSLATION");
+export const PREFORMS_FORM_TRANSLATION = new InjectionToken<FormTranslation>("PREFORMS_FORM_TRANSLATION");

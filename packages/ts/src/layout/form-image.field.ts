@@ -18,7 +18,7 @@ export class FormImage extends FieldDecorative {
       typeof srcOrConfig === "string" ? { src: srcOrConfig } : srcOrConfig;
 
     super({
-      className: config.className || "form-image",
+      className: config.className || "preforms-form-image",
       ...config,
       component: "form-image",
     });

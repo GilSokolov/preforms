@@ -33,7 +33,7 @@ export type ConditionValue<T> =
 /**
  * Actions that can be performed when a trigger fires.
  * Enum keys are SCREAMING_SNAKE_CASE for developer clarity.
- * Enum values are snake_case strings used in configs and JSON.
+ * Enum values are camelCase strings used in configs and JSON (the old snake_case strings still work, see `canonicalAction`).
  */
 export enum TriggerAction {
   UPDATE = "update",
@@ -42,10 +42,10 @@ export enum TriggerAction {
   RESET = "reset",
   VALIDATE = "validate",
   LOAD = "load",
-  VALIDATE_ASYNC = "validate_async",
+  VALIDATE_ASYNC = "validateAsync",
   TOGGLE = "toggle",
-  OPEN_DIALOG = "open_dialog",
-  CLOSE_DIALOG = "close_dialog",
+  OPEN_DIALOG = "openDialog",
+  CLOSE_DIALOG = "closeDialog",
   EMIT = "emit",
 }
 

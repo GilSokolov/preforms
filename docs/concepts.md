@@ -16,11 +16,11 @@ send it (see "Definition is portable data" in the [README](../README.md)).
 flowchart LR
   E["Event<br/>init, change, blur, custom:*"] --> T{"Trigger<br/>condition?"}
   T -- "no match" --> X["nothing happens"]
-  T -- "match" --> A["Action (do)<br/>update, toggle, fetch,<br/>validate, validate_async, load,<br/>submit, reset, dialogs, emit"]
+  T -- "match" --> A["Action (do)<br/>update, toggle, fetch,<br/>validate, validateAsync, load,<br/>submit, reset, dialogs, emit"]
   A -- "fetch" --> P["Projection<br/>response to field props"]
   P --> S["Field state<br/>value, options, label, hidden..."]
   A -- "update, toggle" --> S
-  A -- "validate, validate_async" --> V["Errors on the field"]
+  A -- "validate, validateAsync" --> V["Errors on the field"]
   R["FieldArray rows"] --> G["Aggregates<br/>sum, count, avg, product, unique"]
   G --> V
 ```
@@ -48,7 +48,7 @@ A trigger is `on` + `do`, with optional settings:
 | Part | Meaning |
 |---|---|
 | `on` | The event: a field event (`init`, `change`, `input`, `blur`, `focus`, `select`, `check`, `uncheck`, `click`), a form event, or `custom:name` |
-| `do` | The action: `update`, `toggle`, `fetch`, `validate`, `validate_async`, `load`, `submit`, `reset`, `open_dialog`, `close_dialog`, `emit` |
+| `do` | The action: `update`, `toggle`, `fetch`, `validate`, `validateAsync`, `load`, `submit`, `reset`, `openDialog`, `closeDialog`, `emit` |
 | `condition` | Run only when the value matches (a value, a list, an operator, or a function) |
 | `source` / `target` | `source`: listen to another field's events (the trigger sits on the field it acts on). `target`: which fields an `update`, `toggle` or dialog action changes; it defaults to the field that owns the trigger. A `fetch` patches the owning field and ignores `target` |
 | `once` / `debounce` | Fire a single time, or wait until the user stops typing (milliseconds) |

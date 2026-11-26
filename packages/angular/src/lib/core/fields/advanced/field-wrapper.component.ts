@@ -13,7 +13,7 @@ import { PreformsElement } from "../../decorators";
     <preforms-group
       [control]="control"
       [fields]="field.fields"
-      [class]="[field.className, 'wrapper']"
+      [class]="[field.className, 'preforms-wrapper']"
     />
   `,
   imports: [ReactiveFormsModule, PreformsFieldGroupComponent],

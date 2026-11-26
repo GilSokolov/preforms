@@ -6,6 +6,7 @@ export type FieldUIState = {
   placeholder?: string;
   description?: string;
   hint?: string;
+  patternMessage?: string;
   className?: string;
   value?: unknown;
   autofocus?: boolean;

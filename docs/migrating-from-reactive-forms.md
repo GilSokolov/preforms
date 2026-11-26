@@ -168,7 +168,7 @@ error key to map in a template.
 
 ### A validator that only code can express
 
-A validator function has no field setting. There are two routes: a `validate_async` trigger that asks
+A validator function has no field setting. There are two routes: a `validateAsync` trigger that asks
 your server, or a custom field type registered with `validators` or `asyncValidators`
 (`PreformsRegistry.register(type, loader, { validators })`), which takes Angular `ValidatorFn`s. If you have many of these, say so in an issue: it would shape what Preforms
 adds.

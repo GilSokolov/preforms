@@ -18,7 +18,7 @@ import {
   SelectField,
 } from "@preforms/ts";
 import { FieldActionService, FormService } from "../../services";
-import { FIELD_ICON_TEMPLATES } from "../../tokens";
+import { PREFORMS_FIELD_ICON_TEMPLATES } from "../../tokens";
 import { safeEval } from "../../utils";
 
 @Component({
@@ -33,7 +33,7 @@ export class FieldIconComponent implements OnInit, OnDestroy {
   private readonly fieldActionService = inject(FieldActionService);
   private readonly formService = inject(FormService);
   private readonly vcr = inject(ViewContainerRef);
-  private readonly template = inject<Type<any> | null>(FIELD_ICON_TEMPLATES, {
+  private readonly template = inject<Type<any> | null>(PREFORMS_FIELD_ICON_TEMPLATES, {
     optional: true,
   });
 

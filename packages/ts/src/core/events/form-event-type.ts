@@ -6,7 +6,7 @@
  * - requests for the host to perform actions (submit, reset, fetch data)
  *
  * Enum keys: SCREAMING_SNAKE_CASE
- * Enum values: snake_case strings used in configs and JSON
+ * Enum values: camelCase strings used in configs and JSON (the old snake_case strings still work, see `canonicalEvent`)
  */
 export enum FormEventType {
   INIT = "init",
@@ -22,8 +22,8 @@ export enum FormEventType {
   /** Any field value changed */
   CHANGE = "change",
   /** Form has been modified */
-  BECOME_DIRTY = "become_dirty",
-  BECOME_PRISTINE = "become_pristine",
+  BECOME_DIRTY = "becomeDirty",
+  BECOME_PRISTINE = "becomePristine",
 
   // ----- Focus & interaction -----
   /** Field received focus */
@@ -39,6 +39,6 @@ export enum FormEventType {
   /** Host should fetch or refresh data */
   REQUEST_DATA = "request:data",
 
-  OPEN_DIALOG = "open_dialog",
-  CLOSE_DIALOG = "close_dialog",
+  OPEN_DIALOG = "openDialog",
+  CLOSE_DIALOG = "closeDialog",
 }

@@ -4,7 +4,7 @@ import { PreformsRegistry } from "../registry";
 import { PREFORMS_LAZY_FIELDS } from "../tokens";
 
 @Injectable({ providedIn: "root" })
-export class LoaderService {
+export class PreformsLoaderService {
   private cache = new Map<string, ResolvedPreformsField>();
   /** Loads in flight, so fields resolving at the same time share one loader call. */
   private pending = new Map<string, Promise<ResolvedPreformsField>>();

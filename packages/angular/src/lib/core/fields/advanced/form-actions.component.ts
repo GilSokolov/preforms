@@ -8,13 +8,13 @@ import { PreformsElement } from "../../decorators";
 
 /**
  * A form's action buttons, drawn at the inline end in DOM order. The only
- * styling hook is the `form-actions` class and `--preforms-form-actions-gap`.
+ * styling hook is the `preforms-form-actions` class and `--preforms-form-actions-gap`.
  */
 @PreformsElement({ component: "form-actions" })
 @Component({
   selector: "preforms-form-actions",
   styles: `
-    preforms-group.form-actions {
+    preforms-group.preforms-form-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -28,7 +28,7 @@ import { PreformsElement } from "../../decorators";
       [rowLayout]="true"
       role="group"
       [attr.aria-label]="field.label || null"
-      [class]="[field.className, 'form-actions']"
+      [class]="[field.className, 'preforms-form-actions']"
       [style]="field.style"
     />
   `,

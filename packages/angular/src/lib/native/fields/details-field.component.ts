@@ -34,7 +34,7 @@ import {
   template: `
     <details>
       <summary>{{ field.label }}</summary>
-      <div class="form-field-hint">{{ field.hint }}</div>
+      <div class="preforms-field-hint">{{ field.hint }}</div>
 
       <preforms-group [fields]="field.fields" [control]="control" />
     </details>

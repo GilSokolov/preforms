@@ -37,8 +37,8 @@ import { FormHost } from "./form-host";
 import { PreformsSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/performs-providers";
 import { FieldState, FormService } from "./services";
-import { LoaderService } from "./services/loader.service";
-import { FORM_TRANSLATION } from "./tokens/form-translation.token";
+import { PreformsLoaderService } from "./services/preforms-loader.service";
+import { PREFORMS_FORM_TRANSLATION } from "./tokens/form-translation.token";
 import { retranslateFields, translateFields } from "./utils/translate-fields";
 
 /** Set by Angular: false in a production build, so the check below is dropped. */
@@ -95,7 +95,7 @@ export class Preforms<
   /** What the dev-mode check has already logged for this form. */
   private readonly reportedIssues = new Set<string>();
   /** Registers lazy fields, so their names are known when the form is checked. */
-  private readonly loader = inject(LoaderService);
+  private readonly loader = inject(PreformsLoaderService);
   /** The `<preforms>` this one sits inside, if any (a dialog's content form). */
   private readonly parentForm = inject(Preforms, { skipSelf: true, optional: true });
   private unloadOn = false;
@@ -142,7 +142,7 @@ export class Preforms<
   }
 
   /**
-   * Opt in to holding submit while a `validate_async` request is in flight: submit
+   * Opt in to holding submit while a `validateAsync` request is in flight: submit
    * buttons are disabled (and a submit requested by a trigger or Enter is ignored)
    * until it answers, so a form cannot go out with a check still pending.
    */
@@ -286,7 +286,7 @@ export class Preforms<
   readonly state = {
     /** The values, shaped as `submittedData` delivers them (no button data). */
     value: this.read(() => this.formService.values<T>(), {} as T),
-    /** No field has an error. False while a `validate_async` check is pending. */
+    /** No field has an error. False while a `validateAsync` check is pending. */
     valid: this.read((f) => f.valid, true),
     /** The user changed a value since the form was built, filled, reset or submitted. */
     dirty: this.read((f) => f.dirty, false),
@@ -305,7 +305,7 @@ export class Preforms<
   private applying = false;
   private stateSub?: Subscription;
 
-  private readonly translation = inject(FORM_TRANSLATION, { optional: true });
+  private readonly translation = inject(PREFORMS_FORM_TRANSLATION, { optional: true });
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   constructor() {

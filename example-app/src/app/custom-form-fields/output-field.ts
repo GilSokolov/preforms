@@ -15,7 +15,7 @@ import { OutputField } from '@preforms/ts/fields';
 //         {{ field.label }}
 //         <output [for]="field.for.join(',')">{{ score }}</output>
 //       </label>
-//       <span class="form-field-hint">{{ field.hint }}</span>
+//       <span class="preforms-field-hint">{{ field.hint }}</span>
 //     </div>
 //   `,
 //   imports: [ReactiveFormsModule],

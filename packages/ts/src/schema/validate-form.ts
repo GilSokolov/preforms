@@ -1,4 +1,5 @@
 import { canonicalComponent } from "../core/component-aliases";
+import { canonicalAction } from "../core/trigger-aliases";
 /**
  * Static checks for a form definition, class-built or parsed from JSON.
  *
@@ -93,7 +94,7 @@ const ROW_COMPONENTS = new Set(["array", "checkbox-group"]);
 const OBJECT_COMPONENTS = new Set(["group"]);
 const CHOICE_COMPONENTS = new Set(["select", "radio", "checkbox-group"]);
 /** Triggers whose result lands on the field that owns the trigger, whatever `target` says. */
-const OWN_FIELD_ACTIONS = new Set(["fetch", "validate_async", "load"]);
+const OWN_FIELD_ACTIONS = new Set(["fetch", "validateAsync", "load"]);
 
 const toList = (v: unknown): string[] =>
   (Array.isArray(v) ? v : [v]).filter((x): x is string => typeof x === "string");
@@ -247,7 +248,7 @@ export function validateForm(form: unknown, options: ValidateFormOptions = {}): 
         }
 
         if (trigger["target"] !== undefined) {
-          if (typeof action === "string" && OWN_FIELD_ACTIONS.has(action)) {
+          if (typeof action === "string" && OWN_FIELD_ACTIONS.has(canonicalAction(action))) {
             add({
               path: `${at}.target`,
               code: "fetch-target-ignored",

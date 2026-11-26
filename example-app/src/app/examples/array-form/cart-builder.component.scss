@@ -51,7 +51,7 @@
 
   // Columns come from the FormGrid in the TS. The dialog's wrapper is an extra
   // grid cell; contents lets it take no space.
-  .preforms-array-item .form-grid {
+  .preforms-array-item .preforms-form-grid {
     align-items: end;
     row-gap: 0;
 

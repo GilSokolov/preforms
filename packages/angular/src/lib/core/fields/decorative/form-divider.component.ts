@@ -8,7 +8,7 @@ import { Divider } from "@preforms/ts";
   selector: "preforms-divider",
   template: `
     <div
-      [class]="[field.className, 'form-divider']"
+      [class]="[field.className, 'preforms-divider']"
       role="separator"
       [style.gap]="field.label ? '0.75rem' : ''"
     >
@@ -20,7 +20,7 @@ import { Divider } from "@preforms/ts";
     </div>
   `,
   styles: `
-    .form-divider {
+    .preforms-divider {
       display: flex;
       align-items: center;
       width: 100%;

@@ -16,7 +16,7 @@ import { PreformsElement } from "../../decorators";
       [rowLayout]="true"
       [style.display]="'flex'"
       [style.gap]="field.gap"
-      [class]="[field.className, 'form-row']"
+      [class]="[field.className, 'preforms-form-row']"
       [style.justify-content]="field.position"
       [style]="field.style"
     />

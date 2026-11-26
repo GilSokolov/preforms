@@ -10,7 +10,7 @@ import {
 import { FormControl } from "@angular/forms";
 import { Captcha, FormEventType } from "@preforms/ts";
 import { BaseFieldComponent, PreformsElement, FormEvent } from "@preforms/angular/core";
-import { CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
+import { PREFORMS_CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
 
 /**
  * The `Captcha` renderer: finds the provider the field names, lets it draw its
@@ -41,7 +41,7 @@ import { CAPTCHA_PROVIDERS, type CaptchaWidget } from "./captcha-provider";
   `,
 })
 export class CaptchaFieldComponent extends BaseFieldComponent<FormControl<string | null>, Captcha> {
-  private readonly providers = inject(CAPTCHA_PROVIDERS, { optional: true });
+  private readonly providers = inject(PREFORMS_CAPTCHA_PROVIDERS, { optional: true });
   private readonly lifetime = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 

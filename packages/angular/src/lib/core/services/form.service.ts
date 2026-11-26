@@ -23,17 +23,17 @@ import {
 import { PreformsSubmitEvent } from "../models/submit-payload.model";
 
 import { SubmitMetadata } from "../models/submit-metadata";
-import { PREFORMS_FETCHER, FETCH_POLICY } from "../tokens";
+import { PREFORMS_FETCHER, PREFORMS_FETCH_POLICY } from "../tokens";
 import { isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
 import { untilDestroyed } from "../utils";
 import { convertToNestedObject } from "../utils/convertToNestedObject.util";
 import { deepMerge } from "../utils/deep-merge";
-import { EventService } from "./event.service";
+import { PreformsEventService } from "./preforms-event.service";
 import { FormFactoryService } from "./form-factory.service";
-import { LoadAdapterRegistry } from "./load-adapter-registry";
+import { PreformsLoadAdapterRegistry } from "./preforms-load-adapter-registry";
 import { FieldLookupResult, FormStateService } from "./state.service";
 import { FormValidationService } from "./validation.service";
-import { VALIDATION_MESSAGES } from "../tokens/validation-messages.token";
+import { PREFORMS_VALIDATION_MESSAGES } from "../tokens/validation-messages.token";
 import { describeErrors, ErrorTiming } from "../utils/validation-helpers";
 
 /** One line of the error summary: the field's id and its error text. */
@@ -106,12 +106,12 @@ export class FormService implements TriggerContext {
     });
   }
 
-  /** In-flight `validate_async` requests. */
+  /** In-flight `validateAsync` requests. */
   readonly validating = signal(0);
-  /** In-flight `validate_async` requests per source field id (see `isValidating`). */
+  /** In-flight `validateAsync` requests per source field id (see `isValidating`). */
   private readonly validatingCounts = signal<Readonly<Record<string, number>>>({});
 
-  /** True while a `validate_async` started by a change to this field is in flight. */
+  /** True while a `validateAsync` started by a change to this field is in flight. */
   isValidating(id: string | undefined): boolean {
     return !!id && (this.validatingCounts()[id] ?? 0) > 0;
   }
@@ -135,17 +135,17 @@ export class FormService implements TriggerContext {
 
   private defaultValues: unknown;
 
-  private eventService = inject(EventService);
+  private eventService = inject(PreformsEventService);
   private stateService = inject(FormStateService);
   private factoryService = inject(FormFactoryService);
   private validationService = inject(FormValidationService);
 
-  private adapterRegistry = inject(LoadAdapterRegistry);
+  private adapterRegistry = inject(PreformsLoadAdapterRegistry);
 
   private triggerEngine = new TriggerEngine(this);
   private readonly fetcher = inject(PREFORMS_FETCHER, { optional: true });
-  private readonly fetchPolicy = inject(FETCH_POLICY, { optional: true });
-  private readonly messages = inject(VALIDATION_MESSAGES, { optional: true });
+  private readonly fetchPolicy = inject(PREFORMS_FETCH_POLICY, { optional: true });
+  private readonly messages = inject(PREFORMS_VALIDATION_MESSAGES, { optional: true });
   private cd = inject(ChangeDetectorRef);
 
   constructor() {

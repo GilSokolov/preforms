@@ -1,5 +1,5 @@
 import { Provider } from "@angular/core";
-import { FETCH_POLICY } from "../tokens/fetch-policy.token";
+import { PREFORMS_FETCH_POLICY } from "../tokens/fetch-policy.token";
 import { FetchPolicyOptions } from "../utils/fetch-policy";
 
 /**
@@ -13,5 +13,5 @@ import { FetchPolicyOptions } from "../utils/fetch-policy";
  * providePreformsFetchPolicy({ allowedHosts: ["api.example.com", "*.cdn.example.com"] })
  */
 export function providePreformsFetchPolicy(options: FetchPolicyOptions): Provider {
-  return { provide: FETCH_POLICY, useValue: options };
+  return { provide: PREFORMS_FETCH_POLICY, useValue: options };
 }

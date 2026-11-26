@@ -188,13 +188,13 @@ describe("validateForm: triggers", () => {
 
   it("finds a target in a dialog or a nested layout", () => {
     const form = [
-      { component: "input", id: "a", key: "a", triggers: [{ on: "click", do: "open_dialog", target: "dlg" }] },
+      { component: "input", id: "a", key: "a", triggers: [{ on: "click", do: "openDialog", target: "dlg" }] },
       { component: "dialog", id: "dlg", fields: [] },
     ];
     expect(validateForm(form)).toEqual([]);
   });
 
-  it.each(["fetch", "validate_async", "load"])("warns that a %s trigger ignores target", (action) => {
+  it.each(["fetch", "validateAsync", "load"])("warns that a %s trigger ignores target", (action) => {
     const [issue] = validateForm(field({ on: "change", do: action, target: "b", fetchUrl: "/x", url: "/x" }));
     expect(issue).toMatchObject({
       code: "fetch-target-ignored",
@@ -290,5 +290,21 @@ describe("validateForm renamed components", () => {
   it("still accepts the old component names", () => {
     const old = ["form-description", "form-divider", "form-spacer", "form-title", "form-list", "form-link"];
     expect(validateForm(old.map((component) => ({ component })))).toEqual([]);
+  });
+});
+
+describe("validateForm old trigger action names", () => {
+  it("accepts the snake_case names", () => {
+    const trigger = { on: "click", do: "open_dialog", target: "dlg" };
+    const field = { component: "input", id: "a", key: "a", triggers: [trigger] };
+    const dialog = { component: "dialog", id: "dlg", key: "dlg", fields: [] };
+    expect(validateForm([field, dialog]).filter((i) => i.severity === "error")).toEqual([]);
+  });
+
+  it("warns that an old validate_async trigger ignores target", () => {
+    const trigger = { on: "change", do: "validate_async", target: "other", fetchUrl: "/x/$value" };
+    const field = { component: "input", id: "a", key: "a", triggers: [trigger] };
+    const other = { component: "input", id: "other", key: "other" };
+    expect(validateForm([field, other]).map((i) => i.code)).toContain("fetch-target-ignored");
   });
 });

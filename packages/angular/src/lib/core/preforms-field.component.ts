@@ -12,7 +12,7 @@ import {
 import { AbstractControl } from "@angular/forms";
 import { FieldEventData, FormElement } from "@preforms/ts";
 import { BaseFieldComponent } from "./fields/base/base-field.component";
-import { LoaderService } from "./services/loader.service";
+import { PreformsLoaderService } from "./services/preforms-loader.service";
 
 @Component({
   selector: "preforms-field",
@@ -27,7 +27,7 @@ export class PreformsFieldComponent implements OnInit, OnDestroy {
 
   private vcr = inject(ViewContainerRef);
 
-  private readonly loaderService = inject(LoaderService);
+  private readonly loaderService = inject(PreformsLoaderService);
 
   async ngOnInit() {
     const { component, asyncValidators, validators } =

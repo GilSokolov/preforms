@@ -17,7 +17,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
-// UX-2: hold submit while a validate_async request is in flight.
+// UX-2: hold submit while a validateAsync request is in flight.
 let pending: Subject<unknown>;
 const fetcher = (): Observable<unknown> => (pending = new Subject());
 

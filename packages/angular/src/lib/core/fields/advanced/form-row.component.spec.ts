@@ -15,8 +15,8 @@ import { SelectFieldComponent } from "../../../native/fields/select-field.compon
 import { FieldButtonComponent } from "../../../native/fields/field-button.component";
 import { MatInputFieldComponent } from "../../../material/fields/input-field.component";
 import { SelectFieldComponent as MatSelect } from "../../../material/fields/select-field.component";
-import { EventService } from "../../services/event.service";
-import { LoaderService } from "../../services/loader.service";
+import { PreformsEventService } from "../../services/preforms-event.service";
+import { PreformsLoaderService } from "../../services/preforms-loader.service";
 import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
 import { FormRowComponent } from "./form-row.component";
 
@@ -29,9 +29,9 @@ async function render(field: FormRow, material = false, row = true) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      EventService,
+      PreformsEventService,
       {
-        provide: LoaderService,
+        provide: PreformsLoaderService,
         useValue: {
           resolve: async (type: string) => ({
             component: {

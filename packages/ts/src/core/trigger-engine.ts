@@ -3,6 +3,7 @@ import { shouldTrigger } from "../utils/run-triggers";
 import { FieldEventData } from "./events/field-event-data";
 import { TriggerContext } from "./interfaces/trigger-context";
 import { FieldTrigger, TriggerAction } from "./interfaces/triggers";
+import { canonicalAction, canonicalEvent } from "./trigger-aliases";
 
 export class TriggerEngine {
   private firedSet = new Set<string>();
@@ -16,7 +17,7 @@ export class TriggerEngine {
     source?: string,
   ) {
     return triggers
-      .filter((trigger) => trigger.on === event.type)
+      .filter((trigger) => canonicalEvent(trigger.on) === canonicalEvent(event.type))
       .forEach((trigger) => {
         if (!trigger.source) {
           return this.scheduleOrRunTrigger(trigger, event);
@@ -97,9 +98,11 @@ export class TriggerEngine {
   }
 
   private runFieldTrigger<T>(
-    trigger: FieldTrigger<T>,
+    configured: FieldTrigger<T>,
     event: FieldEventData,
   ) {
+    // A form stored with the old snake_case action names still runs.
+    const trigger = { ...configured, do: canonicalAction(configured.do) } as FieldTrigger<T>;
     const firedKey = `${event.id}:${event.type}`;
 
     if (!shouldTrigger(trigger, event.value, this.context)) return;

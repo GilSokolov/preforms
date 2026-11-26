@@ -136,7 +136,7 @@ listener exists only while the form is dirty.
 
 ## Server Errors After Submit
 
-A `validate_async` trigger already shows the errors a server replies with. When the
+A `validateAsync` trigger already shows the errors a server replies with. When the
 app sends the form itself (from `(submittedData)`) and the server rejects it, push the
 errors in:
 
@@ -195,7 +195,7 @@ export class StepNoteComponent extends BaseFieldComponent<FormControl<string>, S
   onEmail(e: FieldEventData) { /* e.value */ }
 
   // The whole form's lifecycle.
-  @FormEvent("become_dirty")
+  @FormEvent("becomeDirty")
   onDirty() { /* first edit */ }
 
   check() {
@@ -211,8 +211,8 @@ export class StepNoteComponent extends BaseFieldComponent<FormControl<string>, S
 |---|---|---|
 | `change` | a field's value changed (typing, a trigger, `update()`) | `fieldKey`, `value` |
 | `focus`, `blur` | a field gained or lost focus | `fieldKey` |
-| `become_dirty` | the form's first edit | none |
-| `become_pristine` | the form went back to clean (reset, a successful submit, a new `[value]`) | none |
+| `becomeDirty` | the form's first edit | none |
+| `becomePristine` | the form went back to clean (reset, a successful submit, a new `[value]`) | none |
 | `reset`, `submit` | after a reset, after a valid submit | none |
 
 `touchAll()` marks every field touched, so each shows its error under the default
@@ -227,7 +227,7 @@ follow changes.
 The page that hosts `<preforms>` cannot inject the service, so the handle has the same
 two methods, `f.touchAll()` and `f.fieldState("email")`, next to `state` (above),
 `setErrors` and the outputs. The decorators can work there too: add
-`providers: [EventService]` to the page and extend `FormHost`, and `<preforms>` shares
+`providers: [PreformsEventService]` to the page and extend `FormHost`, and `<preforms>` shares
 that bus.
 
 ## Two-Way Value
@@ -443,7 +443,7 @@ const issues = validateForm(form); // [] when there is nothing to report
 | `duplicate-id`, `duplicate-key` | error | Two fields share an id or a key where they sit: the form, a group, or an array row (radio inputs of one group may share a key) |
 | `unknown-trigger-target`, `unknown-trigger-source` | error | No field has that id, so the trigger changes nothing or never fires |
 | `unknown-placeholder` | error | A `{name}` in a trigger URL matches no field key, so it is sent as written |
-| `fetch-target-ignored` | warning | A `fetch`, `validate_async` or `load` trigger sets `target`; it changes the field that owns it, so put the trigger on the field that receives the data and name the field it listens to with `source` |
+| `fetch-target-ignored` | warning | A `fetch`, `validateAsync` or `load` trigger sets `target`; it changes the field that owns it, so put the trigger on the field that receives the data and name the field it listens to with `source` |
 | `empty-options` | warning | A select, radio or checkbox group with no options and no `fetch` or `load` trigger to fill them, or an option group with none |
 
 An `error` breaks the form; a `warning` is probably wrong but can be intended. It reads the
@@ -611,7 +611,7 @@ component, not in the form definition.
 | **Cross-field validation** | A `validate` trigger with `compareTo` (dot paths), 14 operators (`eq`, `gt`, `in`, `matches`, `empty`...), a message and an error key. Password confirm and date ordering are a few lines of data. Array rules (`Aggregate.product`, `Aggregate.unique`) validate across rows | A group validator function | Form-level validators in code | `validate()` rules in the schema |
 | **Lazy loading** | A field type registers a loader (`providePreformsLazyFields`). The component loads only when a form uses it, once however many fields share it, with its validators attached and a warning if the load fails | Not part of the API; you lazy-load components yourself | Possible, by registering types at module level | Not part of the API |
 | **Loading data into the form** | `fetch` with a projection that maps the response onto any field property (options, labels, hidden). `load` goes through pluggable adapters (protocol slots for http, graphql, websocket, storage and memory; you supply the transport, none ship). A fetcher token, an `HttpClient` fetcher, and an optional host allowlist | You write the HTTP calls and the patching | Via `expressions` or hooks, in code | `resource()` in code |
-| **Async validation** | One trigger (`validate_async` with a URL template). The URL is built from field values and percent-encoded | An async validator function | An async validator function | `validateAsync()` |
+| **Async validation** | One trigger (`validateAsync` with a URL template). The URL is built from field values and percent-encoded | An async validator function | An async validator function | `validateAsync()` |
 | **Calculated values, arrays** | `OutputField` with an expression per row (`$index`), `FieldArray` with min and max rows, add, remove, drag reorder, and a dialog per row | Write it yourself | `fieldArray` type, calculations in code | Arrays in the model |
 | **Definition is portable data** | The whole form, triggers included, is plain objects, a `FormSchema`, or JSON (function conditions and `Date` values are the exceptions). Expressions run in a sandboxed interpreter ([docs/security.md](docs/security.md)) | No | Config is data except functions; string expressions use `new Function` | No |
 | **Extending it** | A custom field is a model class plus a component. The wizard example is about 35 lines on top of `mat-stepper` | Write components | Custom types and wrappers (strong ecosystem) | Custom controls |

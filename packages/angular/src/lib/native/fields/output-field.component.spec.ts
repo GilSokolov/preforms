@@ -6,7 +6,7 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { EventService, FormService } from "@preforms/angular/core";
+import { PreformsEventService, FormService } from "@preforms/angular/core";
 import { OutputField } from "@preforms/ts";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { OutputFieldComponent } from "./output-field.component";
@@ -16,7 +16,7 @@ function render(calculation: string, values: Record<string, unknown> = {}) {
   TestBed.configureTestingModule({
     providers: [
       provideZonelessChangeDetection(),
-      EventService,
+      PreformsEventService,
       { provide: FormService, useValue: { values: () => values, readOnly: () => false } },
     ],
   });

@@ -7,7 +7,7 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
+import { PreformsEventService } from "@preforms/angular/core";
 import { RadioFieldComponent } from "./radio-field.component";
 
 // A11Y-8: a radio group is a fieldset named by a legend, and its ids are unique.
@@ -24,7 +24,7 @@ const field = {
 };
 
 function render() {
-  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), EventService] });
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
   const fixture = TestBed.createComponent(RadioFieldComponent);
   fixture.componentInstance.field = field as any;
   fixture.componentInstance.control = new FormControl("");

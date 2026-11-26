@@ -5,7 +5,7 @@ describe("List", () => {
   it("sets component to 'list' and a default className", () => {
     const field = new List(["one", "two"]);
     expect(field.component).toBe("list");
-    expect(field.className).toBe("form-list");
+    expect(field.className).toBe("preforms-form-list");
   });
 
   it("supports the shorthand string-array constructor", () => {

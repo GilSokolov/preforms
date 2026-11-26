@@ -50,7 +50,7 @@ No export carries an `@internal` tag today.
    element set an app would list itself, but nothing in this repository does: check that the
    iframe field works from the docs before 1.0.0.
 6. **Internal services are not exported, but their providers are.** `FormStateService`,
-   `FormFactoryService`, `LoaderService` and `LoadAdapterRegistry` stay private (good), while
+   `FormFactoryService`, `PreformsLoaderService` and `PreformsLoadAdapterRegistry` stay private (good), while
    `preformsProviders()` and `FormHost` leak the wiring. API-2 (`provideNativeForms()`) is the
    natural point to close that.
 
@@ -105,9 +105,9 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | `core/models` | Extension | `PreformsElementConfig`&nbsp;<sub>type</sub>, `ResolvedPreformsField`&nbsp;<sub>type</sub> |
 | `core/providers` | Public | `providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLazyFields`, `providePreformsLoadAdapter` |
 | `core/providers` | Internal candidate | `preformsProviders` |
-| `core/services` | Extension | `EventService`, `FieldActionContext`&nbsp;<sub>type</sub>, `FieldActionService`, `FormService`, `FormValidationService` |
-| `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `FIELD_ICON_TEMPLATES` |
-| `core/tokens` | Internal candidate | `PREFORMS_ELEMENTS`, `FETCH_POLICY`, `PREFORMS_LAZY_FIELDS` |
+| `core/services` | Extension | `PreformsEventService`, `FieldActionContext`&nbsp;<sub>type</sub>, `FieldActionService`, `FormService`, `FormValidationService` |
+| `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `PREFORMS_FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `PREFORMS_FIELD_ICON_TEMPLATES` |
+| `core/tokens` | Internal candidate | `PREFORMS_ELEMENTS`, `PREFORMS_FETCH_POLICY`, `PREFORMS_LAZY_FIELDS` |
 | `core/utils` | Public | `evaluateExpression`, `ExpressionError`, `ExpressionOptions`&nbsp;<sub>type</sub>, `FetchPolicyOptions`&nbsp;<sub>type</sub> |
 | `core/utils` | Internal candidate | `deepMerge`, `FETCH_SCHEMES`, `isFetchAllowed`, `WEBSOCKET_SCHEMES`, `safeEval`, `untilDestroyed` |
 | `core/validators` | Internal candidate | `AggregateError`&nbsp;<sub>type</sub>, `ArrayAggregateValidationErrors`&nbsp;<sub>type</sub>, `arrayAggregateValidator`, `computeAggregate`, `formatAggregateErrorMessage`, `hasDuplicates`, `operatorLabels`, `operators`, `buildUniqueByErrorMessage`, `maxItemsValidator`, `minItemsValidator`, `requiredArrayValidator`, `uniqueByValidator`, `stepValidator` |

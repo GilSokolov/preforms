@@ -40,7 +40,7 @@ import {
       background: rgba(0, 0, 0, 0.32);
     }
 
-    .dialog-container {
+    .preforms-dialog-container {
       padding: 24px;
     }
 
@@ -87,7 +87,7 @@ import {
       }
     }
 
-    .close-btn {
+    .preforms-dialog-close-btn {
       display: flex;
     }
     .dialog-close-btn {
@@ -102,13 +102,13 @@ import {
       [ngStyle]="{ width: field.width || '500px' }"
     >
       @if (field.closeBtn) {
-        <form class="close-btn" method="dialog">
+        <form class="preforms-dialog-close-btn" method="dialog">
           <button matIconButton class="dialog-close-btn">
             <mat-icon>close</mat-icon>
           </button>
         </form>
       }
-      <div class="dialog-container">
+      <div class="preforms-dialog-container">
         <preforms [fields]="field.fields" (submitted)="setValue($event)" />
       </div>
     </dialog>

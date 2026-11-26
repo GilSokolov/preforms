@@ -4,7 +4,7 @@ import { Observable, Subject, Subscription } from "rxjs";
 import { EVENT_METADATA } from "../decorators/base-events";
 
 @Injectable()
-export class EventService {
+export class PreformsEventService {
   private subjects = new Map<string, Subject<any>>();
   private subscriptions = new WeakMap<object, Map<string, Subscription>>();
   private handlers = new WeakMap<object, Map<string, Function[]>>();

@@ -3,7 +3,7 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { FieldActionContext } from '@preforms/angular/core';
-import { FIELD_ACTIONS } from '@preforms/angular/core';
+import { PREFORMS_FIELD_ACTIONS } from '@preforms/angular/core';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -11,7 +11,7 @@ export const appConfig: ApplicationConfig = {
     provideNativeDateAdapter(),
     provideRouter(routes),
     {
-      provide: FIELD_ACTIONS,
+      provide: PREFORMS_FIELD_ACTIONS,
       useValue: {
         increment: (ctx: FieldActionContext) => {
           const val = ctx.control.value;

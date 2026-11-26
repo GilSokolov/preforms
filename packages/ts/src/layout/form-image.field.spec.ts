@@ -5,7 +5,7 @@ describe("FormImage", () => {
   it("sets component to 'form-image' and a default className", () => {
     const field = new FormImage("/logo.png");
     expect(field.component).toBe("form-image");
-    expect(field.className).toBe("form-image");
+    expect(field.className).toBe("preforms-form-image");
   });
 
   it("supports the shorthand string-src constructor", () => {

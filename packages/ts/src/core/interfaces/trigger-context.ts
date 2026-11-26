@@ -12,11 +12,11 @@ export interface TriggerContext {
     mode: FetchMode,
     mapper?: FetchProjection,
     id?: string,
-    /** True for `validate_async`: the request is a validation, so a form can wait on it. */
+    /** True for `validateAsync`: the request is a validation, so a form can wait on it. */
     validating?: boolean,
     /** Names the trigger making the request: a newer request with the same key cancels the one in flight. */
     key?: string,
-    /** The field whose change started a `validate_async`: it announces "Checking..." while the request is in flight. */
+    /** The field whose change started a `validateAsync`: it announces "Checking..." while the request is in flight. */
     validatingId?: string,
   ): void;
   update(
