@@ -30,10 +30,7 @@ No export carries an `@internal` tag today.
 
 ## Findings
 
-1. **Native and Material export the same class names.** 9 names collide: `AutocompleteFieldComponent`, `FieldButtonComponent`, `CheckboxGroupFieldComponent`, `DetailsFieldComponent`, `DialogFieldComponent`, `FieldsetFieldComponent`, `RadioFieldComponent`, `SelectFieldComponent`, `TextareaFieldComponent`.
-   An app that imports from both entry points (to mix renderers, or migrate) must alias
-   them. Decide before 1.0.0 whether to prefix them (Material already does for two:
-   `MatInputFieldComponent`, `MatFieldIconComponent`).
+1. **Native and Material class names no longer collide.** Material classes carry a `Mat` prefix (`MatInputComponent`, `MatSelectComponent`, ...), so an app can import from both entry points without aliases. The `preforms/element-naming` lint rule keeps class, selector and file name tied to the `component` string.
 2. **Value exports referenced nowhere** (not in the library, README, docs or example app): `isOptionGroupConfig`, `isArrayField`, `compile`, `EXTERNAL_FORM_ELEMENTS`, `PREFORMS_ELEMENTS`, `FETCH_SCHEMES`, `computeAggregate`, `formatAggregateErrorMessage`, `hasDuplicates`, `operatorLabels`, `buildUniqueByErrorMessage`, `uniqueByValidator`.
    `PREFORMS_ELEMENTS` is an unused injection token (loading goes through the registry),
    so it is the clearest removal. The aggregate and array validator helpers are used only
@@ -94,13 +91,13 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | `core` | Internal candidate | `FormHost` |
 | `core/decorators` | Extension | `PreformsElement`, `FormEvent`, `FieldEvent`, `FieldEventOptions`&nbsp;<sub>type</sub> |
 | `core/directives` | Extension | `AriaAttributesDirective` |
-| `core/fields/advanced` | Extension | `FieldArrayComponent`, `FormGridComponent`, `FormGroupComponent`, `FormRowComponent`, `FieldWrapperComponent` |
+| `core/fields/advanced` | Extension | `ArrayComponent`, `FormGridComponent`, `GroupComponent`, `FormRowComponent`, `WrapperComponent` |
 | `core/fields/advanced` | Internal candidate | `ADVANCED_ELEMENTS` |
 | `core/fields/base` | Extension | `BaseFieldComponent`, `PreformsFieldGroupComponent`, `FieldIconComponent` |
-| `core/fields/decorative` | Extension | `FormCaptionComponent`, `FormLinkComponent` |
+| `core/fields/decorative` | Extension | `CaptionComponent`, `LinkComponent` |
 | `core/fields/decorative` | Internal candidate | `DECORATIVE_FORM_ELEMENTS` |
 | `core/fields/external` | Public | `EXTERNAL_FORM_ELEMENTS` |
-| `core/fields/external` | Extension | `IframeFieldComponent` |
+| `core/fields/external` | Extension | `IframeComponent` |
 | `core/models` | Public | `FieldIcon`, `PreformsFieldLoader`&nbsp;<sub>type</sub>, `PreformsField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `PreformsSubmitEvent`&nbsp;<sub>type</sub> |
 | `core/models` | Extension | `PreformsElementConfig`&nbsp;<sub>type</sub>, `ResolvedPreformsField`&nbsp;<sub>type</sub> |
 | `core/providers` | Public | `providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLazyFields`, `providePreformsLoadAdapter` |
@@ -118,7 +115,7 @@ Native HTML renderer components and `NATIVE_FORM_ELEMENTS`.
 
 | Group | Tier | Exports |
 |---|---|---|
-| `native` | Public | `AutocompleteFieldComponent`, `FieldButtonComponent`, `CheckboxFieldComponent`, `CheckboxGroupFieldComponent`, `DetailsFieldComponent`, `DialogFieldComponent`, `FieldIconEmojiComponent`, `FieldsetFieldComponent`, `FormFieldComponent`, `NATIVE_FORM_ELEMENTS`, `InputFieldComponent`, `NumberInputComponent`, `OutputFieldComponent`, `RadioFieldComponent`, `SelectFieldComponent`, `TextareaFieldComponent` |
+| `native` | Public | `AutocompleteComponent`, `ButtonComponent`, `CheckboxComponent`, `CheckboxGroupComponent`, `DetailsComponent`, `DialogComponent`, `FieldIconEmojiComponent`, `FieldsetComponent`, `FormFieldComponent`, `NATIVE_FORM_ELEMENTS`, `InputComponent`, `NumberComponent`, `OutputComponent`, `RadioComponent`, `SelectComponent`, `TextareaComponent` |
 
 ## `@preforms/angular/material`
 
@@ -126,7 +123,7 @@ Angular Material renderer components and `MATERIAL_FORM_ELEMENTS`.
 
 | Group | Tier | Exports |
 |---|---|---|
-| `material` | Public | `AutocompleteFieldComponent`, `FieldButtonComponent`, `CheckboxFieldComponent`, `CheckboxGroupFieldComponent`, `DateRangeFieldComponent`, `DatepickerFieldComponent`, `DetailsFieldComponent`, `DialogFieldComponent`, `MatFieldIconComponent`, `FieldsetFieldComponent`, `MATERIAL_FORM_ELEMENTS`, `MatInputFieldComponent`, `NumberFieldComponent`, `RadioFieldComponent`, `SelectFieldComponent`, `TextareaFieldComponent`, `ToggleFieldComponent` |
+| `material` | Public | `MatAutocompleteComponent`, `MatButtonComponent`, `MatCheckboxComponent`, `MatCheckboxGroupComponent`, `MatDateRangeComponent`, `MatDatepickerComponent`, `MatDetailsComponent`, `MatDialogComponent`, `MatFieldIconComponent`, `MatFieldsetComponent`, `MATERIAL_FORM_ELEMENTS`, `MatInputComponent`, `MatNumberComponent`, `MatRadioComponent`, `MatSelectComponent`, `MatTextareaComponent`, `MatToggleComponent` |
 
 ## Method and limits
 

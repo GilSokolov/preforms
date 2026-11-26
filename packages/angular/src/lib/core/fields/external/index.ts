@@ -1,5 +1,5 @@
-import { IframeFieldComponent } from "./iframe-field.component";
+import { IframeComponent } from "./iframe.component";
 
-export * from "./iframe-field.component";
+export * from "./iframe.component";
 
-export const EXTERNAL_FORM_ELEMENTS = [IframeFieldComponent];
+export const EXTERNAL_FORM_ELEMENTS = [IframeComponent];

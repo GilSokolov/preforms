@@ -15,7 +15,7 @@ Decided 2026-11-25, before 1.0, while a rename was still cheap.
 | Base types | Keep the `Form` or `Field` prefix. | `FormField`, `FormFieldConfig` |
 | `component` string | The kebab-cased class name for leaf fields. Containers keep the `form-` prefix (`form-row`, `form-grid`, `form-actions`, `form-image`). `array`, `group` and `wrapper` mirror the field's `kind`. | `caption`, `divider`, `title` |
 | Element selector | `preforms-` plus the component string; `preforms-mat-` for Material. | `preforms-caption`, `preforms-mat-input` |
-| Angular component class | `<Name>FieldComponent` or `Form<Name>Component`. Keeps the `Component` suffix. | `OtpFieldComponent` |
+| Angular component class | `<Pascal(component)>Component`; Material adds a `Mat` prefix, so native and Material never share a name. | `OtpComponent`, `MatInputComponent` |
 | Provider | The name contains `Preforms` or `Forms`. | `providePreformsFetchPolicy`, `provideNativeForms` |
 | Library-wide names | `Preforms*`, never `DynamicForm*`. | `PreformsElement`, `PREFORMS_FETCHER` |
 | JSON strings (`do`, `on`, `component`) | camelCase for action and event names, kebab-case for component names, `kind` values as is. Never snake_case. | `validateAsync`, `becomeDirty`; `form-row` |
@@ -23,12 +23,20 @@ Decided 2026-11-25, before 1.0, while a rename was still cheap.
 | Injection token | `PREFORMS_` plus a name. | `PREFORMS_FETCH_POLICY` |
 | Angular service | `Form*` for form-level services, `Preforms*` for generic ones. | `FormService`, `PreformsEventService` |
 | Source file | `<class-name>.field.ts`, kebab-case, matching the class. | `first-name.field.ts` |
+| Angular source file | `<component>.component.ts`, the component string. | `date-range.component.ts` |
+| Directive selector | Attribute, camelCase, `preforms` prefix. | `preformsFocused` |
 
 Why these:
 
 - **Angular components keep the `Component` suffix** even though the Angular CLI now generates
   names without it. `@preforms/angular` imports the `@preforms/ts` classes of the same name, so
   `Otp`, `Phone`, `Link` and `Dialog` would collide in every file that uses both.
+- **The `component` string is the one source of truth** for an Angular element's class, selector
+  and file name (decided 2026-11-26). The `Field` and `Form` infixes added nothing, and the old
+  names drifted (`NumberInputComponent` for `number`, `ErrorSummaryFieldComponent` for
+  `error-summary`). The helper that draws the error list is `ErrorSummaryPanelComponent`, and
+  the group renderer helper is `PreformsFieldGroupComponent` (`<preforms-field-group>`), so the
+  `error-summary` and `group` elements could take the plain names.
 - **`Title`, `List` and the other bare layout names stay bare** while `FormRow`, `FormGrid`,
   `FormActions` and `FormImage` keep `Form`. Dropping it from `Actions` would clash with NgRx
   `Actions` and `Image` with the browser global, and a partial drop would be less consistent.
@@ -85,6 +93,18 @@ Decided 2026-11-26: keep both outputs of `<preforms>`, with these names.
 They look like duplicates but carry different amounts of information, so they are not merged
 the way `description` and `hint` could have been. The signals migration (ROADMAP SIG-3) keeps
 public names, so neither is renamed there.
+
+## Lint
+
+`packages/angular/eslint-rules` enforces the table above, and `pnpm lint` runs it in CI:
+
+- `preforms/element-naming` derives class, selector and file name from the `@PreformsElement` component
+  string.
+- `preforms/prefixed-css-classes` rejects a bare class in an inline template, `styles` or `host`.
+  `mat-*`, `mdc-*`, `cdk-*` and `ng-*` are allowed.
+- `@angular-eslint/component-selector` and `directive-selector` require the `preforms` prefix. Three
+  selectors opt out with a comment: `<preforms>`, the `preforms[formControl]` value accessor, and the
+  native `input[formControl]` aria directive.
 
 ## Still open
 

@@ -9,8 +9,8 @@ import {
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { FieldButton, FormActions, FormElement, TextField } from "@preforms/ts";
-import { InputFieldComponent } from "../../../native/fields/input-field.component";
-import { FieldButtonComponent } from "../../../native/fields/field-button.component";
+import { InputComponent } from "../../../native/fields/input.component";
+import { ButtonComponent } from "../../../native/fields/button.component";
 import { PreformsRegistry } from "../../registry";
 import { PreformsEventService } from "../../services/preforms-event.service";
 import { FormFactoryService } from "../../services/form-factory.service";
@@ -42,7 +42,7 @@ async function render(field: FormActions) {
         provide: PreformsLoaderService,
         useValue: {
           resolve: async (type: string) => ({
-            component: { input: InputFieldComponent, button: FieldButtonComponent }[type],
+            component: { input: InputComponent, button: ButtonComponent }[type],
           }),
         },
       },
@@ -59,7 +59,7 @@ async function render(field: FormActions) {
   await fixture.whenStable();
   fixture.detectChanges();
   const el = fixture.nativeElement as HTMLElement;
-  return { fixture, el, group: el.querySelector<HTMLElement>("preforms-group.preforms-form-actions")! };
+  return { fixture, el, group: el.querySelector<HTMLElement>("preforms-field-group.preforms-form-actions")! };
 }
 
 describe("FormActions", () => {

@@ -116,6 +116,6 @@ describe("<preforms focusFirstInvalid>", () => {
     const f = await render({ summary: true });
     await f.submit();
     expect(f.active()).not.toBe("first");
-    expect(document.activeElement?.tagName.toLowerCase()).toBe("preforms-error-summary");
+    expect(document.activeElement?.tagName.toLowerCase()).toBe("preforms-error-summary-panel");
   });
 });

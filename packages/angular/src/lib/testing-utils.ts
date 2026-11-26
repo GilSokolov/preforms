@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Type } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { FieldArrayComponent } from "./core/fields/advanced/field-array/field-array.component";
+import { ArrayComponent } from "./core/fields/advanced/field-array/array.component";
 import { PreformsFieldGroupComponent } from "./core/fields/base/preforms-field-group.component";
 
 /**
@@ -10,7 +10,7 @@ import { PreformsFieldGroupComponent } from "./core/fields/base/preforms-field-g
  * components that use one so `<preforms>` can render in a spec.
  */
 export function stripExternalStyles(
-  components: Type<unknown>[] = [PreformsFieldGroupComponent, FieldArrayComponent],
+  components: Type<unknown>[] = [PreformsFieldGroupComponent, ArrayComponent],
 ): void {
   for (const component of components) {
     TestBed.overrideComponent(component, {
@@ -20,17 +20,17 @@ export function stripExternalStyles(
 }
 
 /**
- * `FieldArrayComponent` uses a `templateUrl`, which the JIT test setup cannot
+ * `ArrayComponent` uses a `templateUrl`, which the JIT test setup cannot
  * fetch either. Inline the file so an array can render in a spec. Call it next
  * to `stripExternalStyles()`.
  */
 export function inlineFieldArrayTemplate(): void {
   const template = readFileSync(
     // Specs run with the package root as cwd (jsdom's import.meta.url is not a file URL).
-    join(process.cwd(), "src/lib/core/fields/advanced/field-array/field-array.component.html"),
+    join(process.cwd(), "src/lib/core/fields/advanced/field-array/array.component.html"),
     "utf-8",
   );
-  TestBed.overrideComponent(FieldArrayComponent, {
+  TestBed.overrideComponent(ArrayComponent, {
     set: { templateUrl: undefined, template },
   });
 }

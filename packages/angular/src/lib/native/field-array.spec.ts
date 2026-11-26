@@ -13,7 +13,7 @@ import {
 import { Preforms } from "@preforms/angular/core";
 import { FieldArray, FormElement, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { FieldArrayComponent } from "../core/fields/advanced/field-array/field-array.component";
+import { ArrayComponent } from "../core/fields/advanced/field-array/array.component";
 import { inlineFieldArrayTemplate, stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
@@ -64,8 +64,8 @@ async function render(fields: FormElement[]) {
   };
   const arrayCmp = () =>
     fixture.debugElement
-      .query((d) => d.componentInstance instanceof FieldArrayComponent)
-      .componentInstance as FieldArrayComponent;
+      .query((d) => d.componentInstance instanceof ArrayComponent)
+      .componentInstance as ArrayComponent;
 
   return {
     el,
@@ -91,7 +91,7 @@ async function render(fields: FormElement[]) {
       arrayCmp().move(previousIndex, currentIndex);
       // A template event marks the view dirty; calling move() directly does not.
       fixture.debugElement
-        .query((d) => d.componentInstance instanceof FieldArrayComponent)
+        .query((d) => d.componentInstance instanceof ArrayComponent)
         .injector.get(ChangeDetectorRef)
         .markForCheck();
       await settle(fixture);

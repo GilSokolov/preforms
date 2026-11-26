@@ -1,2 +1,2 @@
-export * from "./value-control-field.component";
+export * from "./value-control.component";
 export * from "./provide-value-controls";

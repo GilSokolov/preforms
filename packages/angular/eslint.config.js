@@ -2,6 +2,7 @@ import tsPlugin from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";
 import angularPlugin from "@angular-eslint/eslint-plugin";
 import js from "@eslint/js";
+import preforms from "./eslint-rules/index.js";
 
 export default [
   { ignores: ["dist/**", "**/*.html"] },
@@ -37,6 +38,24 @@ export default [
       "no-new-func": "error",
       "no-eval": "error",
       "no-implied-eval": "error",
+    },
+  },
+  {
+    // Naming rules from docs/api-decisions.md. Specs define throwaway host components.
+    files: ["src/**/*.ts"],
+    ignores: ["**/*.spec.ts", "src/lib/testing-utils.ts"],
+    plugins: { "@angular-eslint": angularPlugin, preforms },
+    rules: {
+      "@angular-eslint/component-selector": [
+        "error",
+        { type: "element", prefix: "preforms", style: "kebab-case" },
+      ],
+      "@angular-eslint/directive-selector": [
+        "error",
+        { type: "attribute", prefix: "preforms", style: "camelCase" },
+      ],
+      "preforms/element-naming": "error",
+      "preforms/prefixed-css-classes": "error",
     },
   },
 ];

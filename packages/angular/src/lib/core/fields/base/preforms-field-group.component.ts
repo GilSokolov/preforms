@@ -8,7 +8,7 @@ import { FormElement } from "@preforms/ts";
 import { PreformsFieldComponent } from "../../preforms-field.component";
 
 @Component({
-  selector: "preforms-group",
+  selector: "preforms-field-group",
   host: { "[class.preforms-row-layout]": "rowLayout" },
   // Row sizing crosses the dynamically created renderer hosts. Every rule is
   // scoped to this explicit layout class so ordinary groups are unaffected.

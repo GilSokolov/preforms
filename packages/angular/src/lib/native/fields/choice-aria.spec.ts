@@ -8,8 +8,8 @@ import {
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PreformsEventService } from "@preforms/angular/core";
-import { CheckboxFieldComponent } from "./checkbox-field.component";
-import { CheckboxGroupFieldComponent } from "./checkbox-group-field.component";
+import { CheckboxComponent } from "./checkbox.component";
+import { CheckboxGroupComponent } from "./checkbox-group.component";
 
 // A11Y-3: a checkbox and a checkbox group show their hint and error, link them with
 // aria-describedby, and flag the inputs aria-invalid while an error shows.
@@ -49,7 +49,7 @@ describe("native checkbox and checkbox group aria", () => {
 
   it("checkbox: links its hint, then shows and links a required error", () => {
     const control = new FormControl(false, Validators.requiredTrue);
-    const fixture = setup(CheckboxFieldComponent, checkbox, control);
+    const fixture = setup(CheckboxComponent, checkbox, control);
     const el = fixture.nativeElement as HTMLElement;
     const input = el.querySelector("input")!;
 
@@ -75,7 +75,7 @@ describe("native checkbox and checkbox group aria", () => {
 
   it("checkbox group: every box is described by the hint and flagged when the group errors", () => {
     const control = new FormArray<FormControl>([], (c) => (c.value.length ? null : { required: true }));
-    const fixture = setup(CheckboxGroupFieldComponent, group, control);
+    const fixture = setup(CheckboxGroupComponent, group, control);
     const el = fixture.nativeElement as HTMLElement;
     const boxes = Array.from(el.querySelectorAll("input"));
 

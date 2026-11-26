@@ -1,5 +1,5 @@
 import { InjectionToken, type Provider } from "@angular/core";
-import { CaptchaFieldComponent } from "./captcha-field.component";
+import { CaptchaComponent } from "./captcha.component";
 
 /** What a `Captcha` asks a provider to draw. */
 export interface CaptchaRenderOptions {
@@ -52,7 +52,7 @@ export const PREFORMS_CAPTCHA_PROVIDERS = new InjectionToken<Record<string, Capt
  * });
  */
 export function providePreformsCaptcha(providers: Record<string, CaptchaProvider>): Provider[] {
-  return [{ provide: PREFORMS_CAPTCHA_PROVIDERS, useValue: providers }, CaptchaFieldComponent];
+  return [{ provide: PREFORMS_CAPTCHA_PROVIDERS, useValue: providers }, CaptchaComponent];
 }
 
 const scripts = new Map<string, Promise<void>>();

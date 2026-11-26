@@ -8,10 +8,10 @@ import {
 } from "@angular/core";
 
 @Directive({
-  selector: "[pfAria]",
+  selector: "[preformsAria]",
 })
 export class AriaAttributesDirective implements OnChanges {
-  @Input("pfAria")
+  @Input("preformsAria")
   ariaAttributes?: Record<string, string>;
 
   private el = inject(ElementRef<HTMLElement>);

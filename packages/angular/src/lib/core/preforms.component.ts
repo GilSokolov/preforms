@@ -54,6 +54,8 @@ function hasErrorSummary(fields: FormElement[]): boolean {
 }
 
 @Component({
+  // The root element is the library name itself, so there is nothing after the prefix.
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: "preforms",
   exportAs: "preforms",
   providers: [preformsProviders()],
@@ -68,7 +70,7 @@ function hasErrorSummary(fields: FormElement[]): boolean {
         [class]="className"
         (click)="onEmbeddedClick($event)"
       >
-        <preforms-group [fields]="fields" [control]="form" />
+        <preforms-field-group [fields]="fields" [control]="form" />
       </div>
     } @else {
       <form
@@ -78,7 +80,7 @@ function hasErrorSummary(fields: FormElement[]): boolean {
         (reset)="onReset($event)"
         (ngSubmit)="onSubmit($event)"
       >
-        <preforms-group [fields]="fields" [control]="form" />
+        <preforms-field-group [fields]="fields" [control]="form" />
       </form>
     }
   `,

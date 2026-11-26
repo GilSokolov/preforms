@@ -8,8 +8,8 @@ import {
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PreformsEventService } from "@preforms/angular/core";
-import { CheckboxGroupFieldComponent as MaterialCheckboxGroup } from "./material/fields/checkbox-group-field.component";
-import { CheckboxGroupFieldComponent as NativeCheckboxGroup } from "./native/fields/checkbox-group-field.component";
+import { MatCheckboxGroupComponent as MaterialCheckboxGroup } from "./material/fields/checkbox-group.component";
+import { CheckboxGroupComponent as NativeCheckboxGroup } from "./native/fields/checkbox-group.component";
 
 // Rendering these components compiles their templates, which is what failed
 // on Angular 20 when they bound the Angular 21-only [formArray] directive.

@@ -121,6 +121,8 @@ const warnedUnnamed = new Set<string>();
  * their `aria-describedby` ids stay in front of ours.
  */
 @Directive({
+  // Attaches to the native controls that carry a `formControl`, so it cannot be prefixed.
+  // eslint-disable-next-line @angular-eslint/directive-selector
   selector: "input[formControl], select[formControl], textarea[formControl]",
   host: {
     "[attr.aria-invalid]": "invalid",

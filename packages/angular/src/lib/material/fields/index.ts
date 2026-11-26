@@ -1,34 +1,34 @@
 import type { Provider } from "@angular/core";
-import { AutocompleteFieldComponent } from "./autocomplete-field.component";
-import { FieldButtonComponent } from "./field-button.component";
-import { CheckboxFieldComponent } from "./checkbox-field.component";
-import { DateRangeFieldComponent } from "./date-range-field.component";
-import { DatepickerFieldComponent } from "./datepicker-field.component";
-import { DetailsFieldComponent } from "./details-field.component";
-import { DialogFieldComponent } from "./dialog-field.component";
-import { ErrorSummaryFieldComponent } from "./error-summary-field.component";
+import { MatAutocompleteComponent } from "./autocomplete.component";
+import { MatButtonComponent } from "./button.component";
+import { MatCheckboxComponent } from "./checkbox.component";
+import { MatDateRangeComponent } from "./date-range.component";
+import { MatDatepickerComponent } from "./datepicker.component";
+import { MatDetailsComponent } from "./details.component";
+import { MatDialogComponent } from "./dialog.component";
+import { MatErrorSummaryComponent } from "./error-summary.component";
 import { MatFieldIconComponent } from "./field-icon.component";
-import { FileFieldComponent } from "./file-field.component";
-import { MatInputFieldComponent } from "./input-field.component";
-import { SelectFieldComponent } from "./select-field.component";
-import { TextareaFieldComponent } from "./textarea-field.component";
-import { ToggleFieldComponent } from "./toggle-field.component";
+import { MatFileComponent } from "./file.component";
+import { MatInputComponent } from "./input.component";
+import { MatSelectComponent } from "./select.component";
+import { MatTextareaComponent } from "./textarea.component";
+import { MatToggleComponent } from "./toggle.component";
 
 export const MATERIAL_FORM_ELEMENTS = [
-  DialogFieldComponent,
-  FieldButtonComponent,
-  ToggleFieldComponent,
-  SelectFieldComponent,
-  DetailsFieldComponent,
+  MatDialogComponent,
+  MatButtonComponent,
+  MatToggleComponent,
+  MatSelectComponent,
+  MatDetailsComponent,
   MatFieldIconComponent,
-  TextareaFieldComponent,
-  CheckboxFieldComponent,
-  MatInputFieldComponent,
-  DateRangeFieldComponent,
-  DatepickerFieldComponent,
-  AutocompleteFieldComponent,
-  ErrorSummaryFieldComponent,
-  FileFieldComponent,
+  MatTextareaComponent,
+  MatCheckboxComponent,
+  MatInputComponent,
+  MatDateRangeComponent,
+  MatDatepickerComponent,
+  MatAutocompleteComponent,
+  MatErrorSummaryComponent,
+  MatFileComponent,
 ];
 
 /**
@@ -48,21 +48,21 @@ export function provideMaterialForms(): Provider[] {
 }
 
 
-export * from "./autocomplete-field.component";
-export * from "./field-button.component";
-export * from "./checkbox-field.component";
-export * from "./checkbox-group-field.component";
-export * from "./datepicker-field.component";
-export * from "./date-range-field.component";
-export * from "./details-field.component";
-export * from "./dialog-field.component";
-export * from "./error-summary-field.component";
+export * from "./autocomplete.component";
+export * from "./button.component";
+export * from "./checkbox.component";
+export * from "./checkbox-group.component";
+export * from "./datepicker.component";
+export * from "./date-range.component";
+export * from "./details.component";
+export * from "./dialog.component";
+export * from "./error-summary.component";
 export * from "./field-icon.component";
-export * from "./fieldset-field.component";
-export * from "./file-field.component";
-export * from "./input-field.component";
-export * from "./number-field.component";
-export * from "./radio-field.component";
-export * from "./select-field.component";
-export * from "./textarea-field.component";
-export * from "./toggle-field.component";
+export * from "./fieldset.component";
+export * from "./file.component";
+export * from "./input.component";
+export * from "./number.component";
+export * from "./radio.component";
+export * from "./select.component";
+export * from "./textarea.component";
+export * from "./toggle.component";

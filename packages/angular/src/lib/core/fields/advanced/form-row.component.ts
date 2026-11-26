@@ -10,7 +10,7 @@ import { PreformsElement } from "../../decorators";
 @Component({
   selector: "preforms-form-row",
   template: `
-    <preforms-group
+    <preforms-field-group
       [control]="control"
       [fields]="field.fields"
       [rowLayout]="true"

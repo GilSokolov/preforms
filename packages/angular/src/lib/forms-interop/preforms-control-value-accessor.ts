@@ -18,6 +18,8 @@ import { Preforms } from "@preforms/angular/core";
  * `<form>`: its submit buttons only show the fields' errors, and the outer form submits.
  */
 @Directive({
+  // Attaches to the `<preforms>` element, so the selector starts with the element name.
+  // eslint-disable-next-line @angular-eslint/directive-selector
   selector: "preforms[formControlName], preforms[formControl], preforms[ngModel]",
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PreformsControlValueAccessor), multi: true },

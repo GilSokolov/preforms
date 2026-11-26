@@ -6,13 +6,13 @@ import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PreformsEventService } from "@preforms/angular/core";
 import { getValidationMessage } from "./core/utils/validation-helpers";
-import { MatInputFieldComponent } from "./material/fields/input-field.component";
-import { NumberFieldComponent as MatNumber } from "./material/fields/number-field.component";
-import { TextareaFieldComponent as MatTextarea } from "./material/fields/textarea-field.component";
-import { SelectFieldComponent as MatSelect } from "./material/fields/select-field.component";
-import { CheckboxFieldComponent as MatCheckbox } from "./material/fields/checkbox-field.component";
-import { ToggleFieldComponent as MatToggle } from "./material/fields/toggle-field.component";
-import { RadioFieldComponent as MatRadio } from "./material/fields/radio-field.component";
+import { MatInputComponent } from "./material/fields/input.component";
+import { MatNumberComponent as MatNumber } from "./material/fields/number.component";
+import { MatTextareaComponent as MatTextarea } from "./material/fields/textarea.component";
+import { MatSelectComponent as MatSelect } from "./material/fields/select.component";
+import { MatCheckboxComponent as MatCheckbox } from "./material/fields/checkbox.component";
+import { MatToggleComponent as MatToggle } from "./material/fields/toggle.component";
+import { MatRadioComponent as MatRadio } from "./material/fields/radio.component";
 import { InputField, Password } from "@preforms/ts";
 
 const field = {
@@ -45,7 +45,7 @@ describe("Material renderer draws description", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   const cases: [string, Type<any>][] = [
-    ["input", MatInputFieldComponent],
+    ["input", MatInputComponent],
     ["number", MatNumber],
     ["textarea", MatTextarea],
     ["select", MatSelect],
@@ -65,7 +65,7 @@ describe("Material renderer draws description", () => {
   }
 
   it("input: the description is listed in aria-describedby", () => {
-    const el = render(MatInputFieldComponent);
+    const el = render(MatInputComponent);
     expect(el.querySelector("input")?.getAttribute("aria-describedby")).toContain("f1-description");
   });
 
@@ -76,7 +76,7 @@ describe("Material renderer draws description", () => {
 
   it("draws nothing extra when there is no description", () => {
     TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
-    const fixture = TestBed.createComponent(MatInputFieldComponent);
+    const fixture = TestBed.createComponent(MatInputComponent);
     fixture.componentInstance.field = { ...field, description: undefined };
     fixture.componentInstance.control = new FormControl("");
     fixture.detectChanges();

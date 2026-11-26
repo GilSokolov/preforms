@@ -14,7 +14,7 @@ import { PreformsElement } from "../../decorators";
 @Component({
   selector: "preforms-form-actions",
   styles: `
-    preforms-group.preforms-form-actions {
+    preforms-field-group.preforms-form-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -22,7 +22,7 @@ import { PreformsElement } from "../../decorators";
     }
   `,
   template: `
-    <preforms-group
+    <preforms-field-group
       [control]="control"
       [fields]="field.fields"
       [rowLayout]="true"

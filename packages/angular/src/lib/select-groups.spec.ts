@@ -9,8 +9,8 @@ import {
 import { FieldOptionGroup, SelectField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PreformsEventService } from "@preforms/angular/core";
-import { SelectFieldComponent as MaterialSelect } from "./material/fields/select-field.component";
-import { SelectFieldComponent as NativeSelect } from "./native/fields/select-field.component";
+import { MatSelectComponent as MaterialSelect } from "./material/fields/select.component";
+import { SelectComponent as NativeSelect } from "./native/fields/select.component";
 
 // Regression: groups passed through the constructor rendered as "[object Object]"
 // (native) or as an option with no value (Material, which never rendered groups).

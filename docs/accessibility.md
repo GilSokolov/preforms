@@ -33,7 +33,7 @@ two do not compete. A valid submit leaves focus where it is.
 It works through the field's `focused` state. `focused` is `true` while a field has focus, and
 setting it moves focus, from config (`focused: true` focuses it when the form renders),
 `formService.update(id, { focused: true })` or a trigger, so a form built on a server can do it
-from data. A custom field takes part by putting `[pfFocused]="field"` on its control:
+from data. A custom field takes part by putting `[preformsFocused]="field"` on its control:
 
 ```ts
 { on: "change", do: "update", target: "email", state: { focused: true } }

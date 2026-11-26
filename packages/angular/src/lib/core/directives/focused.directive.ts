@@ -6,20 +6,20 @@ import type { FormElement } from "@preforms/ts";
  * to the control (`false` takes it away), and real focus and blur write it back.
  *
  * ```html
- * <input [pfFocused]="field" />
+ * <input [preformsFocused]="field" />
  * ```
  *
  * For a field with several controls (radios, checkboxes) bind it on the first only.
  */
 @Directive({
-  selector: "[pfFocused]",
+  selector: "[preformsFocused]",
   host: {
     "(focusin)": "mark(true)",
     "(focusout)": "mark(false)",
   },
 })
 export class FocusedDirective implements DoCheck, AfterViewInit {
-  @Input("pfFocused") field?: FormElement | null;
+  @Input("preformsFocused") field?: FormElement | null;
 
   private readonly el = inject(ElementRef<HTMLElement>);
 

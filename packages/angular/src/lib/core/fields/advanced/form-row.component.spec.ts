@@ -10,11 +10,11 @@ import {
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { FieldButton, FormRow, TextField, SelectField } from "@preforms/ts";
-import { InputFieldComponent } from "../../../native/fields/input-field.component";
-import { SelectFieldComponent } from "../../../native/fields/select-field.component";
-import { FieldButtonComponent } from "../../../native/fields/field-button.component";
-import { MatInputFieldComponent } from "../../../material/fields/input-field.component";
-import { SelectFieldComponent as MatSelect } from "../../../material/fields/select-field.component";
+import { InputComponent } from "../../../native/fields/input.component";
+import { SelectComponent } from "../../../native/fields/select.component";
+import { ButtonComponent } from "../../../native/fields/button.component";
+import { MatInputComponent } from "../../../material/fields/input.component";
+import { MatSelectComponent as MatSelect } from "../../../material/fields/select.component";
 import { PreformsEventService } from "../../services/preforms-event.service";
 import { PreformsLoaderService } from "../../services/preforms-loader.service";
 import { PreformsFieldGroupComponent } from "../base/preforms-field-group.component";
@@ -35,9 +35,9 @@ async function render(field: FormRow, material = false, row = true) {
         useValue: {
           resolve: async (type: string) => ({
             component: {
-              input: material ? MatInputFieldComponent : InputFieldComponent,
-              select: material ? MatSelect : SelectFieldComponent,
-              button: FieldButtonComponent,
+              input: material ? MatInputComponent : InputComponent,
+              select: material ? MatSelect : SelectComponent,
+              button: ButtonComponent,
             }[type],
           }),
         },
@@ -103,7 +103,7 @@ describe("FormRow layout", () => {
       gap: "12px",
       style: { "--preforms-row-select-flex": "0 1 9rem" },
     }));
-    const group = el.querySelector<HTMLElement>("preforms-group")!;
+    const group = el.querySelector<HTMLElement>("preforms-field-group")!;
     expect(group.style.justifyContent).toBe("end");
     expect(group.style.gap).toBe("12px");
     expect(group.style.getPropertyValue("--preforms-row-select-flex")).toBe("0 1 9rem");
@@ -123,7 +123,7 @@ describe("FormRow layout", () => {
   for (const row of [true, false]) {
     it(`${row ? "row" : "ordinary"} group: hidden cell stays display:none when the app sets display`, async () => {
       const appStyle = document.createElement("style");
-      appStyle.textContent = "preforms-group > div { display: flex; }";
+      appStyle.textContent = "preforms-field-group > div { display: flex; }";
       document.head.appendChild(appStyle);
       try {
         const { el } = await render(
