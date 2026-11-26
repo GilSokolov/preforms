@@ -15,6 +15,8 @@ import {
 } from "@preforms/ts";
 import { FormValidationService } from "./form-validation.service";
 import { FormStateService } from "./form-state.service";
+import { PREFORMS_VALUE_TRANSFORMS } from "../tokens/value-transforms.token";
+import { TransformingFormControl } from "./transforming-form-control";
 
 /** A field and the control it was registered with. */
 export interface FieldRegistration {
@@ -28,6 +30,7 @@ export interface FieldRegistration {
 export class FormFactoryService {
   private stateService = inject(FormStateService);
   private validationService = inject(FormValidationService);
+  private transforms = inject(PREFORMS_VALUE_TRANSFORMS, { optional: true }) ?? undefined;
 
   build(fields: FormElement[]) {
     return this.buildGroup(fields, []);
@@ -122,9 +125,10 @@ export class FormFactoryService {
       return this.buildGroup(field.fields, registrations);
     }
 
-    return new FormControl(
-      field.value,
-      this.validationService.getValidators(field),
-    );
+    const validators = this.validationService.getValidators(field);
+    if (field.valueTransform) {
+      return new TransformingFormControl(field.value, validators, field.valueTransform, this.transforms);
+    }
+    return new FormControl(field.value, validators);
   }
 }

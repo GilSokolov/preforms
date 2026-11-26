@@ -86,6 +86,13 @@ export interface FormFieldConfig<
   autocapitalize?: "on" | "off" | "none" | "words" | "characters";
 
   /**
+   * Cleans a text value before it is stored, so validators and the submitted data see the
+   * clean value. Built-ins: `trim` (applied on blur), `uppercase`, `lowercase`, `digits`;
+   * a custom name comes from `providePreformsValueTransforms()`. An array runs in order.
+   */
+  valueTransform?: string | string[];
+
+  /**
    * Browser autocomplete behavior.
    * Example: "on", "off", "email", "username".
    */

@@ -27,6 +27,7 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
   wrap?: "hard" | "soft";
   spellcheck?: boolean;
   autocapitalize?: "on" | "off" | "none" | "words" | "characters";
+  valueTransform?: string | string[];
 
   size?: number;
   checked?: boolean;
@@ -49,6 +50,7 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
     this.wrap = config.wrap;
     this.spellcheck = config.spellcheck;
     this.autocapitalize = config.autocapitalize;
+    this.valueTransform = config.valueTransform;
     this.autocomplete = config.autocomplete;
     this.size = config.size;
     this.checked = config.checked;

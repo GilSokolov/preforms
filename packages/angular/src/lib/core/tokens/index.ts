@@ -6,3 +6,4 @@ export * from "./field-icon-action.token";
 export * from "./fetch-policy.token";
 export * from "./validation-messages.token";
 export * from "./form-translation.token";
+export * from "./value-transforms.token";

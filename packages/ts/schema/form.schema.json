@@ -301,6 +301,12 @@
         "wrap": { "enum": ["hard", "soft"] },
         "spellcheck": { "type": "boolean" },
         "autocapitalize": { "enum": ["on", "off", "none", "words", "characters"] },
+        "valueTransform": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
         "size": { "type": "number" },
         "checked": { "type": "boolean" },
         "icons": { "type": "array", "items": { "$ref": "#/$defs/icon" } },

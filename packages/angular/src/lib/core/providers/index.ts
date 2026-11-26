@@ -6,3 +6,4 @@ export * from "./http-fetcher.provider";
 export * from "./validation-messages.provider";
 export * from "./form-translation.provider";
 export * from "./icon-view.provider";
+export * from "./value-transforms.provider";
