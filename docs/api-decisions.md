@@ -10,12 +10,12 @@ Decided 2026-11-25, before 1.0, while a rename was still cheap.
 
 | Thing | Rule | Example |
 |---|---|---|
-| Field class | Bare name. It keeps `Field` only if the bare name would shadow a global or a common import. | `Phone`, `Otp`; `InputField`, `FileField` |
+| Field class | Bare name. It keeps `Field` only if the bare name would shadow a global or a common import: the seven that do are `Number`, `Text`, `Date`, `File` and `Image` (browser globals) and `Input` and `Output` (Angular decorators). | `Phone`, `Otp`; `InputField`, `FileField` |
 | Field config | Follows its class. | `PhoneConfig`; `InputFieldConfig` |
 | Base types | Keep the `Form` or `Field` prefix. | `FormField`, `FormFieldConfig` |
 | `component` string | The kebab-cased class name for leaf fields. Containers keep the `form-` prefix (`form-row`, `form-grid`, `form-actions`, `form-image`). `array`, `group` and `wrapper` mirror the field's `kind`. | `caption`, `divider`, `title` |
 | Element selector | `preforms-` plus the component string; `preforms-mat-` for Material. | `preforms-caption`, `preforms-mat-input` |
-| Angular component class | `<Pascal(component)>Component`; Material adds a `Mat` prefix, so native and Material never share a name. | `OtpComponent`, `MatInputComponent` |
+| Angular component class | `<Pascal(component)>Component`; Material adds a `Mat` prefix, so native and Material never share a name. A component with no `Mat` twin (`OtpComponent`, `MoneyComponent`) means Material does not draw that field yet; [field-matrix.md](field-matrix.md) lists the gaps. | `OtpComponent`, `MatInputComponent` |
 | Provider | The name contains `Preforms` or `Forms`. | `providePreformsFetchPolicy`, `provideNativeForms` |
 | Library-wide names | `Preforms*`, never `DynamicForm*`. | `PreformsElement`, `PREFORMS_FETCHER` |
 | JSON strings (`do`, `on`, `component`) | camelCase for action and event names, kebab-case for component names, `kind` values as is. Never snake_case. | `validateAsync`, `becomeDirty`; `form-row` |
