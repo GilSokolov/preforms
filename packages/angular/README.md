@@ -185,22 +185,24 @@ npm i @angular/material
 
 ## Row sizing
 
-`FormRow` shares the available width equally between text fields by default.
-Selects use a shrinkable `11rem` basis; buttons, checkboxes and toggles keep
-their natural size. These layout styles ship with the renderer and work with
-native and Material fields, including rows nested in arrays. Compact items
-can wrap when the row is too narrow.
+`FormRow` is a grid with one column per visible field. Text fields share the
+available width equally; selects take up to `11rem`; buttons, checkboxes and
+toggles keep their natural size. These layout styles ship with the renderer and
+work with native and Material fields, including rows nested in arrays. The row
+does not wrap.
+
+The label, description, control and hint lines are shared by every cell, so
+controls line up even when one field has a description or hint and its
+neighbour has none. Fields that do not use the field wrapper (buttons,
+checkboxes, Material fields) sit on the control line.
 
 Configure select sizing through the row's `style` option:
 
 ```ts
 new FormRow([methodField, urlField], {
-  style: { "--preforms-row-select-flex": "0 1 9rem" },
+  style: { "--preforms-row-select-width": "9rem" },
 });
 ```
-
-Use `"1 1 0"` for equally growing selects. `--preforms-row-field-flex`
-controls the other growing fields (default `1 1 0`).
 
 A field's `className` goes on the field itself, not on the cell the row draws around it. To
 style or size a cell, target it with `.preforms-row-item` and the field's id in
@@ -235,6 +237,7 @@ ancestor, so one form can be themed differently from another.
 | `--preforms-card-body-pad` | padding of that fieldset's fields | `0.75rem` |
 | `--preforms-gap` | space between fields, inside groups and rows | `1rem` |
 | `--preforms-control-pad` | padding inside inputs | `0.5rem` |
+| `--preforms-field-width` | width of text inputs, selects and textareas | `100%` |
 | `--preforms-dialog-radius` | dialog corners | `var(--preforms-radius)` |
 | `--preforms-dialog-width` | dialog max-width | `min(90vw, 500px)` |
 | `--preforms-shadow` | dialog | `0 8px 24px rgb(0 0 0 / 0.2)` |

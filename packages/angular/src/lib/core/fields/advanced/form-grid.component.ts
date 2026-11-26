@@ -14,8 +14,10 @@ import { BaseFieldComponent } from "../base/base-field.component";
       class="preforms-form-grid"
       [style.display]="'grid'"
       [style.gridTemplateColumns]="field.columns"
-      [style.gridTemplateRows]="field.rows"
-      [style.gap]="field.gap"
+      [style.gridTemplateRows]="field.alignControls ? null : field.rows"
+      [style.gap]="field.alignControls ? null : field.gap"
+      [style.column-gap]="field.alignControls ? field.gap : null"
+      [alignControls]="field.alignControls"
       [fields]="field.fields"
       [control]="control"
     />

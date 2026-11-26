@@ -71,6 +71,13 @@ a {
   --preforms-shadow: 0 16px 40px rgb(1 4 9 / 0.6);
 }
 
+/* Keep every example form at a readable width; a form that needs more sets its own
+   max-width (the cart and lazy-loading examples do, inline). */
+preforms {
+  display: block;
+  max-width: 400px;
+}
+
 /* Quill dark theme overrides */
 .ql-toolbar.ql-snow,
 .ql-container.ql-snow {

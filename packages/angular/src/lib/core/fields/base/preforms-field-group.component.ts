@@ -9,7 +9,11 @@ import { PreformsFieldComponent } from "../../preforms-field.component";
 
 @Component({
   selector: "preforms-field-group",
-  host: { "[class.preforms-row-layout]": "rowLayout" },
+  host: {
+    "[class.preforms-row-layout]": "rowLayout",
+    "[class.preforms-row-aligned]": "alignControls",
+    "[style.grid-template-columns]": "rowLayout && alignControls ? columns : null",
+  },
   // Row sizing crosses the dynamically created renderer hosts. Every rule is
   // scoped to this explicit layout class so ordinary groups are unaffected.
   encapsulation: ViewEncapsulation.None,
@@ -21,6 +25,7 @@ import { PreformsFieldComponent } from "../../preforms-field.component";
         [class]="className"
         [attr.data-preforms-field]="rowLayout ? field.id : null"
         [class.preforms-row-item]="rowLayout"
+        [class.preforms-aligned-cell]="alignControls"
         [attr.data-preforms-row-size]="rowLayout ? rowSize(field) : null"
       >
         <preforms-field [field]="field" [control]="getControl(field)" />
@@ -32,8 +37,32 @@ import { PreformsFieldComponent } from "../../preforms-field.component";
 export class PreformsFieldGroupComponent {
   @Input() className = "";
   @Input() rowLayout = false;
+  /**
+   * Draws the row as a grid whose label, description, control and hint lines are
+   * shared by every cell, so controls line up whatever text sits above or below
+   * them. In a row (`rowLayout`) the columns follow the fields and the row does
+   * not wrap; in a grid the columns are the grid's own.
+   */
+  @Input() alignControls = false;
   @Input() fields: FormElement[] = [];
   @Input() control!: FormGroup;
+
+  /** One column per visible field; a hidden field would otherwise leave an empty track. */
+  get columns(): string {
+    return this.fields
+      .filter((field) => !field.hidden)
+      .map((field) => {
+        switch (this.rowSize(field)) {
+          case "compact":
+            return "auto";
+          case "select":
+            return "minmax(0, var(--preforms-row-select-width, 11rem))";
+          default:
+            return "minmax(0, 1fr)";
+        }
+      })
+      .join(" ");
+  }
 
   rowSize(field: FormElement): "compact" | "select" | "grow" {
     if (

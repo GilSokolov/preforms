@@ -103,12 +103,12 @@ describe("FormRow layout", () => {
     const { el } = await render(new FormRow([new TextField({ key: "name" })], {
       position: "end",
       gap: "12px",
-      style: { "--preforms-row-select-flex": "0 1 9rem" },
+      style: { "--preforms-row-select-width": "9rem" },
     }));
     const group = el.querySelector<HTMLElement>("preforms-field-group")!;
     expect(group.style.justifyContent).toBe("end");
-    expect(group.style.gap).toBe("12px");
-    expect(group.style.getPropertyValue("--preforms-row-select-flex")).toBe("0 1 9rem");
+    expect(group.style.columnGap).toBe("12px");
+    expect(group.style.getPropertyValue("--preforms-row-select-width")).toBe("9rem");
   });
 
   it("keeps hidden fields out of layout when visibility changes", async () => {

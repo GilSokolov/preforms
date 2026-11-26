@@ -255,7 +255,10 @@ export class ThemingComponent {
   }
 
   scopeStyle() {
-    return { 'color-scheme': this.scheme, ...this.values };
+    // The app sets some tokens on :root; reset them here so a preset starts from the
+    // system fallbacks, as the page describes.
+    const reset = Object.fromEntries(this.tokens.map((t) => [t.name, 'initial']));
+    return { 'color-scheme': this.scheme, ...reset, ...this.values };
   }
 
   css() {

@@ -15,6 +15,11 @@ describe("FormGrid", () => {
     expect(field.gap).toBe("1rem");
   });
 
+  it("leaves alignControls off unless asked", () => {
+    expect(new FormGrid([new TextField("a")]).alignControls).toBe(false);
+    expect(new FormGrid({ fields: [], alignControls: true }).alignControls).toBe(true);
+  });
+
   it("supports the (fields, config) constructor overload", () => {
     const fields = [new TextField("a"), new TextField("b")];
     const field = new FormGrid(fields, { columns: "1fr 2fr", gap: "1.5rem" });

@@ -22,7 +22,7 @@ const DEFAULT_CHECKING_MESSAGE = "Checking…";
         <small class="preforms-field-description" [id]="descriptionId" preformsIconSlot="description" [field]="field">{{ field.description }}</small>
       }
 
-      <div class="preforms-form-field-row">
+      <div class="preforms-form-field-row" [class.preforms-form-field-row-icons]="hasControlIcons">
         <preforms-control-icons side="left" [field]="field" [control]="control" />
 
         <ng-content></ng-content>
@@ -64,6 +64,11 @@ export class FormFieldComponent {
   /** True while a `validateAsync` started by a change to this field is in flight. */
   get checking(): boolean {
     return this.forms?.isValidating(this.field.id) ?? false;
+  }
+
+  /** Icons beside the control need a flex row, or a full-width control pushes them above and below it. */
+  get hasControlIcons(): boolean {
+    return !!this.field.icons?.some((icon) => !icon.slot || icon.slot === "control");
   }
 
   readonly checkingText = DEFAULT_CHECKING_MESSAGE;

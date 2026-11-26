@@ -5,7 +5,7 @@ import { EditorField } from './editor';
 
 @Component({
   selector: 'app-lazy-loading',
-  template: ` <preforms (submittedData)="logData($event)" [fields]="fields" /> `,
+  template: ` <preforms style="max-width: none" (submittedData)="logData($event)" [fields]="fields" /> `,
   imports: [Preforms],
 })
 export class LazyLoadingFieldsComponent {

@@ -6,16 +6,14 @@ export const CONTROL_STYLES = `
 .preforms-select-field,
 .preforms-textarea {
   box-sizing: border-box;
+  width: var(--preforms-field-width, 100%);
+  min-width: 0;
   padding: var(--preforms-control-pad, 0.5rem);
   border: 1px solid var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent));
   border-radius: var(--preforms-radius, 0.5rem);
   background: var(--preforms-field, Field);
     color: inherit;
   font: inherit;
-}
-
-.preforms-textarea {
-  width: 100%;
 }
 
 .preforms-input:focus-visible,
@@ -100,6 +98,12 @@ input[type="radio"] {
   line-height: var(--preforms-line-height, 1.4);
 }
 
+/* Inline <small> elements would put an error on the hint's line. */
+.preforms-field-hint,
+.preforms-field-live {
+  display: block;
+}
+
 .preforms-checkbox-description,
 .preforms-radio-description,
 .preforms-field-hint {
@@ -114,6 +118,19 @@ input[type="radio"] {
 export const FORM_FIELD_STYLES = `
 .preforms-form-field {
   margin-bottom: var(--preforms-gap, 1rem);
+}
+
+.preforms-form-field-row-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Each side's icons stay on one line and keep their size beside a full-width control. */
+.preforms-form-field-row-icons > preforms-control-icons {
+  display: flex;
+  flex: none;
+  gap: 0.35rem;
 }
 
 .preforms-form-field-label,
@@ -131,7 +148,9 @@ export const FORM_FIELD_STYLES = `
   color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
 }
 
-.preforms-field-description {
+.preforms-field-description,
+.preforms-field-hint,
+.preforms-field-live {
   display: block;
   color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
 }

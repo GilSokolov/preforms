@@ -14,7 +14,7 @@ import { FormRow, Divider, Dialog, FormGrid } from '@preforms/ts/layout';
 @Component({
   selector: 'app-cart-builder',
   template: `
-    <preforms className="cart-form" (submittedData)="logData($event)" [fields]="fields" />
+    <preforms style="max-width: 900px" className="cart-form" (submittedData)="logData($event)" [fields]="fields" />
   `,
   styleUrl: './cart-builder.component.scss',
   imports: [Preforms],
@@ -39,6 +39,7 @@ export class CartBuilderComponent {
         new FormGrid({
           className: 'cart-row',
           gap: '1rem',
+          alignControls: true,
           fields: [
             new TextField({
               key: 'name',
