@@ -10,6 +10,7 @@ import {
   ControlIconsComponent,
   AriaAttributesDirective,
   FocusedDirective } from "@preforms/angular/core";
+import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "input" })
@@ -18,11 +19,11 @@ import { DESCRIPTION_STYLES } from "./description-styles";
   styles: DESCRIPTION_STYLES,
   template: `
     @if (field.description) {
-      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+      <small class="preforms-field-description" preformsIconSlot="description" [field]="field" [id]="descriptionId">{{ field.description }}</small>
     }
     <mat-form-field [class]="['preforms-form-field', field.className]">
       @if (field.label) {
-        <mat-label [attr.for]="field.key">{{ field.label }}</mat-label>
+        <mat-label [attr.for]="field.key" preformsIconSlot="label" [field]="field">{{ field.label }}</mat-label>
       }
 
       <preforms-control-icons matPrefix side="left" [field]="field" [control]="control" />
@@ -44,14 +45,14 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       <preforms-control-icons matSuffix side="right" [field]="field" [control]="control" />
 
       @if (field.hint) {
-        <mat-hint>{{ field.hint }}</mat-hint>
+        <mat-hint preformsIconSlot="hint" [field]="field">{{ field.hint }}</mat-hint>
       }
       @if (error) {
         <mat-error>{{ error }}</mat-error>
       }
     </mat-form-field>
   `,
-  imports: [
+  imports: [IconSlotComponent, 
     MatInputModule,
     ControlIconsComponent,
     MatFormFieldModule,

@@ -6,6 +6,7 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MatSelectModule } from "@angular/material/select";
 import { flattenOptions, FieldEventType, isOptionGroup, SelectField } from "@preforms/ts";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
 @PreformsElement({ component: "select" })
@@ -34,10 +35,10 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       </mat-chip-set>
     }
     @if (field.description) {
-      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+      <small class="preforms-field-description" preformsIconSlot="description" [field]="field" [id]="descriptionId">{{ field.description }}</small>
     }
     <mat-form-field>
-      <mat-label>{{ field.label }}</mat-label>
+      <mat-label preformsIconSlot="label" [field]="field">{{ field.label }}</mat-label>
       <mat-select
         [aria-describedby]="field.description ? descriptionId : null"
         [preformsFocused]="field"
@@ -59,14 +60,14 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         }
       </mat-select>
       @if (field.hint) {
-        <mat-hint>{{ field.hint }}</mat-hint>
+        <mat-hint preformsIconSlot="hint" [field]="field">{{ field.hint }}</mat-hint>
       }
       @if (error) {
         <mat-error>{{ error }}</mat-error>
       }
     </mat-form-field>
   `,
-  imports: [MatChipsModule, MatSelectModule, MatFormFieldModule, ReactiveFormsModule, FocusedDirective],
+  imports: [IconSlotComponent, MatChipsModule, MatSelectModule, MatFormFieldModule, ReactiveFormsModule, FocusedDirective],
 })
 export class MatSelectComponent
   extends BaseFieldComponent<FormControl, SelectField>

@@ -1,7 +1,7 @@
 import { Component, DoCheck, inject, Injector, Input } from "@angular/core";
 import { NgComponentOutlet } from "@angular/common";
 import { AbstractControl, FormControl } from "@angular/forms";
-import { FieldEventType, FormFieldIcon } from "@preforms/ts";
+import { Icon, FieldEventType, FormFieldIcon } from "@preforms/ts";
 import { FieldActionService, FormService } from "../services";
 import { PREFORMS_ICON_VIEW } from "../tokens";
 import { safeEval } from "../utils";
@@ -50,12 +50,12 @@ type IconViewInputs = {
 export class ControlIconsComponent implements DoCheck {
   @Input({ required: true }) side!: "left" | "right";
   /** The field whose `icons` are drawn. Expressions and actions see it as `field`. */
-  @Input({ required: true }) field!: { icons?: readonly FormFieldIcon[] };
+  @Input({ required: true }) field!: { icons?: readonly Icon[] };
   /** Its control, which an `action` or expression may read or change. */
   @Input() control?: AbstractControl | null;
 
   protected list: FormFieldIcon[] = [];
-  private lastIcons?: readonly FormFieldIcon[];
+  private lastIcons?: readonly Icon[];
   private lastSide?: string;
 
   protected readonly view = inject<any>(PREFORMS_ICON_VIEW, { optional: true });
@@ -70,7 +70,9 @@ export class ControlIconsComponent implements DoCheck {
     if (icons !== this.lastIcons || this.side !== this.lastSide) {
       this.lastIcons = icons;
       this.lastSide = this.side;
-      this.list = (icons ?? []).filter((i) => i.side === this.side);
+      this.list = (icons ?? []).filter(
+        (i): i is FormFieldIcon => (!i.slot || i.slot === "control") && i.side === this.side,
+      );
     }
   }
 

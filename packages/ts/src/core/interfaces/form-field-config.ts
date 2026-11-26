@@ -1,5 +1,5 @@
 import { AbstractFormElementConfig } from "./base-field-config";
-import { FormFieldIcon } from "./field-icon";
+import { Icon } from "./field-icon";
 import { PatternInput } from "./pattern-rule";
 import type { FieldOptionGroup } from "../models/field-option-group";
 
@@ -102,7 +102,7 @@ export interface FormFieldConfig<
    */
   checked?: boolean;
 
-  icons?: FormFieldIcon[];
+  icons?: Icon[];
 }
 
 export type FieldOptionConfig<T> = T[] | { value: T; label: string }[];

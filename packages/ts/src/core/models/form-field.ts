@@ -5,7 +5,7 @@ import { FieldOptionGroup } from "./field-option-group";
 import { normalizeOption } from "../../utils/field-option";
 import { PatternRule } from "../interfaces/pattern-rule";
 import { normalizePattern } from "../../utils/normalize-pattern";
-import { FormFieldIcon } from "../interfaces";
+import { Icon } from "../interfaces";
 
 export class FormField<T = unknown> extends AbstractFormElement<T> {
   kind = "field" as const;
@@ -31,7 +31,7 @@ export class FormField<T = unknown> extends AbstractFormElement<T> {
 
   size?: number;
   checked?: boolean;
-  icons?: FormFieldIcon[];
+  icons?: Icon[];
 
   constructor(config: FormFieldConfig<T>) {
     super(config);

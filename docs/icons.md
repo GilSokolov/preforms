@@ -47,6 +47,28 @@ The view gets only `name`, `title`, `interactive`, `command` and `commandFor`. I
 no control and no callback, so it cannot read or change form state: it is representation only.
 The click on an interactive icon is handled by the library, so the view adds no handler.
 
+## Icons beside text
+
+Give a plain icon a `slot` to put it beside the label, hint or description instead of the control:
+
+```ts
+icons: [
+  { side: "left", name: "info", slot: "label" },
+  { side: "right", name: "help", slot: "hint", title: "Why we ask" },
+]
+```
+
+`slot` is `"label"`, `"title"`, `"hint"` or `"description"`; leave it out for the control. These are
+decoration only: `action`, `visible` and `expressions` are not allowed on them. The renderers draw
+them for the label, hint and description of the native wrapper and the Material input, number,
+textarea, select, autocomplete, datepicker and file fields.
+
+In your own components, put `preformsIconSlot` on the element that holds the text:
+
+```html
+<legend preformsIconSlot="label" [field]="field">{{ field.label }}</legend>
+```
+
 ## In your own components
 
 Draw a field's icons with `<preforms-control-icons>`:

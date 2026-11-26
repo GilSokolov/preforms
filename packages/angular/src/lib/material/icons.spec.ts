@@ -54,4 +54,21 @@ describe("Material icons", () => {
     expect(el.querySelector("[matprefix] mat-icon, .mat-mdc-form-field-icon-prefix mat-icon")?.textContent?.trim()).toBe("search");
     expect(el.querySelector(".mat-mdc-form-field-icon-suffix button mat-icon")?.textContent?.trim()).toBe("clear");
   });
+
+  it("draws plain slot icons in the label and hint", async () => {
+    const el = await render([
+      new TextField({
+        key: "q",
+        label: "Q",
+        hint: "H",
+        icons: [
+          { side: "left", name: "info", slot: "label" },
+          { side: "right", name: "help", slot: "hint" },
+        ],
+      }),
+    ]);
+
+    expect(el.querySelector("mat-label mat-icon")?.textContent?.trim()).toBe("info");
+    expect(el.querySelector("mat-hint mat-icon")?.textContent?.trim()).toBe("help");
+  });
 });

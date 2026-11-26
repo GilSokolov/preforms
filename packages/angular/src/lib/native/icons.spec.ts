@@ -175,4 +175,25 @@ describe("a host-provided icon view", () => {
 
     expect(Object.keys(view).sort()).toEqual(["command", "commandFor", "interactive", "name", "title"]);
   });
+
+  it("draws plain slot icons beside the label, hint and description, not beside the control", async () => {
+    const { el } = await render([
+      new TextField({
+        key: "q",
+        label: "Q",
+        hint: "H",
+        description: "D",
+        icons: [
+          { side: "left", name: "info", slot: "label" },
+          { side: "right", name: "help", slot: "hint" },
+          { side: "left", name: "note", slot: "description" },
+        ],
+      }),
+    ]);
+
+    expect(el.querySelector("label")?.textContent?.replace(/\s+/g, "")).toBe("infoQ");
+    expect(el.querySelector(".preforms-field-hint")?.textContent?.replace(/\s+/g, "")).toBe("Hhelp");
+    expect(el.querySelector(".preforms-field-description")?.textContent?.replace(/\s+/g, "")).toBe("noteD");
+    expect(el.querySelector(".preforms-form-field-row")?.textContent).not.toContain("info");
+  });
 });

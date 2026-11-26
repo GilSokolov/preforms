@@ -10,6 +10,7 @@ import {
   PreformsElement,
   FileFieldBase,
   FocusedDirective } from "@preforms/angular/core";
+import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
 /**
@@ -23,11 +24,11 @@ import { DESCRIPTION_STYLES } from "./description-styles";
   styles: DESCRIPTION_STYLES,
   template: `
     @if (field.description) {
-      <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
+      <small class="preforms-field-description" preformsIconSlot="description" [field]="field" [id]="descriptionId">{{ field.description }}</small>
     }
     <mat-form-field [class]="['preforms-form-field', field.className]">
       @if (field.label) {
-        <mat-label>{{ field.label }}</mat-label>
+        <mat-label preformsIconSlot="label" [field]="field">{{ field.label }}</mat-label>
       }
 
       <input
@@ -71,14 +72,14 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       }
 
       @if (field.hint) {
-        <mat-hint [id]="hintId">{{ field.hint }}</mat-hint>
+        <mat-hint [id]="hintId" preformsIconSlot="hint" [field]="field">{{ field.hint }}</mat-hint>
       }
       @if (error) {
         <mat-error [id]="errorId">{{ error }}</mat-error>
       }
     </mat-form-field>
   `,
-  imports: [MatButtonModule,
+  imports: [IconSlotComponent, MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
     ReactiveFormsModule,

@@ -92,6 +92,7 @@
       "properties": {
         "side": { "enum": ["left", "right"] },
         "name": { "type": "string" },
+        "slot": { "enum": ["control", "label", "title", "hint", "description"] },
         "title": { "type": "string" },
         "expressions": { "type": "array", "items": { "type": "string" } },
         "action": { "type": "string" },
