@@ -7,6 +7,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  PendingTasks,
   ViewContainerRef,
 } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
@@ -23,15 +24,34 @@ export class PreformsFieldComponent implements OnInit, OnDestroy {
   @Input() control!: AbstractControl;
   @Output() events = new EventEmitter<FieldEventData>();
 
-  private ref!: ComponentRef<BaseFieldComponent<AbstractControl, FormElement>>;
+  private ref?: ComponentRef<BaseFieldComponent<AbstractControl, FormElement>>;
+  private destroyed = false;
 
   private vcr = inject(ViewContainerRef);
 
   private readonly loaderService = inject(PreformsLoaderService);
 
-  async ngOnInit() {
+  private readonly pendingTasks = inject(PendingTasks);
+
+  /**
+   * The field may load lazily, so rendering it is asynchronous. It runs as a pending task so
+   * the application is not stable (and a server render does not finish) until the field is drawn.
+   */
+  async ngOnInit(): Promise<void> {
+    const done = this.pendingTasks.add();
+    try {
+      await this.render();
+    } finally {
+      done();
+    }
+  }
+
+  private async render() {
     const { component, asyncValidators, validators } =
       await this.loaderService.resolve(this.field.component);
+
+    // The view or the whole application can be gone by now (a navigation, a finished prerender).
+    if (this.destroyed) return;
 
     if (!component)
       throw new Error(`Unknown field type: ${this.field.component}`);
@@ -54,6 +74,7 @@ export class PreformsFieldComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.ref) this.ref.destroy();
+    this.destroyed = true;
+    this.ref?.destroy();
   }
 }
