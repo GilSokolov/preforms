@@ -2,8 +2,8 @@ import { ExampleDefinition } from 'src/app/example-registry';
 import { LazyLoadingFieldsComponent } from './lazy-loading.component';
 
 import ts from './lazy-loading.component.ts.txt';
-import editor from './editor.component.ts.txt';
-import config from './app.config.ts.txt';
+import editor from './editor.component.snippet.txt';
+import config from './app.config.snippet.txt';
 
 export const LAZY_LOADING_FIELDS_EXAMPLE: ExampleDefinition = {
   id: 'lazy-loading-fields',
