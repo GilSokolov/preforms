@@ -368,7 +368,7 @@ components in native and/or Material (native has no date-range component).
 |---|---|---|---|---|
 | ⬜ | TOOL-1 | `ng add @preforms/angular` schematic (installs deps, adds provider) | M | Works on fresh app |
 | ⬜ | TOOL-2 | Debug panel: show live value, errors, trigger log (dev only) | M | Toggle in example |
-| ⬜ | TOOL-3 | Trigger tracing flag (`debug: true` logs each trigger firing) | S | Console output |
+| ✅ | TOOL-3 | Trigger tracing: `<preforms [debug]>` or the `PREFORMS_DEBUG` token logs each trigger that matches an event with `console.debug`, with its outcome (ran, debounced, skipped by source, condition or `once`). `TriggerEngine` takes a `trace` callback, which the TOOL-2 panel can reuse | S | Specs in `trigger-engine.trace.spec.ts` and `trigger-trace.spec.ts` |
 | ⬜ | TOOL-4 | Testing helpers package (`@preforms/angular/testing`: `fillField`, `submit`) | M | Used in own tests |
 | ⬜ | TOOL-5 | Visual builder (drag fields, export JSON) as a separate app | M+ | Prototype only |
 | ⬜ | TOOL-6 | VS Code snippets for common fields | S | Published |

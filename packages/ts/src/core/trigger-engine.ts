@@ -5,11 +5,55 @@ import { TriggerContext } from "./interfaces/trigger-context";
 import { FieldTrigger, TriggerAction } from "./interfaces/triggers";
 import { canonicalAction, canonicalEvent } from "./trigger-aliases";
 
+/** What happened to a trigger that matched an event's type. */
+export type TriggerOutcome =
+  | "ran"
+  | "debounced"
+  | "skipped: source"
+  | "skipped: condition"
+  | "skipped: once";
+
+/** One line of the trigger trace: an event, the trigger it matched, and what became of it. */
+export interface TriggerTrace {
+  /** The field the event came from. */
+  fieldId: string;
+  event: string;
+  value: unknown;
+  /** The trigger's own `id`, when it has one. */
+  trigger?: string;
+  action: string;
+  target?: string | string[];
+  outcome: TriggerOutcome;
+}
+
 export class TriggerEngine {
   private firedSet = new Set<string>();
   private debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
-  constructor(private context: TriggerContext) {}
+  /**
+   * @param trace Called once for every trigger that matches an event's type, with what
+   * became of it. Leave it unset (the default) and nothing is built or reported.
+   */
+  constructor(
+    private context: TriggerContext,
+    public trace?: (entry: TriggerTrace) => void,
+  ) {}
+
+  private report(
+    trigger: FieldTrigger,
+    event: FieldEventData,
+    outcome: TriggerOutcome,
+  ) {
+    this.trace?.({
+      fieldId: event.id,
+      event: event.type,
+      value: event.value,
+      trigger: trigger.id,
+      action: canonicalAction(trigger.do),
+      target: trigger.target,
+      outcome,
+    });
+  }
 
   runFieldTriggers(
     triggers: FieldTrigger[],
@@ -30,6 +74,7 @@ export class TriggerEngine {
         if (source && _source.includes(source)) {
           return this.scheduleOrRunTrigger(trigger, event);
         }
+        this.report(trigger, event, "skipped: source");
       });
   }
 
@@ -52,6 +97,7 @@ export class TriggerEngine {
       clearTimeout(existingTimer);
     }
 
+    this.report(trigger, event, "debounced");
     const timer = setTimeout(() => {
       this.debounceTimers.delete(debounceKey);
       this.runFieldTrigger(trigger, event);
@@ -105,9 +151,13 @@ export class TriggerEngine {
     const trigger = { ...configured, do: canonicalAction(configured.do) } as FieldTrigger<T>;
     const firedKey = `${event.id}:${event.type}`;
 
-    if (!shouldTrigger(trigger, event.value, this.context)) return;
+    if (!shouldTrigger(trigger, event.value, this.context)) {
+      return this.report(trigger, event, "skipped: condition");
+    }
 
-    if (trigger.once && this.firedSet.has(firedKey)) return;
+    if (trigger.once && this.firedSet.has(firedKey)) {
+      return this.report(trigger, event, "skipped: once");
+    }
 
     const ids = this.normalizeTargetIds(trigger.target, event);
 
@@ -181,6 +231,7 @@ export class TriggerEngine {
     if (trigger.once) {
       this.firedSet.add(firedKey);
     }
+    this.report(trigger, event, "ran");
   }
 
   /**

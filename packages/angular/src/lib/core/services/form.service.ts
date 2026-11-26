@@ -23,7 +23,7 @@ import {
 import { PreformsSubmitEvent } from "../models/submit-payload.model";
 
 import { SubmitMetadata } from "../models/submit-metadata";
-import { PREFORMS_FETCHER, PREFORMS_FETCH_POLICY } from "../tokens";
+import { PREFORMS_DEBUG, PREFORMS_FETCHER, PREFORMS_FETCH_POLICY } from "../tokens";
 import { isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
 import { untilDestroyed } from "../utils";
 import { convertToNestedObject } from "../utils/convert-to-nested-object";
@@ -143,15 +143,31 @@ export class FormService implements TriggerContext {
   private adapterRegistry = inject(PreformsLoadAdapterRegistry);
 
   private triggerEngine = new TriggerEngine(this);
+  private readonly appDebug = inject(PREFORMS_DEBUG, { optional: true });
   private readonly fetcher = inject(PREFORMS_FETCHER, { optional: true });
   private readonly fetchPolicy = inject(PREFORMS_FETCH_POLICY, { optional: true });
   private readonly messages = inject(PREFORMS_VALIDATION_MESSAGES, { optional: true });
   private cd = inject(ChangeDetectorRef);
 
   constructor() {
+    this.setDebug(undefined);
     this.handleEvents();
     // Drop pending `debounce` timers, so a trigger cannot fire after the form is gone.
     inject(DestroyRef).onDestroy(() => this.triggerEngine.destroy());
+  }
+
+  /**
+   * Turns trigger tracing on or off; `undefined` follows `PREFORMS_DEBUG`. Each trigger
+   * that matches an event is logged with `console.debug`. Off, nothing is built or logged.
+   */
+  setDebug(on: boolean | undefined) {
+    this.triggerEngine.trace = (on ?? this.appDebug)
+      ? (e) =>
+          console.debug(
+            `[preforms] ${e.fieldId} ${e.event} → ${e.trigger ? `${e.trigger}: ` : ""}${e.action}` +
+              `${e.target ? `(${[e.target].flat().join(", ")})` : ""} · ${e.outcome}`,
+          )
+      : undefined;
   }
 
   get isValid(): boolean {

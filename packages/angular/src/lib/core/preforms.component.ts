@@ -195,6 +195,16 @@ export class Preforms<
     this.formService.readOnly.set(on);
   }
 
+  /**
+   * Logs each trigger that matches an event with `console.debug`: the field, the event,
+   * the trigger's action and what became of it (ran, debounced, or skipped because of its
+   * source, condition or `once`). Overrides `PREFORMS_DEBUG` for this form. Off by default.
+   */
+  @Input()
+  set debug(on: boolean | undefined) {
+    this.formService.setDebug(on === undefined ? undefined : booleanAttribute(on));
+  }
+
   /** Heading of the error summary added by `errorSummary`. */
   @Input()
   set errorSummaryTitle(title: string) {
