@@ -80,6 +80,4 @@ so a `description` silently disappeared under Material. Every Material field now
   ever matters.
 - The `<preforms>` outputs `submitted` and `submittedData` overlap. Decide their names before the signals
   migration (ROADMAP SIG-3) so they are not renamed twice.
-- `DefaultFieldComponent` (`material/fields/default-field.component.ts`) is not registered or
-  imported anywhere. It looks like dead code; delete it or wire it up.
 - `docs/api-surface.md` is generated; regenerate it after any export change.

@@ -126,7 +126,7 @@ Angular Material renderer components and `MATERIAL_FORM_ELEMENTS`.
 
 | Group | Tier | Exports |
 |---|---|---|
-| `material` | Public | `AutocompleteFieldComponent`, `FieldButtonComponent`, `CheckboxFieldComponent`, `CheckboxGroupFieldComponent`, `DateRangeFieldComponent`, `DatepickerFieldComponent`, `DefaultFieldComponent`, `DetailsFieldComponent`, `DialogFieldComponent`, `MatFieldIconComponent`, `FieldsetFieldComponent`, `MATERIAL_FORM_ELEMENTS`, `MatInputFieldComponent`, `NumberFieldComponent`, `RadioFieldComponent`, `SelectFieldComponent`, `TextareaFieldComponent`, `ToggleFieldComponent` |
+| `material` | Public | `AutocompleteFieldComponent`, `FieldButtonComponent`, `CheckboxFieldComponent`, `CheckboxGroupFieldComponent`, `DateRangeFieldComponent`, `DatepickerFieldComponent`, `DetailsFieldComponent`, `DialogFieldComponent`, `MatFieldIconComponent`, `FieldsetFieldComponent`, `MATERIAL_FORM_ELEMENTS`, `MatInputFieldComponent`, `NumberFieldComponent`, `RadioFieldComponent`, `SelectFieldComponent`, `TextareaFieldComponent`, `ToggleFieldComponent` |
 
 ## Method and limits
 

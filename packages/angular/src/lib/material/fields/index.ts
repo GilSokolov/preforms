@@ -54,7 +54,6 @@ export * from "./checkbox-field.component";
 export * from "./checkbox-group-field.component";
 export * from "./datepicker-field.component";
 export * from "./date-range-field.component";
-export * from "./default-field.component";
 export * from "./details-field.component";
 export * from "./dialog-field.component";
 export * from "./error-summary-field.component";
