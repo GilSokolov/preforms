@@ -336,7 +336,7 @@ components in native and/or Material (native has no date-range component).
 | ⬜ | FLOW-6 | Autosave trigger (debounced) | S | Example |
 | ⬜ | FLOW-7 | Nested groups (object values) with typed paths | M | Example |
 | ⬜ | FLOW-8 | Tabs / accordion layout container | S | Native + Material |
-| ⬜ | FLOW-9 | Repeat group templates (min/max rows, default rows) | S | Option works |
+| ✅ | FLOW-9 | Repeat group templates: `minItems`/`maxItems` already validated and limited the buttons; new `defaultRows` (else `minItems`, capped by `maxItems`) sets the rows an array starts with. `reset()` does not restore row counts for arrays (existing behaviour, not part of this step) | S | Specs in `field-array.spec.ts` |
 | ✅ | FLOW-10 | Field-level `valueTransform` (`trim` on blur, `uppercase`, `lowercase`, `digits`, or an array in order; custom names via `providePreformsValueTransforms()`). Format side (display differs from stored value) is not done | S | Specs in `value-transform.spec.ts` |
 
 ### I18N

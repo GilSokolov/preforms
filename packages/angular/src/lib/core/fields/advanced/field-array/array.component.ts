@@ -80,6 +80,12 @@ export class ArrayComponent
   ngOnInit(): void {
     this.field.value = Array.isArray(this.field.value) ? this.field.value : [];
     this.field.value.forEach((row: unknown) => this.add(row));
+    // Start with `defaultRows` (else `minItems`) rows, never more than `maxItems`.
+    const wanted = Math.min(
+      this.field.defaultRows ?? this.field.minItems ?? 0,
+      this.field.maxItems ?? Infinity,
+    );
+    while (this.rows.length < wanted) this.add();
     this.array.patchValue(this.field.value);
   }
 

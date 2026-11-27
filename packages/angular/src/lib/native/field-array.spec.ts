@@ -307,4 +307,48 @@ describe("FieldArray (native)", () => {
       });
     });
   });
+
+  // FLOW-9: the rows an array starts with.
+  describe("default rows", () => {
+    it("starts with defaultRows empty rows", async () => {
+      const { rows, form } = await render([items({ defaultRows: 3 })]);
+      expect(rows()).toBe(3);
+      expect(form().getRawValue()["items"]).toHaveLength(3);
+    });
+
+    it("starts with minItems rows when defaultRows is not set", async () => {
+      const { rows, form } = await render([items({ minItems: 2 })]);
+      expect(rows()).toBe(2);
+      expect(form().valid).toBe(true);
+    });
+
+    it("lets defaultRows override minItems", async () => {
+      const { rows } = await render([items({ minItems: 1, defaultRows: 3 })]);
+      expect(rows()).toBe(3);
+    });
+
+    it("caps the starting rows at maxItems", async () => {
+      const { rows, addButton } = await render([items({ defaultRows: 5, maxItems: 2 })]);
+      expect(rows()).toBe(2);
+      expect(addButton()!.disabled).toBe(true);
+    });
+
+    it("only fills up to the count: an initial value with more rows is kept", async () => {
+      const value = [{ name: "a" }, { name: "b" }, { name: "c" }];
+      const { rows, names } = await render([items({ defaultRows: 2, value })]);
+      expect(rows()).toBe(3);
+      expect(names()).toEqual(["a", "b", "c"]);
+    });
+
+    it("fills the rest after an initial value with fewer rows", async () => {
+      const { rows, names } = await render([items({ defaultRows: 3, value: [{ name: "a" }] })]);
+      expect(rows()).toBe(3);
+      expect(names()).toEqual(["a", "", ""]);
+    });
+
+    it("adds no rows by default", async () => {
+      const { rows } = await render([items()]);
+      expect(rows()).toBe(0);
+    });
+  });
 });

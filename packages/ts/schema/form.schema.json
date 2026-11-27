@@ -315,6 +315,7 @@
         "aggregates": { "type": "array", "items": { "$ref": "#/$defs/aggregate" } },
         "minItems": { "type": "integer", "minimum": 0 },
         "maxItems": { "type": "integer", "minimum": 0 },
+        "defaultRows": { "type": "integer", "minimum": 0 },
         "uniqueBy": { "type": "string" },
         "addButton": { "type": "boolean" },
         "removeButton": { "type": "boolean" },
