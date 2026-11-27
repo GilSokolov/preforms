@@ -57,6 +57,7 @@
     "build": "ng-packagr -p ng-package.json",
     "lint": "eslint .",
     "test": "vitest run",
+    "bench": "vitest run --config vitest.perf.config.ts",
     "typecheck:cookbook": "tsc -p tsconfig.cookbook.json"
   }
 }
