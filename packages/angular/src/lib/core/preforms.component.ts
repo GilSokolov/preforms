@@ -26,6 +26,7 @@ import {
   FormElement,
   FormEventType,
   FieldEventType,
+  normalizeForm,
   FormSchema,
   TriggerTrace,
 } from "@preforms/ts";
@@ -224,14 +225,14 @@ export class Preforms<
 
   @Input({ alias: "fields" })
   set inputFields(fields: FormElement[] | undefined) {
-    this.formSchema = { fields: fields ?? [] };
+    this.formSchema = { fields: normalizeForm(fields ?? []) };
     if (this.ready) this.init();
   }
 
   @Input()
   set schema(schema: FormSchema | undefined) {
     if (!schema) return;
-    this.formSchema = schema;
+    this.formSchema = normalizeForm(schema);
     this.formId = schema.id || this.formId;
     if (this.ready) this.init();
   }
