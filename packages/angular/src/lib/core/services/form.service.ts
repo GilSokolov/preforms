@@ -19,6 +19,7 @@ import {
   transform,
   TriggerContext,
   TriggerEngine,
+  TriggerTrace,
 } from "@preforms/ts";
 
 import { PreformsSubmitEvent } from "../models/submit-payload.model";
@@ -213,17 +214,23 @@ export class FormService implements TriggerContext {
     }
   }
 
+  /** The last trigger traces, oldest first; filled only while debugging is on. */
+  readonly traces = signal<readonly TriggerTrace[]>([]);
+
   /**
    * Turns trigger tracing on or off; `undefined` follows `PREFORMS_DEBUG`. Each trigger
-   * that matches an event is logged with `console.debug`. Off, nothing is built or logged.
+   * that matches an event is logged with `console.debug` and kept in `traces` (the last
+   * 50). Off, nothing is built or logged.
    */
   setDebug(on: boolean | undefined) {
     this.triggerEngine.trace = (on ?? this.appDebug)
-      ? (e) =>
+      ? (e) => {
           console.debug(
             `[preforms] ${e.fieldId || "(form)"} ${e.event} → ${e.trigger ? `${e.trigger}: ` : ""}${e.action}` +
               `${e.target ? `(${[e.target].flat().join(", ")})` : ""} · ${e.outcome}`,
-          )
+          );
+          this.traces.update((all) => [...all, e].slice(-50));
+        }
       : undefined;
   }
 

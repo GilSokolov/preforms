@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
+import { PreformsDebugPanel } from '@preforms/angular/debug';
 import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { provideNativeForms } from '@preforms/angular/native';
 import { FormElement, FormField, FieldOption } from '@preforms/ts';
@@ -19,13 +20,21 @@ import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-order-form-demo',
-  template: `<preforms
-    className="product-form"
-    (submittedData)="logData($event)"
-    [fields]="fields"
-  /> `,
+  template: `<label class="debug-toggle">
+      <input type="checkbox" (change)="showDebug = !showDebug" /> Show the debug panel
+    </label>
+    <preforms
+      #form
+      className="product-form"
+      (submittedData)="logData($event)"
+      [fields]="fields"
+      [debug]="showDebug"
+    />
+    @if (showDebug) {
+      <preforms-debug [for]="form" />
+    }`,
   styleUrl: './order-form-demo.component.scss',
-  imports: [Preforms],
+  imports: [Preforms, PreformsDebugPanel],
   encapsulation: ViewEncapsulation.None,
   providers: [
     provideNativeForms(),
@@ -52,6 +61,8 @@ import { Observable, of } from 'rxjs';
   ],
 })
 export class OrderFormDemoComponent {
+  showDebug = false;
+
   @Output() formChange = new EventEmitter<any>();
 
   fields = [

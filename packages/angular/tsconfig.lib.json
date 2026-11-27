@@ -11,6 +11,7 @@
       // "@preforms/angular/core": ["./src/lib/core/index.ts"],
       "@preforms/angular/core": ["../../dist/angular/core"],
       "@preforms/angular/router": ["../../dist/angular/router"],
+      "@preforms/angular/debug": ["../../dist/angular/debug"],
       "@preforms/ts": ["../../packages/ts/dist"]
     },
     "experimentalDecorators": true

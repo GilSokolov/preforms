@@ -27,6 +27,7 @@ import {
   FormEventType,
   FieldEventType,
   FormSchema,
+  TriggerTrace,
 } from "@preforms/ts";
 import { FormEvent, FieldEvent } from "./decorators";
 import { deepEqual } from "./utils/deep-equal";
@@ -36,7 +37,7 @@ import { PreformsFieldGroupComponent } from "./fields/base/preforms-field-group.
 import { FormHost } from "./form-host";
 import { PreformsSubmitEvent } from "./models";
 import { preformsProviders } from "./providers/preforms-providers";
-import { FieldState, FormService } from "./services";
+import { FieldState, FormError, FormService } from "./services";
 import { PreformsLoaderService } from "./services/preforms-loader.service";
 import { PREFORMS_FORM_TRANSLATION } from "./tokens/form-translation.token";
 import { retranslateFields, translateFields } from "./utils/translate-fields";
@@ -306,7 +307,17 @@ export class Preforms<
     touched: this.read((f) => f.touched, false),
     /** An async validation is still in flight. */
     pending: this.read((f) => f.pending, false),
+    /** The fields showing an error right now, with the text their inline error shows. */
+    errors: this.read(() => this.formService.errors(), [] as FormError[]),
   };
+
+  /**
+   * The last 50 trigger traces, oldest first. Filled only while `[debug]` (or
+   * `PREFORMS_DEBUG`) is on; the debug panel shows them.
+   */
+  get traces(): Signal<readonly TriggerTrace[]> {
+    return this.formService.traces.asReadonly();
+  }
 
   protected readonly formService = inject(FormService);
   private readonly destroy = inject(DestroyRef);

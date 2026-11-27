@@ -13,7 +13,8 @@
     "paths": {
       "@preforms/ts": ["../ts/src/index.ts"],
       "@preforms/angular/core": ["src/lib/core/index.ts"],
-      "@preforms/angular/router": ["src/lib/router/index.ts"]
+      "@preforms/angular/router": ["src/lib/router/index.ts"],
+      "@preforms/angular/debug": ["src/lib/debug/index.ts"]
     }
   },
   "files": ["src/lib/cookbook.spec.ts"],

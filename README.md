@@ -640,6 +640,7 @@ import { provideMaterialForms } from "@preforms/angular/material";
 import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, needs @angular/router
 import { providePreformsValueControls } from "@preforms/angular/value-control"; // optional
 import { PreformsControlValueAccessor } from "@preforms/angular/forms-interop"; // optional
+import { PreformsDebugPanel } from "@preforms/angular/debug"; // dev aid: <preforms-debug [for]="form" />, with [debug] on
 import { TextField, TriggerAction } from "@preforms/ts";
 // or from the narrowest path: /fields, /semantic, /buttons, /layout, /external
 import { Money, Otp } from "@preforms/ts/fields";
