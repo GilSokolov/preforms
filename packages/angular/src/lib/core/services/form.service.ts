@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, computed, DestroyRef, inject, Injectable, signal } from "@angular/core";
 import { defer, finalize, Observable, Subscription } from "rxjs";
-import { FormGroup } from "@angular/forms";
+import { AbstractControl, FormArray, FormGroup } from "@angular/forms";
 import {
   CrossFieldValidation,
   FetchMode,
@@ -134,6 +134,13 @@ export class FormService implements TriggerContext {
   private untilDestroyed = untilDestroyed();
 
   private defaultValues: unknown;
+
+  /** Per mounted array: makes its rows match a value (see `registerRows`). */
+  private rowSyncs = new Map<FormArray, (value: unknown[]) => void>();
+  /** Row values for arrays that are not mounted yet; the array takes its own on mount. */
+  private pendingRows = new Map<FormArray, unknown[]>();
+  /** Arrays whose first mount already folded their rows into `defaultValues`. */
+  private seenArrays = new WeakSet<FormArray>();
 
   private eventService = inject(PreformsEventService);
   private stateService = inject(FormStateService);
@@ -450,8 +457,71 @@ export class FormService implements TriggerContext {
     this.form.updateValueAndValidity();
   }
 
+  /**
+   * A mounted field array calls this to have its rows follow `setInitialValue` and `reset()`.
+   * `sync` makes the rows match an array value. Returns the rows waiting for this array (a
+   * value applied before it mounted), `undefined` when none, and an unregister function.
+   */
+  registerRows(array: FormArray, sync: (value: unknown[]) => void) {
+    this.rowSyncs.set(array, sync);
+    const pending = this.pendingRows.get(array);
+    this.pendingRows.delete(array);
+    return {
+      pending,
+      unregister: () => this.rowSyncs.delete(array),
+    };
+  }
+
+  /**
+   * Called once an array has built its starting rows: they belong to the state `reset()`
+   * returns to, as an array's rows do not exist when the form is first built.
+   */
+  rowsSeeded(array: FormArray) {
+    if (this.seenArrays.has(array)) return;
+    this.seenArrays.add(array);
+    const path = this.pathOf(array);
+    if (!path || !this.defaultValues || typeof this.defaultValues !== "object") return;
+    const defaults = structuredClone(this.defaultValues) as Record<string, unknown>;
+    let target: any = defaults;
+    path.slice(0, -1).forEach((key) => (target = target?.[key]));
+    if (target && typeof target === "object") {
+      target[path[path.length - 1]] = structuredClone(array.value);
+      this.defaultValues = defaults;
+    }
+  }
+
+  private pathOf(control: AbstractControl): (string | number)[] | undefined {
+    const path: (string | number)[] = [];
+    for (let c: AbstractControl = control; c.parent; c = c.parent) {
+      const parent = c.parent;
+      const key =
+        parent instanceof FormArray
+          ? parent.controls.indexOf(c)
+          : Object.keys(parent.controls).find((k) => (parent.controls as any)[k] === c);
+      if (key === undefined || key === -1) return undefined;
+      path.unshift(key);
+    }
+    return path;
+  }
+
+  /** Makes every array's rows match `value`, outer arrays first. A missing key is left alone. */
+  private syncRows(control: AbstractControl, value: unknown) {
+    if (control instanceof FormArray) {
+      if (!Array.isArray(value)) return;
+      const sync = this.rowSyncs.get(control);
+      if (sync) sync(value);
+      else this.pendingRows.set(control, value);
+      control.controls.forEach((row, i) => this.syncRows(row, value[i]));
+    } else if (control instanceof FormGroup && value && typeof value === "object") {
+      for (const [key, child] of Object.entries(control.controls)) {
+        if (key in value) this.syncRows(child, (value as Record<string, unknown>)[key]);
+      }
+    }
+  }
+
   /** Patches the form and makes the result the state that `reset()` returns to. */
   setInitialValue(value: unknown) {
+    this.syncRows(this.form, value);
     this.form.patchValue(value as object);
     this.form.markAsPristine();
     this.defaultValues = this.values();
@@ -463,6 +533,7 @@ export class FormService implements TriggerContext {
   }
 
   reset() {
+    this.syncRows(this.form, this.defaultValues);
     this.form.reset(this.defaultValues);
   }
 

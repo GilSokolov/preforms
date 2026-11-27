@@ -3,6 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   provideZonelessChangeDetection,
+  signal,
   ViewChild,
 } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
@@ -22,10 +23,11 @@ import { NATIVE_FORM_ELEMENTS } from "./fields";
   selector: "app-host",
   imports: [Preforms],
   providers: [NATIVE_FORM_ELEMENTS],
-  template: `<preforms [fields]="fields" />`,
+  template: `<preforms [fields]="fields" [value]="value()" />`,
 })
 class HostComponent {
   fields: FormElement[] = [];
+  value = signal<unknown>(undefined);
   @ViewChild(Preforms) preforms!: Preforms;
 }
 
@@ -47,13 +49,14 @@ async function settle(fixture: { detectChanges(): void; whenStable(): Promise<un
   }
 }
 
-async function render(fields: FormElement[]) {
+async function render(fields: FormElement[], value?: unknown) {
   TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
   stripExternalStyles();
   inlineFieldArrayTemplate();
 
   const fixture = TestBed.createComponent(HostComponent);
   fixture.componentInstance.fields = fields;
+  fixture.componentInstance.value.set(value);
   fixture.detectChanges();
   await settle(fixture);
 
@@ -70,6 +73,14 @@ async function render(fields: FormElement[]) {
   return {
     el,
     click,
+    setValue: async (v: unknown) => {
+      fixture.componentInstance.value.set(v);
+      await settle(fixture);
+    },
+    reset: async () => {
+      fixture.componentInstance.preforms.onReset();
+      await settle(fixture);
+    },
     form: () => fixture.componentInstance.preforms.form,
     rows: () => el.querySelectorAll(".preforms-array-item").length,
     names: () =>
@@ -349,6 +360,92 @@ describe("FieldArray (native)", () => {
     it("adds no rows by default", async () => {
       const { rows } = await render([items()]);
       expect(rows()).toBe(0);
+    });
+  });
+  describe("restoring rows", () => {
+    const abc = { items: [{ name: "a" }, { name: "b" }, { name: "c" }] };
+
+    it("builds the rows of a [value] bound at start", async () => {
+      const { rows, names, form } = await render([items()], abc);
+      expect(rows()).toBe(3);
+      expect(names()).toEqual(["a", "b", "c"]);
+      expect(form().value).toEqual(abc);
+    });
+
+    it("builds the rows of a [value] that arrives later", async () => {
+      const { rows, names, setValue } = await render([items()]);
+      await setValue(abc);
+      expect(rows()).toBe(3);
+      expect(names()).toEqual(["a", "b", "c"]);
+    });
+
+    it("removes rows a smaller [value] does not have", async () => {
+      const { rows, names, setValue } = await render([items()], abc);
+      await setValue({ items: [{ name: "x" }] });
+      expect(rows()).toBe(1);
+      expect(names()).toEqual(["x"]);
+    });
+
+    it("clears the rows on an explicit empty array", async () => {
+      const { rows, setValue } = await render([items()], abc);
+      await setValue({ items: [] });
+      expect(rows()).toBe(0);
+    });
+
+    it("leaves the rows alone when the key is missing", async () => {
+      const { rows, setValue } = await render(
+        [items(), new TextField({ key: "title", label: "Title" })],
+        abc,
+      );
+      await setValue({ title: "t" });
+      expect(rows()).toBe(3);
+    });
+
+    it("reset() removes added rows and restores removed ones", async () => {
+      const { rows, names, add, remove, reset } = await render([items()], abc);
+      await add();
+      await reset();
+      expect(rows()).toBe(3);
+      await remove(0);
+      await remove(0);
+      await reset();
+      expect(names()).toEqual(["a", "b", "c"]);
+    });
+
+    it("reset() returns to the seeded rows of the field", async () => {
+      const { rows, names, add, reset } = await render([
+        items({ value: [{ name: "s" }] }),
+      ]);
+      await add();
+      await reset();
+      expect(rows()).toBe(1);
+      expect(names()).toEqual(["s"]);
+    });
+
+    it("rebuilds the rows of a nested array", async () => {
+      const nested = new FieldArray({
+        key: "groups",
+        label: "Groups",
+        addButton: true,
+        fields: [
+          new TextField({ key: "title", label: "Title" }),
+          new FieldArray({
+            key: "tags",
+            label: "Tags",
+            addButton: true,
+            fields: [new TextField({ key: "tag", label: "Tag" })],
+          }),
+        ],
+      });
+      const value = {
+        groups: [
+          { title: "g1", tags: [{ tag: "x" }, { tag: "y" }] },
+          { title: "g2", tags: [{ tag: "z" }] },
+        ],
+      };
+      const { form, setValue } = await render([nested]);
+      await setValue(value);
+      expect(form().value).toEqual(value);
     });
   });
 });

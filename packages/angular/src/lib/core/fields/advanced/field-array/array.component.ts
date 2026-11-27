@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, OnDestroy, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { FormArray, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 import {
@@ -13,6 +13,7 @@ import {
   FieldRegistration,
   FormFactoryService,
 } from "../../../services/form-factory.service";
+import { FormService } from "../../../services/form.service";
 import { FormStateService } from "../../../services/form-state.service";
 import { BaseFieldComponent } from "../../base/base-field.component";
 import { PreformsFieldGroupComponent } from "../../base/preforms-field-group.component";
@@ -43,6 +44,9 @@ export class ArrayComponent
 {
   private factoryService = inject(FormFactoryService);
   private stateService = inject(FormStateService);
+  private formService = inject(FormService);
+  private cd = inject(ChangeDetectorRef);
+  private unregisterRows?: () => void;
 
   /**
    * The instantiated rows, in render order. Each one holds the very object
@@ -87,14 +91,32 @@ export class ArrayComponent
     );
     while (this.rows.length < wanted) this.add();
     this.array.patchValue(this.field.value);
+    // A later `[value]` or `reset()` makes the rows follow it; one applied before this
+    // array mounted is waiting here.
+    const { pending, unregister } = this.formService.registerRows(this.array, (value) =>
+      this.syncRows(value),
+    );
+    this.unregisterRows = unregister;
+    if (pending) this.syncRows(pending);
+    this.formService.rowsSeeded(this.array);
+  }
+
+  /** Adds or removes rows at the end until there are `value.length`, then patches the values. */
+  syncRows(value: unknown[]): void {
+    while (this.rows.length > value.length) this.remove(this.rows.length - 1, false);
+    while (this.rows.length < value.length) this.add(value[this.rows.length], false);
+    this.array.patchValue(value);
+    // Called from outside the template, which would not mark this view for check.
+    this.cd.markForCheck();
   }
 
   ngOnDestroy(): void {
+    this.unregisterRows?.();
     this.rows.forEach((row) => this.unregister(row));
   }
 
   /** Adds a new group to the array */
-  add(rowValue?: unknown): void {
+  add(rowValue?: unknown, emit = true): void {
     if (!this.field.fields) throw new Error("Missing template configuration");
 
     const index = this.rows.length;
@@ -111,11 +133,11 @@ export class ArrayComponent
 
     this.array.markAsTouched();
 
-    this.emit("input");
+    if (emit) this.emit("input");
   }
 
   /** Deletes a group and its config entry */
-  remove(index: number): void {
+  remove(index: number, emit = true): void {
     this.array.removeAt(index);
 
     const [removed] = this.rows.splice(index, 1);
@@ -124,7 +146,7 @@ export class ArrayComponent
 
     this.syncIndices();
 
-    this.emit("input");
+    if (emit) this.emit("input");
   }
 
   fields(index: number): FormElement[] {

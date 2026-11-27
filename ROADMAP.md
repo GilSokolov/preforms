@@ -336,8 +336,9 @@ components in native and/or Material (native has no date-range component).
 | ✅ | FLOW-6 | Autosave: a `submit` trigger with `skipValidation: true` (with `on: "change"` and `debounce`) submits without validating; `submitted` has `validated: false`. Cookbook recipe 12. A submit trigger on a non-button field no longer adds that field's name to the data (it overwrote the value). Form-level `schema.triggers` still do not run | S | Specs in `autosave.spec.ts` |
 | ⬜ | FLOW-7 | Nested groups (object values) with typed paths | M | Example |
 | ⬜ | FLOW-8 | Tabs / accordion layout container | S | Native + Material |
-| ✅ | FLOW-9 | Repeat group templates: `minItems`/`maxItems` already validated and limited the buttons; new `defaultRows` (else `minItems`, capped by `maxItems`) sets the rows an array starts with. `reset()` does not restore row counts for arrays (existing behaviour, not part of this step) | S | Specs in `field-array.spec.ts` |
+| ✅ | FLOW-9 | Repeat group templates: `minItems`/`maxItems` already validated and limited the buttons; new `defaultRows` (else `minItems`, capped by `maxItems`) sets the rows an array starts with. (`reset()` row counts: see FLOW-11) | S | Specs in `field-array.spec.ts` |
 | ✅ | FLOW-10 | Field-level `valueTransform` (`trim` on blur, `uppercase`, `lowercase`, `digits`, or an array in order; custom names via `providePreformsValueTransforms()`). Format side (display differs from stored value) is not done | S | Specs in `value-transform.spec.ts` |
+| ✅ | FLOW-11 | Field-array rows follow `[value]` and `reset()`: a restored value adds or removes rows to match (explicit `[]` clears, a missing key is left alone, `minItems`/`maxItems` do not clamp); `reset()` returns to the starting row count. Nested arrays sync outer first | S | Specs in `field-array.spec.ts` |
 
 ### I18N
 | Status | Id | Step | Size | Done when |
