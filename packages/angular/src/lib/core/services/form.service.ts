@@ -2,6 +2,7 @@ import { ChangeDetectorRef, computed, DestroyRef, inject, Injectable, signal } f
 import { defer, finalize, Observable, Subscription } from "rxjs";
 import { AbstractControl, FormArray, FormGroup } from "@angular/forms";
 import {
+  BaseTrigger,
   CrossFieldValidation,
   FetchMode,
   fetchProjection,
@@ -150,6 +151,8 @@ export class FormService implements TriggerContext {
   private adapterRegistry = inject(PreformsLoadAdapterRegistry);
 
   private triggerEngine = new TriggerEngine(this);
+  /** The form's own `schema.triggers` (see `setFormTriggers`). */
+  private formTriggers: FieldTrigger[] = [];
   private readonly appDebug = inject(PREFORMS_DEBUG, { optional: true });
   private readonly fetcher = inject(PREFORMS_FETCHER, { optional: true });
   private readonly fetchPolicy = inject(PREFORMS_FETCH_POLICY, { optional: true });
@@ -159,8 +162,55 @@ export class FormService implements TriggerContext {
   constructor() {
     this.setDebug(undefined);
     this.handleEvents();
+    this.handleFormEvents();
     // Drop pending `debounce` timers, so a trigger cannot fire after the form is gone.
     inject(DestroyRef).onDestroy(() => this.triggerEngine.destroy());
+  }
+
+  /**
+   * Sets the form's own triggers (`schema.triggers`). They run for the form events
+   * `submit`, `reset`, `becomeDirty` and `becomePristine`, and for any field's events
+   * (`source` narrows which fields). A trigger that would act on a field needs a `target`:
+   * with no owning field there is no "self". A `submit` that runs on `submit` would loop.
+   * Both are dropped with a warning in development.
+   */
+  setFormTriggers(triggers: BaseTrigger[] | undefined) {
+    const needsTarget = ["update", "toggle", "validate"];
+    this.formTriggers = ((triggers ?? []) as FieldTrigger[]).filter((trigger) => {
+      const problem =
+        needsTarget.includes(trigger.do) && !trigger.target
+          ? `"${trigger.do}" needs a target`
+          : trigger.do === "submit" && trigger.on === FormEventType.SUBMIT
+            ? 'a "submit" that runs on "submit" would loop'
+            : undefined;
+      if (problem && (typeof ngDevMode === "undefined" || ngDevMode)) {
+        console.warn(`[preforms] form trigger ignored: ${problem}`, trigger);
+      }
+      return !problem;
+    });
+  }
+
+  /** Runs the form's triggers for the form events no field event stands for. */
+  private handleFormEvents() {
+    for (const type of [
+      FormEventType.SUBMIT,
+      FormEventType.RESET,
+      FormEventType.BECOME_DIRTY,
+      FormEventType.BECOME_PRISTINE,
+    ]) {
+      this.eventService
+        .onFormEvent(type)
+        .pipe(this.untilDestroyed())
+        .subscribe(() => {
+          if (!this.formTriggers.length) return;
+          this.triggerEngine.runFieldTriggers(this.formTriggers, {
+            type: type as FieldEventData["type"],
+            id: "",
+            name: "",
+            value: undefined,
+          });
+        });
+    }
   }
 
   /**
@@ -171,7 +221,7 @@ export class FormService implements TriggerContext {
     this.triggerEngine.trace = (on ?? this.appDebug)
       ? (e) =>
           console.debug(
-            `[preforms] ${e.fieldId} ${e.event} → ${e.trigger ? `${e.trigger}: ` : ""}${e.action}` +
+            `[preforms] ${e.fieldId || "(form)"} ${e.event} → ${e.trigger ? `${e.trigger}: ` : ""}${e.action}` +
               `${e.target ? `(${[e.target].flat().join(", ")})` : ""} · ${e.outcome}`,
           )
       : undefined;
@@ -695,6 +745,10 @@ export class FormService implements TriggerContext {
       .pipe(this.untilDestroyed())
       .subscribe((e) => {
         this.emitFormLevel(e);
+
+        if (this.formTriggers.length) {
+          this.triggerEngine.runFieldTriggers(this.formTriggers, e, e.id);
+        }
 
         const listeners = this.stateService.getListeners(e.id);
 

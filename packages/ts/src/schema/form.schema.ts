@@ -57,8 +57,9 @@ export interface FormSchemaConfig {
   enctype?: FormEnctype;
 
   /**
-   * Optional form-level triggers.
-   * Useful for submit, reset, or dialog interactions.
+   * Optional form-level triggers. They run on the form events `submit`, `reset`,
+   * `becomeDirty` and `becomePristine`, and on any field's events (`source` narrows which
+   * fields). `update`, `toggle` and `validate` need a `target`: there is no owning field.
    */
   triggers?: BaseTrigger[];
 }

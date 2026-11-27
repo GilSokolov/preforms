@@ -507,6 +507,7 @@ export class Preforms<
       fields = translateFields(fields, this.translation.translate, this.formSchema.id);
     }
     this.formService.init(fields);
+    this.formService.setFormTriggers(this.formSchema.triggers);
 
     // Keep a shown summary current: a fixed error drops out of it.
     this.statusSub?.unsubscribe();
