@@ -10,6 +10,7 @@
     "test:e2e": "playwright test",
     "check:exports": "pnpm build && publint packages/ts --strict && attw --pack packages/ts --profile node16 && publint dist/angular --strict && attw --pack dist/angular --profile esm-only",
     "size": "pnpm build && node scripts/check-size.mjs",
+    "treeshake": "pnpm build && node scripts/check-treeshake.mjs",
     "docs:api": "typedoc",
     "docs:theming": "node scripts/theming-docs.mjs",
     "roadmap:progress": "node scripts/roadmap-progress.mjs",
