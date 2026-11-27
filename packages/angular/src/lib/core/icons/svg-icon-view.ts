@@ -77,7 +77,7 @@ export class SvgIconView extends IconView {
   private readonly icons = inject(PREFORMS_SVG_ICONS);
 
   get paths(): readonly string[] | undefined {
-    return Object.hasOwn(this.icons, this.name) ? this.icons[this.name] : undefined;
+    return Object.prototype.hasOwnProperty.call(this.icons, this.name) ? this.icons[this.name] : undefined;
   }
 }
 

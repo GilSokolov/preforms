@@ -369,7 +369,7 @@ components in native and/or Material (native has no date-range component).
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
 | ⬜ | TOOL-1 | `ng add @preforms/angular` schematic (installs deps, adds provider) | M | Works on fresh app |
-| ✅ | TOOL-2 | Debug panel: `<preforms-debug [for]="form" />` from `@preforms/angular/debug` shows the live value, state flags, errors and the trigger log (last 50, newest first). `Preforms` gains `traces` (filled only with `[debug]` on) and `state.errors`. Toggle in the `order-form` example. The packaged build was not verified: `pnpm build` already fails in `core` on `Object.hasOwn` (`svg-icon-view.ts`), with or without this change | M | Specs in `debug-panel.spec.ts` |
+| ✅ | TOOL-2 | Debug panel: `<preforms-debug [for]="form" />` from `@preforms/angular/debug` shows the live value, state flags, errors and the trigger log (last 50, newest first). `Preforms` gains `traces` (filled only with `[debug]` on) and `state.errors`. Toggle in the `order-form` example. The packaged `debug` entry builds | M | Specs in `debug-panel.spec.ts` |
 | ✅ | TOOL-3 | Trigger tracing: `<preforms [debug]>` or the `PREFORMS_DEBUG` token logs each trigger that matches an event with `console.debug`, with its outcome (ran, debounced, skipped by source, condition or `once`). `TriggerEngine` takes a `trace` callback, which the TOOL-2 panel can reuse | S | Specs in `trigger-engine.trace.spec.ts` and `trigger-trace.spec.ts` |
 | ⬜ | TOOL-4 | Testing helpers package (`@preforms/angular/testing`: `fillField`, `submit`) | M | Used in own tests |
 | ⬜ | TOOL-5 | Visual builder (drag fields, export JSON) as a separate app | M+ | Prototype only |
