@@ -1,6 +1,6 @@
 # Cookbook
 
-Twelve recipes for forms people actually build. Each one is a problem, the code, and why it works.
+Thirteen recipes for forms people actually build. Each one is a problem, the code, and why it works.
 Read [Concepts](concepts.md) first if "trigger" and "projection" are new words.
 
 The code on this page is the code in
@@ -27,6 +27,7 @@ example app (`pnpm start:example`, folder `example-app/src/app/examples`).
 10. [A form that comes from a server as JSON](#10-a-form-that-comes-from-a-server-as-json)
 11. [A rich-text field, loaded only when used](#11-a-rich-text-field-loaded-only-when-used)
 12. [Autosave a draft](#12-autosave-a-draft)
+13. [Keep a draft across reloads](#13-keep-a-draft-across-reloads)
 
 ## 1. Login form
 
@@ -486,6 +487,65 @@ validates). The trigger is plain data, so a server can send it in the form JSON 
 The form counts as saved after each autosave (`dirty` turns false), so the leave guard of recipe 7
 stops warning. Put the trigger on each field you want to react to; it can name a `source` to
 listen to others.
+
+## 13. Keep a draft across reloads
+
+**Problem:** the user closes the tab half way through; when they come back the form should be
+where they left it, rows of a repeating group included.
+
+<!-- recipe: draft -->
+```ts
+const DRAFT_KEY = "draft:post";
+
+const autosave = {
+  on: FieldEventType.CHANGE,
+  do: TriggerAction.SUBMIT,
+  skipValidation: true,
+  debounce: 800,
+} as const;
+
+@Component({
+  imports: [Preforms],
+  providers: [NATIVE_FORM_ELEMENTS],
+  template: `<preforms [fields]="fields" [value]="draft" (submitted)="onSubmitted($event)" />`,
+})
+export class PostPage {
+  // Read once, before the form renders; `null` (no draft yet) leaves the form empty.
+  draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null");
+
+  fields = [
+    new TextField({ key: "title", label: "Title", triggers: [autosave] }),
+    new FieldArray({
+      key: "tags",
+      label: "Tags",
+      addButton: true,
+      removeButton: true,
+      fields: [new TextField({ key: "tag", label: "Tag", triggers: [autosave] })],
+    }),
+    new TextField({ key: "body", label: "Body", required: true, triggers: [autosave] }),
+    new Submit("Publish"),
+  ];
+
+  onSubmitted(e: PreformsSubmitEvent<unknown>) {
+    if (e.validated === false) {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(e.raw)); // an autosave
+    } else {
+      publish(e.raw); // the Publish button, which validated
+      localStorage.removeItem(DRAFT_KEY);
+    }
+  }
+}
+```
+
+The loop is recipe 12's autosave plus three steps: **save** the form's `raw` value in `(submitted)`
+when `validated === false`, **restore** it by binding the stored value to `[value]`, and **clear**
+it after the real submit (`validated` is absent). `[value]` also rebuilds the rows of a field array
+to match the draft, and a later `reset()` returns to the restored state.
+
+Replace `localStorage` with `sessionStorage` or your own API as needed. Clear the draft only once
+the publish has succeeded, or a failed request loses it. The autosave trigger sits on each field
+that should save; a row's field carries it too, so adding a tag alone does not save until the user
+types in it.
 
 ## Where next
 

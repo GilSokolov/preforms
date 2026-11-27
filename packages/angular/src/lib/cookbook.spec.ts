@@ -8,7 +8,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { Routes } from "@angular/router";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import { PREFORMS_FETCHER, Preforms } from "@preforms/angular/core";
+import { PREFORMS_FETCHER, Preforms, PreformsSubmitEvent } from "@preforms/angular/core";
 import { canDeactivatePreforms, HasPreforms } from "@preforms/angular/router";
 import {
   Aggregate,
@@ -276,6 +276,51 @@ const draftFields = [
 ];
 //#endregion
 
+declare function publish(value: unknown): void;
+
+//#region recipe draft
+const DRAFT_KEY = "draft:post";
+
+const autosave = {
+  on: FieldEventType.CHANGE,
+  do: TriggerAction.SUBMIT,
+  skipValidation: true,
+  debounce: 800,
+} as const;
+
+@Component({
+  imports: [Preforms],
+  providers: [NATIVE_FORM_ELEMENTS],
+  template: `<preforms [fields]="fields" [value]="draft" (submitted)="onSubmitted($event)" />`,
+})
+export class PostPage {
+  // Read once, before the form renders; `null` (no draft yet) leaves the form empty.
+  draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null");
+
+  fields = [
+    new TextField({ key: "title", label: "Title", triggers: [autosave] }),
+    new FieldArray({
+      key: "tags",
+      label: "Tags",
+      addButton: true,
+      removeButton: true,
+      fields: [new TextField({ key: "tag", label: "Tag", triggers: [autosave] })],
+    }),
+    new TextField({ key: "body", label: "Body", required: true, triggers: [autosave] }),
+    new Submit("Publish"),
+  ];
+
+  onSubmitted(e: PreformsSubmitEvent<unknown>) {
+    if (e.validated === false) {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(e.raw)); // an autosave
+    } else {
+      publish(e.raw); // the Publish button, which validated
+      localStorage.removeItem(DRAFT_KEY);
+    }
+  }
+}
+//#endregion
+
 //#region recipe from-json
 // On the server
 const json = JSON.stringify(
@@ -473,6 +518,32 @@ describe("cookbook recipes", () => {
     expect(draftFields[0]).toMatchObject({ triggers: [{ do: "submit", skipValidation: true, debounce: 800 }] });
   });
 
+  it("draft: a saved draft restores its field-array rows", async () => {
+    localStorage.setItem(
+      DRAFT_KEY,
+      JSON.stringify({ title: "Hi", tags: [{ tag: "a" }, { tag: "b" }], body: "" }),
+    );
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    stripExternalStyles();
+    inlineFieldArrayTemplate();
+    const fixture = TestBed.createComponent(PostPage);
+    fixture.detectChanges();
+    await settle(fixture);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll(".preforms-array-item").length).toBe(2);
+    expect((el.querySelector('input[name="title"]') as HTMLInputElement).value).toBe("Hi");
+    localStorage.clear();
+  });
+
+  it("draft: an autosave stores, the real submit publishes and clears", () => {
+    localStorage.clear();
+    const page = new PostPage();
+    page.onSubmitted({ data: new FormData(), raw: { title: "x" }, validated: false });
+    expect(JSON.parse(localStorage.getItem(DRAFT_KEY)!)).toEqual({ title: "x" });
+    expect(() => page.onSubmitted({ data: new FormData(), raw: { title: "x" } })).toThrow();
+    localStorage.clear();
+  });
+
   it("from json: a form sent as JSON renders", async () => {
     const { el } = await render(form.fields);
     expect(el.querySelector('input[name="email"]')).not.toBeNull();
@@ -481,4 +552,4 @@ describe("cookbook recipes", () => {
 });
 
 // Keep the compile-only recipes referenced so a lint rule never drops them.
-export const compiledOnly = { save, routes };
+export const compiledOnly = { save, routes, PostPage };
