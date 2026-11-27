@@ -68,7 +68,7 @@ describe("normalizeForm", () => {
   });
 
   it("keeps what is already set", () => {
-    const input = [{ component: "input", kind: "field", key: "a", id: "x", name: "n", label: "", autocomplete: "off" }];
+    const input = [{ component: "input", className: "mine", kind: "field", key: "a", id: "x", name: "n", label: "", autocomplete: "off" }];
     expect(normalizeForm(input)).toEqual(input);
   });
 

@@ -61,7 +61,7 @@ const AUTOCOMPLETE_BY_TYPE: Record<string, string> = { email: "email", tel: "tel
  * Accepts the field list, or an object with `fields` (a `FormSchema` as JSON). For each field:
  *
  * - `component` is brought to its current name (`form-title` becomes `title`)
- * - `kind` is set from the component
+ * - `kind` is set from the component, and `className` defaults to the component name
  * - `id` is set from `key`, or to `<component>-<n>` for a field with neither
  * - `name` is set from `key`, and `label` from `key` in Title Case
  * - `autocomplete` is set for `email` and `tel` inputs
@@ -87,6 +87,8 @@ export function normalizeForm<T>(form: T): T {
     const raw = out["component"];
     const component = isText(raw) ? canonicalComponent(raw) : undefined;
     if (component !== undefined) out["component"] = component;
+
+    if (component !== undefined && !isText(out["className"])) out["className"] = component;
 
     if (component !== undefined && !isText(out["kind"])) {
       const kind = kindOf(component, out);
