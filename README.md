@@ -478,7 +478,11 @@ those, so a `pattern` behaves the same before and after. What does not come thro
 - **Regular expression flags** (`/abc/i` becomes `abc`). Put the case-insensitive part in
   the expression, as `[Aa][Bb][Cc]`.
 - **Function conditions** (`condition: (ctx) => ...`) and `Date` values. Use an operator
-  condition, and an ISO string for dates.
+  condition, and an ISO string for dates. An operator condition tests the value that
+  fired the trigger; add `field` to test another field instead, as a function does with
+  `ctx.values()`: `condition: { field: "country", operator: "eq", value: "NL" }` (a dotted
+  path such as `address.country` reaches into a group). `validateForm(form, { json: true })`
+  reports any function left in a form, and a `field` that matches no key.
 - **Class instances as such.** The parsed form is plain data, which is all `<preforms>`
   needs; `instanceof TextField` is false on it.
 

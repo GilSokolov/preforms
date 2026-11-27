@@ -127,7 +127,8 @@
           "required": ["operator"],
           "properties": {
             "operator": { "$ref": "#/$defs/operator" },
-            "value": {}
+            "value": {},
+            "field": { "type": "string" }
           },
           "additionalProperties": false
         }

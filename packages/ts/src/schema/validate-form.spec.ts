@@ -308,3 +308,49 @@ describe("validateForm old trigger action names", () => {
     expect(validateForm([field, other]).map((i) => i.code)).toContain("fetch-target-ignored");
   });
 });
+
+describe("validateForm JSON conditions", () => {
+  const withCondition = (condition: unknown) => [
+    { component: "input", id: "a", key: "a", triggers: [{ on: "change", do: "validate", condition }] },
+    { component: "input", id: "country", key: "country" },
+  ];
+
+  it("accepts a condition on a field that exists", () => {
+    const issues = validateForm(withCondition({ field: "country", operator: "eq", value: "NL" }));
+    expect(issues).toEqual([]);
+  });
+
+  it("reports a condition on a field that does not", () => {
+    const issues = validateForm(withCondition({ field: "contry", operator: "eq", value: "NL" }));
+    expect(issues).toMatchObject([{ path: "fields[0].triggers[0].condition.field", code: "unknown-condition-field" }]);
+  });
+
+  it("accepts a dotted path whose first part is a group", () => {
+    const form = [
+      { component: "group", id: "address", key: "address", fields: [] },
+      { component: "input", id: "a", key: "a", triggers: [{ on: "change", do: "validate", condition: { field: "address.zip", operator: "empty" } }] },
+    ];
+    expect(validateForm(form)).toEqual([]);
+  });
+
+  it("allows a function condition unless the form must be JSON", () => {
+    const form = withCondition(() => true);
+    expect(validateForm(form)).toEqual([]);
+    expect(validateForm(form, { json: true })).toMatchObject([
+      { path: "fields[0].triggers[0].condition", code: "function-value", severity: "error" },
+    ]);
+  });
+
+  it("finds a function anywhere, in a class-built form too", () => {
+    const field = new TextField({
+      key: "a",
+      triggers: [{ on: "change", do: "validate", condition: () => true }] as never,
+    });
+    expect(validateForm({ fields: [field] }, { json: true }).map((i) => i.code)).toEqual(["function-value"]);
+  });
+
+  it("passes a form that is plain JSON", () => {
+    const form = withCondition({ field: "country", operator: "eq", value: "NL" });
+    expect(validateForm(JSON.parse(JSON.stringify(form)), { json: true })).toEqual([]);
+  });
+});

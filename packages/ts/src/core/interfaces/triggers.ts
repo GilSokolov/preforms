@@ -26,7 +26,14 @@ export type ConditionValue<T> =
   | OneOrMany<T>
   | {
       operator: ComparisonOperator | `${ComparisonOperator}`;
-      value: OneOrMany<T>;
+      /** What to compare against. Not needed for `empty` and `notEmpty`. */
+      value?: OneOrMany<T>;
+      /**
+       * The key (or dotted path, such as `address.country`) of the field to test. Without it
+       * the condition tests the value that fired the trigger. This is what lets a condition
+       * written as JSON look at another field, as a function does with `ctx.values()`.
+       */
+      field?: string;
     }
   | ((ctx: ConditionContext) => boolean);
 

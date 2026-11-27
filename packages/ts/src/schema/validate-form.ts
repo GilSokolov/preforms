@@ -21,7 +21,9 @@ export type FormIssueCode =
   | "unknown-trigger-source"
   | "unknown-placeholder"
   | "fetch-target-ignored"
-  | "empty-options";
+  | "empty-options"
+  | "unknown-condition-field"
+  | "function-value";
 
 export interface FormIssue {
   /** Where the problem is, such as `fields[2].triggers[0].target`. */
@@ -40,6 +42,12 @@ export interface ValidateFormOptions {
    * fields), so they are not reported as unknown.
    */
   components?: readonly string[];
+  /**
+   * Check the form as one that must be plain JSON, such as one a server sends or a model
+   * writes: a function anywhere in it (a `condition` function, a callback) is an error,
+   * since it cannot be stored or sent. Leave it off for a form built in code.
+   */
+  json?: boolean;
 }
 
 /** Component names the shipped renderers (and the captcha and value-control entries) draw. */
@@ -110,6 +118,24 @@ interface Scope {
 
 const newScope = (): Scope => ({ ids: new Map(), keys: new Map(), radios: new Set() });
 
+/** Reports every function value in a form, with the path of the first level it sits at. */
+function findFunctions(value: unknown, path: string, issues: FormIssue[], seen: WeakSet<object>): void {
+  if (typeof value === "function") {
+    issues.push({
+      path: path || "(form)",
+      code: "function-value",
+      severity: "error",
+      message: "A function cannot be written as JSON, so it is lost when the form is stored or sent.",
+      fix: "Use a JSON form of it: a `condition` of `{ field, operator, value }` instead of a function.",
+    });
+    return;
+  }
+  if (typeof value !== "object" || value === null || seen.has(value)) return;
+  seen.add(value);
+  if (Array.isArray(value)) value.forEach((item, i) => findFunctions(item, `${path}[${i}]`, issues, seen));
+  else for (const [k, v] of Object.entries(value)) findFunctions(v, path ? `${path}.${k}` : k, issues, seen);
+}
+
 /**
  * Checks a form and returns the problems it finds, an empty array when there are none.
  *
@@ -127,6 +153,8 @@ export function validateForm(form: unknown, options: ValidateFormOptions = {}): 
   const issues: FormIssue[] = [];
   const fields = Array.isArray(form) ? form : isNode(form) ? form["fields"] : undefined;
   if (!Array.isArray(fields)) return issues;
+
+  if (options.json) findFunctions(form, Array.isArray(form) ? "fields" : "", issues, new WeakSet());
 
   const known = new Set([...BUILT_IN_COMPONENTS, ...(options.components ?? [])]);
   const idsAnywhere = new Set<string>();
@@ -268,6 +296,20 @@ export function validateForm(form: unknown, options: ValidateFormOptions = {}): 
                 });
               }
             }
+          }
+        }
+
+        const condition = trigger["condition"];
+        if (isNode(condition) && typeof condition["field"] === "string" && condition["field"]) {
+          const field = condition["field"];
+          if (!rootKeys.has(baseOf(field))) {
+            add({
+              path: `${at}.condition.field`,
+              code: "unknown-condition-field",
+              severity: "error",
+              message: `No field has the key "${field}", so the condition tests nothing and the trigger never fires.`,
+              fix: "Set `field` to the key of a field in the form (a dotted path such as `address.country` for one inside a group).",
+            });
           }
         }
 
