@@ -201,7 +201,11 @@ export class TriggerEngine {
         break;
 
       case TriggerAction.SUBMIT:
-        this.context.submit(event.id);
+        if (trigger.skipValidation) {
+          this.context.submit(event.id, { skipValidation: true });
+        } else {
+          this.context.submit(event.id);
+        }
         break;
 
       case TriggerAction.RESET:

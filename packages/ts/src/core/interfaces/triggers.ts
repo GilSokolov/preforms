@@ -133,7 +133,12 @@ export interface ValidateTrigger<T = any> extends BaseTrigger<T> {
  */
 export interface SubmitTrigger<T = any> extends BaseTrigger<T> {
   do: TriggerAction.SUBMIT | `${TriggerAction.SUBMIT}`;
-  // additional properties like submit handler could be added here
+  /**
+   * Submit without validating: no errors are shown and an invalid form goes through, as
+   * with a `formnovalidate` button. With `on: "change"` and a `debounce` this is autosave.
+   * The `submitted` event then has `validated: false`.
+   */
+  skipValidation?: boolean;
 }
 
 /**

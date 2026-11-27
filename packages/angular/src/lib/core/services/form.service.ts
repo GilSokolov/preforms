@@ -309,8 +309,11 @@ export class FormService implements TriggerContext {
     this.form.markAllAsTouched();
   }
 
-  submit(sourceId?: string): void {
-    this.eventService.emitFormEvent(FormEventType.REQUEST_SUBMIT, { sourceId });
+  submit(sourceId?: string, options?: { skipValidation?: boolean }): void {
+    this.eventService.emitFormEvent(FormEventType.REQUEST_SUBMIT, {
+      sourceId,
+      ...(options?.skipValidation ? { skipValidation: true } : {}),
+    });
   }
 
   fetch(
@@ -508,14 +511,17 @@ export class FormService implements TriggerContext {
     }
   }
 
-  getMetadata(event?: SubmitEvent | { sourceId?: string }): SubmitMetadata {
+  getMetadata(event?: SubmitEvent | { sourceId?: string; skipValidation?: boolean }): SubmitMetadata {
     if (event && "sourceId" in event) {
       // Submit requested by a trigger: describe the source button from its config.
       const field = event.sourceId
         ? this.stateService.get(event.sourceId)?.field
         : undefined;
-      const name = field && "name" in field ? (field.name as string) : undefined;
-      if (!field || !name) return {};
+      // Only a button is a submitter: a text field whose trigger submits must not add
+      // its own name to the data (that would overwrite its value).
+      if (!field || field.kind !== "button") return {};
+      const name = "name" in field ? (field.name as string) : undefined;
+      if (!name) return {};
       const value = "value" in field ? (field.value as unknown) : undefined;
 
       return {

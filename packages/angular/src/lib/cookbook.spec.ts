@@ -262,6 +262,20 @@ async function save(form: Preforms, value: Record<string, unknown>) {
 }
 //#endregion
 
+//#region recipe autosave
+const draftFields = [
+  new TextField({
+    key: "title",
+    label: "Title",
+    triggers: [
+      { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT, skipValidation: true, debounce: 800 },
+    ],
+  }),
+  new TextField({ key: "body", label: "Body", required: true }),
+  new Submit("Publish"),
+];
+//#endregion
+
 //#region recipe from-json
 // On the server
 const json = JSON.stringify(
@@ -453,6 +467,10 @@ describe("cookbook recipes", () => {
     expect(host.preforms.setErrors({ email: "is already taken", nothing: "x" })).toEqual(["nothing"]);
     await settle(fixture);
     expect(el.textContent).toContain("is already taken");
+  });
+
+  it("autosave: the change trigger skips validation (run in native/autosave.spec.ts)", () => {
+    expect(draftFields[0]).toMatchObject({ triggers: [{ do: "submit", skipValidation: true, debounce: 800 }] });
   });
 
   it("from json: a form sent as JSON renders", async () => {

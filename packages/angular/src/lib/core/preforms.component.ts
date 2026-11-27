@@ -408,10 +408,13 @@ export class Preforms<
   }
 
   @FormEvent(FormEventType.REQUEST_SUBMIT)
-  onSubmit(event?: SubmitEvent | { sourceId?: string }): void {
+  onSubmit(event?: SubmitEvent | { sourceId?: string; skipValidation?: boolean }): void {
     const submitter = event && "submitter" in event ? event.submitter : null;
-    const skipValidation =
+    const skipFromButton =
       submitter instanceof HTMLButtonElement && submitter.formNoValidate;
+    // A trigger with `skipValidation` (autosave) asks for the same thing.
+    const skipValidation =
+      skipFromButton || (!!event && "skipValidation" in event && !!event.skipValidation);
 
     if (this.formService.submitBlocked()) return;
 
@@ -437,11 +440,14 @@ export class Preforms<
     }
 
     // A novalidate dialog button is a cancel: dismiss without submitting.
-    if (skipValidation && meta.method === "dialog") return;
+    if (skipFromButton && meta.method === "dialog") return;
 
     // Before the outputs, so a handler that navigates away finds the form clean.
     this.formService.markSaved();
-    this.submitted.emit(this.formService.getEventPayload<T>(meta));
+    this.submitted.emit({
+      ...this.formService.getEventPayload<T>(meta),
+      ...(skipValidation ? { validated: false } : {}),
+    });
     this.submittedData.emit(this.formService.values<T>(meta.buttonData));
     // After both outputs have read the values, so a field can drop single-use state.
     this.__eventService.emitFormEvent(FormEventType.SUBMIT, { type: FormEventType.SUBMIT });

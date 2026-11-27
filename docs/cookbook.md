@@ -1,6 +1,6 @@
 # Cookbook
 
-Eleven recipes for forms people actually build. Each one is a problem, the code, and why it works.
+Twelve recipes for forms people actually build. Each one is a problem, the code, and why it works.
 Read [Concepts](concepts.md) first if "trigger" and "projection" are new words.
 
 The code on this page is the code in
@@ -26,6 +26,7 @@ example app (`pnpm start:example`, folder `example-app/src/app/examples`).
 9. [A multi-step wizard](#9-a-multi-step-wizard)
 10. [A form that comes from a server as JSON](#10-a-form-that-comes-from-a-server-as-json)
 11. [A rich-text field, loaded only when used](#11-a-rich-text-field-loaded-only-when-used)
+12. [Autosave a draft](#12-autosave-a-draft)
 
 ## 1. Login form
 
@@ -455,6 +456,36 @@ Three things to know before you ship it:
   Quill's editor has none, so also give the editor an `aria-label` for screen readers.
 
 Only components you registered can be loaded this way; see [Security](security.md).
+
+## 12. Autosave a draft
+
+**Problem:** save what the user has typed every so often, without showing errors on a form that
+is still half filled in.
+
+<!-- recipe: autosave -->
+```ts
+const draftFields = [
+  new TextField({
+    key: "title",
+    label: "Title",
+    triggers: [
+      { on: FieldEventType.CHANGE, do: TriggerAction.SUBMIT, skipValidation: true, debounce: 800 },
+    ],
+  }),
+  new TextField({ key: "body", label: "Body", required: true }),
+  new Submit("Publish"),
+];
+```
+
+A `submit` trigger with `skipValidation: true` submits without validating, like a
+`formnovalidate` button: an invalid form goes through and no error appears. With `on: "change"` and
+a `debounce` it fires once the user pauses. Handle it in `(submitted)`: the event has
+`validated: false`, so you can tell a draft from the real submit (the Publish button, which
+validates). The trigger is plain data, so a server can send it in the form JSON like any other.
+
+The form counts as saved after each autosave (`dirty` turns false), so the leave guard of recipe 7
+stops warning. Put the trigger on each field you want to react to; it can name a `source` to
+listen to others.
 
 ## Where next
 

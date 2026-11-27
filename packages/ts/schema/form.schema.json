@@ -181,6 +181,7 @@
         "priority": { "type": "number" },
         "debounce": { "type": "number", "minimum": 0 },
         "once": { "type": "boolean" },
+        "skipValidation": { "type": "boolean", "description": "For `submit`: submit without validating, e.g. to autosave." },
         "fetchUrl": { "type": "string" },
         "mode": { "enum": ["patch", "replace", "merge"] },
         "projection": {

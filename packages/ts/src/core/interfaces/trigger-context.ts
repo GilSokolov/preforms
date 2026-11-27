@@ -5,7 +5,7 @@ import { FieldUIState } from "./ui-config";
 export interface TriggerContext {
   values(): object;
   /** `sourceId` is the field (e.g. a button) whose trigger requested the submit. */
-  submit(sourceId?: string): void;
+  submit(sourceId?: string, options?: { skipValidation?: boolean }): void;
   reset(): void;
   fetch(
     url: string,

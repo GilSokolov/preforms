@@ -83,3 +83,20 @@ describe("TriggerEngine trace", () => {
     expect(ctx.reset).toHaveBeenCalled();
   });
 });
+
+describe("TriggerEngine submit skipValidation", () => {
+  it("asks the context to submit without validating", () => {
+    const ctx = context();
+    new TriggerEngine(ctx).runFieldTriggers(
+      [{ on: "change", do: TriggerAction.SUBMIT, skipValidation: true }],
+      event(),
+    );
+    expect(ctx.submit).toHaveBeenCalledWith("country", { skipValidation: true });
+  });
+
+  it("submits as before without it", () => {
+    const ctx = context();
+    new TriggerEngine(ctx).runFieldTriggers([{ on: "change", do: TriggerAction.SUBMIT }], event());
+    expect(ctx.submit).toHaveBeenCalledWith("country");
+  });
+});
