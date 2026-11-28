@@ -486,6 +486,21 @@ those, so a `pattern` behaves the same before and after. What does not come thro
 - **Class instances as such.** The parsed form is plain data, which is all `<preforms>`
   needs; `instanceof TextField` is false on it.
 
+### A strict schema for models
+
+`@preforms/ts/form.strict.schema.json` describes a form for structured output, where the API
+forces a model's answer to match a schema. Every object is closed, each built-in component has
+its own definition (so a `divider` cannot take `options`, and a `button` needs a `type`), triggers
+are one shape per action, and a condition is `{ field, operator, value }`. `id`, `name`, `label`
+and `kind` are optional: run the answer through `normalizeForm`, then `validateForm(form, { json: true })`.
+
+It is a subset on purpose, written for strict modes that need closed objects (Anthropic's
+structured outputs). OpenAI's strict mode also wants every property listed as required, which
+this schema does not do. Left out: custom components, `external` fields, and the open maps
+`data`, `style`, `meta` and `errors` (`aria` lists the usual attributes). Controls share one set
+of settings, so a checkbox accepts `maxLength`; use `form.schema.json` to describe a form you
+write yourself. Regenerate with `pnpm build:schema` in `packages/ts`; a spec fails if the file is stale.
+
 ## Fields from a JSON Schema
 
 If your backend already describes a payload with JSON Schema, build the form from it:
