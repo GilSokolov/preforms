@@ -354,3 +354,22 @@ describe("validateForm JSON conditions", () => {
     expect(validateForm(JSON.parse(JSON.stringify(form)), { json: true })).toEqual([]);
   });
 });
+
+describe("validateForm validateAsync URLs", () => {
+  const field = (fetchUrl: string) => ({
+    component: "input",
+    id: "name",
+    key: "name",
+    triggers: [{ on: "change", do: "validateAsync", fetchUrl }],
+  });
+
+  it("reports a placeholder that matches no field key", () => {
+    expect(validateForm([field("/check/{nmae}")])).toMatchObject([
+      { path: "fields[0].triggers[0].fetchUrl", code: "unknown-placeholder", severity: "error" },
+    ]);
+  });
+
+  it("accepts a placeholder that matches a key, and `$value`", () => {
+    expect(validateForm([field("/check/{name}?v=$value")])).toEqual([]);
+  });
+});
