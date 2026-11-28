@@ -494,6 +494,19 @@ its own definition (so a `divider` cannot take `options`, and a `button` needs a
 are one shape per action, and a condition is `{ field, operator, value }`. `id`, `name`, `label`
 and `kind` are optional: run the answer through `normalizeForm`, then `validateForm(form, { json: true })`.
 
+To use it in code, import the constant and the matching type from `@preforms/ts/json-schema`
+(a separate entry, so it adds nothing to an app that does not import it):
+
+```ts
+import { FORM_JSON_SCHEMA, type Form } from "@preforms/ts/json-schema";
+
+// pass FORM_JSON_SCHEMA as the schema of a structured-output call, then:
+const form: Form = JSON.parse(answer);
+```
+
+`Form` is generated from the same schema, so it accepts what the schema accepts: an unknown
+component or a `divider` with `options` is a compile error.
+
 It is a subset on purpose, written for strict modes that need closed objects (Anthropic's
 structured outputs). OpenAI's strict mode also wants every property listed as required, which
 this schema does not do. Left out: custom components, `external` fields, and the open maps
