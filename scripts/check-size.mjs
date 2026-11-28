@@ -1,42 +1,55 @@
 // QUAL-4: fail when a published @preforms/angular entry point grows past its budget.
 //
-// Measures the gzip size of the built ESM file in dist/angular (what a consumer's bundler
-// receives), not a tree-shaken app bundle. Run `pnpm build` first.
+// Measures each built ESM file in dist/angular minified (esbuild) then gzipped: roughly what
+// a user downloads for it. Comments and formatting do not count, so documenting code never
+// fails this. It is not a tree-shaken app bundle. Run `pnpm build` first.
 //
-// Budgets sit about 10% above the size on 2026-11-20. Raise one on purpose, in the same
-// change that grows it, so the increase is reviewed.
-import { readFileSync } from "node:fs";
-import { gzipSync } from "node:zlib";
+// Budgets sit about 10% above the size on 2026-11-28. Raise one on purpose, in the same
+// change that grows it, so the increase is reviewed. (Before that date the unminified file
+// was measured, so older figures do not compare.)
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
+const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = fileURLToPath(new URL("../dist/angular/fesm2022/", import.meta.url));
 
 const budgets = {
-  // 34.5 kB (2026-11-23). Was 31 kB at UX-6; the dirty guard, `state` signals, `[disabled]`/
-  // `[readonly]`, `[(value)]`, `setErrors`, the form events, `touchAll` and `fieldState`
-  // added about 4 kB over 12 commits without a raise, so this one covers them all.
-  "preforms-angular-core.mjs": 38 * 1024,
-  "preforms-angular-native.mjs": 16 * 1024, // 15.5 kB (the otp field added 1.3)
-  "preforms-angular-material.mjs": 10.5 * 1024, // 10.4 kB (select chips added 0.7)
+  "preforms-angular-core.mjs": 29.5 * 1024, // 26.7 kB
+  "preforms-angular-native.mjs": 14 * 1024, // 12.7 kB
+  "preforms-angular-material.mjs": 10 * 1024, // 9.0 kB
 };
+
+/** The file minified the way an app's build would, without bundling its imports. */
+function minify(path) {
+  const run = spawnSync(
+    "pnpm",
+    ["exec", "esbuild", `"${path}"`, "--minify", "--legal-comments=none", "--log-level=warning"],
+    { cwd: root, encoding: "utf8", shell: true, maxBuffer: 32 * 1024 * 1024 },
+  );
+  if (run.status !== 0) {
+    console.error(run.stderr);
+    console.error(`Could not minify ${path}.`);
+    process.exit(1);
+  }
+  return run.stdout;
+}
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;
 let failed = false;
 
 for (const [file, budget] of Object.entries(budgets)) {
-  let source;
-  try {
-    source = readFileSync(dist + file);
-  } catch {
+  if (!existsSync(dist + file)) {
     console.error(`Missing ${file}. Run "pnpm build" first.`);
     process.exit(1);
   }
 
-  const size = gzipSync(source, { level: 9 }).length;
+  const size = gzipSync(minify(dist + file), { level: 9 }).length;
   const ok = size <= budget;
   failed ||= !ok;
 
-  console.log(`${ok ? "ok  " : "FAIL"} ${file}: ${kb(size)} gzip (budget ${kb(budget)})`);
+  console.log(`${ok ? "ok  " : "FAIL"} ${file}: ${kb(size)} minified gzip (budget ${kb(budget)})`);
 }
 
 if (failed) {
