@@ -227,7 +227,7 @@ export class FormService implements TriggerContext {
       ? (e) => {
           console.debug(
             `[preforms] ${e.fieldId || "(form)"} ${e.event} → ${e.trigger ? `${e.trigger}: ` : ""}${e.action}` +
-              `${e.target ? `(${[e.target].flat().join(", ")})` : ""} · ${e.outcome}`,
+              `${e.target ? `(${(Array.isArray(e.target) ? e.target : [e.target]).join(", ")})` : ""} · ${e.outcome}`,
           );
           this.traces.update((all) => [...all, e].slice(-50));
         }
@@ -243,7 +243,9 @@ export class FormService implements TriggerContext {
    * the text its inline error shows. Backs the error summary.
    */
   errors(): FormError[] {
-    return this.stateService.entries().flatMap(({ field, control }) => {
+    // A loop, not `flatMap`: the library builds against ES2018.
+    const errors: FormError[] = [];
+    for (const { field, control } of this.stateService.entries()) {
       const message = describeErrors(
         field,
         control,
@@ -251,8 +253,9 @@ export class FormService implements TriggerContext {
         this.submitted(),
         this.messages,
       );
-      return message ? [{ id: field.id, message }] : [];
-    });
+      if (message) errors.push({ id: field.id, message });
+    }
+    return errors;
   }
 
   /**

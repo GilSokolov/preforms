@@ -1,11 +1,17 @@
 import { HttpBackend, HttpResponse, provideHttpClient } from "@angular/common/http";
-import { Component, provideZonelessChangeDetection, type ApplicationConfig, type Type } from "@angular/core";
+import {
+  Component,
+  provideZonelessChangeDetection,
+  ɵresolveComponentResources as resolveComponentResources,
+  type ApplicationConfig,
+  type Type,
+} from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { renderApplication } from "@angular/platform-server";
 import { Preforms, providePreformsHttpFetcher } from "@preforms/angular/core";
 import { FieldEventType, Select, TextField, TriggerAction } from "@preforms/ts";
 import { of } from "rxjs";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
 // INTEROP-6: render a form whose field FETCHes on INIT on the server.
@@ -66,6 +72,10 @@ async function renderOnServer(root: Type<unknown>) {
 class EmbeddedComponent {
   fields = [new TextField({ key: "name", label: "Name" })];
 }
+
+// The JIT setup cannot fetch `styleUrl` files, and Angular 20 refuses to render while they are
+// unresolved. This spec renders without TestBed, so it resolves them (as empty) itself.
+beforeAll(() => resolveComponentResources(() => Promise.resolve("")));
 
 describe("server rendering", () => {
   it("renders the form with its values", async () => {

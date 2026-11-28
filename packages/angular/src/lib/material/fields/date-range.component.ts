@@ -19,7 +19,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       <mat-label [attr.for]="fields[0].id">{{ field.label }}</mat-label>
 
       <mat-date-range-input
-        [aria-describedby]="field.description ? descriptionId : null"
+        [attr.aria-describedby]="field.description ? descriptionId : null"
         [id]="field.key"
         [formGroup]="control"
         [rangePicker]="picker"

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { provideZonelessChangeDetection } from "@angular/core";
 import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
@@ -20,6 +21,7 @@ describe("providePreformsHttpFetcher", () => {
 
     TestBed.configureTestingModule({
       providers: [
+        provideZonelessChangeDetection(), // the default from Angular 21; 20 needs it said
         provideHttpClient(
           withInterceptors([
             (req, next) => {
@@ -48,7 +50,12 @@ describe("providePreformsHttpFetcher", () => {
 
   it("surfaces HTTP errors on the observable", () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), providePreformsHttpFetcher()],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        providePreformsHttpFetcher(),
+      ],
     });
 
     let status = 0;

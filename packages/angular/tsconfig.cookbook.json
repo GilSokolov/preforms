@@ -12,6 +12,7 @@
     "baseUrl": ".",
     "paths": {
       "@preforms/ts": ["../ts/src/index.ts"],
+      "@preforms/ts/external": ["../ts/src/external/index.ts"],
       "@preforms/angular/core": ["src/lib/core/index.ts"],
       "@preforms/angular/router": ["src/lib/router/index.ts"],
       "@preforms/angular/debug": ["src/lib/debug/index.ts"]

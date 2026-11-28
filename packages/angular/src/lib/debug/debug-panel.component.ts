@@ -60,6 +60,6 @@ export class PreformsDebugPanel {
 }
 
 function describe(e: TriggerTrace): string {
-  const target = e.target ? `(${[e.target].flat().join(", ")})` : "";
+  const target = e.target ? `(${(Array.isArray(e.target) ? e.target : [e.target]).join(", ")})` : "";
   return `${e.fieldId || "(form)"} ${e.event} → ${e.trigger ? `${e.trigger}: ` : ""}${e.action}${target} · ${e.outcome}`;
 }
