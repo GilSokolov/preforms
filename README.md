@@ -458,6 +458,37 @@ removes the call and `validateForm` with it. Turn it off for a form that is unus
 with `<preforms [validate]="false">`. A `<preforms>` nested inside another, such as a dialog's
 content, is not checked on its own: the form around it is.
 
+### From the command line
+
+`@preforms/ts` ships a `preforms` command that checks JSON files, for a pre-commit hook, a CI step
+or an agent that writes forms:
+
+```sh
+npx @preforms/ts validate forms/signup.json forms/order.json
+```
+
+```text
+forms/signup.json: ok
+forms/order.json
+  error    fields[1].triggers[0].target  unknown-trigger-target
+           No field has the id "totl", so this trigger changes nothing.
+           Fix: Set `target` to the id of an existing field.
+
+1 error, 0 warnings in 2 files
+```
+
+Each file is run through `normalizeForm` and then `validateForm(form, { json: true })`, the same
+steps `<preforms>` takes, so a hand-written form needs no `id` or `label`. A file that is not JSON,
+or not a form, is an error too. `-` reads the form from standard input.
+
+| Option | Does |
+|---|---|
+| `--json` | Prints `[{ file, ok, error?, issues }]`; `error` says why a file could not be checked |
+| `--component <names>` | Accepts your custom components (comma separated, or repeat the option) |
+
+The exit code is `0` with no errors (warnings are allowed), `1` when a file has an error and `2`
+for wrong usage.
+
 ## Form Settings
 
 A `FormSchema` takes the settings of an HTML form, and `<preforms [schema]>` puts them on the
