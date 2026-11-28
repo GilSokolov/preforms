@@ -1,7 +1,7 @@
-import { FormFieldOption } from "../../core";
+import { FieldOption } from "../../core";
 import ISO_CURRENCIES from "../../../../data/iso-currencies.json";
-import { SelectField } from "../inputs/select.field";
-import { TextFieldConfigDerived } from "../inputs";
+import { Select } from "../inputs/select.field";
+import { TextFieldConfig } from "../inputs";
 
 export interface CurrencyOption {
   code: string; // ISO 4217 code (e.g. USD)
@@ -9,7 +9,7 @@ export interface CurrencyOption {
   symbol?: string; // Optional symbol ($, €, ¥)
 }
 
-export interface CurrencyFieldConfig extends TextFieldConfigDerived {
+export interface CurrencyConfig extends TextFieldConfig {
   /**
    * Optional list of currency options.
    * Defaults to full ISO 4217 list.
@@ -28,9 +28,9 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
 }
 
 /**
- * CurrencyField
+ * Currency
  *
- * A SelectField preconfigured with ISO 4217 currency codes.
+ * A Select preconfigured with ISO 4217 currency codes.
  *
  * ## Value
  * The field value is always the ISO currency code (e.g. "USD").
@@ -43,12 +43,12 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  *
  * ### Basic usage
  * ```ts
- * new CurrencyField();
+ * new Currency();
  * ```
  *
  * ### Required with default value
  * ```ts
- * new CurrencyField({
+ * new Currency({
  *   required: true,
  *   value: "EUR",
  * });
@@ -56,7 +56,7 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  *
  * ### Limited currency set
  * ```ts
- * new CurrencyField({
+ * new Currency({
  *   currencies: [
  *     { code: "USD", name: "US Dollar" },
  *     { code: "EUR", name: "Euro" },
@@ -66,13 +66,13 @@ export interface CurrencyFieldConfig extends TextFieldConfigDerived {
  *
  * ### Custom label format
  * ```ts
- * new CurrencyField({
+ * new Currency({
  *   labelFormat: "symbol-code",
  * });
  * ```
  */
-export class Currency extends SelectField<string> {
-  constructor(config: CurrencyFieldConfig = {}) {
+export class Currency extends Select<string> {
+  constructor(config: CurrencyConfig = {}) {
     const {
       currencies = ISO_CURRENCIES,
       labelFormat = "code-name",
@@ -80,7 +80,7 @@ export class Currency extends SelectField<string> {
     } = config;
 
     const options = currencies.map(
-      (c) => new FormFieldOption(c.code, formatCurrencyLabel(c, labelFormat)),
+      (c) => new FieldOption(c.code, formatCurrencyLabel(c, labelFormat)),
     );
 
     super({
@@ -95,7 +95,7 @@ export class Currency extends SelectField<string> {
 /** Internal label formatter */
 function formatCurrencyLabel(
   currency: CurrencyOption,
-  format: CurrencyFieldConfig["labelFormat"],
+  format: CurrencyConfig["labelFormat"],
 ): string {
   switch (format) {
     case "code":

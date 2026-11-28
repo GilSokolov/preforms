@@ -1,32 +1,29 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { Confirm, Reset, Submit } from '@preforms/ts/buttons';
+import { Fieldset, FormRow } from '@preforms/ts/layout';
 import {
   Address,
   City,
-  ConfirmButton,
   Country,
   Currency,
   DateOfBirth,
   Description,
   Email,
-  Fieldset,
   FirstName,
-  FormRow,
   FullName,
   Gender,
   LastName,
   MiddleName,
   Name,
   Password,
-  PhoneNumber,
+  Telephone,
   PostalCode,
-  ResetButton,
   State,
   Street,
-  SubmitButton,
   UserName,
-} from '@preforms/ts';
+} from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-common-fields',
@@ -46,7 +43,7 @@ export class CommonFieldsComponent {
     new UserName(),
     new Email(),
     new Password(),
-    new PhoneNumber(),
+    new Telephone(),
     new DateOfBirth(),
     new Gender(),
     new Fieldset({
@@ -60,7 +57,7 @@ export class CommonFieldsComponent {
     new Currency(),
     new Description(),
 
-    new FormRow([new SubmitButton(), new ResetButton(), new ConfirmButton()]),
+    new FormRow([new Submit(), new Reset(), new Confirm()]),
   ];
 
   logData(data: any) {

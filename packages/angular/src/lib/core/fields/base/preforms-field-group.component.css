@@ -1,0 +1,100 @@
+/* A host app that sets `display` on a field cell would otherwise beat the
+   browser's built-in [hidden] rule and keep a hidden field visible. */
+preforms-field-group > div[hidden] {
+  display: none;
+}
+
+preforms-field-group.preforms-row-layout {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+preforms-field-group.preforms-row-layout > .preforms-row-item {
+  flex: var(--preforms-row-field-flex, 1 1 0);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+preforms-field-group.preforms-row-layout > [data-preforms-row-size="select"] {
+  flex: var(--preforms-row-select-flex, 0 1 11rem);
+}
+
+preforms-field-group.preforms-row-layout > [data-preforms-row-size="compact"] {
+  flex: none;
+}
+
+/* The empty preforms-field anchor and the dynamically inserted field host
+   are siblings inside the flex item. */
+preforms-field-group.preforms-row-layout > .preforms-row-item > * {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Aligned groups (FormRow, FormGrid with alignControls): each cell spans five lines (label,
+   description, control, hint, live region). Each cell and each field wrapper
+   inside it takes those lines as a subgrid, so the same line has the same height
+   across cells. Component hosts in between use display: contents to stay out of
+   the way. Fields without the wrapper (buttons, checkboxes, Material) sit on the
+   control line. */
+preforms-field-group.preforms-row-aligned {
+  display: grid;
+  align-items: start;
+}
+
+preforms-field-group.preforms-row-aligned > .preforms-aligned-cell:not([hidden]) {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-items: start;
+}
+
+preforms-field-group.preforms-row-aligned > .preforms-aligned-cell > preforms-field,
+preforms-field-group.preforms-row-aligned > .preforms-aligned-cell > *:has(> preforms-form-field),
+preforms-field-group.preforms-row-aligned preforms-form-field {
+  display: contents;
+}
+
+/* A field without the wrapper (button, checkbox, Material) sits on the control line.
+   Dialogs take no space, so they stay out of the lines. */
+preforms-field-group.preforms-row-aligned > .preforms-aligned-cell > *:not(preforms-field, preforms-dialog, preforms-mat-dialog):not(:has(> preforms-form-field)) {
+  display: block;
+  grid-row: 3;
+}
+
+preforms-field-group.preforms-row-aligned .preforms-form-field {
+  display: grid;
+  grid-row: 1 / span 5;
+  grid-template-rows: subgrid;
+  align-self: stretch;
+}
+
+preforms-field-group.preforms-row-aligned .preforms-form-field > .preforms-form-field-label { grid-row: 1; }
+preforms-field-group.preforms-row-aligned .preforms-form-field > .preforms-field-description { grid-row: 2; }
+preforms-field-group.preforms-row-aligned .preforms-form-field > .preforms-form-field-row { grid-row: 3; }
+preforms-field-group.preforms-row-aligned .preforms-form-field > .preforms-field-hint { grid-row: 4; }
+preforms-field-group.preforms-row-aligned .preforms-form-field > .preforms-field-live { grid-row: 5; }
+
+preforms-field-group.preforms-row-layout .preforms-form-field,
+preforms-field-group.preforms-row-layout mat-form-field {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+preforms-field-group.preforms-row-layout .preforms-form-field-row {
+  display: flex;
+  min-width: 0;
+}
+
+preforms-field-group.preforms-row-layout .preforms-form-field-row > input,
+preforms-field-group.preforms-row-layout .preforms-form-field-row > select,
+preforms-field-group.preforms-row-layout .preforms-form-field-row > textarea {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}

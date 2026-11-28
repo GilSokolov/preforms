@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { convertToNestedObject } from "./convertToNestedObject.util";
+import { convertToNestedObject } from "./convert-to-nested-object";
 
 describe("convertToNestedObject", () => {
   it("returns flat primitives unchanged", () => {
@@ -25,5 +25,14 @@ describe("convertToNestedObject", () => {
   it("preserves array values without expanding them", () => {
     const input = { tags: ["x", "y"] };
     expect(convertToNestedObject(input)).toEqual({ tags: ["x", "y"] });
+  });
+
+  it("keeps File and Date instances as values instead of flattening them away", () => {
+    const file = new File(["x"], "a.txt");
+    const when = new Date(0);
+    const out = convertToNestedObject({ upload: file, when, nested: { doc: file } });
+    expect(out.upload).toBe(file);
+    expect(out.when).toBe(when);
+    expect(out.nested.doc).toBe(file);
   });
 });

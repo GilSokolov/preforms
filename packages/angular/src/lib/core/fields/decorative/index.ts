@@ -1,20 +1,20 @@
-import { FormDescriptionComponent } from "./form-description.component";
-import { FormDividerComponent } from "./form-divider.component";
+import { CaptionComponent } from "./caption.component";
+import { DividerComponent } from "./divider.component";
 import { FormImageComponent } from "./form-image.component";
-import { FormLinkComponent } from "./form-link.component";
-import { FormListComponent } from "./form-list.component";
-import { FormSpacerComponent } from "./form-spacer.component";
-import { FormTitleComponent } from "./form-title.component";
+import { LinkComponent } from "./link.component";
+import { ListComponent } from "./list.component";
+import { SpacerComponent } from "./spacer.component";
+import { TitleComponent } from "./title.component";
 
-export * from "./form-description.component";
-export * from "./form-link.component";
+export * from "./caption.component";
+export * from "./link.component";
 
 export const DECORATIVE_FORM_ELEMENTS = [
-  FormListComponent,
+  ListComponent,
   FormImageComponent,
-  FormTitleComponent,
-  FormSpacerComponent,
-  FormDividerComponent,
-  FormDescriptionComponent,
-  FormLinkComponent,
+  TitleComponent,
+  SpacerComponent,
+  DividerComponent,
+  CaptionComponent,
+  LinkComponent,
 ];

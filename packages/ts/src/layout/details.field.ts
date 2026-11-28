@@ -17,7 +17,7 @@ import { FieldWrapper } from "../core";
  * });
  * ```
  */
-export class DetailsField extends FieldWrapper {
+export class Details extends FieldWrapper {
   /** The control type identifier for UI renderers */
   override component = "details";
 }

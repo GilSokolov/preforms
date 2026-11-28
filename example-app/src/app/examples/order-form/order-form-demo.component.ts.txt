@@ -1,47 +1,45 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { DYNAMIC_FORM_FETCHER, FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldIconEmojiComponent } from '@preforms/angular/native';
+import { PreformsDebugPanel } from '@preforms/angular/debug';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
+import { provideNativeForms } from '@preforms/angular/native';
+import { FormElement, FormField, FieldOption } from '@preforms/ts';
+import { Confirm, Submit } from '@preforms/ts/buttons';
+import { Checkbox, NumberField, Radio, Textarea } from '@preforms/ts/fields';
 import {
-  CheckboxField,
-  ConfirmButton,
   Fieldset,
-  FormDescription,
+  Caption,
   Divider,
-  FormElement,
-  FormField,
-  FormFieldOption,
   FormImage,
   FormRow,
   Spacer,
   Title,
-  FormTitleLevel,
-  NumberField,
-  RadioField,
-  SubmitButton,
-  TextareaField,
-} from '@preforms/ts';
+  TitleLevel,
+} from '@preforms/ts/layout';
 import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-order-form-demo',
-  template: `<preforms
-    className="product-form"
-    (submittedData)="logData($event)"
-    [fields]="fields"
-  /> `,
+  template: `<label class="debug-toggle">
+      <input type="checkbox" (change)="showDebug = !showDebug" /> Show the debug panel
+    </label>
+    <preforms
+      #form
+      className="product-form"
+      (submittedData)="logData($event)"
+      [fields]="fields"
+      [debug]="showDebug"
+    />
+    @if (showDebug) {
+      <preforms-debug [for]="form" />
+    }`,
   styleUrl: './order-form-demo.component.scss',
-  imports: [Preforms],
+  imports: [Preforms, PreformsDebugPanel],
   encapsulation: ViewEncapsulation.None,
   providers: [
-    NATIVE_FORM_ELEMENTS,
+    provideNativeForms(),
     {
-      provide: FIELD_ICON_TEMPLATES,
-      useValue: FieldIconEmojiComponent,
-    },
-    {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string): Observable<Partial<FormElement>[]> => {
         const params = new URLSearchParams(url.split('?')[1]);
 
@@ -63,6 +61,8 @@ import { Observable, of } from 'rxjs';
   ],
 })
 export class OrderFormDemoComponent {
+  showDebug = false;
+
   @Output() formChange = new EventEmitter<any>();
 
   fields = [
@@ -72,33 +72,51 @@ export class OrderFormDemoComponent {
       width: '400px',
     }),
     new Title('Garlic Knot Chicken Breasts'),
-    new Title('$9.34 🏷️', FormTitleLevel.H2),
-    new FormDescription('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
+    new Title('$9.34 🏷️', TitleLevel.H2),
+    new Caption('Tender chicken breast with garlic, rosemary, and a hint of lemon.'),
 
-    new Fieldset('Sides Dish', [
-      new RadioField({
+    new Fieldset({
+      label: 'Sides Dish',
+      className: 'preforms-card',
+      icons: [{ name: '🥗', side: 'left', slot: 'label' }],
+      fields: [
+      new Radio({
         key: 'side',
+        label: '',
         options: [
-          new FormFieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
-          new FormFieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
-          new FormFieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
+          new FieldOption({ value: 'na', label: 'No Side', description: '$0.00' }),
+          new FieldOption({ value: 'fries', label: 'Fries', description: '$5.00' }),
+          new FieldOption({ value: 'rice', label: 'Rice', description: '$4.50' }),
         ],
-        className: 'app-selection',
         required: true,
       }),
-    ]),
+      ],
+    }),
 
-    new Fieldset('Cutlery', [
-      new CheckboxField({
-        key: 'cutlery',
-        label: 'Add cutlery',
-        className: 'app-selection',
-      }),
-    ]),
+    new Fieldset({
+      label: 'Cutlery',
+      className: 'preforms-card',
+      icons: [{ name: '🍴', side: 'left', slot: 'label' }],
+      fields: [
+        new Checkbox({
+          key: 'cutlery',
+          label: 'Add cutlery',
+        }),
+      ],
+    }),
 
-    new TextareaField({
-      key: 'notes',
-      placeholder: 'it may not be possible to meet all requests',
+    new Fieldset({
+      label: 'Notes',
+      className: 'preforms-card',
+      icons: [{ name: '📝', side: 'left', slot: 'label' }],
+      fields: [
+        new Textarea({
+          key: 'notes',
+          label: '',
+          aria: { 'aria-label': 'Notes' },
+          placeholder: 'it may not be possible to meet all requests',
+        }),
+      ],
     }),
 
     new Spacer(),
@@ -109,6 +127,7 @@ export class OrderFormDemoComponent {
         new NumberField({
           key: 'amount',
           label: '',
+          aria: { 'aria-label': 'Quantity' },
           value: 1,
           readonly: true,
           min: 1,
@@ -127,7 +146,7 @@ export class OrderFormDemoComponent {
           ],
           className: 'amount-control',
         }),
-        new SubmitButton({
+        new Submit({
           label: 'Add $9.34',
           className: 'order-btn',
           triggers: [

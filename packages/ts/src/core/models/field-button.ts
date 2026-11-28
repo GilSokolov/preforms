@@ -1,6 +1,5 @@
 import { AbstractFormElement } from "./abstract-form-element";
 import type { AbstractFormElementConfig } from "../interfaces/base-field-config";
-import type { ButtonIcon } from "../interfaces/field-icon";
 
 /**
  * Configuration for FieldButton
@@ -27,7 +26,6 @@ export interface FieldButtonConfig<T = unknown> extends Omit<
 
   commandfor?: string;
 
-  icons?: ButtonIcon[];
 }
 
 /**
@@ -58,7 +56,6 @@ export class FieldButton<T = any> extends AbstractFormElement<T> {
 
   commandfor?: string;
 
-  icons?: ButtonIcon[];
 
   constructor(config: FieldButtonConfig<T>) {
     super({
@@ -72,6 +69,5 @@ export class FieldButton<T = any> extends AbstractFormElement<T> {
     this.formmethod = config.formmethod;
     this.command = config.command;
     this.commandfor = config.commandfor;
-    this.icons = config.icons;
   }
 }

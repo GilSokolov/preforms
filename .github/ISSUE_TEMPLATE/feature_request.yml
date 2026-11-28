@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a field type, trigger, or other capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the form or behavior you need, not only the feature you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: How you work around it now, if you do. Could a custom field or a trigger cover it?
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: A sketch of the form definition you would want to write is ideal.
+      render: ts

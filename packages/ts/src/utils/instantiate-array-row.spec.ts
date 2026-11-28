@@ -118,7 +118,7 @@ describe("instantiateArrayRow", () => {
   });
 
   it("drops the prototype of model instances", () => {
-    class SelectField {
+    class Select {
       kind = "field" as const;
       component = "select";
       id = "type";
@@ -129,11 +129,11 @@ describe("instantiateArrayRow", () => {
     }
 
     const [row] = instantiateArrayRow(
-      [new SelectField() as unknown as FormElement],
+      [new Select() as unknown as FormElement],
       0,
     );
 
-    expect(row instanceof SelectField).toBe(false);
+    expect(row instanceof Select).toBe(false);
     expect((row as any).labelText).toBeUndefined();
   });
 

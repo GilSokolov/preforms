@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { RadioField } from "./radio.field";
+import { Radio } from "./radio.field";
 
-describe("RadioField", () => {
+describe("Radio", () => {
   it("sets component to 'radio'", () => {
-    const field = new RadioField("gender", ["male", "female"]);
+    const field = new Radio("gender", ["male", "female"]);
     expect(field.component).toBe("radio");
   });
 
   it("supports the (key, options, value) constructor overload", () => {
-    const field = new RadioField("gender", ["male", "female"], "male");
+    const field = new Radio("gender", ["male", "female"], "male");
 
     expect(field.key).toBe("gender");
     expect(field.value).toBe("male");
@@ -16,7 +16,7 @@ describe("RadioField", () => {
   });
 
   it("supports the full config object overload", () => {
-    const field = new RadioField({
+    const field = new Radio({
       key: "gender",
       options: [
         { value: "male", label: "Male" },

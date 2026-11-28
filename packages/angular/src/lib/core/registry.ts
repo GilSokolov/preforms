@@ -1,35 +1,39 @@
 import { ValidatorFn, AsyncValidatorFn } from "@angular/forms";
-import { DynamicFieldLoader, DynamicFormField } from "./models";
+import { canonicalComponent } from "@preforms/ts";
+import { PreformsFieldLoader, PreformsField } from "./models";
 
-export class DynamicFormRegistry {
-  private static registry = new Map<string, DynamicFormField>();
+export class PreformsRegistry {
+  private static registry = new Map<string, PreformsField>();
 
   static register(
     type: string,
-    loader: DynamicFieldLoader,
+    loader: PreformsFieldLoader,
     options: {
       validators?: ValidatorFn[];
       asyncValidators?: AsyncValidatorFn[];
     } = {},
   ) {
-    if (this.registry.has(type)) {
+    // The same loader again is not a conflict: server rendering builds a new application per
+    // page, and each one registers its lazy fields into this process-wide map.
+    const existing = this.registry.get(type);
+    if (existing && existing.loader !== loader) {
       console.warn(
-        `DynamicFormField '${type}' is already registered. Overwriting.`,
+        `PreformsField '${type}' is already registered. Overwriting.`,
       );
     }
 
     this.registry.set(type, { type, loader, ...options });
   }
 
-  static resolve(type: string): DynamicFormField | undefined {
-    return this.registry.get(type);
+  static resolve(type: string): PreformsField | undefined {
+    return this.registry.get(type) ?? this.registry.get(canonicalComponent(type));
   }
 
   static clear() {
     this.registry.clear();
   }
 
-  static list(): DynamicFormField[] {
+  static list(): PreformsField[] {
     return Array.from(this.registry.values());
   }
 }

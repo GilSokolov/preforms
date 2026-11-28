@@ -14,7 +14,7 @@ This demo shows how to build a **multi-step / conditional form** that completely
 - Starts with a single **product selector** dropdown.
 - When the user picks "Product A" or "Product B":
   - A \`fetch\` trigger fires on \`CHANGE\`.
-  - The custom \`DYNAMIC_FORM_FETCHER\` simulates an API call to \`/api/forms/{selectedValue}\`.
+  - The custom \`PREFORMS_FETCHER\` simulates an API call to \`/api/forms/{selectedValue}\`.
   - It returns a new array of fields tailored to the chosen product.
   - \`mode: 'replace'\` **overwrites the entire form content** with the returned fields.
 - Result: The form dynamically switches between different input sets (e.g. "Feature A + Quantity" vs "Color + Units").
@@ -23,16 +23,16 @@ This demo shows how to build a **multi-step / conditional form** that completely
 
 - **Form-level replacement** via \`mode: 'replace'\` on fetch trigger
 - Returning **full field definitions** from the fetcher (not just patches)
-- Self-referencing trigger on the \`SelectField\` (\`fetchUrl: '/api/forms/$value'\`)
-- Keeping the selected value preserved by including the \`SelectField\` in every response
+- Self-referencing trigger on the \`Select\` (\`fetchUrl: '/api/forms/$value'\`)
+- Keeping the selected value preserved by including the \`Select\` in every response
 - Clean simulation of backend-driven conditional forms
 
 ### Code Highlights
 
 \`\`\`ts
-// Trigger on the initial SelectField
+// Trigger on the initial Select
 triggers: [{
-  on: FormFieldEventType.CHANGE,
+  on: FieldEventType.CHANGE,
   do: TriggerAction.FETCH,
   fetchUrl: '/api/forms/$value',   // $value = current selection
   mode: 'replace'

@@ -1,22 +1,21 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
 import {
-  DialogField,
   FieldButton,
   FieldGroup,
   FieldWrapper,
-  Divider,
-  FormFieldEventType,
-  FormImage,
-  Title,
+  FieldEventType,
+  TriggerAction,
+} from '@preforms/ts';
+import {
   InputField,
   NumberField,
   OutputField,
-  SelectField,
-  TriggerAction,
-} from '@preforms/ts';
+  Select,
+} from '@preforms/ts/fields';
+import { Dialog, Divider, FormImage, Title } from '@preforms/ts/layout';
 
 import { from } from 'rxjs';
 
@@ -69,7 +68,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
     ],
     triggers: [
       {
-        on: FormFieldEventType.SELECT,
+        on: FieldEventType.SELECT,
         do: TriggerAction.FETCH,
         fetchUrl: url,
         source: 'pokemon',
@@ -85,7 +84,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
         },
       },
       {
-        on: FormFieldEventType.SELECT,
+        on: FieldEventType.SELECT,
         do: TriggerAction.UPDATE,
         state: {
           hidden: false,
@@ -139,7 +138,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
   providers: [
     NATIVE_FORM_ELEMENTS,
     {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string) => {
         return from(fetch(url).then((res) => res.json()));
       },
@@ -157,7 +156,7 @@ export class DynamicFormFetchRemoteComponent {
       for: ['p1', 'p2'],
       hidden: true,
     }),
-    new DialogField({
+    new Dialog({
       key: 'popup',
       fields: [],
       triggers: [
@@ -196,13 +195,13 @@ export class DynamicFormFetchRemoteComponent {
       ],
     }),
     new Divider({ label: 'Play!' }),
-    new SelectField({
+    new Select({
       key: 'type',
       label: 'Select Pokemon Type',
       options: [],
       triggers: [
         {
-          on: FormFieldEventType.INIT,
+          on: FieldEventType.INIT,
           do: TriggerAction.FETCH,
           fetchUrl: 'https://pokeapi.co/api/v2/type/',
           mode: 'patch',
@@ -217,14 +216,14 @@ export class DynamicFormFetchRemoteComponent {
         },
       ],
     }),
-    new SelectField({
+    new Select({
       key: 'pokemon',
       label: 'Select Pokemon',
       hidden: true,
       options: [],
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           source: 'type',
           do: TriggerAction.FETCH,
           fetchUrl: '$value',
@@ -239,7 +238,7 @@ export class DynamicFormFetchRemoteComponent {
           },
         },
         {
-          on: FormFieldEventType.SELECT,
+          on: FieldEventType.SELECT,
           source: 'type',
           do: TriggerAction.UPDATE,
           state: {

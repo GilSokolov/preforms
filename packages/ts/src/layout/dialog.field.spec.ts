@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { DialogField } from "./dialog.field";
-import { TextField } from "../fields/inputs/text-field";
+import { Dialog } from "./dialog.field";
+import { TextField } from "../fields/inputs/text.field";
 
-describe("DialogField", () => {
+describe("Dialog", () => {
   it("sets component to 'dialog'", () => {
-    const field = new DialogField({
+    const field = new Dialog({
       key: "confirmDialog",
       fields: [new TextField("note")],
     });
@@ -13,12 +13,12 @@ describe("DialogField", () => {
   });
 
   it("defaults closeBtn to true", () => {
-    const field = new DialogField({ key: "confirmDialog", fields: [] });
+    const field = new Dialog({ key: "confirmDialog", fields: [] });
     expect(field.closeBtn).toBe(true);
   });
 
   it("respects an explicit closeBtn, width, and height", () => {
-    const field = new DialogField({
+    const field = new Dialog({
       key: "confirmDialog",
       fields: [],
       closeBtn: false,

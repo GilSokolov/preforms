@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "noEmit": true,
+    "types": [],
+    "paths": {
+      "@preforms/ts": ["./packages/ts/src/index.ts"],
+      "@preforms/ts/fields": ["./packages/ts/src/fields/index.ts"],
+      "@preforms/ts/semantic": ["./packages/ts/src/fields/semantic/index.ts"],
+      "@preforms/ts/buttons": ["./packages/ts/src/buttons/index.ts"],
+      "@preforms/ts/layout": ["./packages/ts/src/layout/index.ts"],
+      "@preforms/ts/external": ["./packages/ts/src/external/index.ts"],
+      "@preforms/angular/core": ["./packages/angular/src/lib/core/index.ts"]
+    }
+  },
+  "include": ["packages/ts/src", "packages/angular/src"],
+  "exclude": ["**/*.spec.ts"]
+}

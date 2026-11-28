@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "example-app", "start"],
       "port": 4200
+    },
+    {
+      "name": "example-app-4300",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "example-app", "start", "--port", "4300"],
+      "port": 4300
     }
   ]
 }

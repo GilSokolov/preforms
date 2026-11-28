@@ -4,17 +4,20 @@
   "description": "Angular renderer and field components for Preforms dynamic forms.",
   "type": "module",
   "peerDependencies": {
-    "@angular/cdk": "^20 || ^21",
     "@angular/common": "^20 || ^21",
     "@angular/core": "^20 || ^21",
     "@angular/forms": "^20 || ^21",
     "@angular/material": "^20 || ^21",
     "@angular/platform-browser": "^20 || ^21",
+    "@angular/router": "^20 || ^21",
     "@preforms/ts": "^0.1.2",
     "rxjs": "^7.8.0"
   },
   "peerDependenciesMeta": {
     "@angular/material": {
+      "optional": true
+    },
+    "@angular/router": {
       "optional": true
     }
   },
@@ -26,6 +29,8 @@
   },
   "devDependencies": {
     "@angular/platform-browser": ">=21 <22",
+    "@angular/platform-server": "^21.2.6",
+    "@angular/router": "^21.2.6",
     "@preforms/ts": "workspace:*",
     "jsdom": "^27.4.0",
     "vitest": "^3.2.4"
@@ -37,11 +42,22 @@
     "angular",
     "typescript"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GilSokolov/preforms.git",
+    "directory": "packages/angular"
+  },
+  "bugs": {
+    "url": "https://github.com/GilSokolov/preforms/issues"
+  },
+  "homepage": "https://github.com/GilSokolov/preforms#readme",
   "author": "Gil Sokolov",
   "license": "MIT",
   "scripts": {
     "build": "ng-packagr -p ng-package.json",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bench": "vitest run --config vitest.perf.config.ts",
+    "typecheck:cookbook": "tsc -p tsconfig.cookbook.json"
   }
 }

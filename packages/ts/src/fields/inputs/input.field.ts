@@ -26,7 +26,7 @@ export interface InputFieldConfig<T = any> extends Omit<
   type: string;
 }
 
-export type InputFieldConfigDerived<T = any> = Omit<
+export type FixedTypeInputConfig<T = any> = Omit<
   InputFieldConfig<T>,
   "type"
 >;

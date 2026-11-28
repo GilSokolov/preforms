@@ -59,28 +59,63 @@ describe("theming tokens", () => {
     );
   });
 
-  it("keeps the array drag preview inside the form and tokenised", () => {
+  it("draws the array move buttons with currentColor and tokens", () => {
     const html = readFileSync(
-      join(lib, "core/fields/advanced/form-array/form-array.component.html"),
+      join(lib, "core/fields/advanced/field-array/array.component.html"),
       "utf8",
     );
-    expect(html).toContain('cdkDragPreviewContainer="parent"');
-    expect(all).toMatch(/\.cdk-drag-preview \{[^}]*var\(--preforms-shadow/);
+    expect(html).toContain('stroke="currentColor"');
+    expect(html).not.toContain("grey");
+    expect(all).toMatch(
+      /\.preforms-array-move button:focus-visible \{[^}]*var\(--preforms-accent/,
+    );
   });
 
-  it("has no hard-coded colour on the drag handle", () => {
-    const h = readFileSync(
-      join(lib, "core/fields/advanced/form-array/handle.component.ts"),
+  it("does not depend on @angular/cdk", () => {
+    const html = readFileSync(
+      join(lib, "core/fields/advanced/field-array/array.component.html"),
       "utf8",
     );
-    expect(h).toContain('fill="currentColor"');
-    expect(h).not.toContain("grey");
+    expect(html).not.toMatch(/cdk/i);
   });
 
   it("keeps the demo page in sync with the shipped styles", () => {
     const demo = readFileSync(join(__dirname, "../../../../demo/theming.html"), "utf8");
     for (const css of [CONTROL_STYLES, CHOICE_STYLES, FORM_FIELD_STYLES])
       expect(demo).toContain(css);
+  });
+
+  // A11Y-9: these are text checks (jsdom has no media queries); the mutation check
+  // is deleting the rule, which fails the matching spec.
+  describe("reduced motion and forced colors", () => {
+    const src = (rel: string) => readFileSync(join(lib, rel), "utf8");
+
+    it("every animation is switched off under prefers-reduced-motion", () => {
+      for (const [file, css] of sources) {
+        if (/\banimation\s*:|\btransition\s*:|@keyframes/.test(css))
+          expect(css, file).toMatch(/prefers-reduced-motion:\s*reduce/);
+      }
+      const material = src("material/fields/dialog.component.ts");
+      expect(material).toMatch(
+        /prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.preforms-mat-dialog\[open\]\s*\{\s*animation:\s*none/,
+      );
+    });
+
+    it("an invalid control is not marked by colour alone in forced colors", () => {
+      expect(CONTROL_STYLES).toMatch(
+        /@media \(forced-colors: active\)\s*\{[^@]*\.preforms-input\[aria-invalid="true"\][^}]*border-width:\s*3px/,
+      );
+    });
+
+    it("dialogs keep an outline in forced colors, where the shadow is dropped", () => {
+      for (const rel of [
+        "native/fields/dialog.component.ts",
+        "material/fields/dialog.component.ts",
+      ])
+        expect(src(rel), rel).toMatch(
+          /@media \(forced-colors: active\)\s*\{[^}]*\{[^}]*border:\s*1px solid CanvasText/,
+        );
+    });
   });
 
   it("controls inherit colour and font", () => {

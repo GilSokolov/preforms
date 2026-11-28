@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Fieldset } from "./fieldset.field";
-import { TextField } from "../fields/inputs/text-field";
+import { TextField } from "../fields/inputs/text.field";
 
 describe("Fieldset", () => {
   it("sets component to 'fieldset'", () => {

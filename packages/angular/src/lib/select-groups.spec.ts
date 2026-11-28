@@ -6,26 +6,26 @@ import {
   BrowserTestingModule,
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
-import { FormFieldOptionGroup, SelectField } from "@preforms/ts";
+import { FieldOptionGroup, Select } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
-import { SelectFieldComponent as MaterialSelect } from "./material/fields/select-field.component";
-import { SelectFieldComponent as NativeSelect } from "./native/fields/select.field.component";
+import { PreformsEventService } from "@preforms/angular/core";
+import { MatSelectComponent as MaterialSelect } from "./material/fields/select.component";
+import { SelectComponent as NativeSelect } from "./native/fields/select.component";
 
 // Regression: groups passed through the constructor rendered as "[object Object]"
 // (native) or as an option with no value (Material, which never rendered groups).
-const field = new SelectField({
+const field = new Select({
   key: "food",
   options: [
     "none",
-    new FormFieldOptionGroup("Fruits", ["apple", "banana"]),
+    new FieldOptionGroup("Fruits", ["apple", "banana"]),
     { label: "Veg", options: ["kale"], disabled: true },
   ],
 });
 
 function render(component: Type<any>) {
   TestBed.configureTestingModule({
-    providers: [provideZonelessChangeDetection(), EventService],
+    providers: [provideZonelessChangeDetection(), PreformsEventService],
   });
   const fixture = TestBed.createComponent(component);
   fixture.componentInstance.field = field;

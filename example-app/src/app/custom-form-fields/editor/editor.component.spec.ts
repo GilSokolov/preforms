@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl } from '@angular/forms';
-import { EventService } from '@preforms/angular/core';
+import { PreformsEventService } from '@preforms/angular/core';
 import { EditorComponent, EditorField } from './editor.component';
 
 describe('EditorComponent', () => {
@@ -10,7 +10,7 @@ describe('EditorComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EditorComponent],
-      providers: [EventService],
+      providers: [PreformsEventService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EditorComponent);

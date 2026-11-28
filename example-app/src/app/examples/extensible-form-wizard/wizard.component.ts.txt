@@ -4,16 +4,16 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatStepperModule } from '@angular/material/stepper';
 
 import { WizardField } from './wizard.field';
-import { DynamicFormElement } from '@preforms/angular/core';
-import { BaseFieldComponent, DynamicFieldGroupComponent } from '@preforms/angular/core';
+import { PreformsElement } from '@preforms/angular/core';
+import { BaseFieldComponent, PreformsFieldGroupComponent } from '@preforms/angular/core';
 
-@DynamicFormElement({
+@PreformsElement({
   component: 'wizard',
 })
 @Component({
   selector: 'app-wizard-field',
   templateUrl: './wizard.component.html',
-  imports: [MatButtonModule, MatStepperModule, DynamicFieldGroupComponent],
+  imports: [MatButtonModule, MatStepperModule, PreformsFieldGroupComponent],
 })
 export class WizardFieldComponent extends BaseFieldComponent<FormGroup, WizardField> {
   formGroup(key: string) {

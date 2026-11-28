@@ -5,8 +5,8 @@ import type { FormElement } from "@preforms/ts";
 import { instantiateArrayRow, reindexArrayRow } from "@preforms/ts";
 
 import { FormFactoryService } from "./form-factory.service";
-import { FormStateService } from "./state.service";
-import { FormValidationService } from "./validation.service";
+import { FormStateService } from "./form-state.service";
+import { FormValidationService } from "./form-validation.service";
 
 /**
  * One array row template: a select that listens on its own row, a sibling
@@ -53,7 +53,7 @@ describe("array row registration vs rendering", () => {
   let state: FormStateService;
   let factory: FormFactoryService;
 
-  /** The component's own `rows`, modelled on FieldArrayComponent. */
+  /** The component's own `rows`, modelled on ArrayComponent. */
   interface Row {
     fields: FormElement[];
     registrations: { field: FormElement; control: any }[];
@@ -63,7 +63,7 @@ describe("array row registration vs rendering", () => {
   let tpl: FormElement[];
   let rows: Row[];
 
-  /** What FieldArrayComponent.add() does. */
+  /** What ArrayComponent.add() does. */
   const add = () => {
     const index = rows.length;
     const fields = instantiateArrayRow(tpl, index);
@@ -73,7 +73,7 @@ describe("array row registration vs rendering", () => {
     return { row, group };
   };
 
-  /** What FieldArrayComponent.syncIndices() does. */
+  /** What ArrayComponent.syncIndices() does. */
   const syncIndices = () => {
     const moved = rows.filter((row, position) => row.index !== position);
     moved.forEach((row) =>
@@ -89,7 +89,7 @@ describe("array row registration vs rendering", () => {
     });
   };
 
-  /** What FieldArrayComponent.remove() does. */
+  /** What ArrayComponent.remove() does. */
   const remove = (index: number) => {
     const [removed] = rows.splice(index, 1);
     removed.registrations.forEach(({ field }) => state.unregister(field));

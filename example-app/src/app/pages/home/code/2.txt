@@ -1,4 +1,4 @@
-new PasswordField({
+new Password({
   key: 'confirmPassword',
   triggers: [
     {

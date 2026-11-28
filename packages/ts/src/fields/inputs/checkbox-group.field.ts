@@ -1,41 +1,41 @@
 import {
   FieldArray,
   FieldArrayConfig,
-  FormFieldOption,
-  FormFieldOptionConfig,
+  FieldOption,
+  FieldOptionConfig,
 } from "../../core";
 
-import { CheckboxField } from "./checkbox";
+import { Checkbox } from "./checkbox.field";
 
-export interface CheckboxGroupFieldConfig<T> extends Partial<
+export interface CheckboxGroupConfig<T> extends Partial<
   FieldArrayConfig<T>
 > {
   key: string;
-  options: FormFieldOptionConfig<T>;
+  options: FieldOptionConfig<T>;
   value?: T[];
 }
 
 /**
  * A group of checkboxes
  *
- * Easy setup with string array or FormFieldOption[]
+ * Easy setup with string array or FieldOption[]
  *
  * Example:
  * ```ts
- * new CheckboxGroupField("interests", ["music", "sports"], ["music"]);
- * new CheckboxGroupField("interests", [new FormFieldOption(1, "Music")]);
- * new CheckboxGroupField("interests", [
+ * new CheckboxGroup("interests", ["music", "sports"], ["music"]);
+ * new CheckboxGroup("interests", [new FieldOption(1, "Music")]);
+ * new CheckboxGroup("interests", [
  *   { value: "music", label: "Music" },
  *   { value: "sports", label: "Sports" }
  * ]);
  * ```
  */
-export class CheckboxGroupField<T = string> extends FieldArray<T> {
-  constructor(config: CheckboxGroupFieldConfig<T>);
-  constructor(key: string, options: string[] | FormFieldOption[], value?: T[]);
+export class CheckboxGroup<T = string> extends FieldArray<T> {
+  constructor(config: CheckboxGroupConfig<T>);
+  constructor(key: string, options: string[] | FieldOption[], value?: T[]);
   constructor(
-    keyOrConfig: string | CheckboxGroupFieldConfig<T>,
-    options?: string[] | FormFieldOption[],
+    keyOrConfig: string | CheckboxGroupConfig<T>,
+    options?: string[] | FieldOption[],
     value?: T[],
   ) {
     const config =
@@ -47,9 +47,9 @@ export class CheckboxGroupField<T = string> extends FieldArray<T> {
           }
         : keyOrConfig;
 
-    const fields = (config.options as string[] | FormFieldOption[])
-      .map((o) => new FormFieldOption(o))
-      .map((o: FormFieldOption) => new CheckboxField<T>(o.value, o.value));
+    const fields = (config.options as string[] | FieldOption[])
+      .map((o) => new FieldOption(o))
+      .map((o: FieldOption) => new Checkbox<T>(o.value, o.value));
 
     super({ ...config, fields, component: "checkbox-group" });
   }

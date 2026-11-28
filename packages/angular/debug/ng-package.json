@@ -1,0 +1,5 @@
+{
+  "lib": {
+    "entryFile": "../src/lib/debug/index.ts"
+  }
+}

@@ -16,7 +16,7 @@ differently from another. Try the presets below, or edit individual tokens.
 | \`--preforms-radius\` | inputs, buttons, array items | \`0.5rem\` |
 | \`--preforms-field\` | recessed background of input/select/textarea | \`Field\` |
 | \`--preforms-surface\` | raised areas: dialog panel, details body | \`Canvas\` |
-| \`--preforms-muted\` | labels, hints, descriptions, divider labels, drag handle | \`color-mix(in srgb, currentColor 60%, transparent)\` |
+| \`--preforms-muted\` | labels, hints, descriptions, divider labels, array move buttons | \`color-mix(in srgb, currentColor 60%, transparent)\` |
 | \`--preforms-danger\` | \`.preforms-field-error\`, invalid borders | \`#dc2626\` |
 | \`--preforms-accent\` | focus ring, primary button, checked controls | \`AccentColor\` |
 | \`--preforms-on-accent\` | text on accent | \`AccentColorText\` |
@@ -27,7 +27,7 @@ differently from another. Try the presets below, or edit individual tokens.
 | \`--preforms-dialog-width\` | dialog max-width | \`min(90vw, 500px)\` |
 | \`--preforms-pill-radius\` | dialog close button | \`999px\` |
 | \`--preforms-backdrop\` | dialog \`::backdrop\` | \`rgb(0 0 0 / 0.45)\` |
-| \`--preforms-shadow\` | dialog and array drag preview | \`0 8px 24px rgb(0 0 0 / 0.2)\` |
+| \`--preforms-shadow\` | dialog | \`0 8px 24px rgb(0 0 0 / 0.2)\` |
 | \`--preforms-font-size-sm\` | hints, descriptions, labels, divider labels | \`0.85rem\` |
 | \`--preforms-line-height\` | hints, descriptions | \`1.4\` |`,
   category: 'Extensibility',

@@ -1,7 +1,6 @@
 import { AbstractFormElementConfig } from "./base-field-config";
-import { FormFieldIcon } from "./field-icon";
 import { PatternInput } from "./pattern-rule";
-import type { FormFieldOptionGroup } from "../models/field-option-group";
+import type { FieldOptionGroup } from "../models/field-option-group";
 
 /**
  * Base configuration for all form fields.
@@ -25,7 +24,7 @@ export interface FormFieldConfig<
   /**
    * Options for selectable fields (select, radio, checkbox-group, etc.).
    */
-  options?: FormFieldOptionsInput<T>;
+  options?: FieldOptionsInput<T>;
 
   /**
    * Whether the field accepts multiple values.
@@ -87,6 +86,13 @@ export interface FormFieldConfig<
   autocapitalize?: "on" | "off" | "none" | "words" | "characters";
 
   /**
+   * Cleans a text value before it is stored, so validators and the submitted data see the
+   * clean value. Built-ins: `trim` (applied on blur), `uppercase`, `lowercase`, `digits`;
+   * a custom name comes from `providePreformsValueTransforms()`. An array runs in order.
+   */
+  valueTransform?: string | string[];
+
+  /**
    * Browser autocomplete behavior.
    * Example: "on", "off", "email", "username".
    */
@@ -101,17 +107,15 @@ export interface FormFieldConfig<
    *  should be pre-selected (checkbox, radio)
    */
   checked?: boolean;
-
-  icons?: FormFieldIcon[];
 }
 
-export type FormFieldOptionConfig<T> = T[] | { value: T; label: string }[];
+export type FieldOptionConfig<T> = T[] | { value: T; label: string }[];
 
 /**
  * A group of options as plain data, e.g. when a form is built from JSON.
- * Converted to a `FormFieldOptionGroup` by the field constructor.
+ * Converted to a `FieldOptionGroup` by the field constructor.
  */
-export interface FormFieldOptionGroupConfig<T> {
+export interface FieldOptionGroupConfig<T> {
   label: string;
   options: (T | { value: T; label: string })[];
   disabled?: boolean;
@@ -119,12 +123,12 @@ export interface FormFieldOptionGroupConfig<T> {
 
 /**
  * What a field's `options` config accepts: plain values, `{ value, label }`
- * objects, `FormFieldOption` / `FormFieldOptionGroup` instances, or plain
+ * objects, `FieldOption` / `FieldOptionGroup` instances, or plain
  * group objects, in any mix.
  */
-export type FormFieldOptionsInput<T> = (
+export type FieldOptionsInput<T> = (
   | T
   | { value: T; label: string }
-  | FormFieldOptionGroup<T>
-  | FormFieldOptionGroupConfig<T>
+  | FieldOptionGroup<T>
+  | FieldOptionGroupConfig<T>
 )[];

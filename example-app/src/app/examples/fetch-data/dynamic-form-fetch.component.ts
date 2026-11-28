@@ -1,16 +1,10 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import {
-  FormElement,
-  FormFieldEventType,
-  NumberField,
-  SelectField,
-  SubmitButton,
-  TextField,
-  TriggerAction,
-} from '@preforms/ts';
+import { FormElement, FieldEventType, TriggerAction } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { NumberField, Select, TextField } from '@preforms/ts/fields';
 
 import { Observable, of } from 'rxjs';
 
@@ -22,12 +16,12 @@ import { Observable, of } from 'rxjs';
   providers: [
     NATIVE_FORM_ELEMENTS,
     {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string): Observable<Partial<FormElement>[]> => {
         // simulate API returning fields based on selection
         const selection = url.split('/').pop();
 
-        const selectField = new SelectField({
+        const selectField = new Select({
           key: 'product',
           label: 'Select Product',
           value: selection,
@@ -37,7 +31,7 @@ import { Observable, of } from 'rxjs';
           ],
           triggers: [
             {
-              on: FormFieldEventType.CHANGE,
+              on: FieldEventType.CHANGE,
               do: TriggerAction.FETCH,
               fetchUrl: '/api/forms/$value',
               mode: 'replace', // replace the current form with fetched fields
@@ -90,7 +84,7 @@ export class DynamicFormFetchComponent {
   @Output() formChange = new EventEmitter<any>();
 
   fields = [
-    new SelectField({
+    new Select({
       key: 'product',
       label: 'Select Product',
       options: [
@@ -99,7 +93,7 @@ export class DynamicFormFetchComponent {
       ],
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.FETCH,
           fetchUrl: '/api/forms/$value',
           mode: 'replace', // replace the current form with fetched fields
@@ -118,7 +112,7 @@ export class DynamicFormFetchComponent {
       min: 1,
       value: 1,
     }),
-    new SubmitButton(),
+    new Submit(),
   ];
 
   logData(data: any) {

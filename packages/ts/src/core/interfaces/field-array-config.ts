@@ -44,6 +44,12 @@ export interface FieldArrayConfig<T = unknown> extends Optional<
   maxItems?: number;
 
   /**
+   * How many empty rows the array starts with, when the initial value has fewer. Without
+   * it, `minItems` sets the number of starting rows; capped by `maxItems`.
+   */
+  defaultRows?: number;
+
+  /**
    * Property key of `T` used to enforce uniqueness
    * across array items.
    */

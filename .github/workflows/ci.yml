@@ -30,6 +30,57 @@ jobs:
       - name: Test
         run: pnpm --filter @preforms/ts --filter @preforms/angular test
 
+      - name: Type-check the cookbook recipes
+        run: pnpm --filter @preforms/angular typecheck:cookbook
+
+      - name: Coverage (@preforms/ts)
+        run: pnpm --filter @preforms/ts test:coverage
+
+      - name: Bundle size (@preforms/angular)
+        run: pnpm size
+
+      - name: Package exports (publint, attw)
+        run: pnpm check:exports
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - name: Upload accessibility report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: a11y-report/
+          retention-days: 7
+
   angular-compat:
     name: Build & Test (Angular ${{ matrix.angular }})
     runs-on: ubuntu-latest

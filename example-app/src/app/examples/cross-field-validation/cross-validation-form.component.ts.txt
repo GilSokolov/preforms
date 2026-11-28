@@ -1,14 +1,10 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import {
-  DateField,
-  Email,
-  NumberField,
-  Password,
-  SubmitButton,
-  TriggerAction,
-} from '@preforms/ts';
+import { TriggerAction } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { DateField, NumberField } from '@preforms/ts/fields';
+import { Email, Password } from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-cross-validation-form',
@@ -107,7 +103,7 @@ export class CrossValidationFormComponent {
       ],
     }),
 
-    new SubmitButton('Create Account'),
+    new Submit('Create Account'),
   ];
 
   logData(data: any) {

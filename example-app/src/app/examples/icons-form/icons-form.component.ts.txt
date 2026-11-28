@@ -1,20 +1,17 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { FIELD_ICON_TEMPLATES } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FieldIconEmojiComponent } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 
+import { Submit } from '@preforms/ts/buttons';
+import { NumberField, TextField } from '@preforms/ts/fields';
 import {
-  DialogField,
-  FormDescription,
+  Dialog,
+  Caption,
   List,
   Title,
-  FormTitleLevel,
-  NumberField,
-  Password,
-  SubmitButton,
-  TextField,
-} from '@preforms/ts';
+  TitleLevel,
+} from '@preforms/ts/layout';
+import { Password } from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-icons-form',
@@ -22,11 +19,7 @@ import {
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
   providers: [
-    NATIVE_FORM_ELEMENTS,
-    {
-      provide: FIELD_ICON_TEMPLATES,
-      useValue: FieldIconEmojiComponent,
-    },
+    provideNativeForms(),
   ],
 })
 export class IconsFormComponent {
@@ -98,19 +91,19 @@ export class IconsFormComponent {
       ],
     }),
 
-    new DialogField({
+    new Dialog({
       key: 'sku-info',
       disabled: true,
       closeBtn: true,
       width: '400px',
       height: '350px',
       fields: [
-        new Title('What is SKU?', FormTitleLevel.H2),
-        new FormDescription(
+        new Title('What is SKU?', TitleLevel.H2),
+        new Caption(
           `A SKU is a unique identifier for each product in your inventory. 
            It helps you track stock, manage orders, and avoid duplicate listings.`,
         ),
-        new Title('Tips for creating SKUs:', FormTitleLevel.H3),
+        new Title('Tips for creating SKUs:', TitleLevel.H3),
         new List([
           'Keep it short and consistent (e.g., EB-AP-2026)',
           'Avoid spaces or special characters',
@@ -131,7 +124,21 @@ export class IconsFormComponent {
       ],
     }),
 
-    new SubmitButton(),
+    // Plain icons beside the label, description and hint: `slot` says where. Decoration only.
+    new TextField({
+      key: 'company',
+      label: 'Company',
+      description: 'Shown on your invoices.',
+      hint: 'You can change this later.',
+      icons: [
+        { name: '🏢', side: 'left', slot: 'label' },
+        { name: '⚠️', side: 'right', slot: 'label', title: 'Required for invoicing' },
+        { name: '📄', side: 'left', slot: 'description' },
+        { name: '💡', side: 'left', slot: 'hint' },
+      ],
+    }),
+
+    new Submit(),
   ];
 
   logData(data: any) {

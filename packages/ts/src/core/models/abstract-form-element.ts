@@ -1,8 +1,8 @@
 import { toTitleCase } from "../../utils";
-import { AbstractFormElementConfig } from "../interfaces";
+import { AbstractFormElementConfig, Icon } from "../interfaces";
 import { FieldErrors } from "../interfaces/field-error";
 import { FieldKind } from "../interfaces/field-kind";
-import { FormFieldTrigger } from "../interfaces/triggers";
+import { FieldTrigger } from "../interfaces/triggers";
 
 export abstract class AbstractFormElement<T = unknown> {
   abstract readonly kind: FieldKind;
@@ -20,6 +20,7 @@ export abstract class AbstractFormElement<T = unknown> {
   placeholder?: string;
   description?: string;
   hint?: string;
+  patternMessage?: string;
 
   /** Runtime state */
   hidden?: boolean;
@@ -30,6 +31,7 @@ export abstract class AbstractFormElement<T = unknown> {
   // UX
   readonly?: boolean;
   autofocus?: boolean;
+  focused?: boolean;
   tabIndex?: number;
 
   // other
@@ -40,8 +42,9 @@ export abstract class AbstractFormElement<T = unknown> {
   data?: Record<string, string>;
   meta?: Record<string, any>;
   style?: Record<string, string>;
+  icons?: Icon[];
   errors?: FieldErrors | null;
-  triggers?: FormFieldTrigger<T>[];
+  triggers?: FieldTrigger<T>[];
 
   constructor(config: AbstractFormElementConfig<T>) {
     this.component = config.component;
@@ -62,6 +65,7 @@ export abstract class AbstractFormElement<T = unknown> {
     this.placeholder = config.placeholder;
     this.description = config.description;
     this.hint = config.hint;
+    this.patternMessage = config.patternMessage;
 
     // Runtime state
     this.hidden = config.hidden;
@@ -72,6 +76,7 @@ export abstract class AbstractFormElement<T = unknown> {
     // UX
     this.readonly = config.readonly;
     this.autofocus = config.autofocus;
+    this.focused = config.focused;
     this.tabIndex = config.tabIndex;
 
     // Other
@@ -82,6 +87,7 @@ export abstract class AbstractFormElement<T = unknown> {
     this.data = config.data;
     this.meta = config.meta;
     this.style = config.style;
+    this.icons = config.icons;
     this.errors = config.errors;
     this.triggers = config.triggers;
   }

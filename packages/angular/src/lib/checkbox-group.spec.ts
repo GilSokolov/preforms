@@ -7,9 +7,9 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { EventService } from "@preforms/angular/core";
-import { CheckboxGroupFieldComponent as MaterialCheckboxGroup } from "./material/fields/checkbox-group-field.component";
-import { CheckboxGroupFieldComponent as NativeCheckboxGroup } from "./native/fields/checkbox-group-field.component";
+import { PreformsEventService } from "@preforms/angular/core";
+import { MatCheckboxGroupComponent as MaterialCheckboxGroup } from "./material/fields/checkbox-group.component";
+import { CheckboxGroupComponent as NativeCheckboxGroup } from "./native/fields/checkbox-group.component";
 
 // Rendering these components compiles their templates, which is what failed
 // on Angular 20 when they bound the Angular 21-only [formArray] directive.
@@ -26,7 +26,7 @@ const field = {
 
 function render(component: Type<any>, values: string[]) {
   const control = new FormArray(values.map((v) => new FormControl(v)));
-  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), EventService] });
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), PreformsEventService] });
   const fixture = TestBed.createComponent(component);
   fixture.componentInstance.field = field;
   fixture.componentInstance.control = control;
@@ -59,6 +59,18 @@ describe("checkbox-group components", () => {
     red.click();
     fixture.detectChanges();
     expect(control.value).toEqual(["blue"]);
+  });
+
+  it.each([
+    ["native", NativeCheckboxGroup],
+    ["material", MaterialCheckboxGroup],
+  ] as const)("%s: groups the boxes in a fieldset named by a legend", (_name, cmp) => {
+    const { el } = render(cmp as any, []);
+    const fieldset = el.querySelector("fieldset")!;
+    expect(fieldset).not.toBeNull();
+    const legend = fieldset.querySelector(":scope > legend")!;
+    expect(legend.textContent).toContain("Colors");
+    expect(fieldset.querySelectorAll('input[type="checkbox"]').length).toBe(2);
   });
 
   it("material: renders one mat-checkbox per option", () => {

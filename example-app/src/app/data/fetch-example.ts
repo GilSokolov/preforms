@@ -1,4 +1,5 @@
-import { InputField, Name, Password } from '@preforms/ts';
+import { InputField } from '@preforms/ts/fields';
+import { Name, Password } from '@preforms/ts/semantic';
 
 export const fetchForm = [
   new Name({

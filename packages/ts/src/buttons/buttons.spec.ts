@@ -1,64 +1,64 @@
 import { describe, expect, it } from "vitest";
-import { ResetButton } from "./reset-button.field";
-import { SubmitButton } from "./submit-button.field";
-import { ConfirmButton } from "./confirm-button.field";
-import { CloseDialogButton } from "./close-dialog-button.field";
+import { Reset } from "./reset.field";
+import { Submit } from "./submit.field";
+import { Confirm } from "./confirm.field";
+import { CloseDialog } from "./close-dialog.field";
 import { TriggerAction } from "../core";
 
-describe("ResetButton", () => {
+describe("Reset", () => {
   it("defaults to label 'Reset' and type 'reset'", () => {
-    const field = new ResetButton();
+    const field = new Reset();
     expect(field.label).toBe("Reset");
     expect(field.type).toBe("reset");
   });
 
   it("accepts a custom label via the shorthand constructor", () => {
-    const field = new ResetButton("Clear");
+    const field = new Reset("Clear");
     expect(field.label).toBe("Clear");
     expect(field.type).toBe("reset");
   });
 
   it("always forces type to 'reset' even via full config", () => {
-    const field = new ResetButton({ key: "resetBtn", type: "submit" });
+    const field = new Reset({ key: "resetBtn", type: "submit" });
     expect(field.type).toBe("reset");
   });
 });
 
-describe("SubmitButton", () => {
+describe("Submit", () => {
   it("defaults to label 'Submit' and type 'submit'", () => {
-    const field = new SubmitButton();
+    const field = new Submit();
     expect(field.label).toBe("Submit");
     expect(field.type).toBe("submit");
   });
 
   it("accepts a custom label via the shorthand constructor", () => {
-    const field = new SubmitButton("Save");
+    const field = new Submit("Save");
     expect(field.label).toBe("Save");
   });
 });
 
-describe("ConfirmButton", () => {
+describe("Confirm", () => {
   it("defaults to label 'Confirm' and type 'submit'", () => {
-    const field = new ConfirmButton();
+    const field = new Confirm();
     expect(field.label).toBe("Confirm");
     expect(field.type).toBe("submit");
   });
 
   it("allows overriding the type via config", () => {
-    const field = new ConfirmButton({ key: "confirmBtn", type: "button" });
+    const field = new Confirm({ key: "confirmBtn", type: "button" });
     expect(field.type).toBe("button");
   });
 });
 
-describe("CloseDialogButton", () => {
+describe("CloseDialog", () => {
   it("defaults the label to 'Close' and type to 'button'", () => {
-    const field = new CloseDialogButton("settingsDialog");
+    const field = new CloseDialog("settingsDialog");
     expect(field.label).toBe("Close");
     expect(field.type).toBe("button");
   });
 
   it("stores the target dialog id and wires a close trigger", () => {
-    const field = new CloseDialogButton("settingsDialog", "Cancel");
+    const field = new CloseDialog("settingsDialog", "Cancel");
 
     expect(field.target).toBe("settingsDialog");
     expect(field.label).toBe("Cancel");
@@ -72,8 +72,17 @@ describe("CloseDialogButton", () => {
   });
 
   it("sets the command and commandfor attributes to target the dialog", () => {
-    const field = new CloseDialogButton("settingsDialog");
+    const field = new CloseDialog("settingsDialog");
     expect(field.command).toBe("close");
     expect(field.commandfor).toBe("settingsDialog");
+  });
+});
+
+// Types only: every button builds its own `type`, so config must not require it.
+describe("button constructors accept a config without `type`", () => {
+  it("compiles and keeps each button's own type", () => {
+    expect(new Reset({ label: "Reset" }).type).toBe("reset");
+    expect(new Confirm({ label: "OK" }).type).toBe("submit");
+    expect(new CloseDialog("dlg", { className: "danger" }).type).toBe("button");
   });
 });

@@ -1,11 +1,13 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { Email, SubmitButton, TextField } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { TextField } from '@preforms/ts/fields';
+import { Email } from '@preforms/ts/semantic';
 
 @Component({
   selector: 'app-basic-form',
-  template: ` <preforms (submittedData)="logData($event)" [fields]="fields" /> `,
+  template: ` <preforms errorSummary (submittedData)="logData($event)" [fields]="fields" /> `,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
   providers: [NATIVE_FORM_ELEMENTS],
@@ -24,7 +26,7 @@ export class BasicFormComponent {
       placeholder: 'you@example.com',
     }),
 
-    new SubmitButton('Save'),
+    new Submit('Save'),
   ];
   logData(data: any) {
     this.formChange.emit(data);

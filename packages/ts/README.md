@@ -12,12 +12,12 @@ your own renderer around the same field and trigger primitives.
 ## Quick Start
 
 ```ts
-import { EmailField, PasswordField, SubmitButton } from "@preforms/ts";
+import { Email, Password, Submit } from "@preforms/ts";
 
 export const fields = [
-  new EmailField(),
-  new PasswordField(),
-  new SubmitButton("Submit"),
+  new Email(),
+  new Password(),
+  new Submit("Submit"),
 ];
 ```
 
@@ -32,7 +32,7 @@ export const fields = [
 For Angular apps, install this package with the renderer:
 
 ```sh
-npm i @preforms/ts @preforms/angular @angular/cdk
+npm i @preforms/ts @preforms/angular
 ```
 
 ## License

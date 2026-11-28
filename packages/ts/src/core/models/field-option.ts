@@ -8,16 +8,16 @@ import { toTitleCase } from "../../utils";
  * Usage examples:
  * ```ts
  * // Primitive string
- * new FormFieldOption("apple");
+ * new FieldOption("apple");
  *
  * // Primitive number
- * new FormFieldOption(1);
+ * new FieldOption(1);
  *
  * // Custom type (object)
- * new FormFieldOption({ value: { id: 1, name: "One" }, label: "One" });
+ * new FieldOption({ value: { id: 1, name: "One" }, label: "One" });
  * ```
  */
-export class FormFieldOption<T = any> {
+export class FieldOption<T = any> {
   /** The actual value of the option, used for form submission */
   value: T;
 
@@ -29,7 +29,7 @@ export class FormFieldOption<T = any> {
   selected?: boolean;
 
   /**
-   * Creates a new FormFieldOption.
+   * Creates a new FieldOption.
    * @param valueOrConfig - Either a primitive value (`string | number`) or an object with `{ value, label }` for custom types
    * @param label - Optional label for primitive values
    */

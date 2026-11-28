@@ -8,6 +8,8 @@
 .preforms-select-field,
 .preforms-textarea {
   box-sizing: border-box;
+  width: var(--preforms-field-width, 100%);
+  min-width: 0;
   padding: var(--preforms-control-pad, 0.5rem);
   border: 1px solid var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent));
   border-radius: var(--preforms-radius, 0.5rem);
@@ -19,20 +21,72 @@
 .preforms-input:focus-visible,
 .preforms-select-field:focus-visible,
 .preforms-textarea:focus-visible {
-  outline: 2px solid var(--preforms-accent, AccentColor);
+  outline: var(--preforms-focus-outline, 2px solid var(--preforms-accent, AccentColor));
   outline-offset: 1px;
 }
 
-.preforms-input.ng-invalid.ng-touched,
-.preforms-select-field.ng-invalid.ng-touched,
-.preforms-textarea.ng-invalid.ng-touched {
+.preforms-input[aria-invalid="true"],
+.preforms-select-field[aria-invalid="true"],
+.preforms-textarea[aria-invalid="true"] {
   border-color: var(--preforms-danger, #dc2626);
 }
+
+/* A field a FETCH or load is still filling: a quiet cue, no animation. */
+.preforms-input[aria-busy="true"],
+.preforms-select-field[aria-busy="true"],
+.preforms-textarea[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Forced colors (Windows high contrast) replace border colors, so the red above
+   disappears: mark an invalid control by thickness instead. */
+@media (forced-colors: active) {
+  .preforms-input[aria-invalid="true"],
+  .preforms-select-field[aria-invalid="true"],
+  .preforms-textarea[aria-invalid="true"] {
+    border-width: 3px;
+  }
+}
+.preforms-choice-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.preforms-choice-group > legend {
+  padding: 0;
+}
+
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--preforms-accent, AccentColor);
   color: inherit;
   font: inherit;
+}
+
+/* One option of a radio or checkbox group: the control, its label, and a description pushed to
+   the far side. Padding and the checked highlight are off until a token turns them on. */
+.preforms-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--preforms-choice-pad, 0);
+  border-radius: var(--preforms-radius, 0.5rem);
+}
+
+.preforms-choice > input {
+  margin: 0;
+}
+
+.preforms-choice:has(> input:checked) {
+  background: var(--preforms-choice-checked, transparent);
+}
+
+.preforms-choice > .preforms-radio-description,
+.preforms-choice > .preforms-checkbox-description {
+  margin-inline-start: auto;
 }
 
 .preforms-checkbox-description,
@@ -41,6 +95,12 @@ input[type="radio"] {
 .preforms-field-error {
   font-size: var(--preforms-font-size-sm, 0.85rem);
   line-height: var(--preforms-line-height, 1.4);
+}
+
+/* Inline <small> elements would put an error on the hint's line. */
+.preforms-field-hint,
+.preforms-field-live {
+  display: block;
 }
 
 .preforms-checkbox-description,
@@ -56,20 +116,37 @@ input[type="radio"] {
   margin-bottom: var(--preforms-gap, 1rem);
 }
 
+.preforms-form-field-row-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Each side's icons stay on one line and keep their size beside a full-width control. */
+.preforms-form-field-row-icons > preforms-control-icons {
+  display: flex;
+  flex: none;
+  gap: 0.35rem;
+}
+
 .preforms-form-field-label,
 .preforms-field-hint,
 .preforms-field-description,
+.preforms-field-checking,
 .preforms-field-error {
   font-size: var(--preforms-font-size-sm, 0.85rem);
   line-height: var(--preforms-line-height, 1.4);
 }
 
 .preforms-form-field-label,
+.preforms-field-checking,
 .preforms-field-hint {
   color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
 }
 
-.preforms-field-description {
+.preforms-field-description,
+.preforms-field-hint,
+.preforms-field-live {
   display: block;
   color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
 }
@@ -99,7 +176,6 @@ input[type="radio"] {
     background: #fff;
   }
   .preforms-array-item { display: flex; align-items: center; margin-bottom: var(--preforms-gap, 1rem); padding: var(--preforms-array-pad, 0.5rem); border: 1px solid var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent)); border-radius: var(--preforms-radius, 0.5rem); }
-  .cdk-drag-preview { box-sizing: border-box; background: var(--preforms-surface, Canvas); box-shadow: var(--preforms-shadow, 0 8px 24px rgb(0 0 0 / 0.2)); }
   .preforms-dialog { border: 0; border-radius: var(--preforms-dialog-radius, var(--preforms-radius, 0.5rem)); max-width: var(--preforms-dialog-width, min(90vw, 500px)); background: var(--preforms-surface, Canvas); color: inherit; box-shadow: var(--preforms-shadow, 0 8px 24px rgb(0 0 0 / 0.2)); }
   .preforms-dialog::backdrop { background: var(--preforms-backdrop, rgb(0 0 0 / 0.45)); }
   .preforms-dialog-close-btn { border: 0; border-radius: var(--preforms-pill-radius, 999px); background: transparent; color: inherit; width: 2rem; height: 2rem; }
@@ -126,8 +202,7 @@ input[type="radio"] {
     </div>
     <label><input type="checkbox" checked /> <span>Subscribe</span></label>
     <p><button class="btn">Save</button></p>
-    <div class="preforms-array-item"><div class="preforms-array-handle" style="color:var(--preforms-muted,color-mix(in srgb, currentColor 60%, transparent))"><svg width="18" height="24" viewBox="0 0 960 960" fill="currentColor"><circle cx="360" cy="560" r="56"/><circle cx="600" cy="560" r="56"/><circle cx="360" cy="320" r="56"/><circle cx="600" cy="320" r="56"/></svg></div><div class="preforms-array-group" style="flex:1">Array item</div></div>
-    <div class="preforms-array-item cdk-drag-preview" style="transform:translate(1.5rem,-0.5rem)"><div class="preforms-array-handle" style="color:var(--preforms-muted,color-mix(in srgb, currentColor 60%, transparent))"><svg width="18" height="24" viewBox="0 0 960 960" fill="currentColor"><circle cx="360" cy="560" r="56"/><circle cx="600" cy="560" r="56"/><circle cx="360" cy="320" r="56"/><circle cx="600" cy="320" r="56"/></svg></div><div class="preforms-array-group" style="flex:1">Mid-drag preview</div></div>
+    <div class="preforms-array-item"><div class="preforms-array-group" style="flex:1">Array item</div></div>
     <p><button class="btn open" type="button">Open dialog</button></p>
     <dialog class="preforms-dialog"><div class="preforms-dialog-header"><button type="button" class="preforms-dialog-close-btn">&#10005;</button></div><div class="preforms-dialog-content">Dialog body</div></dialog>
   </template>

@@ -1,6 +1,6 @@
 import { InjectionToken } from "@angular/core";
-import { DynamicFormField } from "../models";
+import { PreformsField } from "../models";
 
-export const DYNAMIC_FORM_LAZY_FIELDS = new InjectionToken<DynamicFormField[]>(
-  "DYNAMIC_FORM_LAZY_FIELDS",
+export const PREFORMS_LAZY_FIELDS = new InjectionToken<PreformsField[]>(
+  "PREFORMS_LAZY_FIELDS",
 );

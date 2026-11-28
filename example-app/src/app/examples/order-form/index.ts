@@ -3,7 +3,7 @@ import { OrderFormDemoComponent } from './order-form-demo.component';
 
 import ts from './order-form-demo.component.ts.txt';
 import scss from './order-form-demo.component.scss.txt';
-import config from './app.config.ts.txt';
+import config from './app.config.snippet.txt';
 
 export const SIMPLE_FORM_EXAMPLE: ExampleDefinition = {
   id: 'order-form',

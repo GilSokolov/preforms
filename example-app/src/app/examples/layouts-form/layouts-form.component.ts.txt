@@ -1,14 +1,9 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import {
-  Fieldset,
-  TextField,
-  FormGrid,
-  DetailsField,
-  InputField,
-  SubmitButton,
-} from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { TextField, InputField } from '@preforms/ts/fields';
+import { Fieldset, FormGrid, Details } from '@preforms/ts/layout';
 
 @Component({
   selector: 'app-layouts-form',
@@ -35,14 +30,14 @@ export class LayoutsFormComponent {
       ],
       { columns: '1fr 1fr' },
     ),
-    new DetailsField({
+    new Details({
       label: 'Advanced Settings',
       fields: [
         new InputField({ type: 'checkbox', key: 'advancedFlag' }),
         new InputField({ type: 'text', key: 'advancedValue', placeholder: 'Optional' }),
       ],
     }),
-    new SubmitButton('Save'),
+    new Submit('Save'),
   ];
 
   logData(data: any) {

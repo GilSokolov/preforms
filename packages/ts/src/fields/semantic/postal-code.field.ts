@@ -1,4 +1,4 @@
-import { TextField, TextFieldConfigDerived } from "../inputs/text-field";
+import { TextField, TextFieldConfig } from "../inputs/text.field";
 
 /**
  * Postal code / ZIP code text field.
@@ -14,16 +14,17 @@ export class PostalCode extends TextField {
    * @param required - Whether the field is required (defaults to true)
    */
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = true,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;
 
     super({
       key: "postalCode",
+      autocomplete: "postal-code",
       aria: { "aria-label": "Postal Code" },
       ...config,
     });

@@ -1,4 +1,4 @@
-import { TextField, TextFieldConfigDerived } from "../inputs/text-field";
+import { TextField, TextFieldConfig } from "../inputs/text.field";
 
 /**
  * State / province text field.
@@ -14,14 +14,19 @@ export class State extends TextField {
    * @param required - Whether the field is required (defaults to false)
    */
   constructor(
-    configOrValue: string | TextFieldConfigDerived = "",
+    configOrValue: string | TextFieldConfig = "",
     required = false,
   ) {
-    const config: TextFieldConfigDerived =
+    const config: TextFieldConfig =
       typeof configOrValue === "string"
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({ key: "state", aria: { "aria-label": "State" }, ...config });
+    super({
+      key: "state",
+      autocomplete: "address-level1",
+      aria: { "aria-label": "State" },
+      ...config,
+    });
   }
 }

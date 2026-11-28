@@ -49,19 +49,15 @@
     }
   }
 
-  // Columns come from the FormGrid in the TS. The dialog's wrapper is an extra
-  // grid cell; contents lets it take no space.
-  .preforms-array-item .form-grid {
-    align-items: end;
-    row-gap: 0;
+  // Columns come from the FormGrid in the TS; alignControls lines the controls up.
+  // The row sits in a card, so it drops the gap the fields leave under themselves.
+  // The dialog's wrapper is an extra grid cell; contents lets it take no space.
+  .preforms-array-item .preforms-form-grid {
+    --preforms-gap: 0;
 
     > div:last-child {
       display: contents;
     }
-  }
-
-  .preforms-form-field {
-    margin-bottom: 0;
   }
 
   // Let inputs shrink to their grid cell instead of their intrinsic width.
@@ -146,8 +142,8 @@
     padding: 0.75rem 1.75rem;
     border: 0;
     border-radius: var(--preforms-radius);
-    background: linear-gradient(135deg, var(--indigo), var(--teal));
-    color: #0d1117;
+    background: var(--preforms-accent);
+    color: var(--preforms-on-accent);
     font: inherit;
     font-weight: 700;
     cursor: pointer;

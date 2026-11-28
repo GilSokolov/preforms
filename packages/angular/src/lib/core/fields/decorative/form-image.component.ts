@@ -1,12 +1,12 @@
 import { Component } from "@angular/core";
-import { DynamicFormElement } from "../../decorators";
+import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "../base";
 import { FormImage } from "@preforms/ts";
 import { AbstractControl } from "@angular/forms";
 
-@DynamicFormElement({ component: "form-image" })
+@PreformsElement({ component: "form-image" })
 @Component({
-  selector: "preforms-image-field",
+  selector: "preforms-form-image",
   template: `
     <div class="preforms-image" [class]="field.className">
       <img

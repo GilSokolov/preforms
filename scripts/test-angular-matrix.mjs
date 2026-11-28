@@ -18,7 +18,8 @@ const root = resolve(import.meta.dirname, "..");
 const work = mkdtempSync(join(tmpdir(), `preforms-ng${major}-`));
 const skip = new Set(["node_modules", "dist", ".git", ".angular", ".claude"]);
 
-for (const entry of ["package.json", "packages/ts", "packages/angular", "packages/data"]) {
+// `docs` and `scripts` are read by the specs that keep the generated doc pages current.
+for (const entry of ["package.json", "packages/ts", "packages/angular", "packages/data", "docs", "scripts"]) {
   cpSync(join(root, entry), join(work, entry), {
     recursive: true,
     filter: (src) => !skip.has(basename(src)),
@@ -43,7 +44,10 @@ writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
 
 const ngPkgPath = join(work, "packages/angular/package.json");
 const ngPkg = JSON.parse(readFileSync(ngPkgPath, "utf8"));
-ngPkg.devDependencies["@angular/platform-browser"] = range;
+// Its other Angular dev dependencies must move too, or the specs load two majors at once.
+for (const name of ["platform-browser", "platform-server", "router"]) {
+  ngPkg.devDependencies[`@angular/${name}`] = range;
+}
 writeFileSync(ngPkgPath, JSON.stringify(ngPkg, null, 2));
 
 const run = (cmd, args) => {

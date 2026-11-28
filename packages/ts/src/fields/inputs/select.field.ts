@@ -1,6 +1,12 @@
-import { FormField, FormFieldConfig, FormFieldOptionsInput } from "../../core";
+import { FormField, FormFieldConfig, FieldOptionsInput } from "../../core";
 
-type SelectConfig<T> = Omit<FormFieldConfig<T>, "component">;
+type SelectConfig<T> = Omit<FormFieldConfig<T>, "component"> & {
+  /**
+   * Show each chosen value as a removable chip. Only meaningful with `multiple`; a plain
+   * boolean, so it survives a round trip through JSON.
+   */
+  chips?: boolean;
+};
 
 /**
  * A generic select/dropdown field.
@@ -10,10 +16,10 @@ type SelectConfig<T> = Omit<FormFieldConfig<T>, "component">;
  *
  * @example
  * // Using a key string
- * const countrySelect = new SelectField("country", "USA", true);
+ * const countrySelect = new Select("country", "USA", true);
  *
  * // Using full configuration
- * const ratingSelect = new SelectField<number>({
+ * const ratingSelect = new Select<number>({
  *   key: "rating",
  *   label: "Rating",
  *   value: 3,
@@ -23,15 +29,18 @@ type SelectConfig<T> = Omit<FormFieldConfig<T>, "component">;
  *
  * @template T - Type of the selectable values (`string` or `number`).
  */
-export class SelectField<
+export class Select<
   T extends string | number = string,
 > extends FormField<T> {
+  /** Show each chosen value as a removable chip (with `multiple`). */
+  chips?: boolean;
+
   constructor(config: SelectConfig<T>, value?: T);
-  constructor(key: string, options: FormFieldOptionsInput<T>, value?: T);
+  constructor(key: string, options: FieldOptionsInput<T>, value?: T);
 
   constructor(
     keyOrConfig: string | SelectConfig<T>,
-    valueOrOptions?: T | FormFieldOptionsInput<T>,
+    valueOrOptions?: T | FieldOptionsInput<T>,
     value?: T,
   ) {
     const config: SelectConfig<T> =
@@ -39,7 +48,7 @@ export class SelectField<
         ? {
             key: keyOrConfig,
             value,
-            options: valueOrOptions as FormFieldOptionsInput<T>,
+            options: valueOrOptions as FieldOptionsInput<T>,
           }
         : keyOrConfig;
 
@@ -48,5 +57,7 @@ export class SelectField<
       key: config.key,
       component: "select",
     });
+
+    this.chips = config.chips;
   }
 }

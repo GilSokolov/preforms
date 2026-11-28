@@ -1,1 +1,1 @@
-export * from "./iframe-field";
+export * from "./iframe.field";

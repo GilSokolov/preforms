@@ -32,7 +32,7 @@ export type Coordinates = {
  * @property formtarget - Target window/frame for submission, overrides the form's `target`.
  *   Example: `"_blank"`, `"_self"`.
  */
-export interface ImageFieldConfig extends FormFieldConfig<Coordinates> {
+export interface ImageFieldConfig extends Omit<FormFieldConfig<Coordinates>, "component"> {
   alt?: string;
   src?: string;
   height?: number;

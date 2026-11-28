@@ -7,10 +7,10 @@ import { FieldDecorative, AbstractFormElementConfig } from "../core";
  *
  * @example
  * // Simple divider
- * const divider = new FormDivider();
+ * const divider = new Divider();
  *
  * // Divider with custom CSS class
- * const styledDivider = new FormDivider({ class: "my-divider" });
+ * const styledDivider = new Divider({ class: "my-divider" });
  *
  * @remarks
  * This field has no value (`value = null`) and does not accept input.
@@ -18,14 +18,14 @@ import { FieldDecorative, AbstractFormElementConfig } from "../core";
  */
 export class Divider extends FieldDecorative {
   /**
-   * Constructs a new `FormDivider`.
+   * Constructs a new `Divider`.
    *
    * @param config - Optional configuration object for CSS classes, id, or accessibility attributes.
    */
   constructor(config: Partial<AbstractFormElementConfig> = {}) {
     super({
       ...config,
-      component: "form-divider",
+      component: "divider",
     });
   }
 }

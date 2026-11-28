@@ -3,7 +3,7 @@
 // export const LAYOUTS_STRUCTURE_EXAMPLE: ExampleDefinition = {
 //   id: 'layouts-structure',
 //   title: 'Layouts & Structure',
-//   description: 'Demonstrates Fieldsets, FormGrid, FormRow, and DetailsField for layout control.',
+//   description: 'Demonstrates Fieldsets, FormGrid, FormRow, and Details for layout control.',
 //   category: 'Layouts & Structure',
 //   loadComponent: () => import('./layouts-form.component').then((m) => m.LayoutsFormComponent),
 //   assets: [

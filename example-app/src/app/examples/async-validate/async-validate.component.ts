@@ -1,9 +1,11 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
-import { DYNAMIC_FORM_FETCHER } from '@preforms/angular/core';
+import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
-import { FormFieldEventType, SubmitButton, TriggerAction, UserName } from '@preforms/ts';
+import { FieldEventType, TriggerAction } from '@preforms/ts';
+import { Submit } from '@preforms/ts/buttons';
+import { UserName } from '@preforms/ts/semantic';
 import { of } from 'rxjs';
 
 @Component({
@@ -13,7 +15,7 @@ import { of } from 'rxjs';
   providers: [
     NATIVE_FORM_ELEMENTS,
     {
-      provide: DYNAMIC_FORM_FETCHER,
+      provide: PREFORMS_FETCHER,
       useValue: (url: string) => {
         if (url.includes('/check-username/')) {
           const value = url.split('/').pop();
@@ -35,14 +37,14 @@ export class AsyncValidationComponent {
     new UserName({
       triggers: [
         {
-          on: FormFieldEventType.CHANGE,
+          on: FieldEventType.CHANGE,
           do: TriggerAction.VALIDATE_ASYNC,
           fetchUrl: '/api/check-username/$value',
         },
       ],
       required: true,
     }),
-    new SubmitButton(),
+    new Submit(),
   ];
 
   logData(data: any) {

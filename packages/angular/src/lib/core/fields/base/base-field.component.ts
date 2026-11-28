@@ -12,10 +12,20 @@ import {
   FieldEventData,
   FormElement,
   FormField,
-  FormFieldEventType,
+  FieldEventType,
 } from "@preforms/ts";
-import { EventService } from "../../services";
-import { getValidationMessage } from "../../utils/validation-helpers";
+import { PreformsEventService } from "../../services";
+import { FormService } from "../../services/form.service";
+import { PREFORMS_VALIDATION_MESSAGES } from "../../tokens/validation-messages.token";
+import { describeErrors } from "../../utils/validation-helpers";
+
+/** True for a native checkbox or radio. */
+function isChoiceControl(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLInputElement &&
+    (target.type === "checkbox" || target.type === "radio")
+  );
+}
 
 @Component({
   selector: "preforms-base-field",
@@ -28,23 +38,55 @@ export class BaseFieldComponent<
   @Input() field!: F;
   @Input() control!: T;
 
+  private readonly formState = inject(FormService, { optional: true });
+  private readonly messages = inject(PREFORMS_VALIDATION_MESSAGES, { optional: true });
+
   get error(): string {
-    const { errors } = this.control;
-    if (!errors || !this.control.touched) return "";
-
-    const errorMessages = Object.entries(errors).map(([key, value]) => {
-      // Extract message if available
-      const message =
-        typeof value === "object" && "message" in value
-          ? value.message
-          : undefined;
-      return getValidationMessage(key, this.field, message);
-    });
-
-    return `${this.field.label} ${errorMessages.join(" and ")}`;
+    return describeErrors(
+      this.field,
+      this.control,
+      this.formState?.errorTiming(),
+      this.formState?.submitted(),
+      this.messages,
+    );
   }
 
-  readonly __eventService = inject(EventService);
+  /** True while a `FETCH` or `load` that fills this field is in flight. */
+  get busy(): boolean {
+    return this.formState?.isBusy(this.field.id) ?? false;
+  }
+
+  /** True when this field cannot be edited: the form is `readonly`, or the field is. */
+  get isReadonly(): boolean {
+    return !!(this.formState?.readOnly() || (this.field as FormField<any>)?.readonly);
+  }
+
+  get descriptionId() {
+    return `${this.field.id}-description`;
+  }
+
+  get hintId() {
+    return `${this.field.id}-hint`;
+  }
+
+  get errorId() {
+    return `${this.field.id}-error`;
+  }
+
+  /**
+   * Ids of the description, hint and error lines that are showing, for `aria-describedby` on a
+   * control that has no form-field wrapper to do it (`null` when neither shows).
+   */
+  get describedBy(): string | null {
+    const ids = [
+      (this.field as FormField<any>).description ? this.descriptionId : undefined,
+      (this.field as FormField<any>).hint ? this.hintId : undefined,
+      this.error ? this.errorId : undefined,
+    ].filter(Boolean);
+    return ids.length ? ids.join(" ") : null;
+  }
+
+  readonly __eventService = inject(PreformsEventService);
 
   private destroyRef = inject(DestroyRef);
 
@@ -59,8 +101,28 @@ export class BaseFieldComponent<
 
     if (this.field) {
       setTimeout(() => {
-        this.emit(FormFieldEventType.INIT);
+        this.emit(FieldEventType.INIT);
       });
+    }
+  }
+
+  @HostBinding("attr.data-readonly")
+  get dataReadonly(): "" | null {
+    return this.isReadonly ? "" : null;
+  }
+
+  /** A select would open on press and change on keys; checkboxes and radios on arrows. */
+  @HostListener("mousedown", ["$event"])
+  protected blockReadonlyPress(event: Event) {
+    if (this.isReadonly && event.target instanceof HTMLSelectElement) event.preventDefault();
+  }
+
+  @HostListener("keydown", ["$event"])
+  protected blockReadonlyKey(event: KeyboardEvent) {
+    if (!this.isReadonly || event.key === "Tab" || event.key === "Escape") return;
+    if (event.ctrlKey || event.metaKey) return; // copy, select all
+    if (event.target instanceof HTMLSelectElement || isChoiceControl(event.target)) {
+      event.preventDefault();
     }
   }
 
@@ -69,50 +131,55 @@ export class BaseFieldComponent<
     return this.field.id;
   }
 
-  @HostListener("click", ["$event.target"])
-  protected handleClick(target: EventTarget | null) {
+  // One listener per event name: Angular keys host listeners by event, so a second
+  // `@HostListener("click")` would replace this one.
+  @HostListener("click", ["$event"])
+  protected handleClick(event: Event) {
+    const target = event.target;
+    // Native checkboxes and radios have no `readonly`: cancel the click that toggles them.
+    if (this.isReadonly && isChoiceControl(target)) event.preventDefault();
     if (target instanceof HTMLButtonElement)
-      this.emit(FormFieldEventType.CLICK, target);
+      this.emit(FieldEventType.CLICK, target);
   }
 
   @HostListener("input", ["$event.target"])
   protected handleInput(target: EventTarget | null) {
     if (!(target instanceof HTMLElement)) return;
-    this.emit(FormFieldEventType.INPUT, target);
+    this.emit(FieldEventType.INPUT, target);
   }
 
   @HostListener("focusout", ["$event.target"])
   protected handleBlur(target: EventTarget | null) {
     if (target instanceof HTMLButtonElement) return;
     if (target instanceof HTMLElement)
-      this.emit(FormFieldEventType.BLUR, target);
+      this.emit(FieldEventType.BLUR, target);
   }
 
   @HostListener("focusin", ["$event.target"])
   protected handleFocus(target: EventTarget | null) {
     if (target instanceof HTMLButtonElement) return;
     if (target instanceof HTMLElement)
-      this.emit(FormFieldEventType.FOCUS, target);
+      this.emit(FieldEventType.FOCUS, target);
   }
 
   @HostListener("change", ["$event.target"])
   protected handleChange(target: EventTarget | null) {
     if (target instanceof HTMLElement) {
-      this.emit(FormFieldEventType.CHANGE, target);
+      this.emit(FieldEventType.CHANGE, target);
       if (target instanceof HTMLInputElement && target.type === "checkbox") {
         const type = target.checked
-          ? FormFieldEventType.CHECK
-          : FormFieldEventType.UNCHECK;
+          ? FieldEventType.CHECK
+          : FieldEventType.UNCHECK;
         this.emit(type, target);
       }
 
       if (target instanceof HTMLSelectElement && target.selectedIndex >= 0)
-        this.emit(FormFieldEventType.SELECT, target);
+        this.emit(FieldEventType.SELECT, target);
     }
   }
 
   emit(
-    type: FormFieldEventType | `${FormFieldEventType}`,
+    type: FieldEventType | `${FieldEventType}`,
     target?: HTMLElement,
   ) {
     if (target) {

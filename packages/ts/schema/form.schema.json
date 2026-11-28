@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://preforms.dev/schema/form.schema.json",
+  "title": "Preforms form definition",
+  "description": "A Preforms form as plain data: the shape of a FormSchema, or of the fields of one, after JSON.stringify or as a server would send it. Function conditions, Date values and RegExp objects have no JSON form (use strings). Unknown properties are allowed on elements so custom fields can add their own.",
+  "type": "object",
+  "required": ["fields"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "action": { "type": "string" },
+    "method": { "enum": ["get", "post", "patch", "delete", "dialog"] },
+    "target": { "type": "string" },
+    "autocomplete": { "enum": ["on", "off"] },
+    "novalidate": { "type": "boolean" },
+    "name": { "type": "string" },
+    "rel": { "type": "string" },
+    "enctype": {
+      "enum": ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"]
+    },
+    "triggers": { "type": "array", "items": { "$ref": "#/$defs/trigger" } },
+    "fields": { "$ref": "#/$defs/elements" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "elements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/element" }
+    },
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "oneOrMany": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "operator": {
+      "enum": [
+        "eq", "neq", "in", "notIn", "gt", "gte", "lt", "lte", "contains",
+        "startsWith", "endsWith", "matches", "empty", "notEmpty"
+      ]
+    },
+    "optionObject": {
+      "type": "object",
+      "required": ["value", "label"],
+      "properties": {
+        "value": {},
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "selected": { "type": "boolean" }
+      }
+    },
+    "option": {
+      "oneOf": [
+        { "type": ["string", "number", "boolean"] },
+        { "$ref": "#/$defs/optionObject" },
+        {
+          "type": "object",
+          "required": ["label", "options"],
+          "properties": {
+            "label": { "type": "string" },
+            "options": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  { "type": ["string", "number"] },
+                  { "$ref": "#/$defs/optionObject" }
+                ]
+              }
+            },
+            "disabled": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "pattern": {
+      "type": "object",
+      "required": ["rule", "message"],
+      "properties": {
+        "rule": { "type": "string", "description": "A regular expression source." },
+        "message": { "type": "string" },
+        "meta": { "type": "object" }
+      }
+    },
+    "icon": {
+      "type": "object",
+      "required": ["side", "name"],
+      "properties": {
+        "side": { "enum": ["left", "right"] },
+        "name": { "type": "string" },
+        "slot": { "enum": ["control", "label", "title", "hint", "description"] },
+        "title": { "type": "string" },
+        "expressions": { "type": "array", "items": { "type": "string" } },
+        "action": { "type": "string" },
+        "order": { "type": "number" },
+        "visible": { "type": "string" },
+        "emit": { "type": "string", "pattern": "^custom:" },
+        "command": { "enum": ["show-modal", "close", "request-close"] },
+        "commandfor": { "type": "string" }
+      }
+    },
+    "errors": {
+      "type": ["object", "null"],
+      "additionalProperties": {
+        "oneOf": [
+          { "const": true },
+          {
+            "type": "object",
+            "properties": {
+              "message": { "type": "string" },
+              "meta": { "type": "object" }
+            }
+          }
+        ]
+      }
+    },
+    "condition": {
+      "oneOf": [
+        { "type": ["string", "number", "boolean", "null"] },
+        { "type": "array" },
+        {
+          "type": "object",
+          "required": ["operator"],
+          "properties": {
+            "operator": { "$ref": "#/$defs/operator" },
+            "value": {},
+            "field": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "aggregate": {
+      "type": "object",
+      "required": ["action", "field"],
+      "properties": {
+        "action": { "enum": ["sum", "count", "avg", "product", "unique"] },
+        "field": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "value": { "type": "number" },
+        "operator": { "enum": ["eq", "gt", "gte", "lt", "lte"] },
+        "message": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "enum": ["sum", "count", "avg", "product"] } } },
+          "then": { "required": ["value"] }
+        },
+        {
+          "if": { "properties": { "action": { "const": "product" } } },
+          "then": { "properties": { "field": { "type": "array", "minItems": 2 } } }
+        }
+      ]
+    },
+    "trigger": {
+      "type": "object",
+      "required": ["on", "do"],
+      "properties": {
+        "on": {
+          "type": "string",
+          "description": "A field or form event name, or `custom:` plus a name."
+        },
+        "do": {
+          "enum": [
+            "update", "fetch", "submit", "reset", "validate", "load",
+            "validateAsync", "toggle", "openDialog", "closeDialog", "emit",
+            "validate_async", "open_dialog", "close_dialog"
+          ]
+        },
+        "target": { "$ref": "#/$defs/oneOrMany" },
+        "source": { "$ref": "#/$defs/oneOrMany" },
+        "condition": { "$ref": "#/$defs/condition" },
+        "id": { "type": "string" },
+        "priority": { "type": "number" },
+        "debounce": { "type": "number", "minimum": 0 },
+        "once": { "type": "boolean" },
+        "skipValidation": { "type": "boolean", "description": "For `submit`: submit without validating, e.g. to autosave." },
+        "fetchUrl": { "type": "string" },
+        "mode": { "enum": ["patch", "replace", "merge"] },
+        "projection": {
+          "type": "object",
+          "required": ["target", "select"],
+          "properties": {
+            "target": { "type": "string" },
+            "select": {
+              "oneOf": [
+                { "type": "string" },
+                { "$ref": "#/$defs/stringMap" }
+              ]
+            },
+            "source": { "type": "string" }
+          }
+        },
+        "state": { "type": "object" },
+        "toggle": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "checked", "disabled", "hidden", "multiple", "readonly", "required", "autofocus"
+            ]
+          }
+        },
+        "validation": {
+          "type": "object",
+          "required": ["compareTo", "operator"],
+          "properties": {
+            "compareTo": { "type": "string" },
+            "operator": { "$ref": "#/$defs/operator" },
+            "message": { "type": "string" },
+            "errorKey": { "type": "string" }
+          }
+        },
+        "protocol": { "enum": ["http", "graphql", "websocket", "storage", "memory"] },
+        "url": { "type": "string" },
+        "key": { "type": "string" },
+        "query": { "type": "string" },
+        "event": { "type": "string" },
+        "params": { "type": "object" },
+        "method": { "enum": ["GET", "POST"] },
+        "body": {},
+        "transform": { "type": "object" }
+      },
+      "allOf": [
+        { "if": { "properties": { "do": { "const": "fetch" } } }, "then": { "required": ["fetchUrl"] } },
+        { "if": { "properties": { "do": { "enum": ["validateAsync", "validate_async"] } } }, "then": { "required": ["fetchUrl"] } },
+        { "if": { "properties": { "do": { "const": "update" } } }, "then": { "required": ["state"] } },
+        { "if": { "properties": { "do": { "const": "toggle" } } }, "then": { "required": ["toggle"] } },
+        { "if": { "properties": { "do": { "const": "validate" } } }, "then": { "required": ["validation"] } },
+        {
+          "if": { "properties": { "do": { "enum": ["openDialog", "closeDialog", "open_dialog", "close_dialog"] } } },
+          "then": { "required": ["target"], "properties": { "target": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "do": { "const": "load" } } },
+          "then": {
+            "required": ["protocol"],
+            "oneOf": [
+              {
+                "properties": { "protocol": { "enum": ["http", "graphql", "websocket"] } },
+                "required": ["url"]
+              },
+              {
+                "properties": { "protocol": { "enum": ["storage", "memory"] } },
+                "required": ["key"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "element": {
+      "type": "object",
+      "required": ["component"],
+      "properties": {
+        "kind": { "enum": ["field", "group", "array", "wrapper", "decorative", "button", "external"] },
+        "component": { "type": "string", "minLength": 1 },
+        "className": { "type": "string" },
+        "id": { "type": "string" },
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "label": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "description": { "type": "string" },
+        "hint": { "type": "string" },
+        "patternMessage": { "type": "string" },
+        "hidden": { "type": "boolean" },
+        "disabled": { "type": "boolean" },
+        "required": { "type": "boolean" },
+        "value": {},
+        "readonly": { "type": "boolean" },
+        "autofocus": { "type": "boolean" },
+        "focused": { "type": "boolean" },
+        "tabIndex": { "type": "integer" },
+        "form": { "type": "string" },
+        "order": { "type": "number" },
+        "aria": { "$ref": "#/$defs/stringMap" },
+        "data": { "$ref": "#/$defs/stringMap" },
+        "meta": { "type": "object" },
+        "style": { "$ref": "#/$defs/stringMap" },
+        "errors": { "$ref": "#/$defs/errors" },
+        "triggers": { "type": "array", "items": { "$ref": "#/$defs/trigger" } },
+
+        "type": { "type": "string" },
+        "autocomplete": { "type": "string" },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "multiple": { "type": "boolean" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number" },
+        "minLength": { "type": "integer", "minimum": 0 },
+        "maxLength": { "type": "integer", "minimum": 0 },
+        "pattern": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+        "rows": { "type": "integer", "minimum": 1 },
+        "cols": { "type": "integer", "minimum": 1 },
+        "wrap": { "enum": ["hard", "soft"] },
+        "spellcheck": { "type": "boolean" },
+        "autocapitalize": { "enum": ["on", "off", "none", "words", "characters"] },
+        "valueTransform": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "size": { "type": "number" },
+        "checked": { "type": "boolean" },
+        "icons": { "type": "array", "items": { "$ref": "#/$defs/icon" } },
+
+        "fields": { "$ref": "#/$defs/elements" },
+        "aggregates": { "type": "array", "items": { "$ref": "#/$defs/aggregate" } },
+        "minItems": { "type": "integer", "minimum": 0 },
+        "maxItems": { "type": "integer", "minimum": 0 },
+        "defaultRows": { "type": "integer", "minimum": 0 },
+        "uniqueBy": { "type": "string" },
+        "addButton": { "type": "boolean" },
+        "removeButton": { "type": "boolean" },
+
+        "formaction": { "type": "string" },
+        "formmethod": { "type": "string" },
+        "command": { "enum": ["show-modal", "close", "request-close"] },
+        "commandfor": { "type": "string" },
+
+        "provider": { "type": "string" },
+        "siteKey": { "type": "string" },
+        "control": { "type": "string" },
+        "for": { "type": "array", "items": { "type": "string" } },
+        "calculation": { "type": "string" },
+        "low": { "type": "number" },
+        "high": { "type": "number" },
+        "optimum": { "type": "number" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["field", "group", "array"] } }, "required": ["kind"] },
+          "then": { "required": ["key"] }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["group", "array", "wrapper"] } }, "required": ["kind"] },
+          "then": { "required": ["fields"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "button" } }, "required": ["kind"] },
+          "then": { "required": ["type"], "properties": { "type": { "enum": ["submit", "reset", "button"] } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "external" } }, "required": ["kind"] },
+          "then": { "required": ["provider"] }
+        },
+        {
+          "if": { "properties": { "component": { "const": "captcha" } } },
+          "then": { "required": ["provider", "siteKey"] }
+        },
+        {
+          "if": { "properties": { "component": { "const": "value-control" } } },
+          "then": { "required": ["control"] }
+        },
+        {
+          "if": { "properties": { "component": { "const": "output" } } },
+          "then": { "required": ["for", "calculation"] }
+        },
+        {
+          "if": {
+            "properties": { "component": { "enum": ["fieldset", "form-row", "form-actions", "form-grid", "dialog", "details"] } }
+          },
+          "then": { "required": ["fields"] }
+        }
+      ]
+    }
+  }
+}

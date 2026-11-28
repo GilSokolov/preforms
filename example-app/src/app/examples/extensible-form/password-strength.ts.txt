@@ -1,12 +1,12 @@
 ﻿import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
-import { DynamicFormElement, FormFieldEvent } from '@preforms/angular/core';
+import { PreformsElement, FieldEvent } from '@preforms/angular/core';
 import { BaseFieldComponent } from '@preforms/angular/core';
-import { FieldEventData, FormFieldEventType } from '@preforms/ts';
-import { PasswordStrengthField } from './PasswordStrengthField';
+import { FieldEventData, FieldEventType } from '@preforms/ts';
+import { PasswordStrengthField } from './password-strength.field';
 
-@DynamicFormElement({
+@PreformsElement({
   component: 'password-strength',
 })
 @Component({
@@ -39,7 +39,7 @@ export class PasswordStenghtFieldComponent extends BaseFieldComponent<
   }
 
   // Listen to password field changes
-  @FormFieldEvent({ type: FormFieldEventType.INPUT, field: 'password' })
+  @FieldEvent({ type: FieldEventType.INPUT, field: 'password' })
   handlePasswordChange(e: FieldEventData) {
     const score = this.calculateStrength(e.value);
     this.control.setValue(score, { emitEvent: false }); // reactive, no circular trigger

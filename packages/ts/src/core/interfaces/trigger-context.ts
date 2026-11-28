@@ -5,13 +5,19 @@ import { FieldUIState } from "./ui-config";
 export interface TriggerContext {
   values(): object;
   /** `sourceId` is the field (e.g. a button) whose trigger requested the submit. */
-  submit(sourceId?: string): void;
+  submit(sourceId?: string, options?: { skipValidation?: boolean }): void;
   reset(): void;
   fetch(
     url: string,
     mode: FetchMode,
     mapper?: FetchProjection,
     id?: string,
+    /** True for `validateAsync`: the request is a validation, so a form can wait on it. */
+    validating?: boolean,
+    /** Names the trigger making the request: a newer request with the same key cancels the one in flight. */
+    key?: string,
+    /** The field whose change started a `validateAsync`: it announces "Checking..." while the request is in flight. */
+    validatingId?: string,
   ): void;
   update(
     ids: string | string[],

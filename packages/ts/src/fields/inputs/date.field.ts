@@ -1,5 +1,5 @@
 import { FormFieldConfig } from "../../core";
-import { InputField, InputFieldConfigDerived } from "./input.field";
+import { InputField, FixedTypeInputConfig } from "./input.field";
 
 /**
  * Represents a single date input field.
@@ -29,11 +29,11 @@ import { InputField, InputFieldConfigDerived } from "./input.field";
  */
 export class DateField extends InputField<string> {
   constructor(
-    configOrKey: string | InputFieldConfigDerived,
+    configOrKey: string | FixedTypeInputConfig,
     value?: string,
     required = false,
   ) {
-    const config: InputFieldConfigDerived =
+    const config: FixedTypeInputConfig =
       typeof configOrKey === "string"
         ? { key: configOrKey, value, required }
         : configOrKey;

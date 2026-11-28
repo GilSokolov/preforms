@@ -5,8 +5,8 @@
     "ng": "ng",
     "start": "npm run sync:examples && ng serve",
     "build": "npm run sync:examples && ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "watch": "npm run sync:examples && ng build --watch --configuration development",
+    "test": "npm run sync:examples && ng test",
     "sync:examples": "node scripts/copy-to-txt.js",
     "serve:ssr:example-app": "node dist/example-app/server/server.mjs",
     "deploy:docs": "npx angular-cli-ghpages --cname=preforms.dev --dir=dist/example-app/browser"

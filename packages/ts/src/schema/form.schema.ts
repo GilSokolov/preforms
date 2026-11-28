@@ -1,4 +1,4 @@
-import { BaseTrigger, FormElement, FormField } from "../core";
+import { BaseTrigger, FormElement } from "../core";
 
 /**
  * Supported HTTP methods for form submission.
@@ -15,11 +15,11 @@ export type FormEnctype =
   | "text/plain";
 
 /**
- * Configuration object for DynamicForm.
+ * Configuration object for Preforms.
  */
 export interface FormSchemaConfig {
   /** List of fields in this form */
-  fields: FormField<any>[];
+  fields: FormElement[];
   /** Unique identifier for the form (used for triggers, dialogs, analytics) */
   id?: string;
 
@@ -57,14 +57,15 @@ export interface FormSchemaConfig {
   enctype?: FormEnctype;
 
   /**
-   * Optional form-level triggers.
-   * Useful for submit, reset, or dialog interactions.
+   * Optional form-level triggers. They run on the form events `submit`, `reset`,
+   * `becomeDirty` and `becomePristine`, and on any field's events (`source` narrows which
+   * fields). `update`, `toggle` and `validate` need a `target`: there is no owning field.
    */
   triggers?: BaseTrigger[];
 }
 
 /**
- * DynamicForm
+ * Preforms
  *
  * A headless, framework-agnostic form schema.
  * Responsible for describing form structure, metadata, and behavior.

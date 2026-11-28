@@ -3,28 +3,27 @@
 //   TextField,
 //   Email,
 //   Password,
-//   TextareaField,
+//   Textarea,
 //   FormGrid,
 //   InputField,
-//   SelectField,
-//   FormFieldOption,
+//   Select,
+//   FieldOption,
 //   NumberField,
-//   DetailsField,
-//   DialogField,
+//   Details,
+//   Dialog,
 //   FormRow,
 //   FormField,
 //   OutputField,
 //   Name,
-//   SubmitButton,
-//   CloseDialogButton,
+//   Submit,
+//   CloseDialog,
 //   FieldArray,
-//   CheckboxGroupField,
+//   CheckboxGroup,
 //   FieldButton,
 //   Description,
-//   FormDescription,
+//   Caption,
 // } from '@preforms/ts';
 
-// import { PasswordStrengthField } from '../custom-form-fields/PasswordStrengthField';
 
 // export const extensiveForm = [
 //   new Fieldset({
@@ -97,7 +96,7 @@
 //         disabled: true,
 //       }),
 
-//       new TextareaField({
+//       new Textarea({
 //         key: 'bio',
 //         label: 'Short bio',
 //         hint: 'Optional. Will appear on your profile.',
@@ -127,15 +126,15 @@
 //             options: ['Europe/Nicosia', 'Europe/London', 'America/New_York', 'Asia/Tokyo'],
 //             placeholder: 'e.g. Europe/Nicosia',
 //           }),
-//           new SelectField({
+//           new Select({
 //             key: 'language',
 //             value: 'en',
 //             options: [
-//               new FormFieldOption({ value: 'en', label: 'English' }),
-//               new FormFieldOption({ value: 'el', label: 'Greek' }),
-//               new FormFieldOption({ value: 'es', label: 'Spanish' }),
-//               new FormFieldOption({ value: 'fr', label: 'French' }),
-//               new FormFieldOption({ value: 'de', label: 'German' }),
+//               new FieldOption({ value: 'en', label: 'English' }),
+//               new FieldOption({ value: 'el', label: 'Greek' }),
+//               new FieldOption({ value: 'es', label: 'Spanish' }),
+//               new FieldOption({ value: 'fr', label: 'French' }),
+//               new FieldOption({ value: 'de', label: 'German' }),
 //             ],
 //             hint: 'We use this to localize the UI.',
 //             autocomplete: '',
@@ -144,7 +143,7 @@
 //         { columns: '1fr 1fr' },
 //       ),
 
-//       new CheckboxGroupField('notifications', ['email', 'sms', 'push'], ['email']),
+//       new CheckboxGroup('notifications', ['email', 'sms', 'push'], ['email']),
 
 //       new InputField({
 //         key: 'volume',
@@ -234,7 +233,7 @@
 //         for: ['calcA', 'calcB'],
 //       }),
 
-//       new DetailsField({
+//       new Details({
 //         label: 'More settings (progressive disclosure)',
 //         hint: `Use <details> for optional advanced settings that don't
 //                 need to clutter the primary form. Content inside remains
@@ -301,18 +300,18 @@
 //       }),
 //     ],
 //   }),
-//   new DialogField({
+//   new Dialog({
 //     key: 'newsletters',
 //     width: '500px',
 //     disabled: true,
 //     id: 'newsletters-dialog',
 //     fields: [
-//       new FormDescription(`CNN's newsletters cover a variety of topics, from daily news to lifestyle content,
+//       new Caption(`CNN's newsletters cover a variety of topics, from daily news to lifestyle content,
 //       markets info to medical news. Subscribe to get the latest information`),
 //       new Email({ key: 'email', id: 'newsletter', required: false }),
 //       new FormRow([
-//         new CloseDialogButton('newsletters-dialog'),
-//         new SubmitButton({ type: 'submit', value: 'Save', meta: { appearance: 'tonal' } }),
+//         new CloseDialog('newsletters-dialog'),
+//         new Submit({ type: 'submit', value: 'Save', meta: { appearance: 'tonal' } }),
 //       ]),
 //     ],
 //   }),
@@ -330,15 +329,15 @@
 //       },
 //     ],
 //   }),
-//   new DialogField({
+//   new Dialog({
 //     key: 'confirm',
 //     disabled: true,
 //     id: 'confirm-dialog',
 //     fields: [
-//       new FormDescription(`Angular is a platform and framework for building client applications in HTML and TypeScript.
+//       new Caption(`Angular is a platform and framework for building client applications in HTML and TypeScript.
 //   Angular is itself written in TypeScript. It implements core and optional functionality as a
 //   set of TypeScript libraries that you import into your apps.`),
-//       new CloseDialogButton('confirm-dialog'),
+//       new CloseDialog('confirm-dialog'),
 //     ],
 //   }),
 // ];

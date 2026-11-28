@@ -1,6 +1,6 @@
 import { ComparisonOperator } from "../comparison-operator";
 import { CrossFieldValidation } from "./cross-field-validation";
-import { FormFieldEventType } from "../events/field-event-data";
+import { FieldEventType } from "../events/field-event-data";
 import { FormElementConfig } from "./form-element";
 import { SchemaNode } from "../../utils/transform";
 import { FormEventType } from "../events";
@@ -26,14 +26,21 @@ export type ConditionValue<T> =
   | OneOrMany<T>
   | {
       operator: ComparisonOperator | `${ComparisonOperator}`;
-      value: OneOrMany<T>;
+      /** What to compare against. Not needed for `empty` and `notEmpty`. */
+      value?: OneOrMany<T>;
+      /**
+       * The key (or dotted path, such as `address.country`) of the field to test. Without it
+       * the condition tests the value that fired the trigger. This is what lets a condition
+       * written as JSON look at another field, as a function does with `ctx.values()`.
+       */
+      field?: string;
     }
   | ((ctx: ConditionContext) => boolean);
 
 /**
  * Actions that can be performed when a trigger fires.
  * Enum keys are SCREAMING_SNAKE_CASE for developer clarity.
- * Enum values are snake_case strings used in configs and JSON.
+ * Enum values are camelCase strings used in configs and JSON (the old snake_case strings still work, see `canonicalAction`).
  */
 export enum TriggerAction {
   UPDATE = "update",
@@ -42,16 +49,16 @@ export enum TriggerAction {
   RESET = "reset",
   VALIDATE = "validate",
   LOAD = "load",
-  VALIDATE_ASYNC = "validate_async",
+  VALIDATE_ASYNC = "validateAsync",
   TOGGLE = "toggle",
-  OPEN_DIALOG = "open_dialog",
-  CLOSE_DIALOG = "close_dialog",
+  OPEN_DIALOG = "openDialog",
+  CLOSE_DIALOG = "closeDialog",
   EMIT = "emit",
 }
 
 export type TriggerEvent =
-  | FormFieldEventType
-  | `${FormFieldEventType}`
+  | FieldEventType
+  | `${FieldEventType}`
   | FormEventType
   | `${FormEventType}`
   | `custom:${string}`;
@@ -133,7 +140,12 @@ export interface ValidateTrigger<T = any> extends BaseTrigger<T> {
  */
 export interface SubmitTrigger<T = any> extends BaseTrigger<T> {
   do: TriggerAction.SUBMIT | `${TriggerAction.SUBMIT}`;
-  // additional properties like submit handler could be added here
+  /**
+   * Submit without validating: no errors are shown and an invalid form goes through, as
+   * with a `formnovalidate` button. With `on: "change"` and a `debounce` this is autosave.
+   * The `submitted` event then has `validated: false`.
+   */
+  skipValidation?: boolean;
 }
 
 /**
@@ -145,7 +157,7 @@ export interface ResetTrigger<T = any> extends BaseTrigger<T> {
 }
 
 /**
- * Trigger interface specific for DialogField
+ * Trigger interface specific for Dialog
  */
 export interface DialogTrigger<T = any> extends BaseTrigger<T> {
   do:
@@ -191,7 +203,7 @@ export type LoadTrigger<T = unknown> =
 /**
  * Union of all possible triggers for a form field
  */
-export type FormFieldTrigger<T = any> =
+export type FieldTrigger<T = any> =
   | FetchTrigger<T>
   | UpdateTrigger<T>
   | ToggleTrigger<T>

@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { CheckboxGroupField } from "./checkbox-group.field";
+import { CheckboxGroup } from "./checkbox-group.field";
 
-describe("CheckboxGroupField", () => {
+describe("CheckboxGroup", () => {
   it("sets component to 'checkbox-group'", () => {
-    const field = new CheckboxGroupField("interests", ["music", "sports"]);
+    const field = new CheckboxGroup("interests", ["music", "sports"]);
     expect(field.component).toBe("checkbox-group");
   });
 
-  it("supports the (key, options, value) constructor overload and builds one CheckboxField per option", () => {
-    const field = new CheckboxGroupField("interests", ["music", "sports"], [
+  it("supports the (key, options, value) constructor overload and builds one Checkbox per option", () => {
+    const field = new CheckboxGroup("interests", ["music", "sports"], [
       "music",
     ]);
 
@@ -19,7 +19,7 @@ describe("CheckboxGroupField", () => {
   });
 
   it("supports the full config object overload", () => {
-    const field = new CheckboxGroupField({
+    const field = new CheckboxGroup({
       key: "interests",
       options: [
         { value: "music", label: "Music" },

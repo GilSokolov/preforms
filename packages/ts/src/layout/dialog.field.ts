@@ -1,9 +1,9 @@
 import { FieldWrapper, FieldWrapperConfig } from "../core";
 
 /**
- * Configuration for the DialogField.
+ * Configuration for the Dialog.
  */
-export interface DialogFieldConfig<T> extends FieldWrapperConfig<T> {
+export interface DialogConfig<T> extends FieldWrapperConfig<T> {
   /** Whether the dialog should display a close button. Default: true */
   closeBtn?: boolean;
 
@@ -15,7 +15,7 @@ export interface DialogFieldConfig<T> extends FieldWrapperConfig<T> {
 }
 
 /**
- * DialogField represents a modal/dialog UI element.
+ * Dialog represents a modal/dialog UI element.
  *
  * ## Default behavior
  * - `component` is `"dialog"`.
@@ -24,17 +24,17 @@ export interface DialogFieldConfig<T> extends FieldWrapperConfig<T> {
  *
  * ## Example
  * ```ts
- * new DialogField({
+ * new Dialog({
  *   key: "confirmDialog",
  *   closeBtn: true,
  *   fields: [
- *     new FormTitle({ value: "Confirm Deletion", level: 3 }),
- *     new FormText({ value: "Are you sure?" }),
+ *     new Title({ value: "Confirm Deletion", level: 3 }),
+ *     new Caption({ value: "Are you sure?" }),
  *   ],
  * });
  * ```
  */
-export class DialogField<T = unknown> extends FieldWrapper<T> {
+export class Dialog<T = unknown> extends FieldWrapper<T> {
   /** Whether the dialog shows a close button */
   closeBtn: boolean;
 
@@ -42,7 +42,7 @@ export class DialogField<T = unknown> extends FieldWrapper<T> {
 
   height?: string;
 
-  constructor(config: DialogFieldConfig<T>) {
+  constructor(config: DialogConfig<T>) {
     super({ ...config, component: "dialog" });
 
     this.closeBtn = config.closeBtn ?? true;

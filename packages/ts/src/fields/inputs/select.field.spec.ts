@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { SelectField } from "./select.field";
+import { Select } from "./select.field";
 
-describe("SelectField", () => {
+describe("Select", () => {
   it("sets component to 'select'", () => {
-    const field = new SelectField("country", ["USA", "Canada"]);
+    const field = new Select("country", ["USA", "Canada"]);
     expect(field.component).toBe("select");
   });
 
   it("supports the (key, options, value) constructor overload", () => {
-    const field = new SelectField("country", ["USA", "Canada"], "USA");
+    const field = new Select("country", ["USA", "Canada"], "USA");
 
     expect(field.key).toBe("country");
     expect(field.value).toBe("USA");
@@ -17,7 +17,7 @@ describe("SelectField", () => {
   });
 
   it("supports the full config object overload", () => {
-    const field = new SelectField<number>({
+    const field = new Select<number>({
       key: "rating",
       label: "Rating",
       value: 3,
@@ -32,10 +32,15 @@ describe("SelectField", () => {
     expect(field.options).toHaveLength(5);
   });
 
-  it("normalizes string and number options into FormFieldOption instances with title-case labels", () => {
-    const field = new SelectField("status", ["activeUser", "pending"]);
+  it("normalizes string and number options into FieldOption instances with title-case labels", () => {
+    const field = new Select("status", ["activeUser", "pending"]);
 
     expect(field.options?.[0].label).toBe("Active User");
     expect(field.options?.[1].label).toBe("Pending");
+  });
+
+  it("stores chips, and leaves it unset by default", () => {
+    expect(new Select({ key: "tags", options: ["a"], multiple: true, chips: true }).chips).toBe(true);
+    expect(new Select("tags", ["a"]).chips).toBeUndefined();
   });
 });

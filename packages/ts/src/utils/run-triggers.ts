@@ -1,5 +1,6 @@
-import type { FormFieldTrigger, ConditionValue, ConditionContext } from "../core/interfaces/triggers";
+import type { FieldTrigger, ConditionValue, ConditionContext } from "../core/interfaces/triggers";
 import { evaluateComparison } from "./evaluate-comparison";
+import { getValue } from "./fetch-projection";
 
 function isConditionFn<T>(
   v: ConditionValue<T>,
@@ -78,7 +79,7 @@ function isConditionFn<T>(
  * ```
  */
 export function shouldTrigger<T>(
-  trigger: FormFieldTrigger<T>,
+  trigger: FieldTrigger<T>,
   value: unknown,
   ctx: ConditionContext,
 ): boolean {
@@ -91,9 +92,10 @@ export function shouldTrigger<T>(
     typeof trigger.condition === "object" &&
     "operator" in trigger.condition
   ) {
-    const { operator, value: target } = trigger.condition;
+    const { operator, value: target, field } = trigger.condition;
+    const actual = typeof field === "string" && field ? getValue(ctx.values(), field) : value;
 
-    return evaluateComparison(operator, value, target);
+    return evaluateComparison(operator, actual, target);
   }
 
   // simple equality fallback

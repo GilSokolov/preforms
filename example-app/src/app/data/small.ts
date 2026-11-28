@@ -1,34 +1,35 @@
 import {
-  Fieldset,
-  TextField,
-  Email,
-  Password,
-  TextareaField,
-  FormGrid,
-  InputField,
-  SelectField,
-  FormFieldOption,
-  NumberField,
-  DetailsField,
-  DialogField,
-  FormRow,
+  FieldOption,
   FormField,
-  OutputField,
-  Name,
-  SubmitButton,
-  CloseDialogButton,
   FieldArray,
   FieldGroup,
-  CheckboxField,
-  RadioField,
-  CheckboxGroupField,
 } from '@preforms/ts';
+import { Submit, CloseDialog } from '@preforms/ts/buttons';
+import {
+  TextField,
+  Textarea,
+  InputField,
+  Select,
+  NumberField,
+  OutputField,
+  Checkbox,
+  Radio,
+  CheckboxGroup,
+} from '@preforms/ts/fields';
+import {
+  Fieldset,
+  FormGrid,
+  Details,
+  Dialog,
+  FormRow,
+} from '@preforms/ts/layout';
+import { Email, Password, Name } from '@preforms/ts/semantic';
 
 export const smallForm = [
   new InputField({ key: 'test-checkbox', type: 'checkbox' }),
   new InputField({ key: 'test-radio', type: 'radio', id: 'test-radio1', value: 'M' }),
   new InputField({ key: 'test-radio', type: 'radio', id: 'test-radio2', value: 'F' }),
-  new SelectField({ key: 'list', options: ['a', 'b'] }),
+  new Select({ key: 'list', options: ['a', 'b'] }),
   new Password({
     hint: 'At least 8 characters. Use a mix of letters and numbers.',
     minLength: 8,
@@ -50,6 +51,6 @@ export const smallForm = [
       },
     ],
   }),
-  new RadioField('gender', ['male', 'female']),
-  new CheckboxGroupField('notifications', ['email', 'sms', 'push'], ['email']),
+  new Radio('gender', ['male', 'female']),
+  new CheckboxGroup('notifications', ['email', 'sms', 'push'], ['email']),
 ];

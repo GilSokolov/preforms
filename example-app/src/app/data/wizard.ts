@@ -1,5 +1,5 @@
-// import { FieldGroup, TextField } from '@preforms/ts';
-// import { WizardField } from '../custom-form-fields/wizard.field';
+// import { FieldGroup } from '@preforms/ts';
+import { TextField } from '@preforms/ts/fields';
 
 // export const wizard = [
 //   new WizardField({

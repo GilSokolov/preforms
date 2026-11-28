@@ -1,39 +1,39 @@
-import { FormFieldOption, FormField, FormFieldConfig } from "../../core";
+import { FieldOption, FormField, FormFieldConfig } from "../../core";
 
 /**
- * Configuration for AutocompleteField
+ * Configuration for Autocomplete
  */
-export interface AutocompleteFieldConfig extends FormFieldConfig<string> {
+export interface AutocompleteConfig extends FormFieldConfig<string> {
   /**
    * List of options to show in the autocomplete dropdown.
-   * Can be a string array or FormFieldOption array.
+   * Can be a string array or FieldOption array.
    */
-  options: string[] | FormFieldOption[];
+  options: string[] | FieldOption[];
 
   /** Optional maximum number of suggestions to display */
   maxSuggestions?: number;
 }
 
 /**
- * AutocompleteField allows the user to type freely and see a filtered list of options.
+ * Autocomplete allows the user to type freely and see a filtered list of options.
  *
  * Example:
  * ```ts
- * new AutocompleteField("country", ["Cyprus", "France", "Germany"]);
+ * new Autocomplete("country", ["Cyprus", "France", "Germany"]);
  *
- * new AutocompleteField("country", [
+ * new Autocomplete("country", [
  *   { value: "CY", label: "Cyprus" },
  *   { value: "FR", label: "France" },
  * ]);
  * ```
  */
-export class AutocompleteField extends FormField<string> {
+export class Autocomplete extends FormField<string> {
   maxSuggestions?: number;
 
   constructor(
     key: string,
-    options: string[] | FormFieldOption[],
-    config: Partial<AutocompleteFieldConfig> = {},
+    options: string[] | FieldOption[],
+    config: Partial<AutocompleteConfig> = {},
   ) {
     super({
       ...config,

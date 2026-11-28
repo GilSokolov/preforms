@@ -1,9 +1,9 @@
-import { DYNAMIC_FORM_LAZY_FIELDS } from '../tokens';
-import { DynamicFormField } from '../models/lazy-field.model';
+import { PREFORMS_LAZY_FIELDS } from '../tokens';
+import { PreformsField } from '../models/lazy-field.model';
 
-export function provideDynamicFormLazyFields(fields: DynamicFormField[]) {
+export function providePreformsLazyFields(fields: PreformsField[]) {
   return {
-    provide: DYNAMIC_FORM_LAZY_FIELDS,
+    provide: PREFORMS_LAZY_FIELDS,
     useValue: fields,
   };
 }

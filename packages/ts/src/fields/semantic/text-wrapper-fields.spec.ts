@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { FirstName } from "./firstname-field";
-import { LastName } from "./lastname.field";
-import { MiddleName } from "./middlename.field";
+import { FirstName } from "./first-name.field";
+import { LastName } from "./last-name.field";
+import { MiddleName } from "./middle-name.field";
 import { Name } from "./name.field";
-import { FullName } from "./fullname.field";
-import { UserName } from "./username.field";
+import { FullName } from "./full-name.field";
+import { UserName } from "./user-name.field";
 import { PostalCode } from "./postal-code.field";
 import { State } from "./state.field";
 import { Street } from "./street.field";
 import { City } from "./city.field";
 import { Description } from "./description.field";
-import { PhoneNumber } from "./phone-number.field";
+import { Telephone } from "./telephone.field";
 import { DateOfBirth } from "./date-of-birth.field";
-import { Email } from "./email-field";
-import { Password } from "./password-field";
+import { Email } from "./email.field";
+import { Password } from "./password.field";
 
 describe.each([
   { Field: FirstName, key: "firstName", defaultRequired: true },
@@ -27,7 +27,7 @@ describe.each([
   { Field: Street, key: "street", defaultRequired: true },
   { Field: City, key: "city", defaultRequired: true },
   { Field: Description, key: "description", defaultRequired: false },
-  { Field: PhoneNumber, key: "phoneNumber", defaultRequired: true },
+  { Field: Telephone, key: "phoneNumber", defaultRequired: true },
   { Field: DateOfBirth, key: "dateOfBirth", defaultRequired: true },
   { Field: Email, key: "email", defaultRequired: true },
   { Field: Password, key: "password", defaultRequired: true },

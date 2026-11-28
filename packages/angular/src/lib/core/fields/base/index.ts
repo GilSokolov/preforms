@@ -1,3 +1,3 @@
-export * from "./dynamic-field-group.component";
+export * from "./preforms-field-group.component";
 export * from "./base-field.component";
-export * from "./field-icon.component";
+export * from "./file-field.base";

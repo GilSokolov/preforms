@@ -1,0 +1,136 @@
+# Security
+
+A form definition is data, and data can come from a server, a user or a model. Preforms
+treats the strings inside it as untrusted: it never compiles them to code, and it gives
+you a way to limit where a form can send requests.
+
+This page covers what is enforced today and what is still your job.
+
+## Expressions
+
+`OutputField.calculation` and the icon `visible` and `expressions` options hold small
+expressions. They are parsed and interpreted by a sandboxed evaluator
+(`evaluateExpression`, exported from `@preforms/angular/core`). Nothing is passed to
+`eval` or `new Function`, and ESLint forbids both in this repo.
+
+```ts
+new OutputField({
+  key: "total",
+  calculation: "Number(price) * Number(qty)",
+  for: ["price", "qty"],
+});
+```
+
+### What you can write
+
+| Feature | Examples |
+|---|---|
+| Literals | `42`, `1.5e3`, `'text'`, `"text"`, `true`, `false`, `null`, `undefined`, `[1, 2]` |
+| Arithmetic | `+ - * / % **`, unary `- +` |
+| Comparison and logic | `== != === !== < > <= >=`, `&& \|\| ??`, `!`, `typeof` |
+| Conditional | `hit ? 1 : 0` |
+| Property access | `user.name`, `items[0].price`, `account?.bio`, `rows?.[0]` |
+| Arrow functions | `items.reduce((sum, i) => sum + Number(i.price), 0)` |
+| Globals | `Math` (`abs ceil floor max min pow round sign sqrt trunc PI E`), `Number` (also `isFinite isInteger isNaN`), `String`, `Boolean`, `parseInt`, `parseFloat`, `isNaN`, `Array.isArray`, `NaN`, `Infinity` |
+| String methods | `at charAt endsWith includes indexOf localeCompare replace replaceAll slice split startsWith substring toLowerCase toString toUpperCase trim trimEnd trimStart` |
+| Number methods | `toFixed toLocaleString toPrecision toString` |
+| Array methods | `at every filter find findIndex includes indexOf join map reduce reduceRight slice some` (none of them change the array) |
+
+Names resolve to the form's values first, then to the globals above. An unknown name is
+an error, not a string.
+
+### What is forbidden
+
+- Anything outside the lists above: `window`, `globalThis`, `document`, `fetch`,
+  `eval`, `Function`, `require`, `process`, `new`, `this`, `delete`, `in`, `instanceof`.
+- `__proto__`, `constructor` and `prototype`, for reading and writing.
+- Calling a function that is not on the allowlist, including `.call`, `.apply`, `.bind`.
+- Array methods that mutate (`push`, `sort`, `splice`, ...) and `concat`.
+- Template literals, object literals, spread, regular expressions, statements, `;`.
+- Assignment (`=`, `+=`, `++`, ...) in `calculation` and `visible`. Icon `expressions`
+  may assign to properties of `field`, for example `field.value++`.
+
+### Limits
+
+| Limit | Value |
+|---|---|
+| Expression length | 2,000 characters |
+| Nesting depth | 50 |
+| Evaluation steps | 20,000 |
+| String length | 100,000 characters |
+
+Going over a limit, or any other problem, throws an `ExpressionError`. An output field
+logs it and shows nothing; an icon that cannot be evaluated stays hidden.
+
+## URL placeholders
+
+`FETCH`, `VALIDATE_ASYNC` and network `LOAD` triggers can put values into a URL:
+
+- `$value` is the value of the field that fired the trigger.
+- `{key}` and `{path.to.key}` are other fields' values.
+
+```ts
+{ on: "change", do: "validateAsync", fetchUrl: "/api/check-username/$value" }
+{ on: "change", do: "fetch", fetchUrl: "/api/price?amount={amount}&side={side}" }
+```
+
+A substituted value is percent-encoded, so typing `a/b?c` requests
+`/api/check-username/a%2Fb%3Fc` and cannot add a path segment or a query parameter.
+Every occurrence is replaced, and substituted text is never scanned again, so a typed
+`{password}` does not pull in another field.
+
+**Exception: a URL that is only a placeholder** (`fetchUrl: "$value"` or `"{typeUrl}"`)
+is passed through as written, because the value is meant to be the whole URL, for
+example a select option whose value is an API link. Pair this with a fetch policy.
+
+## Sending requests through HttpClient
+
+By default a form does not fetch anything: you provide a `PREFORMS_FETCHER`. To use
+Angular's `HttpClient`, so that your interceptors, auth, base URL, test backend and
+SSR transfer cache apply, add:
+
+```ts
+providers: [provideHttpClient(withInterceptors([authInterceptor])), providePreformsHttpFetcher()]
+```
+
+## Limiting where forms can send requests
+
+```ts
+providers: [
+  providePreformsFetchPolicy({
+    allowedHosts: ["api.example.com", "*.cdn.example.com"],
+    allowRelative: true, // default
+  }),
+]
+```
+
+With a policy, a `FETCH`, `VALIDATE_ASYNC` or network `LOAD` request to any other host
+is not sent. It is reported with `console.error`.
+
+- `"api.example.com"` matches that host on any port. Add a port (`"localhost:3000"`)
+  to require it.
+- `"*.example.com"` matches subdomains, not `example.com` itself.
+- Only `http:` and `https:` are allowed. `javascript:`, `data:`, `file:` and the rest are
+  blocked. A `websocket` `LOAD` trigger may also use `ws:` and `wss:`, and its host is
+  checked the same way; an `http` trigger cannot use a `ws:` URL.
+- Relative URLs (`/api/items`) stay on your own origin and are allowed unless you set
+  `allowRelative: false`.
+- URLs are judged the way a browser reads them, so `https://api.example.com@evil.com/`,
+  `//evil.com`, backslash and tab tricks and encoded hosts are all resolved to
+  their real host before the check.
+
+Without `providePreformsFetchPolicy` there is no limit. Add it whenever a form can come from a
+server, a user or a model.
+
+## What is still your job
+
+- **Custom load adapters.** The policy checks the `url` before your adapter runs, but a
+  `LoadAdapter` is your code and can reach anything it wants.
+- **Lazy custom fields** (`providePreformsLazyFields`) load components you registered.
+  A form can only select from that list, so keep it to components you trust.
+- **Server-side checks.** Client-side validation and the host allowlist are conveniences.
+  Validate and authorise everything again on the server.
+- **Fields that show URLs** (images, links, iframes) are not restricted by the fetch
+  policy. A stricter mode for untrusted forms is on the roadmap.
+
+Report a vulnerability by opening a private security advisory on the GitHub repository.

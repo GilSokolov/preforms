@@ -15,6 +15,12 @@ export interface FormGridConfig extends Omit<FieldWrapperConfig, "component"> {
   columns?: string;
   rows?: string;
   gap?: string;
+  /**
+   * Lines up label, description, control and hint across the cells of each grid
+   * row, so controls align whatever text surrounds them. `rows` is ignored and
+   * `gap` sets the column gap only; vertical spacing comes from the fields.
+   */
+  alignControls?: boolean;
 }
 
 /**
@@ -32,15 +38,15 @@ export interface FormGridConfig extends Omit<FieldWrapperConfig, "component"> {
  * @example
  * const contactFormGrid = new FormGrid({
  *   fields: [
- *     new FirstNameField(),
- *     new LastNameField(),
- *     new EmailField(),
+ *     new FirstName(),
+ *     new LastName(),
+ *     new Email(),
  *   ],
  *   columns: "1fr 2fr",
  *   gap: "1.5rem",
  * });
  *
- * @typeparam T - The shape of the grouped value object.
+ * @template T - The shape of the grouped value object.
  */
 export class FormGrid extends FieldWrapper {
   /** CSS grid template columns (default: "1fr") */
@@ -50,6 +56,9 @@ export class FormGrid extends FieldWrapper {
 
   /** CSS gap between fields (default: "1rem") */
   gap: string;
+
+  /** Align controls across each grid row (default: false) */
+  alignControls: boolean;
 
   constructor(fields: FormElement[], config?: Partial<FormGridConfig>);
   constructor(config: FormGridConfig);
@@ -73,5 +82,6 @@ export class FormGrid extends FieldWrapper {
     this.columns = config.columns || "1fr";
     this.rows = config.rows || "1fr";
     this.gap = config.gap || "1rem";
+    this.alignControls = config.alignControls ?? false;
   }
 }

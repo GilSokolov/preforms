@@ -1,4 +1,5 @@
-﻿import { Component, OnInit } from '@angular/core';
+﻿import { DOCUMENT } from '@angular/common';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BaseFieldComponent } from '@preforms/angular/core';
 import { FormField } from '@preforms/ts';
@@ -20,16 +21,19 @@ export class EditorComponent
   extends BaseFieldComponent<FormControl<string>, EditorField>
   implements OnInit
 {
+  // The injected document works on the server too (a prerender has no global `document`).
+  private readonly document = inject(DOCUMENT);
+
   // lazy load css
   ngOnInit() {
     const id = 'quill-theme';
 
-    if (!document.getElementById(id)) {
-      const link = document.createElement('link');
+    if (!this.document.getElementById(id)) {
+      const link = this.document.createElement('link');
       link.id = id;
       link.rel = 'stylesheet';
       link.href = 'https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css';
-      document.head.appendChild(link);
+      this.document.head.appendChild(link);
     }
   }
 }

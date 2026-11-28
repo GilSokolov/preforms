@@ -1,4 +1,5 @@
-import { FormFieldTrigger } from "./triggers";
+import { Icon } from "./field-icon";
+import { FieldTrigger } from "./triggers";
 
 /**
  * Base configuration for all form fields.
@@ -49,6 +50,13 @@ export interface AbstractFormElementConfig<T = unknown> {
   className?: string;
 
   /**
+   * Icons around the element. A plain one with a `slot` (`"label"`, `"hint"`...) sits beside that
+   * text on any element whose renderer draws it. One without a `slot` sits beside the control, so
+   * it only shows on a field with a control; `action`, `visible` and `expressions` make it a button.
+   */
+  icons?: Icon[];
+
+  /**
    * Custom data attributes for analytics, testing, or renderer-specific logic.
    * Example: { testid: 'price-input' }
    */
@@ -64,7 +72,7 @@ export interface AbstractFormElementConfig<T = unknown> {
    * Trigger definitions that react to field events
    * and update state, fetch data, or validate other fields.
    */
-  triggers?: FormFieldTrigger<T>[];
+  triggers?: FieldTrigger<T>[];
 
   /**
    * Whether the field is hidden from the UI.
@@ -91,16 +99,23 @@ export interface AbstractFormElementConfig<T = unknown> {
   readonly?: boolean;
 
   /**
-   * Static descriptive text explaining the field's purpose.
-   * Typically shown as help text and does not change at runtime.
+   * Text that introduces the field, drawn above the control (inline after a checkbox
+   * or toggle) and listed in `aria-describedby`. Both renderers draw it. A JSON Schema
+   * `description` maps onto it. Use `hint` for short guidance below the control.
    */
   description?: string;
 
   /**
-   * Dynamic hint or validation message.
-   * Often updated at runtime via triggers or validation rules.
+   * Help text drawn below the control (`mat-hint` in Material). It is also the default
+   * message when a `pattern` rule fails. Often updated at runtime via triggers.
    */
   hint?: string;
+
+  /**
+   * Message shown when a `pattern` rule fails and the rule has no message of its own.
+   * Without it the default is "has a validation error". `hint` is not used for this.
+   */
+  patternMessage?: string;
 
   /**
    * Name attribute used during form submission.
@@ -127,6 +142,13 @@ export interface AbstractFormElementConfig<T = unknown> {
    * automatically get focus
    */
   autofocus?: boolean;
+
+  /**
+   * Mirrors real focus: `true` while the field has focus. Set it (in config, with
+   * `update()` or an `update` trigger) to `true` to move focus to the field, or to
+   * `false` to take it away.
+   */
+  focused?: boolean;
 
   /**
    * the form the element belongs to

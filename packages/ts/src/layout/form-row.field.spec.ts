@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FormRow } from "./form-row.field";
-import { TextField } from "../fields/inputs/text-field";
+import { TextField } from "../fields/inputs/text.field";
 
 describe("FormRow", () => {
   it("sets component to 'form-row'", () => {
