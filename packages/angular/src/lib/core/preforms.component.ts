@@ -67,6 +67,7 @@ function hasErrorSummary(fields: FormElement[]): boolean {
     @if (embedded) {
       <div
         role="group"
+        [attr.aria-label]="formSchema.title || null"
         [id]="formId"
         [formGroup]="form"
         [class]="className"
@@ -76,6 +77,14 @@ function hasErrorSummary(fields: FormElement[]): boolean {
       </div>
     } @else {
       <form
+        [attr.aria-label]="formSchema.title || null"
+        [attr.action]="formSchema.action || null"
+        [attr.method]="methodAttribute"
+        [attr.target]="formSchema.target || null"
+        [attr.enctype]="formSchema.enctype || null"
+        [attr.autocomplete]="formSchema.autocomplete || null"
+        [attr.name]="formSchema.name || null"
+        [attr.rel]="formSchema.rel || null"
         [id]="formId"
         [formGroup]="form"
         [class]="className"
@@ -90,7 +99,7 @@ function hasErrorSummary(fields: FormElement[]): boolean {
 export class Preforms<
   T = Record<string, unknown>,
 > extends FormHost implements OnInit {
-  private formSchema: FormSchema = { fields: [] };
+  protected formSchema: FormSchema = { fields: [] };
   private initialValue: unknown;
   private summaryOn = false;
   private summaryTitle = "There is a problem";
@@ -410,6 +419,20 @@ export class Preforms<
     }
   }
 
+  /** HTML forms take only these; `patch` and `delete` are reported in the submit event instead. */
+  protected get methodAttribute(): string | null {
+    const method = this.formSchema.method;
+    return method === "get" || method === "post" || method === "dialog" ? method : null;
+  }
+
+  /**
+   * Angular lets a `method="dialog"` form submit natively, which closes its dialog. Call this
+   * when a submit is refused, so an invalid form keeps its dialog open.
+   */
+  private keepDialogOpen(event: unknown): void {
+    if (this.formSchema.method === "dialog" && event instanceof Event) event.preventDefault();
+  }
+
   @FormEvent(FormEventType.REQUEST_RESET)
   onReset(event?: Event): void {
     event?.preventDefault();
@@ -428,13 +451,17 @@ export class Preforms<
     const skipValidation =
       skipFromButton || (!!event && "skipValidation" in event && !!event.skipValidation);
 
-    if (this.formService.submitBlocked()) return;
+    if (this.formService.submitBlocked()) {
+      this.keepDialogOpen(event);
+      return;
+    }
 
     if (!skipValidation) {
       this.formService.submitted.set(true);
       this.formService.touchAll();
       this.form.updateValueAndValidity();
       if (this.isInvalid) {
+        this.keepDialogOpen(event);
         this.showSummary();
         this.focusFirstError();
         return;
@@ -442,12 +469,21 @@ export class Preforms<
     }
     this.summary.set([]);
 
-    const meta = this.formService.getMetadata(event);
+    const fromButton = this.formService.getMetadata(event);
+    // What the button does not set comes from the form, as in HTML.
+    const meta = {
+      ...fromButton,
+      action: fromButton.action ?? this.formSchema.action ?? null,
+      method: fromButton.method ?? this.formSchema.method ?? null,
+      enctype: fromButton.enctype ?? this.formSchema.enctype ?? null,
+      target: fromButton.target ?? this.formSchema.target ?? null,
+    };
 
     // Angular's FormGroupDirective cancels the native submit because it reads
     // the form's method (not the submitter's), so a formmethod="dialog" button
     // would never dismiss its dialog. Do it here.
-    if (meta.method === "dialog" && submitter instanceof HTMLButtonElement) {
+    // A form-level `method="dialog"` is left to the browser, which closes the dialog itself.
+    if (fromButton.method === "dialog" && submitter instanceof HTMLButtonElement) {
       submitter.closest("dialog")?.close(submitter.value);
     }
 

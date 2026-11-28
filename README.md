@@ -458,6 +458,20 @@ removes the call and `validateForm` with it. Turn it off for a form that is unus
 with `<preforms [validate]="false">`. A `<preforms>` nested inside another, such as a dialog's
 content, is not checked on its own: the form around it is.
 
+## Form Settings
+
+A `FormSchema` takes the settings of an HTML form, and `<preforms [schema]>` puts them on the
+`<form>` element: `action`, `method`, `target`, `enctype` (the content type), `autocomplete`,
+`name` and `rel`. `title` becomes the form's accessible name (`aria-label`); for a visible
+heading use a `Title` field.
+
+Preforms does not navigate: the native submit is cancelled and you get the `submitted` event,
+which carries `action`, `method`, `enctype` and `target`. A button's `formaction`,
+`formmethod`, `formenctype` and `formtarget` override the form's. `method: "dialog"` is the
+exception: a valid submit closes the surrounding `<dialog>`, and an invalid one keeps it open.
+HTML has no `patch` or `delete`, so those are reported in the event but not set on the element.
+A `<preforms>` nested in another renders no `<form>`, so only `title` applies to it.
+
 ## Forms as JSON
 
 A form built from classes can be sent as JSON and rendered from the parsed result, with

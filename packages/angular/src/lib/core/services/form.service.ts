@@ -597,12 +597,14 @@ export class FormService implements TriggerContext {
   getEventPayload<T = Record<string, undefined>>(
     meta: SubmitMetadata = {},
   ): PreformsSubmitEvent<T> {
-    const { action, method, buttonData } = meta;
+    const { action, method, enctype, target, buttonData } = meta;
     return {
       data: this.getFormData(buttonData),
       raw: this.values(buttonData),
       action,
       method,
+      enctype,
+      target,
     };
   }
 
@@ -656,6 +658,8 @@ export class FormService implements TriggerContext {
         buttonData: { [name]: (value as string | boolean) || true },
         action: ("formaction" in field ? (field.formaction as string) : null) ?? null,
         method: ("formmethod" in field ? (field.formmethod as string) : null) ?? null,
+        enctype: ("formenctype" in field ? (field.formenctype as string) : null) ?? null,
+        target: ("formtarget" in field ? (field.formtarget as string) : null) ?? null,
       };
     }
 
@@ -667,11 +671,15 @@ export class FormService implements TriggerContext {
       const buttonData = name ? { [name]: value || true } : undefined;
       const action = submitter?.getAttribute("formaction");
       const method = submitter?.getAttribute("formmethod");
+      const enctype = submitter.getAttribute("formenctype");
+      const target = submitter.getAttribute("formtarget");
 
       return {
         buttonData,
         action,
         method,
+        enctype,
+        target,
       };
     }
 
