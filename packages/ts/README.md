@@ -21,6 +21,15 @@ export const fields = [
 ];
 ```
 
+## Check JSON Forms
+
+```sh
+npx @preforms/ts validate form.json
+```
+
+Lists the mistakes a renderer would ignore quietly, and exits with `1` when there is an error.
+Add `--json` for machine-readable output.
+
 ## Why Use It Directly
 
 - Typed field models without Angular imports
