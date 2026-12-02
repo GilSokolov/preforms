@@ -80,7 +80,8 @@ describe("theming tokens", () => {
   });
 
   it("keeps the demo page in sync with the shipped styles", () => {
-    const demo = readFileSync(join(__dirname, "../../../../demo/theming.html"), "utf8");
+    // A Windows checkout can have CRLF line endings; the styles are written with LF.
+    const demo = readFileSync(join(__dirname, "../../../../demo/theming.html"), "utf8").replace(/\r\n/g, "\n");
     for (const css of [CONTROL_STYLES, CHOICE_STYLES, FORM_FIELD_STYLES])
       expect(demo).toContain(css);
   });
