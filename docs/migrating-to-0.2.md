@@ -1,8 +1,9 @@
 # Migrating to `@preforms/ts` 0.2 and `@preforms/angular` 0.3
 
 This release renames most field classes. The import path already says "these are
-fields", so the `Field` suffix is gone wherever the bare name is safe. No behaviour
-changed: a renamed class takes the same options and produces the same form.
+fields", so the `Field` suffix is gone wherever the bare name is safe. A renamed class
+takes the same options and produces the same form. The same release also changes some
+behaviour and layout; those are listed under [Behaviour changes](#behaviour-changes).
 
 ## What was renamed
 
@@ -412,3 +413,50 @@ The icon components were renamed. See [icons.md](icons.md).
 A custom view no longer receives `field`, `control`, `handler` or `visible`. It gets `name`, `title`,
 `interactive`, `command` and `commandFor`, and draws a `<button>` when `interactive` is true. `ControlIconsComponent` does
 the rest. `provideNativeForms()` and `provideMaterialForms()` register a default view.
+
+## Behaviour changes
+
+These are not renames, so the sed command does not cover them. Check each one that your
+app touches. The package changelogs have the full entries.
+
+**Values and types (`@preforms/ts`)**
+
+- **`autocomplete` is no longer taken from the key.** A field without `autocomplete` used to
+  get its `name` or `key` (`autocomplete="age"`), which is not a valid token. Now the
+  attribute is left out unless you set it. Semantic fields (`Email`, `Password`,
+  `Telephone`, `City` and so on) set the right token for you. If you depended on the old
+  value, set `autocomplete` on the field.
+- **File values are `File` objects.** `FileField` holds a `File` (or `null`), or a `File[]`
+  with `multiple` (`[]` when empty). `FileFieldValue` replaces `File | FileList`, and a
+  `FileList` is no longer a valid value. `accept` now also validates the chosen file.
+- **`DateRangeValue` holds strings.** It is `{ start?: string; end?: string }` with
+  `"YYYY-MM-DD"` values, which is what the date inputs always produced. Pass strings, not
+  `Date` objects, as an initial value.
+- **`Meter` is a number field.** It is `FormField<number>` instead of `FormField<string>`.
+- **Plain field objects are copied.** `<preforms>` runs `normalizeForm` on `fields` and
+  `schema`, so a field given as a plain object is a copy inside the form. Use `update()` or a
+  trigger to change it, not the object you passed in. Fields built from classes are used as
+  they are.
+
+**Rendering (`@preforms/angular`)**
+
+- **Native controls are full width.** Text inputs, selects and textareas fill their field
+  instead of the browser's default of about 160px. Set `--preforms-field-width` on an ancestor
+  to change it.
+- **`FormRow` is a grid and no longer wraps.** `--preforms-row-select-flex` is replaced by
+  `--preforms-row-select-width` (default `11rem`), and `--preforms-row-field-flex` is gone.
+  `gap` sets the column gap only.
+- **A field's `className` is no longer copied to its `FormRow` cell.** Target the cell with
+  `.preforms-row-item[data-preforms-field="<field id>"]` instead.
+- **Arrays reorder with buttons, not drag and drop.** Each row has move up and move down
+  buttons. `@angular/cdk` is no longer a peer dependency, and `.cdk-drag-preview` styling is
+  gone.
+- **The error summary is a field.** `<preforms errorSummary>` now adds an `ErrorSummary`
+  field at the top of the form instead of drawing a box itself. If you pass your own element
+  set instead of `NATIVE_FORM_ELEMENTS` or `MATERIAL_FORM_ELEMENTS`, add `ErrorSummaryComponent`
+  (or `MatErrorSummaryComponent`) to it.
+- **`<preforms>` builds its form once, in `ngOnInit`**, from all inputs together, instead of
+  once for each of `fields` and `schema` as they are set. Later changes still rebuild it.
+- **Requests are cancelled.** A newer `FETCH` or `validateAsync` from the same trigger
+  cancels the one still in flight. A custom `TriggerContext.fetch` gets two new optional
+  arguments (`validating`, `key`) and can ignore them.
