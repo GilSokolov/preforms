@@ -282,6 +282,11 @@ export class FormService implements TriggerContext {
     };
   }
 
+  /** @internal The control registered for a field id, for an output field's row lookup. */
+  controlOf(id: string): AbstractControl | undefined {
+    return this.stateService.get(id)?.control;
+  }
+
   values<T = Record<string, unknown>>(
     buttonData: Record<string, unknown> = {},
   ): T {
