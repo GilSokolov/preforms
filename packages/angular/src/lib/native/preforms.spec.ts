@@ -237,6 +237,19 @@ describe("<preforms> (native)", () => {
       expect(output()).toBe("11");
     });
 
+    // API-5
+    it("recalculates a function calculation when a dependency changes", async () => {
+      const { output, type } = await render([
+        new TextField({ key: "a", value: "2" }),
+        new TextField({ key: "b", value: "3" }),
+        new OutputField({ key: "sum", for: ["a", "b"], calculation: (v) => Number(v.a) + Number(v.b) }),
+      ]);
+      expect(output()).toBe("5");
+
+      await type("a", "10");
+      expect(output()).toBe("13");
+    });
+
     it("does not recalculate for a field it does not depend on", async () => {
       const { output, type, host } = await render(fields());
 

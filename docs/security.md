@@ -21,6 +21,12 @@ new OutputField({
 });
 ```
 
+In a form built in the app, `calculation` may also be a function:
+`calculation: (v) => Number(v.price) * Number(v.qty)`. It is the app's own code, so it runs
+as it is, outside the sandbox, and it receives the whole form value. A function is lost when
+the form is written as JSON (`validateForm` with `json: true` reports it), and it cannot see
+an array row's index: inside a `FieldArray` row, use a string with `[$index]`.
+
 ### What you can write
 
 | Feature | Examples |

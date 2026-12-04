@@ -126,7 +126,7 @@ function findFunctions(value: unknown, path: string, issues: FormIssue[], seen: 
       code: "function-value",
       severity: "error",
       message: "A function cannot be written as JSON, so it is lost when the form is stored or sent.",
-      fix: "Use a JSON form of it: a `condition` of `{ field, operator, value }` instead of a function.",
+      fix: "Use a JSON form of it: a `condition` of `{ field, operator, value }`, or a `calculation` string such as `\"a * b\"`, instead of a function.",
     });
     return;
   }

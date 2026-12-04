@@ -64,8 +64,13 @@ export class OutputComponent
     if (!this.field.calculation) return;
 
     try {
-      // the calculation is untrusted: interpreted, never compiled
-      const result = evaluateExpression(this.field.calculation, formValue);
+      const calculation = this.field.calculation;
+      // A string may come from a server: interpreted, never compiled. A function is the
+      // app's own code, so it simply runs.
+      const result =
+        typeof calculation === "function"
+          ? calculation(formValue)
+          : evaluateExpression(calculation, formValue);
 
       // update control and reactive output
       this.control.setValue(result, { emitEvent: false });
