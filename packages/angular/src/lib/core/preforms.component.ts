@@ -6,11 +6,10 @@ import {
   computed,
   DestroyRef,
   effect,
-  EventEmitter,
   inject,
-  Input,
+  input,
   OnInit,
-  Output,
+  output,
   signal,
   Signal,
   untracked,
@@ -64,30 +63,30 @@ function hasErrorSummary(fields: FormElement[]): boolean {
   imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (embedded) {
+    @if (isEmbedded()) {
       <div
         role="group"
-        [attr.aria-label]="formSchema.title || null"
-        [id]="formId"
+        [attr.aria-label]="formSchema().title || null"
+        [id]="id()"
         [formGroup]="form"
-        [class]="className"
+        [class]="className()"
         (click)="onEmbeddedClick($event)"
       >
         <preforms-field-group [fields]="fields" [control]="form" />
       </div>
     } @else {
       <form
-        [attr.aria-label]="formSchema.title || null"
-        [attr.action]="formSchema.action || null"
+        [attr.aria-label]="formSchema().title || null"
+        [attr.action]="formSchema().action || null"
         [attr.method]="methodAttribute"
-        [attr.target]="formSchema.target || null"
-        [attr.enctype]="formSchema.enctype || null"
-        [attr.autocomplete]="formSchema.autocomplete || null"
-        [attr.name]="formSchema.name || null"
-        [attr.rel]="formSchema.rel || null"
-        [id]="formId"
+        [attr.target]="formSchema().target || null"
+        [attr.enctype]="formSchema().enctype || null"
+        [attr.autocomplete]="formSchema().autocomplete || null"
+        [attr.name]="formSchema().name || null"
+        [attr.rel]="formSchema().rel || null"
+        [id]="id()"
         [formGroup]="form"
-        [class]="className"
+        [class]="className()"
         (reset)="onReset($event)"
         (ngSubmit)="onSubmit($event)"
       >
@@ -99,28 +98,33 @@ function hasErrorSummary(fields: FormElement[]): boolean {
 export class Preforms<
   T = Record<string, unknown>,
 > extends FormHost implements OnInit {
-  protected formSchema: FormSchema = { fields: [] };
   private initialValue: unknown;
-  private summaryOn = false;
-  private summaryTitle = "There is a problem";
-  /** Inputs bound together arrive before `ngOnInit`; the form is built once, from all of them. */
+  /** The last `[value]` seen, so a re-run of its effect with the same value does nothing. */
+  private lastValueInput: unknown;
+  /** The last disabled state applied, so the first run of its effect does not enable fields. */
+  private lastDisabled = false;
+  /** Set by `ngOnInit`: inputs are all known then, and the form is built once, from all of them. */
   private ready = false;
+  /** What the form was last built from, so the build effect does not repeat `ngOnInit`'s build. */
+  private builtFrom: readonly unknown[] = [];
   /** What the dev-mode check has already logged for this form. */
   private readonly reportedIssues = new Set<string>();
   /** Registers lazy fields, so their names are known when the form is checked. */
   private readonly loader = inject(PreformsLoaderService);
   /** The `<preforms>` this one sits inside, if any (a dialog's content form). */
   private readonly parentForm = inject(Preforms, { skipSelf: true, optional: true });
-  private unloadOn = false;
-  private disabledOn = false;
+  /** Set by `@preforms/angular/forms-interop` (see `embedInControl`). */
+  private readonly embeddedByControl = signal(false);
+  /** Set by `@preforms/angular/forms-interop` (see `setControlDisabled`); wins over `[disabled]`. */
+  private readonly disabledByControl = signal<boolean | undefined>(undefined);
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly onBeforeUnload = (e: BeforeUnloadEvent) => {
     e.preventDefault();
     e.returnValue = "";
   };
 
-  @Input() formId = `preforms-${crypto.randomUUID()}`;
-  @Input() className = "";
+  readonly formId = input(`preforms-${crypto.randomUUID()}`);
+  readonly className = input("");
 
   /**
    * Renders a `<div role="group">` instead of a `<form>`, for a `<preforms>` that sits
@@ -129,7 +133,7 @@ export class Preforms<
    * form, and reset buttons reset this form instead of the outer one. Set for you by
    * `@preforms/angular/forms-interop`.
    */
-  @Input({ transform: booleanAttribute }) embedded = false;
+  readonly embedded = input(false, { transform: booleanAttribute });
 
   /**
    * Opt in to an error summary: puts an `ErrorSummary` field at the top of the form
@@ -138,49 +142,35 @@ export class Preforms<
    * keyboard and screen-reader users learn that the submit failed and where. Off by
    * default; a form built on a server can add the field itself instead.
    */
-  @Input({ transform: booleanAttribute })
-  set errorSummary(on: boolean) {
-    this.summaryOn = on;
-    if (this.ready) this.init();
-  }
+  readonly errorSummary = input(false, { transform: booleanAttribute });
 
   /**
    * When a field starts showing its error: `touched` (default, after the user
    * leaves it), `dirty` (as soon as the value changes) or `submit` (only after a
    * submit attempt). A submit always shows every error.
    */
-  @Input()
-  set errorTiming(timing: ErrorTiming) {
-    this.formService.errorTiming.set(timing);
-  }
+  readonly errorTiming = input<ErrorTiming>("touched");
 
   /**
    * Opt in to holding submit while a `validateAsync` request is in flight: submit
    * buttons are disabled (and a submit requested by a trigger or Enter is ignored)
    * until it answers, so a form cannot go out with a check still pending.
    */
-  @Input({ transform: booleanAttribute })
-  set disableSubmitWhilePending(on: boolean) {
-    this.formService.holdSubmit.set(on);
-  }
+  readonly disableSubmitWhilePending = input(false, { transform: booleanAttribute });
 
   /**
    * Opt in to moving focus to the first field with an error after a failed submit, so
    * keyboard and screen-reader users land on what to fix. With an error summary the
    * summary keeps focus instead, and its links lead to the fields.
    */
-  @Input({ transform: booleanAttribute }) focusFirstInvalid = false;
+  readonly focusFirstInvalid = input(false, { transform: booleanAttribute });
 
   /**
    * Opt in to asking before the tab closes or reloads while the form has unsaved
    * changes (the browser shows its own generic dialog). The listener exists only
    * while the form is dirty, so a clean page stays eligible for the back/forward cache.
    */
-  @Input({ transform: booleanAttribute })
-  set warnOnUnload(on: boolean) {
-    this.unloadOn = on;
-    if (this.ready) this.syncUnloadGuard();
-  }
+  readonly warnOnUnload = input(false, { transform: booleanAttribute });
 
   /**
    * Disables every field. As in any Angular form, a form with every control disabled
@@ -189,11 +179,7 @@ export class Preforms<
    * in its own config stays disabled when this turns off. Use `readonly` to lock a form
    * so that nothing can be edited.
    */
-  @Input({ transform: booleanAttribute })
-  set disabled(on: boolean) {
-    this.disabledOn = on;
-    if (this.ready) this.formService.setFormDisabled(on);
-  }
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   /**
    * Locks the form against edits while its values still submit: text fields become
@@ -201,27 +187,20 @@ export class Preforms<
    * `aria-readonly` where the role allows it). Native fields only; Material fields
    * other than text inputs are not covered yet.
    */
-  @Input({ transform: booleanAttribute })
-  set readonly(on: boolean) {
-    this.formService.readOnly.set(on);
-  }
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   /**
    * Logs each trigger that matches an event with `console.debug`: the field, the event,
    * the trigger's action and what became of it (ran, debounced, or skipped because of its
    * source, condition or `once`). Overrides `PREFORMS_DEBUG` for this form. Off by default.
    */
-  @Input()
-  set debug(on: boolean | undefined) {
-    this.formService.setDebug(on === undefined ? undefined : booleanAttribute(on));
-  }
+  readonly debug = input(undefined, {
+    transform: (on: boolean | string | undefined) =>
+      on === undefined ? undefined : booleanAttribute(on),
+  });
 
   /** Heading of the error summary added by `errorSummary`. */
-  @Input()
-  set errorSummaryTitle(title: string) {
-    this.summaryTitle = title;
-    if (this.ready) this.init();
-  }
+  readonly errorSummaryTitle = input("There is a problem");
 
   /**
    * In a development build, `<preforms>` checks the form with `validateForm` and logs what
@@ -230,32 +209,20 @@ export class Preforms<
    * Set `[validate]="false"` for a form that is unusual on purpose. A `<preforms>` nested in
    * another (the content of a dialog) is not checked on its own; the form around it is.
    */
-  @Input({ transform: booleanAttribute }) validate = true;
+  readonly validate = input(true, { transform: booleanAttribute });
 
-  @Input({ alias: "fields" })
-  set inputFields(fields: FormElement[] | undefined) {
-    this.formSchema = { fields: normalizeForm(fields ?? []) };
-    if (this.ready) this.init();
-  }
+  /** The form's fields. With `schema` bound as well, `schema` wins. */
+  readonly inputFields = input<FormElement[] | undefined>(undefined, { alias: "fields" });
 
-  @Input()
-  set schema(schema: FormSchema | undefined) {
-    if (!schema) return;
-    this.formSchema = normalizeForm(schema);
-    this.formId = schema.id || this.formId;
-    if (this.ready) this.init();
-  }
+  /** The whole form definition: fields, triggers and `<form>` attributes. Wins over `fields`. */
+  readonly schema = input<FormSchema | undefined>(undefined);
 
-  @Input()
-  set value(value: unknown) {
-    this.initialValue = value;
-    // [value] may be bound before [fields]; init() applies it once the form exists.
-    // With `[(value)]` the parent hands back what `valueChange` just said: that is
-    // not a new value, so it must not mark the form pristine or reset it.
-    if (value && this.formService.form && !deepEqual(value, this.formService.values())) {
-      this.applyInitialValue(value);
-    }
-  }
+  /**
+   * Fills the form. `[value]` may be bound before `[fields]`; the form is filled once it
+   * exists. With `[(value)]` the parent hands back what `valueChange` just said: that is
+   * not a new value, so it does not mark the form pristine or reset it.
+   */
+  readonly value = input<unknown>(undefined);
 
   /**
    * Emits the form's values after every change, so `[(value)]` keeps a signal or
@@ -263,13 +230,25 @@ export class Preforms<
    * ignored, so the echo cannot loop. A different `[value]` still replaces the form
    * as before (clean, with reset going back to it).
    */
-  @Output() valueChange = new EventEmitter<T>();
+  readonly valueChange = output<T>();
 
-  @Output() submitted = new EventEmitter<PreformsSubmitEvent<T>>();
+  readonly submitted = output<PreformsSubmitEvent<T>>();
 
-  @Output() submittedData = new EventEmitter<T>();
+  readonly submittedData = output<T>();
 
-  @Output() fieldChange = new EventEmitter<FieldEventData<unknown>>();
+  readonly fieldChange = output<FieldEventData<unknown>>();
+
+  protected readonly formSchema = computed<FormSchema>(() => {
+    const schema = this.schema();
+    return schema ? normalizeForm(schema) : { fields: normalizeForm(this.inputFields() ?? []) };
+  });
+
+  /** The `id` of the `<form>`: the schema's own `id`, else `formId`. */
+  protected readonly id = computed(() => this.formSchema().id || this.formId());
+
+  protected readonly isEmbedded = computed(() => this.embedded() || this.embeddedByControl());
+
+  private readonly isDisabled = computed(() => this.disabledByControl() ?? this.disabled());
 
   get form() {
     return this.formService.form;
@@ -343,6 +322,31 @@ export class Preforms<
 
   constructor() {
     super();
+    // Settings that only feed the form service. Applied in `ngOnInit` too, so they are in
+    // place before the form is built and its load triggers run.
+    effect(() => this.applySettings());
+    effect(() => {
+      const from = [this.formSchema(), this.errorSummary(), this.errorSummaryTitle()];
+      untracked(() => {
+        if (this.ready && from.some((x, i) => x !== this.builtFrom[i])) this.init();
+      });
+    });
+    effect(() => {
+      this.value();
+      untracked(() => this.takeValueInput());
+    });
+    effect(() => {
+      const on = this.isDisabled();
+      untracked(() => {
+        if (!this.ready || on === this.lastDisabled) return;
+        this.lastDisabled = on;
+        this.formService.setFormDisabled(on);
+      });
+    });
+    effect(() => {
+      this.warnOnUnload();
+      untracked(() => this.ready && this.syncUnloadGuard());
+    });
     this.destroy.onDestroy(() => this.window?.removeEventListener("beforeunload", this.onBeforeUnload));
     // A language change translates the fields on screen again, in place: no rebuild, so
     // nothing the user typed is lost.
@@ -350,7 +354,7 @@ export class Preforms<
       this.translation?.language?.();
       untracked(() => {
         if (!this.ready || !this.translation) return;
-        retranslateFields(this.formService.fields, this.translation.translate, this.formSchema.id);
+        retranslateFields(this.formService.fields, this.translation.translate, this.formSchema().id);
         this.tick.update((n) => n + 1);
         // `<preforms>` is OnPush: without this the fields keep showing the old texts.
         this.changeDetector.markForCheck();
@@ -358,9 +362,54 @@ export class Preforms<
     });
   }
 
+  private applySettings() {
+    const timing = this.errorTiming();
+    const hold = this.disableSubmitWhilePending();
+    const readOnly = this.readonly();
+    const debug = this.debug();
+    untracked(() => {
+      this.formService.errorTiming.set(timing);
+      this.formService.holdSubmit.set(hold);
+      this.formService.readOnly.set(readOnly);
+      this.formService.setDebug(debug);
+    });
+  }
+
+  /** Applies `[value]` when it changed since it was last applied. */
+  private takeValueInput() {
+    const value = this.value();
+    if (value === this.lastValueInput) return;
+    this.lastValueInput = value;
+    this.writeValue(value);
+  }
+
+  private writeValue(value: unknown) {
+    this.initialValue = value;
+    // With `[(value)]` the parent hands back what `valueChange` just said: that is
+    // not a new value, so it must not mark the form pristine or reset it.
+    if (value && this.formService.form && !deepEqual(value, this.formService.values())) {
+      this.applyInitialValue(value);
+    }
+  }
+
+  /** @internal For `@preforms/angular/forms-interop`: render as a group inside the outer form. */
+  embedInControl(): void {
+    this.embeddedByControl.set(true);
+  }
+
+  /** @internal For `@preforms/angular/forms-interop`: the outer control's value. */
+  writeControlValue(value: unknown): void {
+    this.writeValue(value);
+  }
+
+  /** @internal For `@preforms/angular/forms-interop`: the outer control's disabled state. */
+  setControlDisabled(on: boolean): void {
+    this.disabledByControl.set(on);
+  }
+
   /** Listens for unload only while `warnOnUnload` is on and the form is dirty. */
   private syncUnloadGuard() {
-    if (this.unloadOn && this.form.dirty) {
+    if (this.warnOnUnload() && this.form.dirty) {
       this.window?.addEventListener("beforeunload", this.onBeforeUnload);
     } else {
       this.window?.removeEventListener("beforeunload", this.onBeforeUnload);
@@ -421,7 +470,7 @@ export class Preforms<
 
   /** HTML forms take only these; `patch` and `delete` are reported in the submit event instead. */
   protected get methodAttribute(): string | null {
-    const method = this.formSchema.method;
+    const method = this.formSchema().method;
     return method === "get" || method === "post" || method === "dialog" ? method : null;
   }
 
@@ -430,7 +479,7 @@ export class Preforms<
    * when a submit is refused, so an invalid form keeps its dialog open.
    */
   private keepDialogOpen(event: unknown): void {
-    if (this.formSchema.method === "dialog" && event instanceof Event) event.preventDefault();
+    if (this.formSchema().method === "dialog" && event instanceof Event) event.preventDefault();
   }
 
   @FormEvent(FormEventType.REQUEST_RESET)
@@ -473,10 +522,10 @@ export class Preforms<
     // What the button does not set comes from the form, as in HTML.
     const meta = {
       ...fromButton,
-      action: fromButton.action ?? this.formSchema.action ?? null,
-      method: fromButton.method ?? this.formSchema.method ?? null,
-      enctype: fromButton.enctype ?? this.formSchema.enctype ?? null,
-      target: fromButton.target ?? this.formSchema.target ?? null,
+      action: fromButton.action ?? this.formSchema().action ?? null,
+      method: fromButton.method ?? this.formSchema().method ?? null,
+      enctype: fromButton.enctype ?? this.formSchema().enctype ?? null,
+      target: fromButton.target ?? this.formSchema().target ?? null,
     };
 
     // Angular's FormGroupDirective cancels the native submit because it reads
@@ -503,12 +552,12 @@ export class Preforms<
 
   @FieldEvent({ field: "*", type: FieldEventType.CHANGE })
   onFieldChange(e: FieldEventData) {
-    this.fieldChange.next(e);
+    this.fieldChange.emit(e);
   }
 
   /** Moves focus to the first field with an error, unless an error summary takes focus. */
   private focusFirstError() {
-    if (!this.focusFirstInvalid || hasErrorSummary(this.formService.fields)) return;
+    if (!this.focusFirstInvalid() || hasErrorSummary(this.formService.fields)) return;
     const first = this.formService.errors()[0];
     if (first) this.formService.update(first.id, { focused: true });
   }
@@ -523,6 +572,8 @@ export class Preforms<
 
   ngOnInit() {
     this.ready = true;
+    this.applySettings();
+    this.takeValueInput();
     this.init();
   }
 
@@ -536,26 +587,30 @@ export class Preforms<
   }
 
   private init() {
+    const schema = this.formSchema();
+    const summaryOn = this.errorSummary();
+    const summaryTitle = this.errorSummaryTitle();
+    this.builtFrom = [schema, summaryOn, summaryTitle];
     // A `<preforms>` inside another one (a dialog's content) sees only part of the definition,
     // so ids that live in the outer form look unknown. The outer form checks all of it.
-    if (this.validate && !this.parentForm && (typeof ngDevMode === "undefined" || ngDevMode)) {
+    if (this.validate() && !this.parentForm && (typeof ngDevMode === "undefined" || ngDevMode)) {
       reportFormIssues(
-        this.formSchema,
+        schema,
         PreformsRegistry.list().map((f) => f.type),
         this.reportedIssues,
       );
     }
 
-    let fields = this.formSchema.fields;
-    if (this.summaryOn && !hasErrorSummary(fields)) {
-      fields = [new ErrorSummary({ title: this.summaryTitle }), ...fields];
+    let fields = schema.fields;
+    if (summaryOn && !hasErrorSummary(fields)) {
+      fields = [new ErrorSummary({ title: summaryTitle }), ...fields];
     }
 
     if (this.translation) {
-      fields = translateFields(fields, this.translation.translate, this.formSchema.id);
+      fields = translateFields(fields, this.translation.translate, schema.id);
     }
     this.formService.init(fields);
-    this.formService.setFormTriggers(this.formSchema.triggers);
+    this.formService.setFormTriggers(schema.triggers);
 
     // Keep a shown summary current: a fixed error drops out of it.
     this.statusSub?.unsubscribe();
@@ -582,7 +637,8 @@ export class Preforms<
     this.stateSub = this.form.events
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe(() => this.tick.update((n) => n + 1));
-    if (this.disabledOn) this.formService.setFormDisabled(true);
+    this.lastDisabled = this.isDisabled();
+    if (this.lastDisabled) this.formService.setFormDisabled(true);
     this.valueSub?.unsubscribe();
     this.valueSub = this.form.valueChanges
       .pipe(takeUntilDestroyed(this.destroy))
