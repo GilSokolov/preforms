@@ -56,7 +56,7 @@ describe("OutputComponent calculation", () => {
       const calc = vi.fn((v: Record<string, any>) => v.a * v.b);
 
       expect(render(calc, { a: 3, b: 4 }).output).toBe(12);
-      expect(calc).toHaveBeenCalledWith({ a: 3, b: 4 });
+      expect(calc).toHaveBeenCalledWith({ a: 3, b: 4 }, { row: undefined, index: undefined });
     });
 
     it("can do what the expression language cannot", () => {

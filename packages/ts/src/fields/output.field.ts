@@ -15,6 +15,10 @@ export interface OutputFieldConfig extends Omit<
   FormFieldConfig<string>,
   "component"
 > {
+  /**
+   * Keys or ids of the fields whose changes recalculate the output. Inside a `FieldArray`
+   * row a plain key (`price`) means the field with that key in the same row.
+   */
   for: string[];
   calculation: OutputCalculation;
 }
@@ -26,8 +30,21 @@ export interface OutputFieldConfig extends Omit<
  * evaluated in a sandbox (`"unitPrice * quantity"`), or a function the app writes
  * (`(v) => v.unitPrice * v.quantity`). A function runs as it is, since it is the app's own
  * code, but it cannot be written as JSON: use a string in a form that is stored or sent.
+ *
+ * Inside a `FieldArray` row, a string sees the row's own values by name (`price`, `qty`),
+ * over the form's; a function gets them as `context.row`, with the row's position as
+ * `context.index`.
  */
-export type OutputCalculation = string | ((values: any) => unknown);
+export type OutputCalculation = string | ((values: any, context: OutputContext) => unknown);
+
+/** What a function `calculation` learns about where its output sits. */
+export interface OutputContext {
+  /** The values of the array row the output is in; `undefined` outside an array. */
+  // `any` for the same reason as the values.
+  row: any;
+  /** The row's current position in its array; `undefined` outside an array. */
+  index: number | undefined;
+}
 
 /**
  * A read-only field whose value is calculated from other fields.
