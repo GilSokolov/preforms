@@ -17,6 +17,8 @@ A **TypeScript-first** form engine for Angular that makes complex forms feel sim
 
 **[Full docs and examples →](https://preforms.dev/)**
 
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/GilSokolov/preforms/tree/main/examples/stackblitz-login?file=src%2Fmain.ts) a 10-line login form, running in your browser.
+
 ## Quick Start
 
 ```sh
