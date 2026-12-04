@@ -35,7 +35,7 @@ export class PreformsControlValueAccessor implements ControlValueAccessor, Valid
   private revalidate = () => {};
 
   constructor() {
-    this.host.embedded = true;
+    this.host.embedInControl();
     // Forms call registerOnChange again on teardown, so subscribe once here, not there.
     const sub = this.host.valueChange.subscribe((value) => this.onChange(value));
     this.lifetime.onDestroy(() => sub.unsubscribe());
@@ -53,7 +53,7 @@ export class PreformsControlValueAccessor implements ControlValueAccessor, Valid
       if (this.host.form) this.host.onReset();
       return;
     }
-    this.host.value = value;
+    this.host.writeControlValue(value);
   }
 
   registerOnChange(fn: (value: unknown) => void): void {
@@ -69,7 +69,7 @@ export class PreformsControlValueAccessor implements ControlValueAccessor, Valid
   }
 
   setDisabledState(disabled: boolean): void {
-    this.host.disabled = disabled;
+    this.host.setControlDisabled(disabled);
   }
 
   validate(): ValidationErrors | null {
