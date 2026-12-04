@@ -9,7 +9,7 @@ const PAGE = new URL("../docs/theming.md", import.meta.url).pathname.replace(/^\
 
 /** What each token does. A token the library reads without an entry here fails the build. */
 const DESCRIPTIONS = {
-  "--preforms-accent": "Accent colour: buttons, focus rings, and the tick of checkboxes and radios.",
+  "--preforms-accent": "Accent colour: buttons, focus rings, the tick of checkboxes and radios, and the track of an on toggle.",
   "--preforms-array-pad": "Padding inside a field-array row.",
   "--preforms-backdrop": "Colour of the dim layer behind an open dialog.",
   "--preforms-border": "Border colour of cards, fieldsets, array rows and dividers.",
@@ -34,7 +34,7 @@ const DESCRIPTIONS = {
   "--preforms-line-height": "Line height of descriptions, hints, captions and lists.",
   "--preforms-muted": "Colour of secondary text: descriptions, hints, captions and dividers.",
   "--preforms-on-accent": "Text colour on an accent-coloured button.",
-  "--preforms-pill-radius": "Corner radius of a dialog's close button (fully round by default).",
+  "--preforms-pill-radius": "Corner radius of a dialog's close button and a toggle's track (fully round by default).",
   "--preforms-radius": "Corner radius of cards, buttons, array rows and images.",
   "--preforms-row-field-flex": "The `flex` of each field in a `FormRow`.",
   "--preforms-row-select-flex": "The `flex` of a select in a `FormRow`, which is narrower than other fields.",
@@ -42,7 +42,7 @@ const DESCRIPTIONS = {
   "--preforms-shadow": "Shadow of a dialog.",
   "--preforms-star-off": "Colour of an unselected rating star.",
   "--preforms-star-on": "Colour of a selected rating star.",
-  "--preforms-surface": "Background of dialogs and details panels.",
+  "--preforms-surface": "Background of dialogs and details panels, and the thumb of a native toggle.",
 };
 
 const cell = (s) => s.replace(/\|/g, "\|");

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CHOICE_STYLES, CONTROL_STYLES, FORM_FIELD_STYLES } from "./native-styles";
+import { CHOICE_STYLES, CONTROL_STYLES, FORM_FIELD_STYLES, TOGGLE_STYLES } from "./native-styles";
 import { describe, expect, it } from "vitest";
 
 // Style sources are plain text; assert the token contract without a browser.
@@ -82,7 +82,7 @@ describe("theming tokens", () => {
   it("keeps the demo page in sync with the shipped styles", () => {
     // A Windows checkout can have CRLF line endings; the styles are written with LF.
     const demo = readFileSync(join(__dirname, "../../../../demo/theming.html"), "utf8").replace(/\r\n/g, "\n");
-    for (const css of [CONTROL_STYLES, CHOICE_STYLES, FORM_FIELD_STYLES])
+    for (const css of [CONTROL_STYLES, CHOICE_STYLES, TOGGLE_STYLES, FORM_FIELD_STYLES])
       expect(demo).toContain(css);
   });
 

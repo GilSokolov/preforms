@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { CheckboxGroup, Email, FormElement, Select, Submit, TextField } from "@preforms/ts";
+import { CheckboxGroup, Email, FormElement, Select, Submit, TextField, Toggle } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
@@ -67,6 +67,7 @@ async function run(fields: unknown[]) {
   await set("#email", "ann@example.com");
   await set("#color", "blue");
   el.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click();
+  el.querySelector<HTMLInputElement>('input[role="switch"]')!.click();
   await settle(fixture);
   await submit();
   const result = { dom, afterEmpty, submissions: fixture.componentInstance.submissions };
@@ -79,6 +80,7 @@ const fromClasses = () => [
   new Select({ key: "color", options: ["red", "blue"] }),
   new CheckboxGroup("interests", ["music", "sports"]),
   new TextField({ key: "nick_name" }),
+  new Toggle({ key: "dark_mode" }),
   new Submit({ label: "Go" }),
 ];
 
@@ -87,6 +89,7 @@ const fromJson = () => [
   { component: "select", key: "color", options: ["red", "blue"] },
   { component: "checkbox-group", key: "interests", options: ["music", "sports"] },
   { component: "input", type: "text", key: "nick_name" },
+  { component: "toggle", key: "dark_mode" },
   { component: "button", type: "submit", label: "Go" },
 ];
 
@@ -106,6 +109,7 @@ describe("hand-written JSON renders like the class-built form", () => {
 
     expect(built.afterEmpty).toBe(0);
     expect(built.submissions).toHaveLength(1);
+    expect(built.submissions[0]).toMatchObject({ dark_mode: true });
     expect(json.afterEmpty).toBe(built.afterEmpty);
     expect(json.submissions).toEqual(built.submissions);
     expect(json.dom).toBe(built.dom);
