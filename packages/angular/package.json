@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "^3.0.1",
+    "@angular/build": "^21.2.4",
     "@angular/platform-browser": ">=21 <22",
     "@angular/platform-server": "^21.2.6",
     "@angular/router": "^21.2.6",
