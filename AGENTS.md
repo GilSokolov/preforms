@@ -83,7 +83,10 @@ Use `Rating` (`packages/ts/src/fields/inputs/rating.field.ts`, its native compon
    component is missing.
 6. **Size budget**: `pnpm size` fails when an entry point passes its budget in
    `scripts/check-size.mjs`. Raise a budget only on purpose, in the same change.
-7. **Docs and demo**: a row in [docs/field-matrix.md](docs/field-matrix.md), and an example in
+7. **Docs and demo**: a row in [docs/field-matrix.md](docs/field-matrix.md), a mention in
+   `packages/ts/CHEATSHEET.md` and a minimal JSON example in
+   [docs/field-examples.md](docs/field-examples.md) (`cheatsheet.spec.ts` and
+   `field-examples.spec.ts` fail without them; both feed `llms-full.txt`), and an example in
    `example-app` if users should see it.
 8. **Changeset**: `pnpm changeset` (see below).
 

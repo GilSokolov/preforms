@@ -57,11 +57,11 @@ Name in `component`, with the class that sets it.
 | | `textarea` | `Textarea` |
 | | `select`, `radio` | `Select`, `Radio`, `Country`, `Currency`, `Gender` |
 | | `checkbox`, `toggle` | `Checkbox`, `Toggle` |
-| | `checkbox-group` | `CheckboxGroup` (rows of checkboxes; `fields`) |
+| | `checkbox-group` | `CheckboxGroup` (a group of checkboxes; `fields`) |
 | | `autocomplete` | `Autocomplete` (`maxSuggestions`) |
 | | `datepicker`, `date-range` | Material datepicker; `DateRange` |
 | | `file` | `FileField` (`accept`, `maxSize`, `minSize`, `maxFiles`) |
-| | `money`, `otp`, `phone`, `rating`, `meter` | `Money`, `Otp`, `Phone`, `Rating`, `Meter` |
+| | `money`, `otp`, `phone`, `rating` | `Money`, `Otp`, `Phone`, `Rating` |
 | | `output` | `OutputField` (read-only; `calculation`, `for`) |
 | | `captcha`, `value-control`, `iframe` | `Captcha`, `ValueControl`, `Iframe` (separate entry points) |
 | Structure | `group` | `FieldGroup`, `Address` (an object value; `fields`) |
@@ -72,7 +72,8 @@ Name in `component`, with the class that sets it.
 | | `button` | `Submit`, `Reset`, `FieldButton` (`type`: `submit`, `reset` or `button`) |
 | Content | `title`, `caption`, `divider`, `spacer`, `list`, `link`, `form-image` | `Title`, `Caption`, `Divider`, `Spacer`, `List`, `Link`, `FormImage` |
 
-A `component` no renderer registers fails at render with `Unknown field type`. Native and
+A `component` no renderer registers fails at render with `Unknown field type` (the `Meter` model
+(`meter`) is one: no renderer draws it yet). Native and
 Material render the same names; see `docs/field-matrix.md` in the repository for gaps.
 
 ## Triggers
