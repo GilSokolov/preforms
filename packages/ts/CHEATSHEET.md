@@ -1,0 +1,125 @@
+# Preforms cheatsheet: fields and triggers
+
+One page for a person or a model writing a form definition. A form is a list of fields; a
+field can carry triggers. Everything below is plain JSON, or the same thing built with the
+classes in `@preforms/ts` (`new TextField({ key: "email" })`).
+
+Machine-readable versions ship in this package:
+
+- `@preforms/ts/form.strict.schema.json`: closed objects, one definition per built-in
+  component. Use it for a structured-output call.
+- `@preforms/ts/form.schema.json`: permissive, also describes custom components.
+- `validateForm(form)` lists mistakes a renderer would ignore quietly (unknown component, a
+  trigger aimed at a missing id, a bad `{placeholder}`), each with a path and a fix.
+  `normalizeForm(form)` fills the defaults. From a shell: `npx @preforms/ts validate form.json`.
+
+## A form
+
+```json
+[
+  { "component": "input", "key": "email", "id": "email", "type": "email", "label": "Email", "required": true },
+  { "component": "select", "key": "country", "id": "country", "options": ["Norway", "Peru"],
+    "triggers": [{ "on": "change", "do": "toggle", "target": "state", "toggle": ["hidden"],
+                   "condition": { "operator": "neq", "value": "Peru" } }] },
+  { "component": "input", "key": "state", "id": "state", "hidden": true },
+  { "component": "button", "type": "submit", "label": "Send" }
+]
+```
+
+A field needs `component`. `key` is its name in the submitted value. Give every field an `id`
+too: triggers, `for` and the error summary look fields up by it. `normalizeForm` fills a missing
+`id` from `key`, but `validateForm` on raw JSON reports the gap. A field with no `label` gets one
+made from `key`; pass `""` for none.
+
+## Settings every field has
+
+`key`, `id`, `name`, `label`, `placeholder`, `description` (text with the label), `hint` (small
+text under the control), `className`, `value`, `order`, `tabIndex`, `form`, `aria`, `icons`,
+`triggers`.
+State flags: `hidden`, `disabled`, `required`, `readonly`, `autofocus`, `focused`.
+
+Value controls (inputs, selects and the like) add: `type`, `autocomplete`, `options`,
+`multiple`, `min`, `max`, `step`, `minLength`, `maxLength`, `pattern`.
+
+- `options`: `["a", "b"]`, or `[{ "value": "a", "label": "A", "disabled": false }]`, or groups
+  `[{ "label": "Group", "options": [...] }]`.
+- `pattern`: `[{ "rule": "^\d{5}$", "message": "Five digits" }]` (a `[rule, message]` pair
+  also works in code). `patternMessage` is the fallback message.
+
+## Components
+
+Name in `component`, with the class that sets it.
+
+| Group | `component` | Class |
+|---|---|---|
+| Inputs | `input` | `TextField`, `InputField`, `Email`, `Password`, `Telephone`, `DateField`, name and address parts |
+| | `number` | `NumberField` |
+| | `textarea` | `Textarea` |
+| | `select`, `radio` | `Select`, `Radio`, `Country`, `Currency`, `Gender` |
+| | `checkbox`, `toggle` | `Checkbox`, `Toggle` |
+| | `checkbox-group` | `CheckboxGroup` (rows of checkboxes; `fields`) |
+| | `autocomplete` | `Autocomplete` (`maxSuggestions`) |
+| | `datepicker`, `date-range` | Material datepicker; `DateRange` |
+| | `file` | `FileField` (`accept`, `maxSize`, `minSize`, `maxFiles`) |
+| | `money`, `otp`, `phone`, `rating`, `meter` | `Money`, `Otp`, `Phone`, `Rating`, `Meter` |
+| | `output` | `OutputField` (read-only; `calculation`, `for`) |
+| | `captcha`, `value-control`, `iframe` | `Captcha`, `ValueControl`, `Iframe` (separate entry points) |
+| Structure | `group` | `FieldGroup`, `Address` (an object value; `fields`) |
+| | `array` | `FieldArray` (repeating rows; `fields`, `minItems`, `maxItems`, `aggregates`) |
+| | `wrapper`, `fieldset`, `details`, `dialog` | `FieldWrapper`, `Fieldset`, `Details`, `Dialog` |
+| | `form-row`, `form-grid`, `form-actions` | `FormRow`, `FormGrid`, `FormActions` |
+| | `error-summary` | `ErrorSummary` |
+| | `button` | `Submit`, `Reset`, `FieldButton` (`type`: `submit`, `reset` or `button`) |
+| Content | `title`, `caption`, `divider`, `spacer`, `list`, `link`, `form-image` | `Title`, `Caption`, `Divider`, `Spacer`, `List`, `Link`, `FormImage` |
+
+A `component` no renderer registers fails at render with `Unknown field type`. Native and
+Material render the same names; see `docs/field-matrix.md` in the repository for gaps.
+
+## Triggers
+
+A trigger is `on` (an event) plus `do` (an action), with optional settings.
+
+**`on`**: field events `init`, `change`, `input`, `blur`, `focus`, `select`, `check`,
+`uncheck`, `click`; form events `init`, `reset`, `submit`, `change`, `becomeDirty`,
+`becomePristine`, `focus`, `blur`, `request:submit`, `request:reset`, `request:data`,
+`openDialog`, `closeDialog`; or `custom:<name>`.
+
+**`do`** and what it needs:
+
+| `do` | Extra settings | Effect |
+|---|---|---|
+| `update` | `state` | Patch the target's `value`, `label`, `options`, `hidden`... |
+| `toggle` | `toggle` (a list of `checked`, `disabled`, `hidden`, `multiple`, `readonly`, `required`, `autofocus`) | Flip those flags on the target |
+| `fetch` | `fetchUrl`, `mode` (`patch`, `replace`, `merge`), `projection` | Request data and put it in fields |
+| `validate` | `validation`: `{ "compareTo": "password", "operator": "eq", "message": "..." }` | Cross-field check |
+| `validateAsync` | `fetchUrl` | Ask a server whether the value is valid |
+| `load` | `protocol` (`http`, `graphql`, `websocket`, `storage`, `memory`), `url` or `key`, `transform` | Load data from a source |
+| `submit` | `skipValidation` | Submit the form (with `on: "change"` and `debounce` this is autosave) |
+| `reset` | none | Reset the form |
+| `openDialog`, `closeDialog` | `target` (a dialog id) | Open or close a dialog |
+| `emit` | none | In the type, but nothing in the engine handles it yet: do not use it |
+
+**Settings on any trigger**: `target` (field id or list; defaults to the owner), `source` (listen to
+another field's events), `condition`, `once`, `debounce` (ms), `priority`, `id`.
+
+**`condition`**: a value (`"US"`), a list (any of), or `{ "operator", "value", "field" }`.
+`field` names another field's key (a dotted path works); without it the condition tests the
+value that fired the trigger. In code it can also be a function `(ctx) => boolean`; a function
+cannot be sent as JSON.
+
+**Operators**: `eq`, `neq`, `in`, `notIn`, `gt`, `gte`, `lt`, `lte`, `contains`, `startsWith`,
+`endsWith`, `matches`, `empty`, `notEmpty` (the last two take no `value`).
+
+**URLs**: `{key}` and `{path.to.key}` in `fetchUrl` and `url` insert that field's value, encoded.
+A `fetch` patches the field that owns the trigger, shaped by `projection`:
+`{ "target": "options", "source": "results", "select": { "value": "id", "label": "name" } }`
+sets that field's `options` from `response.results` (`target` is the property to set;
+`source` is optional; a string `select` gives a plain array).
+
+## Rules for a form that comes from a model or a server
+
+- Plain JSON only: no functions, no `Date`. `validateForm(form, { json: true })` flags them.
+- Give every field a unique `key` and a unique `id`.
+- Expressions (`OutputField.calculation`) run in a sandbox, not `eval`. Requests go where the
+  host's fetch policy allows. See `docs/security.md` in the repository.
+- Run the result through `validateForm`, fix what it reports, then `normalizeForm`.

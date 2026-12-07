@@ -79,6 +79,7 @@
     },
     "./form.schema.json": "./schema/form.schema.json",
     "./form.strict.schema.json": "./schema/form.strict.schema.json",
+    "./CHEATSHEET.md": "./CHEATSHEET.md",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -88,6 +89,7 @@
     "bin",
     "dist",
     "schema",
+    "CHEATSHEET.md",
     "README.md",
     "LICENSE"
   ],

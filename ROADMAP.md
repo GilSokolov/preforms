@@ -394,6 +394,27 @@ components in native and/or Material (native has no date-range component).
 | ⬜ | COMM-4 | Submit to Angular community lists and newsletters | S | Submitted |
 | ⬜ | COMM-5 | Add "Who uses Preforms" section once there are users | XS | Added |
 
+### SEO: make the example app discoverable (added 2026-12-07)
+The demo at `preforms.dev` is a client-rendered SPA (published from `dist/example-app/browser`
+with `angular-cli-ghpages`) with the title "Dynamic Forms for Angular", no description, no
+`robots.txt`, no sitemap and no inbound links. "example-app" is only the package name, so nobody
+can search for it. Do these in order: the first three change what a crawler reads, the rest get
+the site found.
+
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | SEO-1 | Page basics in `example-app/src/index.html`: a title with "Preforms" and "Angular dynamic forms", `<meta name="description">`, `<link rel="canonical" href="https://preforms.dev/">`, Open Graph and Twitter card tags with a 1200x630 image in `public/` | XS | Link preview shows title, text and image |
+| ⬜ | SEO-2 | Per-route titles and descriptions (Angular `title` route option plus a `Meta` update on navigation), so each example has its own search snippet | S | Every example route has a unique title |
+| ⬜ | SEO-3 | Prerender the routes so crawlers get real HTML, not an empty `<app-root>`: Angular static prerender (`outputMode: "static"` and `prerender` routes list), checked with `curl` for the page text | M | `curl https://preforms.dev/<route>` returns the content |
+| ⬜ | SEO-4 | `public/robots.txt` (allow all, point to the sitemap) and `sitemap.xml` generated from the route list at build time | S | Both served; sitemap lists every route |
+| ⬜ | SEO-5 | GitHub Pages deep links: a `404.html` that falls back to the SPA (or rely on the prerendered files from SEO-3), and `CNAME` kept through `deploy:docs` | S | A deep link opens on a cold load, no 404 |
+| ⬜ | SEO-6 | Register `preforms.dev` in Google Search Console and Bing Webmaster Tools (DNS TXT record), submit the sitemap, request indexing of the home page. **Yours to do**: needs your accounts and DNS | XS | Both consoles show the site as verified |
+| ⬜ | SEO-7 | Inbound links, since a new domain with none ranks nowhere: GitHub repo "website" field and topics (`angular`, `forms`, `dynamic-forms`), the `homepage` in both package.json files, README badges and links, npm package pages, the launch post (COMM-3) | S | Each of those links to `preforms.dev` |
+| ⬜ | SEO-8 | Content for the searches people make ("angular dynamic forms from json", "angular signal forms alternative", "ngx-formly alternative"): turn the Formly migration guide (DOCS-5) and the cookbook into pages on the site, not only markdown in the repo | M | Pages live, listed in the sitemap |
+| ⬜ | SEO-9 | Measure: Lighthouse SEO score at 100 in CI (or a script), and after 4 weeks read Search Console for impressions, queries and indexed pages; adjust titles to the queries that show up | S | Score checked; first query report read |
+
+Not planned: paid placement, link buying, or keyword-stuffed pages.
+
 ---
 
 ## Tier 7: AI adoption (LLMs and agents generating and using forms)
@@ -453,7 +474,7 @@ a much more realistic attacker (prompt injection into the model).
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
 | ⬜ | AIDOC-1 | Publish `llms.txt` and `llms-full.txt` at the docs root: concepts, every field type with a minimal JSON example, every trigger kind | M | Files served; an agent can build a working form from them alone |
-| ⬜ | AIDOC-2 | Ship the JSON Schema and a one-page "field and trigger cheatsheet" inside the npm packages | S | `node_modules/@preforms/ts/...` has it |
+| ✅ | AIDOC-2 | Ship the JSON Schema and a one-page "field and trigger cheatsheet" inside the npm packages **Done (2026-12-07):** the two JSON Schemas already shipped in `@preforms/ts` (`schema/`, exported as `./form.schema.json` and `./form.strict.schema.json`); added `packages/ts/CHEATSHEET.md` (components with their classes, every trigger action with its settings, events, operators, conditions, URL placeholders, rules for model-written forms), listed in `files` and exported as `./CHEATSHEET.md`, plus a pointer in the package README and a patch changeset. `cheatsheet.spec.ts` fails if a component, action, event or operator is missing from it, and checks that its example form passes `validateForm` as JSON. `pnpm pack:ts` lists the file. Not in `@preforms/angular`: the form definition is a `@preforms/ts` concern. Written by hand from the source, so prose beyond the names (settings per component) can still drift | S | `node_modules/@preforms/ts/...` has it |
 | ✅ | AIDOC-3 | Add `AGENTS.md` (also read as `CLAUDE.md`) to the repo and the example app: where fields live, how to add one, how to run the tests **Done (2026-12-07):** root `AGENTS.md` (layout, test commands including one-spec runs, where things live, an 8-step add-a-field checklist traced from the Rating commit, rules that bite, commit and changeset rules), `CLAUDE.md` containing `@AGENTS.md`, and `example-app/AGENTS.md` (how examples and the generated `.txt` code tabs work). The commands were run for one spec in each package; the checklist was read from the code and not replayed by adding a field | S | A fresh agent can run tests and add a field from it |
 | ⬜ | AIDOC-4 | Make every public export's TSDoc include a runnable example (DOCS-1 prerequisite) | M | Examples compile in a doc-test step |
 | ⬜ | AIDOC-5 | Publish a Claude Code skill / Cursor rule: "build a preforms form" with the schema, normalizer and validator workflow | S | Installable from the repo |

@@ -30,6 +30,18 @@ npx @preforms/ts validate form.json
 Lists the mistakes a renderer would ignore quietly, and exits with `1` when there is an error.
 Add `--json` for machine-readable output.
 
+## Writing Forms With a Model
+
+Three files in this package describe a form definition, for a person or an LLM:
+
+- `CHEATSHEET.md`: every component, trigger action, event and operator on one page.
+- `schema/form.strict.schema.json`: the JSON Schema for a structured-output call.
+- `schema/form.schema.json`: the permissive schema, for custom components too.
+
+They are at `node_modules/@preforms/ts/` and importable as `@preforms/ts/CHEATSHEET.md`,
+`@preforms/ts/form.strict.schema.json` and `@preforms/ts/form.schema.json`. Run a model's output
+through `validateForm` and `normalizeForm` before you render it.
+
 ## Why Use It Directly
 
 - Typed field models without Angular imports
