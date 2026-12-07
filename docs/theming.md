@@ -63,6 +63,6 @@ token is not set.
 | `--preforms-row-select-flex` | `0 1 11rem` | The `flex` of a select in a `FormRow`, which is narrower than other fields. |
 | `--preforms-row-select-width` | `11rem` | Column width of a select in an aligned `FormGrid` cell. |
 | `--preforms-shadow` | `0 8px 24px rgb(0 0 0 / 0.2)` | Shadow of a dialog. |
-| `--preforms-star-off` | `#9ca3af` | Colour of an unselected rating star. |
-| `--preforms-star-on` | `#f59e0b` | Colour of a selected rating star. |
+| `--preforms-star-off` | `var(--mat-sys-outline, #9ca3af)` or `#9ca3af` | Colour of an unselected rating star. |
+| `--preforms-star-on` | `var(--mat-sys-primary, #f59e0b)` or `#f59e0b` | Colour of a selected rating star. |
 | `--preforms-surface` | `Canvas` | Background of dialogs and details panels, and the thumb of a native toggle. |

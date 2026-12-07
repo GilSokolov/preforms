@@ -10,7 +10,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
   selector: "preforms-mat-checkbox",
   styles: DESCRIPTION_STYLES,
   template: `
-    <mat-checkbox [formControl]="control" [preformsFocused]="field" [aria-describedby]="describedBy">{{ field.label }}</mat-checkbox>
+    <mat-checkbox [attr.inert]="isReadonly ? '' : null" [attr.aria-readonly]="isReadonly || null" [formControl]="control" [preformsFocused]="field" [aria-describedby]="describedBy">{{ field.label }}</mat-checkbox>
 
     @if (field.description) {
       <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>

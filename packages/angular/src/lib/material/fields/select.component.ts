@@ -39,7 +39,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
     }
     <mat-form-field>
       <mat-label preformsIconSlot="label" [field]="field">{{ field.label }}</mat-label>
-      <mat-select
+      <mat-select [attr.inert]="isReadonly ? '' : null" [attr.aria-readonly]="isReadonly || null"
         [aria-describedby]="field.description ? descriptionId : null"
         [preformsFocused]="field"
         [formControl]="control"

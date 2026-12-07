@@ -2,6 +2,7 @@ import type { Provider } from "@angular/core";
 import { PREFORMS_ICON_VIEW } from "@preforms/angular/core";
 import { MatAutocompleteComponent } from "./autocomplete.component";
 import { MatButtonComponent } from "./button.component";
+import { MatCheckboxGroupComponent } from "./checkbox-group.component";
 import { MatCheckboxComponent } from "./checkbox.component";
 import { MatDateRangeComponent } from "./date-range.component";
 import { MatDatepickerComponent } from "./datepicker.component";
@@ -9,8 +10,16 @@ import { MatDetailsComponent } from "./details.component";
 import { MatDialogComponent } from "./dialog.component";
 import { MatErrorSummaryComponent } from "./error-summary.component";
 import { MatIconViewComponent } from "./icon-view.component";
+import { MatFieldsetComponent } from "./fieldset.component";
 import { MatFileComponent } from "./file.component";
 import { MatInputComponent } from "./input.component";
+import { MatNumberComponent } from "./number.component";
+import { MatRadioComponent } from "./radio.component";
+import { MatMoneyComponent } from "./money.component";
+import { MatOtpComponent } from "./otp.component";
+import { MatOutputComponent } from "./output.component";
+import { MatPhoneComponent } from "./phone.component";
+import { MatRatingComponent } from "./rating.component";
 import { MatSelectComponent } from "./select.component";
 import { MatTextareaComponent } from "./textarea.component";
 import { MatToggleComponent } from "./toggle.component";
@@ -29,6 +38,15 @@ export const MATERIAL_FORM_ELEMENTS = [
   MatAutocompleteComponent,
   MatErrorSummaryComponent,
   MatFileComponent,
+  MatCheckboxGroupComponent,
+  MatFieldsetComponent,
+  MatNumberComponent,
+  MatRadioComponent,
+  MatMoneyComponent,
+  MatOtpComponent,
+  MatOutputComponent,
+  MatPhoneComponent,
+  MatRatingComponent,
 ];
 
 /**
@@ -62,7 +80,12 @@ export * from "./fieldset.component";
 export * from "./file.component";
 export * from "./input.component";
 export * from "./number.component";
+export * from "./money.component";
+export * from "./otp.component";
+export * from "./output.component";
+export * from "./phone.component";
 export * from "./radio.component";
+export * from "./rating.component";
 export * from "./select.component";
 export * from "./textarea.component";
 export * from "./toggle.component";

@@ -31,6 +31,8 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [formControl]="control"
         [type]="field.type"
         [matAutocomplete]="auto"
+        [matAutocompleteDisabled]="isReadonly"
+        [readonly]="isReadonly"
       />
       <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayLabel">
         @for (option of flatOptions; track $index) {

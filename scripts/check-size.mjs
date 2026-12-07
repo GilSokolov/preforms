@@ -18,7 +18,7 @@ const dist = fileURLToPath(new URL("../dist/angular/fesm2022/", import.meta.url)
 const budgets = {
   "preforms-angular-core.mjs": 29.5 * 1024, // 26.7 kB
   "preforms-angular-native.mjs": 15.5 * 1024, // 14.1 kB (native toggle, autocomplete labels)
-  "preforms-angular-material.mjs": 10 * 1024, // 9.0 kB
+  "preforms-angular-material.mjs": 12 * 1024, // 11.0 kB (phone, money, otp, rating, output added)
 };
 
 /** The file minified the way an app's build would, without bundling its imports. */

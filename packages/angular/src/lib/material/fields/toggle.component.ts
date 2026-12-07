@@ -12,7 +12,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
   selector: "preforms-mat-toggle",
   styles: DESCRIPTION_STYLES,
   template: `
-    <mat-slide-toggle
+    <mat-slide-toggle [attr.inert]="isReadonly ? '' : null" [attr.aria-readonly]="isReadonly || null"
       [preformsFocused]="field"
       [id]="field.id"
       [formControl]="control"
