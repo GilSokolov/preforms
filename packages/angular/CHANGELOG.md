@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.0
+
+### Major Changes
+
+- 1.0.0: the public API is stable. From here on, breaking changes need a new major version. The `0.x` releases changed names and shapes freely; the migration notes for the last of those are in `docs/migrating-to-0.2.md` and in the `0.2.0`, `0.3.0` and earlier changelog entries below.
+
+### Minor Changes
+
+- ead1ef2: `OutputField.calculation` also takes a function, for forms built in the app: `calculation: (v) => v.price * v.qty`. It runs as the app's own code, outside the expression sandbox, and receives the whole form value. Strings work as before and remain the form to use in JSON. The new `OutputCalculation` type names both.
+  
+  Inside a `FieldArray` row, an output can name the row's own fields directly: `calculation: "Number(price) * Number(qty)"` with `for: ["price", "qty"]`. A function gets `{ row, index }` as its second argument. The `items[$index].price` and `price[$index]` forms keep working.
+- 20004ea: The Material renderer now draws `Phone`, `Money`, `Otp`, `Rating` and `OutputField`, so a form using them no longer fails under `provideMaterialForms()` with "Unknown field type". `MATERIAL_FORM_ELEMENTS` also lists the radio, checkbox group, fieldset and number components it left out. The Material select, radio, checkbox group, checkbox and toggle now honour `[readonly]` (they are `inert`, `aria-readonly`), as do the datepicker and autocomplete. The logic of these fields lives in shared bases in `@preforms/angular/core` (`PhoneFieldBase`, `MoneyFieldBase`, `OtpFieldBase`, `RatingFieldBase`, `OutputFieldBase`); the native components extend them with no change in behaviour.
+- e0435a3: The native renderer now draws `Toggle` (`component: "toggle"`) as a switch: a checkbox with `role="switch"` and a boolean value. Before, a form with a toggle failed under the native provider with "Unknown field type: toggle".
+- 66473c9: **Breaking:** `<preforms>` now uses signal inputs (`input()`) and `output()`. Template bindings are unchanged. Code that touches the component instance changes:
+  
+  - Inputs read on the instance are signals: `form.formId` becomes `form.formId()` (same for `className`, `embedded`, `validate` and the rest).
+  - Inputs can no longer be assigned on the instance (`form.disabled = true`); bind them in the template or use `ComponentRef.setInput`.
+  - Outputs still have `.subscribe()`, but no `.pipe()`; wrap them with `outputToObservable` from `@angular/core/rxjs-interop`.
+  
+  When both `[schema]` and `[fields]` are bound, `schema` wins.
+
+### Patch Changes
+
+- 637014f: The Material autocomplete shows an option's label in the box while the form holds its value. Picking an option used to put its value (an id, say) in the box. Text that matches no option is kept as typed.
+- ad36551: The native autocomplete shows an option's label in the box while the form holds its value. Typing or picking a label stores that option's value, and a loaded or patched value shows its label. Text that matches no option is kept as typed.
+- Updated dependencies [ead1ef2]
+- Updated dependencies
+- Updated dependencies [b532ca5]
+  - @preforms/ts@1.0.0
+
 ## 0.3.0
 
 ### Minor Changes

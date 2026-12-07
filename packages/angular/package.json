@@ -1,6 +1,6 @@
 {
   "name": "@preforms/angular",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Angular renderer and field components for Preforms dynamic forms.",
   "type": "module",
   "peerDependencies": {
@@ -10,7 +10,7 @@
     "@angular/material": "^20 || ^21",
     "@angular/platform-browser": "^20 || ^21",
     "@angular/router": "^20 || ^21",
-    "@preforms/ts": "^0.2.0",
+    "@preforms/ts": "^1.0.0",
     "rxjs": "^7.8.0"
   },
   "peerDependenciesMeta": {
