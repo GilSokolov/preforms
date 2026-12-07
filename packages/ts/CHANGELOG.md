@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0
+
+### Major Changes
+
+- 1.0.0: the public API is stable. From here on, breaking changes need a new major version. The `0.x` releases changed names and shapes freely; the migration notes for the last of those are in `docs/migrating-to-0.2.md` and in the `0.2.0`, `0.3.0` and earlier changelog entries below.
+
+### Minor Changes
+
+- ead1ef2: `OutputField.calculation` also takes a function, for forms built in the app: `calculation: (v) => v.price * v.qty`. It runs as the app's own code, outside the expression sandbox, and receives the whole form value. Strings work as before and remain the form to use in JSON. The new `OutputCalculation` type names both.
+  
+  Inside a `FieldArray` row, an output can name the row's own fields directly: `calculation: "Number(price) * Number(qty)"` with `for: ["price", "qty"]`. A function gets `{ row, index }` as its second argument. The `items[$index].price` and `price[$index]` forms keep working.
+
+### Patch Changes
+
+- b532ca5: `Title`'s default `className` is now just `preforms-form-title`. It used to append the heading level, so every heading also got a class named `1`, `2` and so on.
+
 ## 0.2.0
 
 ### Minor Changes
