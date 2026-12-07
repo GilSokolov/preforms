@@ -45,7 +45,8 @@ writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
 const ngPkgPath = join(work, "packages/angular/package.json");
 const ngPkg = JSON.parse(readFileSync(ngPkgPath, "utf8"));
 // Its other Angular dev dependencies must move too, or the specs load two majors at once.
-for (const name of ["platform-browser", "platform-server", "router"]) {
+// `build` is what the Analog vitest plugin compiles the specs with.
+for (const name of ["build", "platform-browser", "platform-server", "router"]) {
   ngPkg.devDependencies[`@angular/${name}`] = range;
 }
 writeFileSync(ngPkgPath, JSON.stringify(ngPkg, null, 2));
