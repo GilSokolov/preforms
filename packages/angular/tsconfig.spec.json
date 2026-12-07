@@ -1,0 +1,15 @@
+// Used by vitest (through the Analog plugin): compiles specs against the sources, not dist.
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false,
+    "paths": {
+      "@preforms/angular/core": ["./src/lib/core/index.ts"],
+      "@preforms/angular/router": ["./src/lib/router/index.ts"],
+      "@preforms/angular/debug": ["./src/lib/debug/index.ts"],
+      "@preforms/ts": ["../ts/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

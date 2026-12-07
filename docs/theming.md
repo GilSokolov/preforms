@@ -32,7 +32,7 @@ token is not set.
 
 | Token | Default | What it controls |
 | --- | --- | --- |
-| `--preforms-accent` | `AccentColor` | Accent colour: buttons, focus rings, and the tick of checkboxes and radios. |
+| `--preforms-accent` | `AccentColor` | Accent colour: buttons, focus rings, the tick of checkboxes and radios, and the track of an on toggle. |
 | `--preforms-array-pad` | `0.5rem` | Padding inside a field-array row. |
 | `--preforms-backdrop` | `rgb(0 0 0 / 0.45)` | Colour of the dim layer behind an open dialog. |
 | `--preforms-border` | `color-mix(in srgb, currentColor 25%, transparent)` | Border colour of cards, fieldsets, array rows and dividers. |
@@ -57,12 +57,12 @@ token is not set.
 | `--preforms-line-height` | `1.4` | Line height of descriptions, hints, captions and lists. |
 | `--preforms-muted` | `color-mix(in srgb, currentColor 60%, transparent)` | Colour of secondary text: descriptions, hints, captions and dividers. |
 | `--preforms-on-accent` | `AccentColorText` | Text colour on an accent-coloured button. |
-| `--preforms-pill-radius` | `999px` | Corner radius of a dialog's close button (fully round by default). |
+| `--preforms-pill-radius` | `999px` | Corner radius of a dialog's close button and a toggle's track (fully round by default). |
 | `--preforms-radius` | `0.5rem` | Corner radius of cards, buttons, array rows and images. |
 | `--preforms-row-field-flex` | `1 1 0` | The `flex` of each field in a `FormRow`. |
 | `--preforms-row-select-flex` | `0 1 11rem` | The `flex` of a select in a `FormRow`, which is narrower than other fields. |
 | `--preforms-row-select-width` | `11rem` | Column width of a select in an aligned `FormGrid` cell. |
 | `--preforms-shadow` | `0 8px 24px rgb(0 0 0 / 0.2)` | Shadow of a dialog. |
-| `--preforms-star-off` | `#9ca3af` | Colour of an unselected rating star. |
-| `--preforms-star-on` | `#f59e0b` | Colour of a selected rating star. |
-| `--preforms-surface` | `Canvas` | Background of dialogs and details panels. |
+| `--preforms-star-off` | `var(--mat-sys-outline, #9ca3af)` or `#9ca3af` | Colour of an unselected rating star. |
+| `--preforms-star-on` | `var(--mat-sys-primary, #f59e0b)` or `#f59e0b` | Colour of a selected rating star. |
+| `--preforms-surface` | `Canvas` | Background of dialogs and details panels, and the thumb of a native toggle. |

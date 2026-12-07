@@ -25,11 +25,13 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [type]="field.type"
         [formControl]="control"
         [matDatepicker]="picker"
+        [readonly]="isReadonly"
         [attr.placeholder]="field.placeholder"
       />
       <mat-datepicker-toggle
         matIconSuffix
         [for]="picker"
+        [disabled]="isReadonly"
       ></mat-datepicker-toggle>
 
       <mat-datepicker #picker></mat-datepicker>

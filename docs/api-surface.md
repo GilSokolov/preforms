@@ -116,7 +116,7 @@ Native HTML renderer components and `NATIVE_FORM_ELEMENTS`.
 
 | Group | Tier | Exports |
 |---|---|---|
-| `native` | Public | `AutocompleteComponent`, `ButtonComponent`, `CheckboxComponent`, `CheckboxGroupComponent`, `DetailsComponent`, `DialogComponent`, `IconViewComponent`, `FieldsetComponent`, `FormFieldComponent`, `NATIVE_FORM_ELEMENTS`, `InputComponent`, `NumberComponent`, `OutputComponent`, `RadioComponent`, `SelectComponent`, `TextareaComponent` |
+| `native` | Public | `AutocompleteComponent`, `ButtonComponent`, `CheckboxComponent`, `CheckboxGroupComponent`, `DetailsComponent`, `DialogComponent`, `IconViewComponent`, `FieldsetComponent`, `FormFieldComponent`, `NATIVE_FORM_ELEMENTS`, `InputComponent`, `NumberComponent`, `OutputComponent`, `RadioComponent`, `SelectComponent`, `TextareaComponent`, `ToggleComponent` |
 
 ## `@preforms/angular/material`
 

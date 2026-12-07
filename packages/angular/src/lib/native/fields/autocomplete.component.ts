@@ -12,6 +12,7 @@ import {
 
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
+import { OptionLabelsDirective } from "./option-labels.directive";
 
 @PreformsElement({ component: "autocomplete" })
 @Component({
@@ -27,6 +28,7 @@ import { CONTROL_STYLES } from "./native-styles";
         [preformsAria]="field.aria"
         [attr.list]="listName"
         [formControl]="control"
+        [preformsOptionLabels]="flatOptions"
         class="preforms-input"
         [attr.multiple]="field.multiple ? '' : null"
         [attr.spellcheck]="field.spellcheck"
@@ -37,15 +39,19 @@ import { CONTROL_STYLES } from "./native-styles";
       @if (field.options) {
         <datalist class="preforms-datalist" [id]="listName">
           @for (item of flatOptions; track $index) {
-            <option class="preforms-datalist-option" [value]="item.value">
-              {{ item.label }}
-            </option>
+            <option class="preforms-datalist-option" [value]="item.label"></option>
           }
         </datalist>
       }
     </preforms-form-field>
   `,
-  imports: [...FORM_FIELD_IMPORTS, ReactiveFormsModule, AriaAttributesDirective, FocusedDirective],
+  imports: [
+    ...FORM_FIELD_IMPORTS,
+    ReactiveFormsModule,
+    AriaAttributesDirective,
+    FocusedDirective,
+    OptionLabelsDirective,
+  ],
 })
 export class AutocompleteComponent extends BaseFieldComponent<
   FormControl,

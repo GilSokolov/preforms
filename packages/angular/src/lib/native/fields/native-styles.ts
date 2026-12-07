@@ -86,12 +86,14 @@ input[type="radio"] {
 }
 
 .preforms-choice > .preforms-radio-description,
-.preforms-choice > .preforms-checkbox-description {
+.preforms-choice > .preforms-checkbox-description,
+.preforms-choice > .preforms-toggle-description {
   margin-inline-start: auto;
 }
 
 .preforms-checkbox-description,
 .preforms-radio-description,
+.preforms-toggle-description,
 .preforms-field-hint,
 .preforms-field-error {
   font-size: var(--preforms-font-size-sm, 0.85rem);
@@ -106,12 +108,78 @@ input[type="radio"] {
 
 .preforms-checkbox-description,
 .preforms-radio-description,
+.preforms-toggle-description,
 .preforms-field-hint {
   color: var(--preforms-muted, color-mix(in srgb, currentColor 60%, transparent));
 }
 
 .preforms-field-error {
   color: var(--preforms-danger, #dc2626);
+}
+`;
+
+/* A toggle: the checkbox drawn as a track with a thumb that slides to the far end when on. The
+   thumb is a background image, so it needs no pseudo-element (inputs do not get one everywhere). */
+export const TOGGLE_STYLES = `
+.preforms-toggle-input {
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2.25em;
+  block-size: 1.25em;
+  margin: 0;
+  border: 1px solid var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent));
+  border-radius: var(--preforms-pill-radius, 999px);
+  background-color: var(--preforms-border, color-mix(in srgb, currentColor 25%, transparent));
+  background-image: radial-gradient(circle closest-side, var(--preforms-surface, Canvas) 80%, transparent 85%);
+  background-repeat: no-repeat;
+  background-size: 1.1em 1.1em;
+  background-position: left 0.05em center;
+  cursor: pointer;
+  transition: background-color 0.15s, background-position 0.15s;
+}
+
+.preforms-toggle-input:checked {
+  border-color: var(--preforms-accent, AccentColor);
+  background-color: var(--preforms-accent, AccentColor);
+  background-position: right 0.05em center;
+}
+
+.preforms-toggle-input:focus-visible {
+  outline: var(--preforms-focus-outline, 2px solid var(--preforms-accent, AccentColor));
+  outline-offset: 2px;
+}
+
+.preforms-toggle-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.preforms-toggle-input[aria-invalid="true"] {
+  border-color: var(--preforms-danger, #dc2626);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preforms-toggle-input {
+    transition: none;
+  }
+}
+
+/* Forced colors drop the background colours, which would hide the on state: draw it with system
+   colours instead. */
+@media (forced-colors: active) {
+  .preforms-toggle-input {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: Canvas;
+    background-image: radial-gradient(circle closest-side, CanvasText 80%, transparent 85%);
+  }
+
+  .preforms-toggle-input:checked {
+    border-color: Highlight;
+    background-color: Highlight;
+    background-image: radial-gradient(circle closest-side, HighlightText 80%, transparent 85%);
+  }
 }
 `;
 
