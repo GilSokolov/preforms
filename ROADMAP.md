@@ -390,7 +390,7 @@ components in native and/or Material (native has no date-range component).
 |---|---|---|---|---|
 | ✅ | COMM-1 | Enable GitHub Discussions **Done 2026-12-07** (`gh repo edit --enable-discussions`; categories are GitHub's defaults) | XS | On |
 | ⬜ | COMM-2 | Label 10 "good first issue" tickets from this roadmap **Deferred 2026-12-07**: the repo has no issues and no contributors yet, so starter issues would sit unclaimed and cost review time. Do it after the launch post (COMM-3), when people arrive. The `good first issue` label already exists. Candidates picked: AISAFE-4, AIEVAL-4, AIDOC-3, AIDOC-6, DOCS-6, PERF-5, TOOL-6, AITOOL-5, INTEROP-3 (the Signal Forms recipe), A11Y-6 (the "Checking…" announcement on the other fields) | S | Labeled |
-| ⬜ | COMM-3 | Write a launch post (the behavior-as-data angle, Pokémon demo as hook) | M | Published |
+| 🟡 | COMM-3 | Write a launch post (the behavior-as-data angle, Pokémon demo as hook) **Drafted 2026-12-07**: about 900 words, code samples type-checked, kept out of the repo until posted. **Left**: edit it, post it, and link the post from the README. COMM-2 (starter issues) waits for this | M | Published |
 | ⬜ | COMM-4 | Submit to Angular community lists and newsletters | S | Submitted |
 | ⬜ | COMM-5 | Add "Who uses Preforms" section once there are users | XS | Added |
 
