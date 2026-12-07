@@ -84,11 +84,11 @@ async function render() {
 
   return {
     http,
+    // The datalist offers labels; the control gets the matching option's value.
     options: () =>
-      Array.from(el.querySelectorAll<HTMLOptionElement>("datalist option")).map((o) => ({
-        value: o.value,
-        label: o.textContent?.trim(),
-      })),
+      Array.from(el.querySelectorAll<HTMLOptionElement>("datalist option")).map((o) => o.value),
+    box: () => el.querySelector<HTMLInputElement>("input[name]")!.value,
+    value: () => fixture.componentInstance.preforms.form.get("country")!.value,
     type: async (text: string) => {
       const input = el.querySelector<HTMLInputElement>("input[name]")!;
       input.value = text;
@@ -135,10 +135,26 @@ describe("autocomplete with server search", () => {
     });
     await settle();
 
-    expect(options()).toEqual([
-      { value: "CY", label: "Cyprus" },
-      { value: "CZ", label: "Czechia" },
-    ]);
+    expect(options()).toEqual(["Cyprus", "Czechia"]);
+  });
+
+  it("stores the picked suggestion's value and keeps its label when the next search finds nothing", async () => {
+    const { http, type, pause, settle, box, value } = await render();
+
+    await type("cy");
+    await pause();
+    http.expectOne("/api/countries?q=cy").flush({ results: [{ code: "CY", name: "Cyprus" }] });
+    await settle();
+
+    await type("Cyprus");
+    expect(value()).toBe("CY");
+
+    // The INPUT trigger searches again with the new value; an empty answer must not undo the pick.
+    await pause();
+    http.expectOne("/api/countries?q=CY").flush({ results: [] });
+    await settle();
+    expect(box()).toBe("Cyprus");
+    expect(value()).toBe("CY");
   });
 
   it("encodes what was typed, so it cannot add to the query", async () => {
@@ -174,6 +190,6 @@ describe("autocomplete with server search", () => {
     await settle();
     expect(old.cancelled).toBe(true);
 
-    expect(options()).toEqual([{ value: "FR", label: "France" }]);
+    expect(options()).toEqual(["France"]);
   });
 });

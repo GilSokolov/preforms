@@ -28,12 +28,17 @@ describe("Title", () => {
     expect(field.level).toBe(TitleLevel.H3);
   });
 
-  it("derives the default className from the level given via config, not just the shorthand arg", () => {
-    const field = new Title({
-      value: "Address Details",
-      level: TitleLevel.H3,
-    });
+  it("defaults the className to the base class only, with no level number in it", () => {
+    // The renderer binds className with [class]; a bare "3" would become a class named "3".
+    expect(new Title("User Information").className).toBe("preforms-form-title");
+    expect(new Title("Address Details", TitleLevel.H2).className).toBe("preforms-form-title");
+    expect(new Title({ value: "Address Details", level: TitleLevel.H3 }).className).toBe(
+      "preforms-form-title",
+    );
+  });
 
-    expect(field.className).toBe(`preforms-form-title ${TitleLevel.H3}`);
+  it("keeps a className given in the config", () => {
+    const field = new Title({ value: "Address Details", className: "my-title" });
+    expect(field.className).toBe("my-title");
   });
 });

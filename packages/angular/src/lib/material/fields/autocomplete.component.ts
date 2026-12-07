@@ -32,7 +32,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [type]="field.type"
         [matAutocomplete]="auto"
       />
-      <mat-autocomplete #auto="matAutocomplete">
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayLabel">
         @for (option of flatOptions; track $index) {
           <mat-option [value]="option.value">
             {{ option.label }}
@@ -58,4 +58,10 @@ export class MatAutocompleteComponent extends BaseFieldComponent<
   get flatOptions() {
     return flattenOptions(this.field.options);
   }
+
+  /** The box shows an option's label; the control keeps its value. Text with no option shows as is. */
+  readonly displayLabel = (value: unknown): string => {
+    const option = this.flatOptions.find((o) => o.value === value);
+    return option ? option.label : value == null ? "" : String(value);
+  };
 }

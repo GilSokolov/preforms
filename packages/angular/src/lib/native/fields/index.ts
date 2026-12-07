@@ -17,6 +17,7 @@ import { RadioComponent } from "./radio.component";
 import { RatingComponent } from "./rating.component";
 import { SelectComponent } from "./select.component";
 import { TextareaComponent } from "./textarea.component";
+import { ToggleComponent } from "./toggle.component";
 
 import { IconViewComponent } from "./icon-view.component";
 import { CheckboxComponent } from "./checkbox.component";
@@ -25,6 +26,7 @@ import { OutputComponent } from "./output.component";
 
 export const NATIVE_FORM_ELEMENTS = [
   CheckboxComponent,
+  ToggleComponent,
   AutocompleteComponent,
   InputComponent,
   RadioComponent,
@@ -86,3 +88,4 @@ export * from "./radio.component";
 export * from "./rating.component";
 export * from "./select.component";
 export * from "./textarea.component";
+export * from "./toggle.component";
