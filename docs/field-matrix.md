@@ -25,8 +25,8 @@ independent (registered by the core entry point).
 | `InputField` | `input` | ✅ | ✅ | Any `type` the browser supports |
 | `NumberField` | `number` | ✅ | ✅ | |
 | `DateField`, `DateOfBirth` | `input` | 🔁 | 🔁 | `type="date"`. Material also has a `datepicker` component, but no model selects it: set `component: "datepicker"` on a field yourself |
-| `DateRange` | `date-range` | ➖ | ✅ | Native has no date-range component (FIELD-5) |
-| `FileField` | `input` | 🔁 | 🔁 | `type="file"` and `accept`; no size or type validation, no progress (FIELD-2 to FIELD-4) |
+| `DateRange` | `date-range` | ✅ | ✅ | |
+| `FileField` | `file` | ✅ | ✅ | Type, size and count validation; no upload progress (FIELD-4b) |
 | `ImageField` | `input` | 🔁 | 🔁 | `type="image"` (a graphical submit button), not an image upload |
 | `Textarea` | `textarea` | ✅ | ✅ | |
 | `Select`, `Country`, `Currency` | `select` | ✅ | ✅ | |
@@ -34,9 +34,13 @@ independent (registered by the core entry point).
 | `Radio`, `Gender` | `radio` | ✅ | ✅ | |
 | `Checkbox` | `checkbox` | ✅ | ✅ | |
 | `CheckboxGroup` | `checkbox-group` | ✅ | ✅ | |
-| `Toggle` | `toggle` | ➖ | ✅ | Native has no toggle component |
+| `Toggle` | `toggle` | ✅ | ✅ | |
+| `Money` | `money` | ✅ | ✅ | |
+| `Otp` | `otp` | ✅ | ✅ | |
+| `Phone` | `phone` | ✅ | ✅ | |
+| `Rating` | `rating` | ✅ | ✅ | |
 | `Meter` | `meter` | ➖ | ➖ | The model exists; neither renderer draws it |
-| `OutputField` | `output` | ✅ | ➖ | Read-only calculated value |
+| `OutputField` | `output` | ✅ | ✅ | Read-only calculated value |
 | `Captcha` | `captcha` | 🧩 | 🧩 | From `@preforms/angular/captcha`, not the renderers |
 | `ValueControl` | `value-control` | 🧩 | 🧩 | From `@preforms/angular/value-control`; wraps your own control |
 | `Iframe` | `iframe` | 🧩 | 🧩 | From `@preforms/ts/external`; list `EXTERNAL_FORM_ELEMENTS` yourself |
@@ -50,7 +54,7 @@ independent (registered by the core entry point).
 | `FieldArray` | `array` | 🧩 | 🧩 | Repeating rows, keyboard reorder |
 | `FieldWrapper` | `wrapper` | 🧩 | 🧩 | |
 | `FormRow`, `FormGrid`, `FormActions` | `form-row`, `form-grid`, `form-actions` | 🧩 | 🧩 | |
-| `Fieldset` | `fieldset` | ✅ | ✅ | Material's is not in the `MATERIAL_FORM_ELEMENTS` list (nor are radio, checkbox group and number); check that it renders when you use `provideMaterialForms()` |
+| `Fieldset` | `fieldset` | ✅ | ✅ | |
 | `Details` | `details` | ✅ | ✅ | |
 | `Dialog` | `dialog` | ✅ | ✅ | |
 | `ErrorSummary` | `error-summary` | ✅ | ✅ | Opt in |
@@ -64,10 +68,11 @@ independent (registered by the core entry point).
 
 ## Gaps, as they stand
 
-- **Material**: no `OutputField` component.
-- **Native**: no `Toggle` or `DateRange` component.
-- **Both**: no `Meter` component; `FileField` and `ImageField` render a bare `<input>`.
-- Roadmap: FIELD-2 to FIELD-5 cover file and date range; the others have no step yet.
+- **Native**: no `datepicker` component (opt-in in Material only).
+- **Both**: no `Meter` component; `ImageField` renders a bare `<input type="image">`.
+- **Behaviour**: Material select, radio, checkbox, toggle are `inert` (not focusable) when readonly, where native keeps them focusable; the Material datepicker and autocomplete box are `readonly`.
+- **Tests**: Material has fewer specs than native, so a ✅ in the Material column is weaker evidence.
+- Roadmap: no open step.
 
 ## `description`, `hint` and `patternMessage`
 

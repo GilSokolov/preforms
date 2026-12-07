@@ -24,7 +24,7 @@ const CHOICE_GROUP_STYLES = `
         <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
       }
       @for (option of field.fields; track $index; let i = $index) {
-        <mat-checkbox
+        <mat-checkbox [attr.inert]="isReadonly ? '' : null" [attr.aria-readonly]="isReadonly || null"
           [preformsFocused]="$first ? field : null"
           [value]="option.value"
           [aria-describedby]="describedBy"

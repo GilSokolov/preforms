@@ -14,7 +14,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
     @if (field.description) {
       <small class="preforms-field-description" [id]="descriptionId">{{ field.description }}</small>
     }
-    <mat-radio-group
+    <mat-radio-group [attr.inert]="isReadonly ? '' : null" [attr.aria-readonly]="isReadonly || null"
       [formControl]="control"
       [attr.aria-invalid]="error ? 'true' : null"
       [attr.aria-describedby]="describedBy"
