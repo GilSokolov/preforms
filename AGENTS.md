@@ -16,6 +16,7 @@ whole thing as JSON. Two published packages and a demo app (pnpm workspace):
 | `example-app` | The demo and docs site. Every example doubles as documentation (see its [AGENTS.md](example-app/AGENTS.md)) |
 | `e2e` | Playwright specs that run against the example app |
 | `docs` | Concepts, security, the field matrix, the public API audit |
+| `agent-skills` | A Claude Code skill and a Cursor rule that teach an agent to build a Preforms form. Both files share one body; `agent-skills.spec.ts` keeps them equal |
 | `examples/stackblitz-login` | Standalone app on the published packages. Not in the workspace |
 
 `ROADMAP.md` is the live plan; every step has a stable id (`AIDOC-3`). `pnpm roadmap:progress`
