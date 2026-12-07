@@ -1,9 +1,5 @@
-import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { FormControl } from "@angular/forms";
-import { BaseFieldComponent, PreformsElement } from "@preforms/angular/core";
-import { Rating } from "@preforms/ts";
-
+import { Component } from "@angular/core";
+import { PreformsElement, RatingFieldBase } from "@preforms/angular/core";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
@@ -77,29 +73,4 @@ import { CONTROL_STYLES } from "./native-styles";
   `,
   imports: [...FORM_FIELD_IMPORTS],
 })
-export class RatingComponent
-  extends BaseFieldComponent<FormControl<number | null>, Rating>
-  implements OnInit
-{
-  /** The rating, as a signal so the stars follow a value set from outside. */
-  readonly value = signal<number | null>(null);
-
-  private readonly lifetime = inject(DestroyRef);
-
-  get stars(): number[] {
-    return Array.from({ length: this.field.max ?? 5 }, (_, i) => i + 1);
-  }
-
-  ngOnInit() {
-    this.value.set(this.control.value);
-    this.control.valueChanges
-      .pipe(takeUntilDestroyed(this.lifetime))
-      .subscribe((value) => this.value.set(value));
-  }
-
-  pick(n: number) {
-    if (this.isReadonly) return;
-    this.control.setValue(this.control.value === n ? null : n);
-    this.control.markAsDirty();
-  }
-}
+export class RatingComponent extends RatingFieldBase {}
