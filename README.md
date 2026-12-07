@@ -698,7 +698,7 @@ component, not in the form definition.
 | **Extending it** | A custom field is a model class plus a component. The wizard example is about 35 lines on top of `mat-stepper` | Write components | Custom types and wrappers (strong ecosystem) | Custom controls |
 | **UI** | Native and Material renderers, layout (row, grid, fieldset, dialog), content (title, image, list, link), field icons with actions, CSS tokens | None | Many UI themes | None |
 | **Typing of the form value** | `Preforms<T>` is explicit. The field list is runtime data, so it is not inferred | Typed forms | Weak | Strong, inferred from the model |
-| **Signals, control-value-accessor, ecosystem, maturity** | No signals API yet, no way to use `<preforms>` as a control inside another form, 0.x | Stable, native | Mature, large ecosystem | Native signals, still evolving |
+| **Signals, control-value-accessor, ecosystem, maturity** | `state` signals and `[(value)]` for signals; usable as a control inside another form through `@preforms/angular/forms-interop`; 1.0, but new, with a small ecosystem | Stable, native | Mature, large ecosystem | Native signals, still evolving |
 
 How to choose:
 
