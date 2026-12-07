@@ -172,7 +172,7 @@ and limits on length, depth, steps and string size. Specs: `expression.spec.ts` 
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
 | ✅ | DX-1 | Add badges to README **Done** in the root and angular READMEs: npm version, CI, license, and `@preforms/ts` gzip size (bundlejs; the angular root entry reads 20 B, which misleads, so QUAL-4 should add a real number) | - | - |
-| ⬜ | DX-2 | Put a 10-line "login form" StackBlitz link at the top of README | S | One-click runnable demo |
+| ✅ | DX-2 | Put a 10-line "login form" StackBlitz link at the top of README **Done 2026-12-04**: `examples/stackblitz-login` is a standalone Angular 21 app on the published packages (not in the pnpm workspace); the badge opens it with `src/main.ts` showing. Built and run locally from npm; the link itself works once the folder is on `main` | S | One-click runnable demo |
 | ✅ | DX-3 | README: add a "Preforms vs Reactive Forms vs Formly vs Signal Forms" table, honest **Done** ("Preforms vs the Alternatives" in the README: 11 rows plus a "how to choose" list. Lists Preforms' own gaps (no signals API, no CVA wrapper, no wizard). Competitor cells come from general knowledge, not a fresh check, so verify them before a public launch) | - | - |
 | ✅ | DX-4 | README: document how to read the form value **Done** ("Read the Value": `(submittedData)`, `(submitted)`, `(fieldChange)`). Also fixed the Quick Start, which imported `EmailField`/`PasswordField`; the real exports are `Email`/`Password` | - | - |
 | ✅ | DX-5 | README: document how to set initial values **Done** ("Set Initial Values": a field's own `value`, and `[value]`). Documents the two gaps below | - | - |
