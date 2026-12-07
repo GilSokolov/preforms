@@ -21,6 +21,17 @@ new OutputField({
 });
 ```
 
+Inside a `FieldArray` row, the expression sees the row's own fields by name, over the
+form's: `"Number(price) * Number(qty)"` with `for: ["price", "qty"]` reads and watches that
+row's `price` and `qty`. The longer `items[$index].price` form still works.
+
+In a form built in the app, `calculation` may also be a function:
+`calculation: (v) => Number(v.price) * Number(v.qty)`. It is the app's own code, so it runs
+as it is, outside the sandbox. It receives the whole form value and, as a second argument,
+`{ row, index }`: the values and position of the array row it sits in (both `undefined`
+outside an array). A function is lost when the form is written as JSON (`validateForm` with
+`json: true` reports it).
+
 ### What you can write
 
 | Feature | Examples |

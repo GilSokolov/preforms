@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from "@angular/core";
-import { FormControl } from "@angular/forms";
+import { AbstractControl, FormArray, FormControl } from "@angular/forms";
 import { FieldEventData, FieldEventType, OutputField } from "@preforms/ts";
 import { FieldEvent } from "../../decorators";
 import { FormService } from "../../services/form.service";
@@ -20,6 +20,14 @@ function matchesFieldPattern(pattern: string, id: string): boolean {
   return false;
 }
 
+/** True when `control` is `ancestor` or sits somewhere inside it. */
+function isWithin(control: AbstractControl, ancestor: AbstractControl): boolean {
+  for (let c: AbstractControl | null = control; c; c = c.parent) {
+    if (c === ancestor) return true;
+  }
+  return false;
+}
+
 @Component({ selector: "preforms-output-base", template: `` })
 export abstract class OutputFieldBase
   extends BaseFieldComponent<FormControl, OutputField>
@@ -37,24 +45,53 @@ export abstract class OutputFieldBase
   onInput(e: FieldEventData): void {
     // ignore if not related to this output
 
-    const shouldReact = this.field.for.some((pattern) =>
-      matchesFieldPattern(pattern, e.id),
-    );
+    if (this.dependsOn(e.id)) this.calculate();
+  }
 
-    if (!shouldReact) return;
+  /**
+   * Whether a change to the field `id` affects this output: an id pattern in `for` matches
+   * it, or, inside an array row, a plain key in `for` names that field in the same row.
+   */
+  private dependsOn(id: string): boolean {
+    if (this.field.for.some((pattern) => matchesFieldPattern(pattern, id))) return true;
 
-    this.calculate();
+    const row = this.row();
+    const source = row && this.formService.controlOf(id);
+    if (!row || !source) return false;
+
+    return this.field.for.some((key) => {
+      const sibling = !key.includes("[") ? row.group.get(key) : null;
+      return !!sibling && isWithin(source, sibling);
+    });
+  }
+
+  /** The array row this output sits in, found by walking up to a `FormArray`. */
+  private row(): { group: AbstractControl; index: number } | undefined {
+    for (let c: AbstractControl | null = this.control; c?.parent; c = c.parent) {
+      if (c.parent instanceof FormArray) {
+        return { group: c, index: c.parent.controls.indexOf(c) };
+      }
+    }
+    return undefined;
   }
 
   private calculate() {
     if (this.field.disabled) return;
     const formValue = this.formService.values();
+    const row = this.row();
+    const rowValue = row?.group.value;
 
     if (!this.field.calculation) return;
 
     try {
-      // the calculation is untrusted: interpreted, never compiled
-      const result = evaluateExpression(this.field.calculation, formValue);
+      const calculation = this.field.calculation;
+      // A string may come from a server: interpreted, never compiled. A function is the
+      // app's own code, so it simply runs.
+      // In a row, a string sees the row's own fields by name, over the form's.
+      const result =
+        typeof calculation === "function"
+          ? calculation(formValue, { row: rowValue, index: row?.index })
+          : evaluateExpression(calculation, row ? { ...formValue, ...rowValue } : formValue);
 
       // update control and reactive output
       this.control.setValue(result, { emitEvent: false });

@@ -74,8 +74,8 @@ export class CartBuilderComponent {
             new OutputField({
               key: 'totalPrice',
               calculation:
-                '"$"+(Number(items[$index].price) * Number(items[$index].qty)).toFixed(2)',
-              for: ['price[$index]', 'qty[$index]'],
+                '"$"+(Number(price) * Number(qty)).toFixed(2)',
+              for: ['price', 'qty'],
               className: 'subtotal',
             }),
 

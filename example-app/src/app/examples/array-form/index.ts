@@ -34,9 +34,9 @@ Each row contains:
 - NumberField for price and quantity
 - OutputField for subtotal (read-only)
 
-The subtotal uses the **$index** placeholder to reference the current array item.
+Inside a row, the subtotal names the row's own fields directly (\`price\`, \`qty\`), and so does its **for** list.
 #### 3. Real-Time Calculations
-- Subtotal (inside array): Number(items[$index].price) * Number(items[$index].qty)
+- Subtotal (inside array): Number(price) * Number(qty)
 - Grand Total (outside array): Uses .reduce() over all items with the **[*]** wildcard to watch every price and quantity.
 The **for** property tells Preforms which fields should trigger recalculation.
 #### 4. Aggregates (Advanced Validation)

@@ -325,8 +325,8 @@ new FieldArray({
     new NumberField({ key: "qty" }),
     new OutputField({
       key: "subtotal",
-      calculation: "Number(items[$index].price) * Number(items[$index].qty)",
-      for: ["price[$index]", "qty[$index]"],
+      calculation: "Number(price) * Number(qty)",
+      for: ["price", "qty"],
     }),
   ],
   aggregates: [
