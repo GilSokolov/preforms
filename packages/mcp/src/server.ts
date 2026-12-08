@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { formFromSchema } from "./from-schema";
 import { submit } from "./submit";
 import { cheatsheet, getFieldSchema, listFields, normalize, preview, validate } from "./tools";
 
@@ -30,7 +31,7 @@ function parseForm(form: z.infer<typeof formArg>): { form: unknown } | { error: 
   }
 }
 
-/** The MCP server with the six Preforms tools. Connect it to a transport to serve it. */
+/** The MCP server with the seven Preforms tools. Connect it to a transport to serve it. */
 export function createServer(version = "0.1.0"): McpServer {
   const server = new McpServer({ name: "preforms", version });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
@@ -131,6 +132,32 @@ export function createServer(version = "0.1.0"): McpServer {
     ({ form, values }) => {
       const parsed = parseForm(form);
       return "error" in parsed ? failure(parsed.error) : json(submit(parsed.form, values));
+    },
+  );
+
+  server.registerTool(
+    "form_from_schema",
+    {
+      title: "Make a form from a JSON Schema or OpenAPI document",
+      description:
+        "Build a form from a JSON Schema, or from one schema or JSON request body of an OpenAPI document (give `name`, or `operation`). Local $ref and allOf of objects are resolved. Returns `form` (plain JSON), `warnings` for anything skipped, and validation `issues`. Edit the schema, not the form; use `fields` to add what a schema cannot say (label, hint, placeholder), keyed by dotted path. Check answers with submit_form.",
+      inputSchema: {
+        schema: z.record(z.string(), z.unknown()).describe("A JSON Schema, or an OpenAPI 3 / Swagger 2 document."),
+        name: z.string().optional().describe("OpenAPI: the schema's name under components.schemas."),
+        operation: z
+          .object({ path: z.string(), method: z.string() })
+          .optional()
+          .describe("OpenAPI: use this operation's JSON request body."),
+        fields: z
+          .record(z.string(), z.record(z.string(), z.unknown()))
+          .optional()
+          .describe("Settings to add to a generated field, keyed by dotted path such as `address.city`."),
+      },
+      annotations: readOnly,
+    },
+    (args) => {
+      const result = formFromSchema(args);
+      return result.ok ? json(result) : failure(result.error);
     },
   );
 

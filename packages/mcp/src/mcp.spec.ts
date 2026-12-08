@@ -3,6 +3,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { BUILT_IN_COMPONENTS } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
 import { createServer } from "./server";
+import { formFromSchema } from "./from-schema";
 import { submit } from "./submit";
 import { COMPONENT_SUMMARIES, getFieldSchema, listFields, normalize, preview, validate } from "./tools";
 
@@ -70,9 +71,9 @@ describe("server", () => {
   };
   const textOf = (result: unknown) => (result as { content: { text: string }[] }).content.map((c) => c.text);
 
-  it("lists the six tools", async () => {
+  it("lists the seven tools", async () => {
     const { tools } = await (await connect()).listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["get_field_schema", "list_fields", "normalize_form", "render_preview", "submit_form", "validate_form"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["form_from_schema", "get_field_schema", "list_fields", "normalize_form", "render_preview", "submit_form", "validate_form"]);
   });
 
   it("answers an agent-style repair loop", async () => {
@@ -140,5 +141,74 @@ describe("submit", () => {
     const res = await client.callTool({ name: "submit_form", arguments: { form, values: { email: "x" } } });
     const body = JSON.parse((res as { content: { text: string }[] }).content[0]!.text);
     expect(body.ok).toBe(false);
+  });
+});
+
+describe("form_from_schema", () => {
+  const api = {
+    openapi: "3.0.3",
+    paths: {
+      "/users": {
+        post: { requestBody: { content: { "application/json": { schema: { $ref: "#/components/schemas/NewUser" } } } } },
+      },
+    },
+    components: {
+      schemas: {
+        Base: { type: "object", required: ["email"], properties: { email: { type: "string", format: "email" } } },
+        Address: { type: "object", required: ["zip"], properties: { zip: { type: "string", pattern: "^\\d{5}$" } } },
+        NewUser: {
+          allOf: [
+            { $ref: "#/components/schemas/Base" },
+            {
+              type: "object",
+              required: ["plan"],
+              properties: {
+                plan: { type: "string", enum: ["free", "pro"] },
+                age: { type: "integer", minimum: 18 },
+                address: { $ref: "#/components/schemas/Address" },
+                parent: { $ref: "#/components/schemas/NewUser" },
+              },
+            },
+          ],
+        },
+      },
+    },
+  };
+
+  it("round trips: schema to form to submit", () => {
+    const made = formFromSchema({ schema: api, operation: { path: "/users", method: "post" } });
+    if (!made.ok) throw new Error(made.error);
+    expect(made.form.map((f) => (f as { key: string }).key)).toEqual(["email", "plan", "age", "address"]);
+    expect(made.issues.filter((i) => i.severity === "error")).toEqual([]);
+    expect(made.warnings.join()).toContain("$ref");
+
+    const good = submit(made.form, { email: "a@b.c", plan: "pro", age: "30", address: { zip: "12345" } });
+    expect(good).toMatchObject({ ok: true, values: { age: 30, plan: "pro" } });
+    const bad = submit(made.form, { email: "a@b.c", plan: "gold", age: 3, address: { zip: "x" } });
+    expect(bad.issues.map((i) => `${i.path}:${i.code}`).sort()).toEqual(["address.zip:pattern", "age:min", "plan:option"]);
+  });
+
+  it("takes a named schema and a plain JSON Schema", () => {
+    expect(formFromSchema({ schema: api, name: "Address" })).toMatchObject({ ok: true });
+    expect(formFromSchema({ schema: { type: "object", properties: { a: { type: "string" } } } })).toMatchObject({ ok: true });
+  });
+
+  it("explains what to choose or fix", () => {
+    expect(formFromSchema({ schema: api })).toMatchObject({ ok: false, error: expect.stringContaining("NewUser") });
+    expect(formFromSchema({ schema: api, name: "Nope" })).toMatchObject({ ok: false });
+    expect(formFromSchema({ schema: api, operation: { path: "/x", method: "get" } })).toMatchObject({ ok: false });
+  });
+
+  it("applies per-field settings and answers over MCP", async () => {
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    await createServer().connect(a);
+    const client = new Client({ name: "test", version: "0" });
+    await client.connect(b);
+    const res = await client.callTool({
+      name: "form_from_schema",
+      arguments: { schema: api, name: "Base", fields: { email: { placeholder: "you@example.com" } } },
+    });
+    const body = JSON.parse((res as { content: { text: string }[] }).content[0]!.text);
+    expect(body.form[0]).toMatchObject({ key: "email", placeholder: "you@example.com", required: true });
   });
 });
