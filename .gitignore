@@ -25,3 +25,4 @@ example-app/public/llms-full.txt
 
 # pnpm eval build output
 packages/mcp/.eval-out/
+.doc-examples/

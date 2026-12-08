@@ -43,6 +43,7 @@ export interface AddressValue {
  *
  * // Full configuration usage with custom triggers or labels
  * const addressField2 = new Address({
+ *   key: "address",
  *   value: {
  *     street: "123 Main St",
  *     city: "New York",

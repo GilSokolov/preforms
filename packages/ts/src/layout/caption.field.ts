@@ -14,7 +14,7 @@ import { FieldDecorative, FormFieldConfig } from "../core";
  * // Using a full configuration object
  * const customDescription = new Caption({
  *   value: "All fields marked with * are required.",
- *   class: "form-hint",
+ *   className: "form-hint",
  * });
  *
  * @remarks

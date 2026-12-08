@@ -45,6 +45,9 @@ jobs:
       - name: Form-writing evals (no regression)
         run: pnpm eval --check
 
+      - name: TSDoc examples compile
+        run: pnpm docs:examples
+
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest

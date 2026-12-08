@@ -14,7 +14,7 @@ import { TextField, TextFieldConfig } from "../inputs/text.field";
  * const city = new City("Berlin");
  *
  * // Full configuration
- * const city = new City({
+ * const parisCity = new City({
  *   value: "Paris",
  *   label: "City",
  *   required: false,

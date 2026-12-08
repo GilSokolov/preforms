@@ -15,6 +15,10 @@ import {
  * Pass a function to use services: it runs in an injection context, so `inject()` works.
  *
  * @example
+ * import { inject } from "@angular/core";
+ * import { toSignal } from "@angular/core/rxjs-interop";
+ * import { TranslocoService } from "@jsverse/transloco";
+ *
  * provideFormTranslation(() => {
  *   const transloco = inject(TranslocoService);
  *   return {

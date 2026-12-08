@@ -194,6 +194,11 @@ export function transform<T = unknown>(schema: any, data: unknown): T {
  * Build a reusable transformer from a fixed schema.
  *
  * @example
+ * const userSchema = {
+ *   $type: "object",
+ *   fields: { id: { $: "uid", cast: "string" } },
+ * } as const;
+ * const rawList = [{ uid: 1 }, { uid: 2 }];
  * const toUser = compile(userSchema);
  * const users = rawList.map(toUser);
  */

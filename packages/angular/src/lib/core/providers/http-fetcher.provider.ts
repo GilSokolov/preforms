@@ -9,7 +9,9 @@ import { PREFORMS_FETCHER, PreformsFetcher } from "../tokens/preforms-fetcher.to
  * apply to form requests. Requires `provideHttpClient()`.
  *
  * @example
- * providers: [provideHttpClient(), providePreformsHttpFetcher()]
+ * import { provideHttpClient } from "@angular/common/http";
+ *
+ * const providers = [provideHttpClient(), providePreformsHttpFetcher()];
  */
 export function providePreformsHttpFetcher(): Provider {
   return {

@@ -1,0 +1,7 @@
+{
+  "@preforms/ts": 39,
+  "@preforms/ts/external": 1,
+  "@preforms/angular/core": 8,
+  "@preforms/angular/native": 0,
+  "@preforms/angular/material": 0
+}

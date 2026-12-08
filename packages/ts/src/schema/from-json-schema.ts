@@ -86,6 +86,11 @@ function toOptions(list: Options) {
  * `warnings`.
  *
  * @example
+ * const schema = {
+ *   type: "object",
+ *   required: ["email"],
+ *   properties: { email: { type: "string", format: "email" } },
+ * };
  * const { fields, warnings } = fromJsonSchema(schema);
  */
 export function fromJsonSchema(

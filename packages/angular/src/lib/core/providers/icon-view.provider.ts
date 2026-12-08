@@ -8,7 +8,10 @@ import type { IconView } from "../icons/icon-view";
  * their default.
  *
  * @example
- * providePreformsIconView(AppIconView) // AppIconView draws <mat-icon>, an SVG sprite, ...
+ * // AppIconView draws <mat-icon>, an SVG sprite, ...
+ * import type { Type } from "@angular/core";
+ * declare const AppIconView: Type<IconView>;
+ * providePreformsIconView(AppIconView)
  */
 export function providePreformsIconView(view: Type<IconView>): Provider {
   return { provide: PREFORMS_ICON_VIEW, useValue: view };

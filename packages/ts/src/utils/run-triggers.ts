@@ -45,9 +45,11 @@ function isConditionFn<T>(
  *
  * @example
  * ```ts
+ * const ctx = { values: () => ({}) };
  * shouldTrigger(
- *   { do: "validate", condition: true },
- *   "hello"
+ *   { on: "change", do: "validate", validation: { compareTo: "a", operator: "eq" }, condition: true },
+ *   "hello",
+ *   ctx
  * ); // true
  * ```
  *
@@ -55,12 +57,15 @@ function isConditionFn<T>(
  * ```ts
  * shouldTrigger(
  *   {
+ *     on: "change",
  *     do: "toggle",
+ *     toggle: ["hidden"],
  *     condition: {
  *       operator: ComparisonOperator.EMPTY
  *     }
  *   },
- *   ""
+ *   "",
+ *   { values: () => ({}) }
  * ); // true
  * ```
  *
@@ -68,13 +73,16 @@ function isConditionFn<T>(
  * ```ts
  * shouldTrigger(
  *   {
- *     action: "dialogOpen",
+ *     on: "click",
+ *     do: "openDialog",
+ *     target: "terms",
  *     condition: {
  *       operator: ComparisonOperator.GTE,
  *       value: 18
  *     }
  *   },
- *   21
+ *   21,
+ *   { values: () => ({}) }
  * ); // true
  * ```
  */

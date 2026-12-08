@@ -16,7 +16,7 @@ type SelectConfig<T> = Omit<FormFieldConfig<T>, "component"> & {
  *
  * @example
  * // Using a key string
- * const countrySelect = new Select("country", "USA", true);
+ * const countrySelect = new Select("country", ["USA", "Canada"], "USA");
  *
  * // Using full configuration
  * const ratingSelect = new Select<number>({

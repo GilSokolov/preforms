@@ -30,6 +30,7 @@ export interface CaptchaConfig extends Omit<FormFieldConfig<string>, "key" | "co
  *
  * @example
  * new Captcha({ provider: "turnstile", siteKey: "0x4AAAA..." })
+ * const siteKey = "0x4AAAA...";
  * new Captcha({ provider: "turnstile", siteKey, theme: "dark", action: "signup" })
  */
 export class Captcha extends FormField<string> {

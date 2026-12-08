@@ -10,7 +10,7 @@ import { FieldDecorative, AbstractFormElementConfig } from "../core";
  * const divider = new Divider();
  *
  * // Divider with custom CSS class
- * const styledDivider = new Divider({ class: "my-divider" });
+ * const styledDivider = new Divider({ className: "my-divider" });
  *
  * @remarks
  * This field has no value (`value = null`) and does not accept input.
