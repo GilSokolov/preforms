@@ -110,7 +110,8 @@ export function normalizeForm<T>(form: T): T {
       if (token) out["autocomplete"] = token;
     }
 
-    if (Array.isArray(out["options"])) {
+    // A `list` holds plain strings, not options: leave them as written.
+    if (Array.isArray(out["options"]) && component !== "list") {
       const options = out["options"].map(normalizeOption);
       if (component === "checkbox-group" && !Array.isArray(out["fields"])) {
         out["fields"] = options

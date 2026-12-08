@@ -156,6 +156,14 @@ It does three things, and reports each one with `console.error`:
 `trusted` is `true` by default, so a form you wrote yourself is not changed. The check
 runs on the form's definition; it does not look at what a field's value later contains.
 
+## Text is text
+
+Text a form supplies (`label`, `description`, `hint`, `placeholder`, option labels, titles,
+captions, list items, button labels, pattern messages, error text) is always drawn as text.
+The renderers use Angular's text bindings and never `innerHTML`, so `<img onerror=...>` in a
+label shows as those characters. `text-escaping.spec.ts` keeps it so: it renders a form with
+markup in every one of those places and checks that no element is built from it.
+
 ## What is still your job
 
 - **Custom load adapters.** The policy checks the `url` before your adapter runs, but a

@@ -107,4 +107,9 @@ describe("normalizeForm", () => {
     expect(normalizeForm(null)).toBeNull();
     expect(normalizeForm({ title: "t" })).toEqual({ title: "t" });
   });
+
+  it("leaves the strings of a list as written", () => {
+    const [list] = normalizeForm([{ component: "list", options: ["One", "Two"] }]) as { options: unknown[] }[];
+    expect(list!.options).toEqual(["One", "Two"]);
+  });
 });
