@@ -15,6 +15,9 @@ Every snippet assumes the imports a form needs: field classes and `TriggerAction
 Material equivalent) in the component's `providers`. The "live example" lines name pages of the
 example app (`pnpm start:example`, folder `example-app/src/app/examples`).
 
+The recipes that are form definitions also exist as plain JSON, for pasting into a prompt or
+sending from a server: [cookbook-json.md](cookbook-json.md).
+
 1. [Login form](#1-login-form)
 2. [Signup with matching passwords and date order](#2-signup-with-matching-passwords-and-date-order)
 3. [Check a username while the user types](#3-check-a-username-while-the-user-types)

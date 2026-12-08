@@ -5859,7 +5859,26 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                   "type": "string"
                 },
                 "select": {
-                  "type": "string"
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "disabled": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
                 },
                 "source": {
                   "type": "string"
@@ -7945,7 +7964,11 @@ type TriggerJson = {
   mode?: "patch" | "replace" | "merge";
   projection?: {
     target: string;
-    select: string;
+    select: string | {
+      value?: string;
+      label?: string;
+      disabled?: string;
+    };
     source?: string;
   };
 } | {

@@ -241,7 +241,13 @@ export function buildStrictSchema() {
             "fetch",
             {
               fetchUrl: str, mode: { enum: ["patch", "replace", "merge"] },
-              projection: closed({ target: str, select: str, source: str }, ["target", "select"]),
+              // `select` is a path (a plain list) or a map of option fields to paths in each item. A closed
+              // object cannot hold arbitrary names, so the map lists the option fields.
+              projection: closed({
+                target: str,
+                select: anyOf(str, closed({ value: str, label: str, disabled: str })),
+                source: str,
+              }, ["target", "select"]),
             },
             ["fetchUrl"],
           ),

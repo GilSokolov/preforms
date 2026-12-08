@@ -111,7 +111,8 @@ cannot be sent as JSON.
 **Operators**: `eq`, `neq`, `in`, `notIn`, `gt`, `gte`, `lt`, `lte`, `contains`, `startsWith`,
 `endsWith`, `matches`, `empty`, `notEmpty` (the last two take no `value`).
 
-**URLs**: `{key}` and `{path.to.key}` in `fetchUrl` and `url` insert that field's value, encoded.
+**URLs**: `$value` in `fetchUrl` and `url` inserts the value of the field that fired the trigger;
+`{key}` and `{path.to.key}` insert another field's value. Both are percent-encoded.
 A `fetch` patches the field that owns the trigger, shaped by `projection`:
 `{ "target": "options", "source": "results", "select": { "value": "id", "label": "name" } }`
 sets that field's `options` from `response.results` (`target` is the property to set;
