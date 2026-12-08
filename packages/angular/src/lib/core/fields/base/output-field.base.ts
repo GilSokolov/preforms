@@ -55,8 +55,18 @@ export abstract class OutputFieldBase
   private dependsOn(id: string): boolean {
     if (this.field.for.some((pattern) => matchesFieldPattern(pattern, id))) return true;
 
+    // A path in the value (`order.price`) names a field in a group by where it sits.
+    const changed = this.formService.controlOf(id);
+    const byPath = changed
+      ? this.field.for.some((key) => {
+          const target = key.includes(".") ? this.formService.controlAt(key) : undefined;
+          return !!target && isWithin(changed, target);
+        })
+      : false;
+    if (byPath) return true;
+
     const row = this.row();
-    const source = row && this.formService.controlOf(id);
+    const source = row && changed;
     if (!row || !source) return false;
 
     return this.field.for.some((key) => {

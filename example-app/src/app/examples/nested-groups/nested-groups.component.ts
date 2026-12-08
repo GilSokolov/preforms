@@ -1,0 +1,65 @@
+import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
+import { Preforms } from '@preforms/angular/core';
+import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { Submit } from '@preforms/ts/buttons';
+import { FieldGroup, OutputField, Select, TextField } from '@preforms/ts';
+
+@Component({
+  selector: 'app-nested-groups',
+  template: `<preforms (submittedData)="logData($event)" [fields]="fields" />`,
+  imports: [Preforms],
+  encapsulation: ViewEncapsulation.None,
+  providers: [NATIVE_FORM_ELEMENTS],
+})
+export class NestedGroupsComponent {
+  @Output() formChange = new EventEmitter<any>();
+
+  fields = [
+    new TextField({ key: 'name', label: 'Name', required: true }),
+    // A group is an object in the value: { address: { country, state, city } }.
+    new FieldGroup({
+      key: 'address',
+      id: 'address',
+      label: 'Address',
+      fields: [
+        new Select({
+          key: 'country',
+          id: 'country',
+          label: 'Country',
+          options: ['Norway', 'United States'],
+          value: 'Norway',
+          triggers: [
+            {
+              // A dotted path names a field inside a group.
+              on: 'change',
+              do: 'toggle',
+              target: 'state',
+              toggle: ['hidden'],
+              condition: { field: 'address.country', operator: 'neq', value: 'United States' },
+            },
+          ],
+        }),
+        new Select({
+          key: 'state',
+          id: 'state',
+          label: 'State',
+          hidden: true,
+          options: ['California', 'Texas'],
+        }),
+        new TextField({ key: 'city', id: 'city', label: 'City', required: true }),
+      ],
+    }),
+    // `for` and the calculation reach into the group by the same path.
+    new OutputField({
+      key: 'label',
+      label: 'Ship to',
+      for: ['address.city', 'address.country'],
+      calculation: "address.city + ', ' + address.country",
+    }),
+    new Submit('Save'),
+  ];
+
+  logData(data: any) {
+    this.formChange.emit(data);
+  }
+}

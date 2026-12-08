@@ -16,6 +16,7 @@ import { DYNAMIC_SELECT_FETCH_REMOTE_EXAMPLE } from './fetch-remote';
 import { THEMING_EXAMPLE } from './theming';
 import { AUTOCOMPLETE_SEARCH_EXAMPLE } from './autocomplete-search';
 import { GENERATE_FORM_EXAMPLE } from './generate-form';
+import { NESTED_GROUPS_EXAMPLE } from './nested-groups';
 
 export const EXAMPLES = [
   BASIC_FORM_EXAMPLE,
@@ -36,4 +37,5 @@ export const EXAMPLES = [
   DYNAMIC_SELECT_FETCH_REMOTE_EXAMPLE,
   AUTOCOMPLETE_SEARCH_EXAMPLE,
   GENERATE_FORM_EXAMPLE,
+  NESTED_GROUPS_EXAMPLE,
 ];

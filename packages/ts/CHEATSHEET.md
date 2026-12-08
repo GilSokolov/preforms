@@ -118,6 +118,22 @@ A `fetch` patches the field that owns the trigger, shaped by `projection`:
 sets that field's `options` from `response.results` (`target` is the property to set;
 `source` is optional; a string `select` gives a plain array).
 
+## Groups and paths
+
+A `group` is an object in the value: `{ "component": "group", "key": "address", "fields": [...] }`
+gives `{ "address": { "city": "..." } }`, and groups nest. A dotted path names a field inside one
+by where it sits in the value (`address.city`, `address.geo.lat`; in an array row,
+`items.0.name`). Paths work in:
+
+- `condition.field`: `{ "field": "address.country", "operator": "eq", "value": "US" }`
+- URL placeholders: `/api/weather/{address.city}`
+- `validation.compareTo` of a `validate` trigger: `"compareTo": "account.password"`
+- `for` of an `OutputField`, and the names its `calculation` reads: `address.city`
+- the keys of `setErrors`, for a server error: `{ "address.city": "No such city" }`
+
+A trigger's `target` and `source` are field ids, not paths, and ids are unique across the
+whole form, groups included.
+
 ## Rules for a form that comes from a model or a server
 
 - Plain JSON only: no functions, no `Date`. `validateForm(form, { json: true })` flags them.

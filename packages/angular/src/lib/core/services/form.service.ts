@@ -342,15 +342,26 @@ export class FormService implements TriggerContext {
    * errors stay; the message is added as a `server` error, shown at once whatever
    * the error timing, and dropped by the field's next edit.
    */
+  /**
+   * The control at a path in the form's value: `address.city` for a field in a group,
+   * `items.0.name` (or `items[0].name`) for one in an array row.
+   */
+  controlAt(path: string): AbstractControl | undefined {
+    return this.form?.get(path.replace(/\[(\d+)\]/g, ".$1").replace(/^\./, "")) ?? undefined;
+  }
+
   setServerErrors(errors: Record<string, string>): string[] {
     const entries = this.stateService.entries();
     const unmatched: string[] = [];
     let any = false;
 
     for (const [key, message] of Object.entries(errors)) {
+      // A field's `name` or `id`, else its place in the value (`address.city`).
+      const byPath = key.includes(".") || key.includes("[") ? this.controlAt(key) : undefined;
       const hit =
         entries.find(({ field }) => field.name === key) ??
-        entries.find(({ field }) => field.id === key);
+        entries.find(({ field }) => field.id === key) ??
+        (byPath ? entries.find(({ control }) => control === byPath) : undefined);
       if (!hit || hit.control.disabled) {
         unmatched.push(key);
         continue;
@@ -478,14 +489,12 @@ export class FormService implements TriggerContext {
 
   validate(id: string, validation: CrossFieldValidation): void {
     const source = this.stateService.get(id);
-    const compareTo = this.stateService.get(validation.compareTo);
+    // `compareTo` is a field id, or a path in the value (`address.zip`).
+    const compareTo =
+      this.stateService.get(validation.compareTo)?.control ?? this.controlAt(validation.compareTo);
 
     if (source && compareTo)
-      this.validationService.validate(
-        source.control,
-        validation,
-        compareTo.control.value,
-      );
+      this.validationService.validate(source.control, validation, compareTo.value);
   }
 
   toggle(ids: string[], props: ("hidden" | "disabled" | "required")[]): void {
