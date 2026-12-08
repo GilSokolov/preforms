@@ -12,6 +12,7 @@ whole thing as JSON. Two published packages and a demo app (pnpm workspace):
 | Path | What lives there |
 |---|---|
 | `packages/ts` | `@preforms/ts`: field models, triggers, the trigger engine, `normalizeForm` and `validateForm`, the JSON Schemas. No Angular |
+| `packages/mcp` | `@preforms/mcp`: an MCP server (stdio) with tools to list fields, get a field schema, validate, normalize and preview a form. Wraps `@preforms/ts`; no Angular |
 | `packages/angular` | `@preforms/angular`: the `<preforms>` renderer. Entry points: `core`, `native` (plain HTML), `material` |
 | `example-app` | The demo and docs site. Every example doubles as documentation (see its [AGENTS.md](example-app/AGENTS.md)) |
 | `e2e` | Playwright specs that run against the example app |

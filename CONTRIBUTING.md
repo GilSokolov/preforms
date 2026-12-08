@@ -8,6 +8,7 @@ what a good pull request looks like.
 | Path | What it is |
 |---|---|
 | `packages/ts` | `@preforms/ts`: field models, triggers, the trigger engine. No Angular |
+| `packages/mcp` | `@preforms/mcp`: an MCP server that lets an agent validate, normalize and preview a form |
 | `packages/angular` | `@preforms/angular`: the `<preforms>` renderer, native and Material field components |
 | `example-app` | The demo app. Every example there doubles as documentation |
 | `e2e` | Playwright specs that run against the example app |

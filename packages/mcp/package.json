@@ -1,0 +1,55 @@
+{
+  "name": "@preforms/mcp",
+  "version": "0.1.0",
+  "description": "An MCP server that lets an AI agent list Preforms fields, validate and normalize a form, and preview it.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "preforms-mcp": "bin/preforms-mcp.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "forms",
+    "preforms"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GilSokolov/preforms.git",
+    "directory": "packages/mcp"
+  },
+  "author": "Gil Sokolov",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup src/index.ts src/main.ts --format esm --dts --clean",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@preforms/ts": "workspace:^",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
