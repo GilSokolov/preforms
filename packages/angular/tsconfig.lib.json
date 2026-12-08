@@ -12,6 +12,7 @@
       "@preforms/angular/core": ["../../dist/angular/core"],
       "@preforms/angular/router": ["../../dist/angular/router"],
       "@preforms/angular/debug": ["../../dist/angular/debug"],
+      "@preforms/angular/testing": ["../../dist/angular/testing"],
       "@preforms/ts": ["../../packages/ts/dist"]
     },
     "experimentalDecorators": true

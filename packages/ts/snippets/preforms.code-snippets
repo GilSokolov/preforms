@@ -1,0 +1,172 @@
+{
+  "Preforms text field": {
+    "prefix": "pf-text",
+    "description": "A text field",
+    "scope": "typescript",
+    "body": [
+      "new TextField({ key: \"${1:name}\", label: \"${2:Name}\", required: ${3:true} }),"
+    ]
+  },
+  "Preforms email": {
+    "prefix": "pf-email",
+    "description": "An email field",
+    "scope": "typescript",
+    "body": [
+      "new Email({ key: \"${1:email}\", label: \"${2:Email}\", required: true }),"
+    ]
+  },
+  "Preforms password": {
+    "prefix": "pf-password",
+    "description": "A password field",
+    "scope": "typescript",
+    "body": [
+      "new Password({ key: \"${1:password}\", label: \"${2:Password}\", minLength: ${3:8}, required: true }),"
+    ]
+  },
+  "Preforms number": {
+    "prefix": "pf-number",
+    "description": "A number field",
+    "scope": "typescript",
+    "body": [
+      "new NumberField({ key: \"${1:age}\", label: \"${2:Age}\", min: ${3:0}, max: ${4:120} }),"
+    ]
+  },
+  "Preforms textarea": {
+    "prefix": "pf-textarea",
+    "description": "A multi-line text field",
+    "scope": "typescript",
+    "body": [
+      "new Textarea({ key: \"${1:message}\", label: \"${2:Message}\", maxLength: ${3:500} }),"
+    ]
+  },
+  "Preforms select": {
+    "prefix": "pf-select",
+    "description": "A select with options",
+    "scope": "typescript",
+    "body": [
+      "new Select({ key: \"${1:country}\", label: \"${2:Country}\", options: [${3:\"Norway\", \"Peru\"}] }),"
+    ]
+  },
+  "Preforms radio": {
+    "prefix": "pf-radio",
+    "description": "A radio group",
+    "scope": "typescript",
+    "body": [
+      "new Radio({ key: \"${1:plan}\", label: \"${2:Plan}\", options: [${3:\"Free\", \"Pro\"}] }),"
+    ]
+  },
+  "Preforms checkbox": {
+    "prefix": "pf-checkbox",
+    "description": "A checkbox",
+    "scope": "typescript",
+    "body": [
+      "new Checkbox({ key: \"${1:terms}\", label: \"${2:I accept the terms}\", required: ${3:true} }),"
+    ]
+  },
+  "Preforms toggle": {
+    "prefix": "pf-toggle",
+    "description": "A toggle",
+    "scope": "typescript",
+    "body": [
+      "new Toggle({ key: \"${1:notify}\", label: \"${2:Notify me}\" }),"
+    ]
+  },
+  "Preforms rating": {
+    "prefix": "pf-rating",
+    "description": "A star rating",
+    "scope": "typescript",
+    "body": [
+      "new Rating({ key: \"${1:rating}\", label: \"${2:Rating}\" }),"
+    ]
+  },
+  "Preforms submit": {
+    "prefix": "pf-submit",
+    "description": "A submit button",
+    "scope": "typescript",
+    "body": [
+      "new Submit(\"${1:Send}\"),"
+    ]
+  },
+  "Preforms trigger toggle": {
+    "prefix": "pf-trigger-toggle",
+    "description": "A trigger that shows or hides another field",
+    "scope": "typescript",
+    "body": [
+      "triggers: [{",
+      "  on: \"change\",",
+      "  do: \"toggle\",",
+      "  target: \"${1:other-id}\",",
+      "  toggle: [\"hidden\"],",
+      "  condition: { operator: \"${2:eq}\", value: \"${3:yes}\" },",
+      "}],"
+    ]
+  },
+  "Preforms trigger fetch": {
+    "prefix": "pf-trigger-fetch",
+    "description": "A trigger that fills options from a URL",
+    "scope": "typescript",
+    "body": [
+      "triggers: [{",
+      "  on: \"init\",",
+      "  do: \"fetch\",",
+      "  fetchUrl: \"${1:/api/countries}\",",
+      "  mode: \"patch\",",
+      "  projection: { target: \"options\", select: { value: \"${2:id}\", label: \"${3:name}\" } },",
+      "}],"
+    ]
+  },
+  "Preforms JSON input": {
+    "prefix": "pf-input",
+    "description": "A text input field in a form's JSON",
+    "scope": "json,jsonc",
+    "body": [
+      "{ \"component\": \"input\", \"key\": \"${1:name}\", \"id\": \"${1:name}\", \"label\": \"${2:Name}\", \"required\": ${3:true} },"
+    ]
+  },
+  "Preforms JSON email": {
+    "prefix": "pf-email",
+    "description": "An email field in a form's JSON",
+    "scope": "json,jsonc",
+    "body": [
+      "{ \"component\": \"input\", \"type\": \"email\", \"key\": \"${1:email}\", \"id\": \"${1:email}\", \"label\": \"${2:Email}\", \"required\": true },"
+    ]
+  },
+  "Preforms JSON select": {
+    "prefix": "pf-select",
+    "description": "A select field in a form's JSON",
+    "scope": "json,jsonc",
+    "body": [
+      "{ \"component\": \"select\", \"key\": \"${1:country}\", \"id\": \"${1:country}\", \"label\": \"${2:Country}\", \"options\": [${3:\"Norway\", \"Peru\"}] },"
+    ]
+  },
+  "Preforms JSON checkbox": {
+    "prefix": "pf-checkbox",
+    "description": "A checkbox in a form's JSON",
+    "scope": "json,jsonc",
+    "body": [
+      "{ \"component\": \"checkbox\", \"key\": \"${1:terms}\", \"id\": \"${1:terms}\", \"label\": \"${2:I accept the terms}\", \"required\": true },"
+    ]
+  },
+  "Preforms JSON submit": {
+    "prefix": "pf-submit",
+    "description": "A submit button in a form's JSON",
+    "scope": "json,jsonc",
+    "body": [
+      "{ \"component\": \"button\", \"type\": \"submit\", \"label\": \"${1:Send}\" },"
+    ]
+  },
+  "Preforms JSON toggle trigger": {
+    "prefix": "pf-trigger-toggle",
+    "description": "A trigger that shows or hides another field, in JSON",
+    "scope": "json,jsonc",
+    "body": [
+      "\"triggers\": [{",
+      "  \"on\": \"change\",",
+      "  \"do\": \"toggle\",",
+      "  \"target\": \"${1:other-id}\",",
+      "  \"toggle\": [\"hidden\"],",
+      "  \"condition\": { \"operator\": \"${2:eq}\", \"value\": \"${3:yes}\" }",
+      "}]"
+    ]
+  }
+}

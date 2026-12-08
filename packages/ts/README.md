@@ -42,6 +42,18 @@ They are at `node_modules/@preforms/ts/` and importable as `@preforms/ts/CHEATSH
 `@preforms/ts/form.strict.schema.json` and `@preforms/ts/form.schema.json`. Run a model's output
 through `validateForm` and `normalizeForm` before you render it.
 
+## Editor and lint help
+
+- **VS Code snippets**: copy `node_modules/@preforms/ts/snippets/preforms.code-snippets` into
+  `.vscode/`, then type `pf-` (`pf-text`, `pf-select`, `pf-trigger-toggle`...).
+- **ESLint**: `preforms/for-key-exists` warns when an `OutputField`'s `for` names a key no field
+  has.
+
+  ```js
+  import preforms from "@preforms/ts/eslint-plugin";
+  export default [{ files: ["**/*.ts"], plugins: { preforms }, rules: { "preforms/for-key-exists": "warn" } }];
+  ```
+
 ## Why Use It Directly
 
 - Typed field models without Angular imports

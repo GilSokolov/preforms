@@ -77,6 +77,10 @@
         "default": "./dist/json-schema/index.cjs"
       }
     },
+    "./eslint-plugin": {
+      "types": "./eslint/index.d.ts",
+      "default": "./eslint/index.js"
+    },
     "./form.schema.json": "./schema/form.schema.json",
     "./form.strict.schema.json": "./schema/form.strict.schema.json",
     "./CHEATSHEET.md": "./CHEATSHEET.md",
@@ -89,6 +93,8 @@
     "bin",
     "dist",
     "schema",
+    "snippets",
+    "eslint",
     "CHEATSHEET.md",
     "README.md",
     "LICENSE"

@@ -12,6 +12,7 @@ export default defineConfig({
       "@preforms/angular/core": resolve(__dirname, "src/lib/core/index.ts"),
       "@preforms/angular/router": resolve(__dirname, "src/lib/router/index.ts"),
       "@preforms/angular/debug": resolve(__dirname, "src/lib/debug/index.ts"),
+      "@preforms/angular/testing": resolve(__dirname, "src/lib/testing/index.ts"),
     },
   },
   test: {

@@ -723,6 +723,7 @@ import { canDeactivatePreforms } from "@preforms/angular/router"; // optional, n
 import { providePreformsValueControls } from "@preforms/angular/value-control"; // optional
 import { PreformsControlValueAccessor } from "@preforms/angular/forms-interop"; // optional
 import { PreformsDebugPanel } from "@preforms/angular/debug"; // dev aid: <preforms-debug [for]="form" />, with [debug] on; its "Copy form as JSON" button exports the form for a model
+import { fillField, submit } from "@preforms/angular/testing"; // in your tests: type into a field, pick an option, submit (native renderer)
 import { TextField, TriggerAction } from "@preforms/ts";
 // or from the narrowest path: /fields, /semantic, /buttons, /layout, /external
 import { Money, Otp } from "@preforms/ts/fields";
@@ -783,7 +784,7 @@ Translating labels and the built-in validation messages, with `$localize` or a r
 ## Migrating from Reactive Forms
 
 Validators, cross-field rules, `valueChanges`, arrays and server errors side by side, and
-what does not carry over: [docs/migrating-from-reactive-forms.md](docs/migrating-from-reactive-forms.md).
+what does not carry over: [docs/migrating-from-reactive-forms.md](docs/migrating-from-reactive-forms.md). Coming from ngx-formly: [docs/migrating-from-formly.md](docs/migrating-from-formly.md). Something not working? [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Accessibility
 

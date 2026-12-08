@@ -7,7 +7,8 @@
     "packages/ts/src/external/index.ts",
     "packages/angular/src/lib/core/index.ts",
     "packages/angular/src/lib/native/index.ts",
-    "packages/angular/src/lib/material/index.ts"
+    "packages/angular/src/lib/material/index.ts",
+    "packages/angular/src/lib/testing/index.ts"
   ],
   "out": "docs-api",
   "readme": "none",

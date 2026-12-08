@@ -19,7 +19,8 @@
       "@preforms/ts/buttons": ["./packages/ts/src/buttons/index.ts"],
       "@preforms/ts/layout": ["./packages/ts/src/layout/index.ts"],
       "@preforms/ts/external": ["./packages/ts/src/external/index.ts"],
-      "@preforms/angular/core": ["./packages/angular/src/lib/core/index.ts"]
+      "@preforms/angular/core": ["./packages/angular/src/lib/core/index.ts"],
+      "@preforms/angular/testing": ["./packages/angular/src/lib/testing/index.ts"]
     }
   },
   "include": ["packages/ts/src", "packages/angular/src"],

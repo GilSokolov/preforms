@@ -20,6 +20,7 @@ const ENTRIES = [
   ["@preforms/angular/core", "packages/angular/src/lib/core/index.ts"],
   ["@preforms/angular/native", "packages/angular/src/lib/native/index.ts"],
   ["@preforms/angular/material", "packages/angular/src/lib/material/index.ts"],
+  ["@preforms/angular/testing", "packages/angular/src/lib/testing/index.ts"],
 ];
 
 const cfg = ts.readConfigFile(join(root, "tsconfig.docs.json"), ts.sys.readFile);
@@ -31,6 +32,7 @@ const options = {
     ...parsed.options.paths,
     "@preforms/angular/native": ["./packages/angular/src/lib/native/index.ts"],
     "@preforms/angular/material": ["./packages/angular/src/lib/material/index.ts"],
+    "@preforms/angular/testing": ["./packages/angular/src/lib/testing/index.ts"],
   },
 };
 const program = ts.createProgram(ENTRIES.map(([, f]) => join(root, f)), options);
