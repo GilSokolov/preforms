@@ -40,7 +40,7 @@ import { preformsProviders } from "./providers/preforms-providers";
 import { FieldState, FormError, FormService } from "./services";
 import { PreformsLoaderService } from "./services/preforms-loader.service";
 import { PREFORMS_FORM_TRANSLATION } from "./tokens/form-translation.token";
-import { restrictUntrusted, UNTRUSTED_FETCH_POLICY } from "./utils/restrict-untrusted";
+import { limitUntrusted, restrictUntrusted, UNTRUSTED_FETCH_POLICY } from "./utils/restrict-untrusted";
 import { retranslateFields, translateFields } from "./utils/translate-fields";
 
 /** Set by Angular: false in a production build, so the check below is dropped. */
@@ -206,7 +206,9 @@ export class Preforms<
    * `form-image` or `link` whose URL the fetch policy does not allow, and limits
    * `FETCH`, `VALIDATE_ASYNC` and `LOAD` triggers to that policy. With no
    * `providePreformsFetchPolicy()` the policy is closed: no host and no relative URL, so
-   * the app lists what an untrusted form may reach. Each removal and each blocked request
+   * the app lists what an untrusted form may reach. It also bounds render cost: a form with
+   * more than 500 fields or nested deeper than 12 levels is rejected, and an `array` holds at
+   * most 100 rows. Each removal and each blocked request
    * is reported with `console.error`. On by default (`true`) so existing forms are unchanged.
    */
   readonly trusted = input(true, { transform: booleanAttribute });
@@ -257,7 +259,9 @@ export class Preforms<
       : { fields: normalizeForm(this.inputFields() ?? []) };
     if (this.trusted()) return form;
     const policy = this.formService.effectivePolicy ?? UNTRUSTED_FETCH_POLICY;
-    return { ...form, fields: restrictUntrusted(form.fields ?? [], policy, (m) => console.error(m)) };
+    const report = (m: string) => console.error(m);
+    const limited = limitUntrusted(form.fields ?? [], report);
+    return { ...form, fields: restrictUntrusted(limited, policy, report) };
   });
 
   /** The `id` of the `<form>`: the schema's own `id`, else `formId`. */

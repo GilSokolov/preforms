@@ -6,6 +6,7 @@ import { PREFORMS_FETCHER, Preforms, providePreformsFetchPolicy } from "@preform
 import { FieldEventType, FormElement, FormImage, Link, TextField, TriggerAction } from "@preforms/ts";
 import { of } from "rxjs";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { limitUntrusted } from "../core/utils/restrict-untrusted";
 import { stripExternalStyles } from "../testing-utils";
 import { NATIVE_FORM_ELEMENTS } from "./fields";
 
@@ -126,5 +127,26 @@ describe("untrusted forms", () => {
     fixture.detectChanges();
     await settle(fixture);
     expect(fields).toHaveLength(7);
+  });
+
+  it("rejects a form with too many fields or too much nesting, and keeps one inside the limits", () => {
+    const flat = Array.from({ length: 501 }, (_, i) => new TextField({ key: `k${i}` }));
+    expect(limitUntrusted(flat, () => undefined)).toEqual([]);
+    expect(limitUntrusted(flat.slice(0, 500), () => undefined)).toHaveLength(500);
+
+    let nested: unknown = { component: "input", key: "leaf" };
+    for (let i = 0; i < 12; i++) nested = { component: "group", key: `g${i}`, fields: [nested] };
+    const said: string[] = [];
+    expect(limitUntrusted([nested], (m) => said.push(m))).toEqual([]);
+    expect(said[0]).toContain("13 levels deep");
+  });
+
+  it("caps an array's rows at 100 without changing the given field", () => {
+    const array = { component: "array", key: "rows", maxItems: 100000, fields: [] };
+    const [capped] = limitUntrusted([array], () => undefined) as (typeof array)[];
+    expect(capped!.maxItems).toBe(100);
+    expect(array.maxItems).toBe(100000);
+    const [small] = limitUntrusted([{ ...array, maxItems: 5 }], () => undefined) as (typeof array)[];
+    expect(small!.maxItems).toBe(5);
   });
 });

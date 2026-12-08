@@ -141,7 +141,7 @@ For a form that came from a server, a user or a model, turn on untrusted mode:
 <preforms [schema]="fromServer" [trusted]="false" />
 ```
 
-It does three things, and reports each one with `console.error`:
+It does four things, and reports each one with `console.error`:
 
 - **Built-in components only.** A field whose `component` is not built in (a custom or lazy
   component, which runs your own code) is removed.
@@ -152,6 +152,9 @@ It does three things, and reports each one with `console.error`:
   your `providePreformsFetchPolicy`. With no policy provided, an untrusted form may reach
   nothing: no host, and no relative URL either. List what it may use, for example
   `allowedHosts: ["api.example.com"]` with `allowRelative: true`.
+- **Limits.** A form with more than 500 fields, or nested deeper than 12 levels, is rejected
+  (nothing renders and `console.error` says why). An `array` field holds at most 100 rows,
+  whatever its `maxItems` says.
 
 `trusted` is `true` by default, so a form you wrote yourself is not changed. The check
 runs on the form's definition; it does not look at what a field's value later contains.

@@ -55,3 +55,53 @@ export function restrictUntrusted<T>(
   }
   return out;
 }
+
+/** What an untrusted form may cost to render. */
+export const UNTRUSTED_LIMITS = { maxFields: 500, maxDepth: 12, maxRows: 100 } as const;
+
+function measure(fields: readonly unknown[], depth: number, acc: { count: number; depth: number }): void {
+  acc.depth = Math.max(acc.depth, depth);
+  for (const field of fields) {
+    acc.count++;
+    const inner = (field as Item | null)?.fields;
+    if (Array.isArray(inner)) measure(inner, depth + 1, acc);
+  }
+}
+
+/** Caps an array field's rows at `maxRows`, on a copy. */
+function capRows<T>(fields: readonly T[], maxRows: number): T[] {
+  return fields.map((field) => {
+    const item = field as unknown as Item;
+    const inner = Array.isArray(item?.fields) ? capRows(item.fields, maxRows) : undefined;
+    const isArray = item?.component === "array";
+    const max = typeof item?.["maxItems"] === "number" ? (item["maxItems"] as number) : Infinity;
+    if (!inner && !(isArray && max > maxRows)) return field;
+    const copy = Object.assign(Object.create(Object.getPrototypeOf(item)), item);
+    if (inner) copy.fields = inner;
+    if (isArray && max > maxRows) copy.maxItems = maxRows;
+    return copy as T;
+  });
+}
+
+/**
+ * Bounds the render cost of an untrusted form. A form with more than `maxFields` fields or
+ * nested deeper than `maxDepth` is rejected (an empty list is returned and `report` says
+ * why); an `array` field may not hold more than `maxRows` rows. Returns new containers.
+ */
+export function limitUntrusted<T>(
+  fields: readonly T[],
+  report: (message: string) => void,
+  limits: { maxFields: number; maxDepth: number; maxRows: number } = UNTRUSTED_LIMITS,
+): T[] {
+  const acc = { count: 0, depth: 0 };
+  measure(fields, 1, acc);
+  if (acc.count > limits.maxFields) {
+    report(`Preforms rejected an untrusted form: it has ${acc.count} fields and the limit is ${limits.maxFields}.`);
+    return [];
+  }
+  if (acc.depth > limits.maxDepth) {
+    report(`Preforms rejected an untrusted form: it is nested ${acc.depth} levels deep and the limit is ${limits.maxDepth}.`);
+    return [];
+  }
+  return capRows(fields, limits.maxRows);
+}
