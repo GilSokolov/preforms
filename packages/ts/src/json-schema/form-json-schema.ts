@@ -3179,6 +3179,9 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
         "defaultRows": {
           "type": "integer"
         },
+        "deferRowsAfter": {
+          "type": "integer"
+        },
         "uniqueBy": {
           "type": "string"
         },
@@ -3289,6 +3292,9 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
           "type": "integer"
         },
         "defaultRows": {
+          "type": "integer"
+        },
+        "deferRowsAfter": {
           "type": "integer"
         },
         "uniqueBy": {
@@ -7275,6 +7281,7 @@ type ElementArrayJson = {
   minItems?: number;
   maxItems?: number;
   defaultRows?: number;
+  deferRowsAfter?: number;
   uniqueBy?: string;
   addButton?: boolean;
   removeButton?: boolean;
@@ -7308,6 +7315,7 @@ type ElementCheckboxGroupJson = {
   minItems?: number;
   maxItems?: number;
   defaultRows?: number;
+  deferRowsAfter?: number;
   uniqueBy?: string;
   addButton?: boolean;
   removeButton?: boolean;

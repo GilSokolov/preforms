@@ -27,9 +27,39 @@ What it does not measure:
 - **How many components were checked.** There is no count: a zoneless app schedules its own
   checks, and counting them needs Angular's private profiler hooks. The keystroke time is the
   guide.
-- **Material, fetches and large field arrays.** The mixed form uses native fields and small arrays.
+- **Material and fetches.** The forms use native fields. Long arrays are measured below.
 - **Bundle size.** See `pnpm size` and `pnpm treeshake`.
 
 Reading it for SIG-4 (OnPush): at 200 fields a keystroke costs a few milliseconds in jsdom, text
 or mixed, so there is no measured cost for OnPush to remove. Measure a form with the fields you
 actually use before changing it.
+
+## Long field arrays
+
+`pnpm bench` also runs `packages/angular/src/perf/array-rows.perf.ts`: one array of N rows with three
+text fields each, native renderer, same machine and settings as above (median of 9 runs).
+
+| Rows | Initial render | Add one row | DOM elements |
+|---|---|---|---|
+| 50 | 193 ms | 9.4 ms | 2,207 |
+| 200 | 652 ms | 15 ms | 8,657 |
+| 500 | 1,625 ms | 31 ms | 21,557 |
+
+Cost grows with the rows, about 3 ms a row to draw (PERF-2). `deferRowsAfter: 20` on the array
+draws only rows from 20 on when they scroll into view (`@defer (on viewport)`):
+
+| Rows | Initial render | Add one row | DOM elements |
+|---|---|---|---|
+| 50 | 92 ms | 5.5 ms | 905 |
+| 200 | 118 ms | 5 ms | 1,055 |
+| 500 | 275 ms | 6 ms | 1,355 |
+
+The deferred runs use a stand-in `IntersectionObserver` that never fires, because jsdom has none,
+so they show the cost with no later row scrolled in. The rest is building each row's controls
+(about 0.5 ms a row); the rows still exist in the form, so values, validation and submit cover
+all of them. A submit that finds an error in the array draws every row, so the user can reach it.
+
+What deferring costs: a row that is not drawn is not in the DOM, so the browser's find and a
+screen reader skip it until it scrolls in, and the space kept for it (56 px) is a guess, so the
+scroll bar can shift as taller rows load. It is off by default; use it for arrays long enough
+that the first render is slow.

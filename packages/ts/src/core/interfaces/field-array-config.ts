@@ -50,6 +50,15 @@ export interface FieldArrayConfig<T = unknown> extends Optional<
   defaultRows?: number;
 
   /**
+   * For a long array: draw the rows from this position on only when they scroll into view
+   * (`@defer (on viewport)`), keeping the space of a row until then. The rows still exist in
+   * the form, so values, validation and submit cover all of them, and a submit with an error
+   * in the array draws every row. Off by default (every row is drawn). A deferred row is not
+   * in the DOM until then, so the browser's find and a screen reader skip it.
+   */
+  deferRowsAfter?: number;
+
+  /**
    * Property key of `T` used to enforce uniqueness
    * across array items.
    */

@@ -66,7 +66,7 @@ const FIELD = {
 const ARRAY = {
   fields: ref("elements"),
   aggregates: { type: "array", items: ref("aggregate") },
-  minItems: int, maxItems: int, defaultRows: int, uniqueBy: str, addButton: bool, removeButton: bool,
+  minItems: int, maxItems: int, defaultRows: int, deferRowsAfter: int, uniqueBy: str, addButton: bool, removeButton: bool,
 };
 
 const IMAGE_INPUT = {

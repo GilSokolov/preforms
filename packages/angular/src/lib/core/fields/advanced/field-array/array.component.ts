@@ -59,6 +59,27 @@ export class ArrayComponent
    */
   private rows: ArrayRow[] = [];
 
+  /** Rows from this position on are drawn only when scrolled into view; `undefined` draws all. */
+  get deferFrom(): number | undefined {
+    return this.field.deferRowsAfter;
+  }
+
+  /** Whether the row at `index` waits to be scrolled into view. */
+  isDeferred(index: number): boolean {
+    return this.deferFrom !== undefined && index >= this.deferFrom;
+  }
+
+  /**
+   * Draw every deferred row: after a submit that found an error in this array, so the user
+   * can reach it. Reads the `submitted` signal, so the template re-checks when it changes.
+   */
+  showAllRows(): boolean {
+    return this.formService.submitted() && this.array.invalid;
+  }
+
+  /** Height kept for a row that is not drawn yet, so the scroll bar does not jump. */
+  readonly rowHeight = 56;
+
   /** Parent form group */
   get group(): FormGroup {
     return this.control.parent as FormGroup;

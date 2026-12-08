@@ -65,7 +65,7 @@ Name in `component`, with the class that sets it.
 | | `output` | `OutputField` (read-only; `calculation`, `for`) |
 | | `captcha`, `value-control`, `iframe` | `Captcha`, `ValueControl`, `Iframe` (separate entry points) |
 | Structure | `group` | `FieldGroup`, `Address` (an object value; `fields`) |
-| | `array` | `FieldArray` (repeating rows; `fields`, `minItems`, `maxItems`, `aggregates`) |
+| | `array` | `FieldArray` (repeating rows; `fields`, `minItems`, `maxItems`, `deferRowsAfter`, `aggregates`) |
 | | `wrapper`, `fieldset`, `details`, `dialog` | `FieldWrapper`, `Fieldset`, `Details`, `Dialog` |
 | | `form-row`, `form-grid`, `form-actions` | `FormRow`, `FormGrid`, `FormActions` |
 | | `error-summary` | `ErrorSummary` |

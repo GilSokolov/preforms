@@ -12,6 +12,7 @@ export class FieldArray<T = unknown> extends AbstractFormElement<T[]> {
   minItems?: number;
   maxItems?: number;
   defaultRows?: number;
+  deferRowsAfter?: number;
   addButton?: boolean;
   removeButton?: boolean;
 
@@ -24,6 +25,7 @@ export class FieldArray<T = unknown> extends AbstractFormElement<T[]> {
     this.minItems = config.minItems;
     this.maxItems = config.maxItems;
     this.defaultRows = config.defaultRows;
+    this.deferRowsAfter = config.deferRowsAfter;
     this.addButton = config.addButton;
     this.removeButton = config.removeButton;
 

@@ -3176,6 +3176,9 @@
         "defaultRows": {
           "type": "integer"
         },
+        "deferRowsAfter": {
+          "type": "integer"
+        },
         "uniqueBy": {
           "type": "string"
         },
@@ -3286,6 +3289,9 @@
           "type": "integer"
         },
         "defaultRows": {
+          "type": "integer"
+        },
+        "deferRowsAfter": {
           "type": "integer"
         },
         "uniqueBy": {
