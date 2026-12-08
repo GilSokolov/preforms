@@ -114,4 +114,22 @@ describe("PreformsDebugPanel", () => {
     expect(panel().textContent).toContain("empty (is [debug] on?)");
     expect(el.querySelector(".preforms-debug-value")!.textContent).toContain("Ann");
   });
+
+  it("exports the form as JSON that a model can read back", async () => {
+    const written: string[] = [];
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async (t: string) => void written.push(t) },
+    });
+    const { el, panel } = await render(true);
+    (panel().querySelector(".preforms-debug-export") as HTMLButtonElement).click();
+    await new Promise((r) => setTimeout(r, 0));
+    const fixtureText = panel().querySelector(".preforms-debug-json")!.textContent!;
+    const form = JSON.parse(fixtureText) as { key: string; component: string; required?: boolean; triggers?: unknown[] }[];
+    expect(form.map((f) => f.key)).toEqual(["name", "echo"]);
+    expect(form[0]).toMatchObject({ component: "input", required: true });
+    expect(form[0]!.triggers).toHaveLength(1);
+    expect(written).toEqual([fixtureText]);
+    expect(el.querySelector(".preforms-debug-export-status")!.textContent).toContain("Copied");
+  });
 });

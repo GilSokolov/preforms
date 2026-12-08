@@ -29,6 +29,19 @@ import type { TriggerTrace } from "@preforms/ts";
         } @empty {
           <p class="preforms-debug-none">none</p>
         }
+        <h3>Form</h3>
+        <p>
+          <button type="button" class="preforms-debug-export" (click)="exportForm()">
+            Copy form as JSON
+          </button>
+          <span class="preforms-debug-export-status" role="status">{{ exportStatus() }}</span>
+        </p>
+        @if (exported(); as text) {
+          <details class="preforms-debug-export-details">
+            <summary>The JSON</summary>
+            <pre class="preforms-debug-json">{{ text }}</pre>
+          </details>
+        }
         <h3>Trigger log</h3>
         @for (line of log(); track $index) {
           <p class="preforms-debug-trace">{{ line }}</p>
@@ -51,6 +64,31 @@ export class PreformsDebugPanel {
   @Input({ required: true, alias: "for" })
   set for(form: Preforms | undefined) {
     this.form.set(form);
+  }
+
+  /** The form as JSON, once exported, so it can be copied by hand if the clipboard is refused. */
+  protected readonly exported = signal("");
+  protected readonly exportStatus = signal("");
+
+  /**
+   * The form as JSON, as a server would send it: the fields with their settings and
+   * triggers, to paste back to a model so it can read or fix the form. Values the user
+   * typed are not part of it (see the Value section for those).
+   */
+  formJson(): string {
+    return JSON.stringify(this.form()?.fields ?? [], null, 2);
+  }
+
+  /** Builds `formJson()`, shows it and copies it to the clipboard. */
+  protected async exportForm(): Promise<void> {
+    const text = this.formJson();
+    this.exported.set(text);
+    try {
+      await navigator.clipboard.writeText(text);
+      this.exportStatus.set("Copied");
+    } catch {
+      this.exportStatus.set("Copy failed: select the JSON below");
+    }
   }
 
   /** The trigger log, newest first, one line per trace. */
