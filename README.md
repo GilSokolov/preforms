@@ -541,7 +541,8 @@ its own definition (so a `divider` cannot take `options`, and a `button` needs a
 are one shape per action, and a condition is `{ field, operator, value }`. `id`, `name`, `label`
 and `kind` are optional: run the answer through `normalizeForm`, then `validateForm(form, { json: true })`.
 When there are errors, send them back to the model and ask again: [docs/repair-loop.md](docs/repair-loop.md)
-has the loop.
+has the loop, and [docs/generate-form.md](docs/generate-form.md) puts the prompt, the schema and the
+loop together (the **Describe a form** example runs it).
 
 To use it in code, import the constant and the matching type from `@preforms/ts/json-schema`
 (a separate entry, so it adds nothing to an app that does not import it):

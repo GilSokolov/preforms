@@ -26,6 +26,7 @@ const PIECES = [
   ["docs/cookbook.md", "Cookbook", "Thirteen recipes in TypeScript: login, signup, dependent selects, server JSON, autosave"],
   ["docs/cookbook-json.md", "Cookbook in JSON", "The same recipes as plain JSON forms, ready to paste or send"],
   ["docs/repair-loop.md", "The repair loop", "Check a model-written form with validateForm and ask again"],
+  ["docs/generate-form.md", "Generate a form", "Prompt, strict schema and repair loop: from a description to a valid form"],
   ["docs/security.md", "Security and the trust model", "What a form from a model can and cannot do"],
   ["docs/field-matrix.md", "Field matrix", "Which renderer draws which component"],
 ];

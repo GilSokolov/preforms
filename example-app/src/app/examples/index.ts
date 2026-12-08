@@ -15,6 +15,7 @@ import { SIMPLE_VALIDATION_FORM } from './validation-rules';
 import { DYNAMIC_SELECT_FETCH_REMOTE_EXAMPLE } from './fetch-remote';
 import { THEMING_EXAMPLE } from './theming';
 import { AUTOCOMPLETE_SEARCH_EXAMPLE } from './autocomplete-search';
+import { GENERATE_FORM_EXAMPLE } from './generate-form';
 
 export const EXAMPLES = [
   BASIC_FORM_EXAMPLE,
@@ -34,4 +35,5 @@ export const EXAMPLES = [
   THEMING_EXAMPLE,
   DYNAMIC_SELECT_FETCH_REMOTE_EXAMPLE,
   AUTOCOMPLETE_SEARCH_EXAMPLE,
+  GENERATE_FORM_EXAMPLE,
 ];
