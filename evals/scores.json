@@ -1,0 +1,11 @@
+{
+  "runs": [
+    {
+      "label": "reference",
+      "release": "0.1.0",
+      "date": "2026-12-08",
+      "passed": 5,
+      "scored": 5
+    }
+  ]
+}

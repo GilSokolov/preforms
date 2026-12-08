@@ -121,3 +121,37 @@ export function scoreForm(entry: CorpusEntry, form: unknown): Score {
     problems,
   };
 }
+
+/** One recorded run in `evals/scores.json`. */
+export interface ScoreRun {
+  /** What produced the forms: a model id, or `reference` for the forms in `evals/forms`. */
+  label: string;
+  /** The package version, or a date, to tell releases apart. */
+  release: string;
+  date: string;
+  passed: number;
+  scored: number;
+}
+
+export const rateOf = (run: { passed: number; scored: number }): number =>
+  run.scored === 0 ? 0 : (100 * run.passed) / run.scored;
+
+/**
+ * Compares a new run with the latest recorded run of the same label. It fails when the pass
+ * rate fell by more than `margin` percentage points, or when fewer prompts were scored
+ * (a form silently dropped is a regression too). With no earlier run it passes.
+ */
+export function checkRegression(
+  runs: readonly ScoreRun[],
+  now: { label: string; passed: number; scored: number },
+  margin: number,
+): { ok: boolean; message: string } {
+  const before = [...runs].reverse().find((r) => r.label === now.label);
+  if (!before) return { ok: true, message: `no earlier run for "${now.label}", nothing to compare` };
+  const drop = rateOf(before) - rateOf(now);
+  if (now.scored < before.scored)
+    return { ok: false, message: `"${now.label}" scored ${now.scored} prompts, was ${before.scored} (${before.release})` };
+  if (drop > margin)
+    return { ok: false, message: `"${now.label}" fell ${drop.toFixed(1)} points to ${rateOf(now).toFixed(1)}% from ${rateOf(before).toFixed(1)}% (${before.release}); margin is ${margin}` };
+  return { ok: true, message: `"${now.label}" is ${rateOf(now).toFixed(1)}%, was ${rateOf(before).toFixed(1)}% (${before.release}); margin is ${margin}` };
+}

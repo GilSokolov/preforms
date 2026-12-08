@@ -32,3 +32,20 @@ and `score: passed/scored`; the exit code is 1 when any scored form fails. `rend
 static check (the form normalizes and every component is built in), not a browser render.
 `evals/forms/` holds reference forms for five prompts, so the harness runs offline; add a
 generator that calls a model to score one. The scoring is in `packages/mcp/src/eval.ts`.
+
+## Track it
+
+`scores.json` records runs: a `label` (a model id, or `reference` for `evals/forms`), the
+package `release`, the `date` and `passed/scored`.
+
+```sh
+pnpm eval --label claude-sonnet-5-5 --gen "node my-gen.js" --record   # add a run
+pnpm eval --check                                                   # compare with the latest "reference" run
+pnpm eval --label claude-sonnet-5-5 --gen "node my-gen.js" --check --margin 3
+```
+
+`--check` fails when the pass rate fell more than the margin (5 points by default) below the
+latest run with the same label, or when fewer prompts were scored. CI runs
+`pnpm eval --check` on the reference forms, so a change to the validator, the submit rules
+or a reference form that breaks one of them fails the build. Run `--record` when a release
+changes the score on purpose.

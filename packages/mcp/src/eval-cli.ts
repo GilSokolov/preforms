@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { scoreForm, type CorpusEntry, type Score } from "./eval";
+import { checkRegression, scoreForm, type CorpusEntry, type Score, type ScoreRun } from "./eval";
 
 /**
  * `pnpm eval`: scores forms against `evals/corpus.json` and prints the result.
@@ -12,6 +12,10 @@ import { scoreForm, type CorpusEntry, type Score } from "./eval";
  *   pnpm eval --dir <folder>       read forms from another folder
  *   pnpm eval --only <id>          one entry
  *   pnpm eval --json               print the scores as JSON
+ *   pnpm eval --label <name>       what made the forms: a model id, default "reference"
+ *   pnpm eval --record             append the run to evals/scores.json (label, release, date, score)
+ *   pnpm eval --check [--margin n] fail when the rate fell more than n points (default 5)
+ *                                  below the latest recorded run with the same label
  */
 
 const args = process.argv.slice(2);
@@ -67,4 +71,20 @@ if (args.includes("--json")) {
   }
   console.log(`\nscore: ${passed}/${scores.length}${scores.length ? ` (${Math.round((100 * passed) / scores.length)}%)` : ""}` + (skipped.length ? `, ${skipped.length} prompts have no form` : ""));
 }
-process.exit(passed === scores.length ? 0 : 1);
+const label = flag("--label") ?? "reference";
+const scoresFile = join(evals, "scores.json");
+const history = (existsSync(scoresFile) ? (JSON.parse(readFileSync(scoresFile, "utf-8")) as { runs: ScoreRun[] }) : { runs: [] }).runs;
+let regressed = false;
+if (args.includes("--check")) {
+  const result = checkRegression(history, { label, passed, scored: scores.length }, Number(flag("--margin") ?? 5));
+  console.log(`${result.ok ? "ok" : "REGRESSION"}: ${result.message}`);
+  regressed = !result.ok;
+}
+if (args.includes("--record")) {
+  const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, "../package.json"), "utf-8")) as { version: string };
+  history.push({ label, release: pkg.version, date: new Date().toISOString().slice(0, 10), passed, scored: scores.length });
+  writeFileSync(scoresFile, JSON.stringify({ runs: history }, null, 2) + "\n");
+  console.log(`recorded ${passed}/${scores.length} for "${label}" in evals/scores.json`);
+}
+// With --check, a failing prompt is not an error by itself: only a drop below the record is.
+process.exit(args.includes("--check") ? (regressed ? 1 : 0) : passed === scores.length ? 0 : 1);

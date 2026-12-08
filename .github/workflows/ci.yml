@@ -42,6 +42,9 @@ jobs:
       - name: Package exports (publint, attw)
         run: pnpm check:exports
 
+      - name: Form-writing evals (no regression)
+        run: pnpm eval --check
+
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest
