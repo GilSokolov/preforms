@@ -464,8 +464,8 @@ a much more realistic attacker (prompt injection into the model).
 | Status | Id | Step | Size | Done when |
 |---|---|---|---|---|
 | ✅ | AISAFE-1 | Make SAFE-1 to SAFE-3 a hard prerequisite for any AI feature: no `new Function`, no `with()` on form-supplied strings | - | Linked; SAFE steps done first |
-| ⬜ | AISAFE-2 | `fetchUrl` allowlist is the default in "untrusted form" mode (SAFE-8, but on by default for AI-generated forms) | S | Unknown host is blocked and reported |
-| ⬜ | AISAFE-3 | Opt-in `trusted: false` input on `<preforms>`: disables `iframe`, `image` and `link` field URLs unless allowlisted, strips custom (lazy) components | M | Test with a form that tries each |
+| ✅ | AISAFE-2 | `fetchUrl` allowlist is the default in "untrusted form" mode (SAFE-8, but on by default for AI-generated forms) **Done (2026-12-08):** part of AISAFE-3. Untrusted mode (`[trusted]="false"`) applies the SAFE-8 policy with no app policy set as a closed one (no host, no relative URL), so an unknown host is blocked and reported. | S | Unknown host is blocked and reported |
+| ✅ | AISAFE-3 | Opt-in `trusted: false` input on `<preforms>`: disables `iframe`, `image` and `link` field URLs unless allowlisted, strips custom (lazy) components **Done (2026-12-08):** `<preforms [trusted]="false">` removes non-built-in components and `iframe`, `form-image` and `link` whose URL the fetch policy does not allow, and reports each with `console.error`. See [docs/security.md](docs/security.md). | M | Test with a form that tries each |
 | ⬜ | AISAFE-4 | Escape rule: text a model supplies (`label`, `description`, `hint`) is always rendered as text, never as HTML (verify the markdown/description components) | S | Spec with `<img onerror>` in a label |
 | ⬜ | AISAFE-5 | Limits: max field count, nesting depth and array rows for untrusted forms, to bound render cost | S | Over-limit form is rejected with a clear error |
 | ⬜ | AISAFE-6 | Document the trust model: what an LLM-built form can and cannot do, and what the host app must still decide | XS | Docs section, linked from SECURITY.md (DX-8) |

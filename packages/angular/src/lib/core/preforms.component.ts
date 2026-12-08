@@ -40,6 +40,7 @@ import { preformsProviders } from "./providers/preforms-providers";
 import { FieldState, FormError, FormService } from "./services";
 import { PreformsLoaderService } from "./services/preforms-loader.service";
 import { PREFORMS_FORM_TRANSLATION } from "./tokens/form-translation.token";
+import { restrictUntrusted, UNTRUSTED_FETCH_POLICY } from "./utils/restrict-untrusted";
 import { retranslateFields, translateFields } from "./utils/translate-fields";
 
 /** Set by Angular: false in a production build, so the check below is dropped. */
@@ -199,6 +200,17 @@ export class Preforms<
       on === undefined ? undefined : booleanAttribute(on),
   });
 
+  /**
+   * Set `[trusted]="false"` for a form that came from a server, a user or a model. It then
+   * renders only built-in components (a custom or lazy one is removed), removes an `iframe`,
+   * `form-image` or `link` whose URL the fetch policy does not allow, and limits
+   * `FETCH`, `VALIDATE_ASYNC` and `LOAD` triggers to that policy. With no
+   * `providePreformsFetchPolicy()` the policy is closed: no host and no relative URL, so
+   * the app lists what an untrusted form may reach. Each removal and each blocked request
+   * is reported with `console.error`. On by default (`true`) so existing forms are unchanged.
+   */
+  readonly trusted = input(true, { transform: booleanAttribute });
+
   /** Heading of the error summary added by `errorSummary`. */
   readonly errorSummaryTitle = input("There is a problem");
 
@@ -240,7 +252,12 @@ export class Preforms<
 
   protected readonly formSchema = computed<FormSchema>(() => {
     const schema = this.schema();
-    return schema ? normalizeForm(schema) : { fields: normalizeForm(this.inputFields() ?? []) };
+    const form: FormSchema = schema
+      ? normalizeForm(schema)
+      : { fields: normalizeForm(this.inputFields() ?? []) };
+    if (this.trusted()) return form;
+    const policy = this.formService.effectivePolicy ?? UNTRUSTED_FETCH_POLICY;
+    return { ...form, fields: restrictUntrusted(form.fields ?? [], policy, (m) => console.error(m)) };
   });
 
   /** The `id` of the `<form>`: the schema's own `id`, else `formId`. */
@@ -367,7 +384,9 @@ export class Preforms<
     const hold = this.disableSubmitWhilePending();
     const readOnly = this.readonly();
     const debug = this.debug();
+    const untrusted = !this.trusted();
     untracked(() => {
+      this.formService.untrusted = untrusted;
       this.formService.errorTiming.set(timing);
       this.formService.holdSubmit.set(hold);
       this.formService.readOnly.set(readOnly);

@@ -133,6 +133,29 @@ is not sent. It is reported with `console.error`.
 Without `providePreformsFetchPolicy` there is no limit. Add it whenever a form can come from a
 server, a user or a model.
 
+## Untrusted forms
+
+For a form that came from a server, a user or a model, turn on untrusted mode:
+
+```html
+<preforms [schema]="fromServer" [trusted]="false" />
+```
+
+It does three things, and reports each one with `console.error`:
+
+- **Built-in components only.** A field whose `component` is not built in (a custom or lazy
+  component, which runs your own code) is removed.
+- **URL fields are checked.** An `iframe` (`src`), `form-image` (`src`) or `link` (`href`)
+  whose URL the fetch policy does not allow is removed. `javascript:`, `data:` and `mailto:`
+  links are removed too, since only `http:` and `https:` pass.
+- **The fetch policy is on.** `FETCH`, `VALIDATE_ASYNC` and `LOAD` requests are limited to
+  your `providePreformsFetchPolicy`. With no policy provided, an untrusted form may reach
+  nothing: no host, and no relative URL either. List what it may use, for example
+  `allowedHosts: ["api.example.com"]` with `allowRelative: true`.
+
+`trusted` is `true` by default, so a form you wrote yourself is not changed. The check
+runs on the form's definition; it does not look at what a field's value later contains.
+
 ## What is still your job
 
 - **Custom load adapters.** The policy checks the `url` before your adapter runs, but a
@@ -141,7 +164,7 @@ server, a user or a model.
   A form can only select from that list, so keep it to components you trust.
 - **Server-side checks.** Client-side validation and the host allowlist are conveniences.
   Validate and authorise everything again on the server.
-- **Fields that show URLs** (images, links, iframes) are not restricted by the fetch
-  policy. A stricter mode for untrusted forms is on the roadmap.
+- **Fields that show URLs** (images, links, iframes) are only restricted in untrusted mode
+  (`[trusted]="false"`). Without it they show any URL the form gives them.
 
 Report a vulnerability by opening a private security advisory on the GitHub repository.

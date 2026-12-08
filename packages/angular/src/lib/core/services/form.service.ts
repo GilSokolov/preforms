@@ -26,7 +26,8 @@ import { PreformsSubmitEvent } from "../models/submit-payload.model";
 
 import { SubmitMetadata } from "../models/submit-metadata";
 import { PREFORMS_DEBUG, PREFORMS_FETCHER, PREFORMS_FETCH_POLICY } from "../tokens";
-import { isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
+import { FetchPolicyOptions, isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
+import { UNTRUSTED_FETCH_POLICY } from "../utils/restrict-untrusted";
 import { untilDestroyed } from "../utils";
 import { convertToNestedObject } from "../utils/convert-to-nested-object";
 import { deepMerge } from "../utils/deep-merge";
@@ -429,9 +430,18 @@ export class FormService implements TriggerContext {
     if (key && !sub.closed) this.inFlight.set(key, sub);
   }
 
+  /** Set from `<preforms [trusted]="false">`: with no app policy, nothing may be fetched. */
+  untrusted = false;
+
+  /** The app's fetch policy; an untrusted form with none gets the closed one. */
+  get effectivePolicy(): FetchPolicyOptions | null {
+    return this.fetchPolicy ?? (this.untrusted ? UNTRUSTED_FETCH_POLICY : null);
+  }
+
   /** Applies the optional fetch policy. A blocked URL is reported and never requested. */
   private isAllowed(url: string, schemes?: readonly string[]): boolean {
-    if (!this.fetchPolicy || isFetchAllowed(url, this.fetchPolicy, schemes)) {
+    const policy = this.effectivePolicy;
+    if (!policy || isFetchAllowed(url, policy, schemes)) {
       return true;
     }
 
