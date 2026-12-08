@@ -49,3 +49,23 @@ latest run with the same label, or when fewer prompts were scored. CI runs
 `pnpm eval --check` on the reference forms, so a change to the validator, the submit rules
 or a reference form that breaks one of them fails the build. Run `--record` when a release
 changes the score on purpose.
+
+## From a failed eval to a rule
+
+A form that fails the eval is a finding. Turn it into something that stops the next one:
+
+1. **Find the cause.** Run `pnpm eval --only <id>` and read the problems. Decide which it is:
+   - *The form was wrong in a way `validateForm` could have caught* (a trigger aimed at a
+     missing id, a function in JSON, an unknown `{placeholder}`): add a rule.
+   - *The form was wrong because the model was never told* (a setting it invented, a
+     component name it guessed, the wrong shape for `pattern`): fix the docs.
+   - *The check was wrong* (the prompt allows more than the entry accepts): fix the entry.
+2. **A new `validateForm` rule.** Add the code to `FormIssueCode` and the check to
+   `packages/ts/src/schema/validate-form.ts`, with a path, a message and a `fix` the model can
+   act on. Add a spec that uses the failing form's shape, and run the repair loop on it
+   ([docs/repair-loop.md](../docs/repair-loop.md)) to see the fix lands.
+3. **A docs fix.** Put the missing fact where a model reads first: `packages/ts/CHEATSHEET.md`,
+   then `docs/field-examples.md` and the agent skill in `agent-skills/` if it is a workflow
+   step. `llms-full.txt` is built from them.
+4. **Keep the form.** Save the failing form as `evals/forms/<id>.json` once it is fixed, so
+   it stays a reference that must keep passing, and `--record` the new score.
