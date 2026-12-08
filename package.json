@@ -25,7 +25,8 @@
     "build:example": "pnpm --filter example-app build",
     "test:angular20": "node scripts/test-angular-matrix.mjs 20",
     "test:angular21": "node scripts/test-angular-matrix.mjs 21",
-    "test:angular-matrix": "pnpm test:angular20 && pnpm test:angular21"
+    "test:angular-matrix": "pnpm test:angular20 && pnpm test:angular21",
+    "eval": "pnpm --filter @preforms/mcp eval"
   },
   "keywords": [
     "forms",

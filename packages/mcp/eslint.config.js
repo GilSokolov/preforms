@@ -3,7 +3,7 @@ import tsParser from "@typescript-eslint/parser";
 import js from "@eslint/js";
 
 export default [
-  { ignores: ["dist/**"] },
+  { ignores: ["dist/**", ".eval-out/**"] },
   {
     ...js.configs.recommended,
     rules: {

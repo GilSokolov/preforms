@@ -1,0 +1,31 @@
+[
+  {
+    "component": "input",
+    "key": "username",
+    "id": "username",
+    "label": "Username",
+    "required": true,
+    "minLength": 3,
+    "maxLength": 20
+  },
+  {
+    "component": "input",
+    "key": "email",
+    "id": "email",
+    "type": "email",
+    "label": "Email",
+    "required": true
+  },
+  {
+    "component": "checkbox",
+    "key": "terms",
+    "id": "terms",
+    "label": "I accept the terms",
+    "required": true
+  },
+  {
+    "component": "button",
+    "type": "submit",
+    "label": "Send"
+  }
+]

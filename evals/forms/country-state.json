@@ -1,0 +1,43 @@
+[
+  {
+    "component": "select",
+    "key": "country",
+    "id": "country",
+    "label": "Country",
+    "required": true,
+    "options": [
+      "Norway",
+      "United States"
+    ],
+    "triggers": [
+      {
+        "on": "change",
+        "do": "toggle",
+        "target": "state",
+        "toggle": [
+          "hidden"
+        ],
+        "condition": {
+          "operator": "neq",
+          "value": "United States"
+        }
+      }
+    ]
+  },
+  {
+    "component": "select",
+    "key": "state",
+    "id": "state",
+    "label": "State",
+    "hidden": true,
+    "options": [
+      "California",
+      "Texas"
+    ]
+  },
+  {
+    "component": "button",
+    "type": "submit",
+    "label": "Send"
+  }
+]

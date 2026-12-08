@@ -39,7 +39,8 @@
   "scripts": {
     "build": "tsup src/index.ts src/main.ts --format esm --dts --clean",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "tsup src/eval-cli.ts --format esm --out-dir .eval-out --no-dts --silent && node .eval-out/eval-cli.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

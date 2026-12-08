@@ -1,0 +1,39 @@
+[
+  {
+    "component": "radio",
+    "key": "recommend",
+    "id": "recommend",
+    "label": "Would you recommend us?",
+    "required": true,
+    "options": [
+      "yes",
+      "no"
+    ],
+    "triggers": [
+      {
+        "on": "change",
+        "do": "toggle",
+        "target": "reason",
+        "toggle": [
+          "hidden"
+        ],
+        "condition": {
+          "operator": "eq",
+          "value": "yes"
+        }
+      }
+    ]
+  },
+  {
+    "component": "textarea",
+    "key": "reason",
+    "id": "reason",
+    "label": "Why not?",
+    "hidden": true
+  },
+  {
+    "component": "button",
+    "type": "submit",
+    "label": "Send"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "component": "input",
+    "key": "email",
+    "id": "email",
+    "type": "email",
+    "label": "Email",
+    "required": true
+  },
+  {
+    "component": "input",
+    "key": "password",
+    "id": "password",
+    "type": "password",
+    "label": "Password",
+    "required": true
+  },
+  {
+    "component": "checkbox",
+    "key": "remember",
+    "id": "remember",
+    "label": "Remember me"
+  },
+  {
+    "component": "button",
+    "type": "submit",
+    "label": "Send"
+  }
+]
