@@ -3,6 +3,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { BUILT_IN_COMPONENTS } from "@preforms/ts";
 import { describe, expect, it } from "vitest";
 import { createServer } from "./server";
+import { submit } from "./submit";
 import { COMPONENT_SUMMARIES, getFieldSchema, listFields, normalize, preview, validate } from "./tools";
 
 const login = [
@@ -69,9 +70,9 @@ describe("server", () => {
   };
   const textOf = (result: unknown) => (result as { content: { text: string }[] }).content.map((c) => c.text);
 
-  it("lists the five tools", async () => {
+  it("lists the six tools", async () => {
     const { tools } = await (await connect()).listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["get_field_schema", "list_fields", "normalize_form", "render_preview", "validate_form"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["get_field_schema", "list_fields", "normalize_form", "render_preview", "submit_form", "validate_form"]);
   });
 
   it("answers an agent-style repair loop", async () => {
@@ -94,5 +95,50 @@ describe("server", () => {
     const [html, issues] = textOf(await (await connect()).callTool({ name: "render_preview", arguments: { form: login } }));
     expect(html).toMatch(/^<!doctype html>/);
     expect(JSON.parse(issues!).ok).toBe(true);
+  });
+});
+
+describe("submit", () => {
+  const form = [
+    { component: "input", key: "email", type: "email", required: true, pattern: ["@", "Needs an @."] },
+    { component: "input", key: "age", type: "number", min: 18 },
+    { component: "select", key: "plan", options: [{ value: 1, label: "Free" }, { value: 2, label: "Pro" }], required: true },
+    { component: "toggle", key: "news" },
+    { component: "fieldset", fields: [{ component: "input", key: "name", minLength: 2 }] },
+    { component: "group", key: "address", fields: [{ component: "input", key: "zip", required: true }] },
+    { component: "array", key: "items", minItems: 1, fields: [{ component: "number", key: "qty", min: 1 }] },
+    { component: "button", key: "go", type: "submit" },
+  ];
+
+  it("types good values", () => {
+    const r = submit(form, { email: "a@b.c", age: "30", plan: "2", news: "true", name: "Al", address: { zip: "1" }, items: [{ qty: "2" }] });
+    expect(r).toMatchObject({ ok: true, issues: [] });
+    expect(r.values).toMatchObject({ age: 30, plan: 2, news: true, items: [{ qty: 2 }] });
+  });
+
+  it("reports each problem with a path", () => {
+    const r = submit(form, { email: "nope", age: 5, plan: 9, name: "A", address: {}, items: [{ qty: 0 }], extra: 1 });
+    const found = r.issues.map((i) => `${i.path}:${i.code}`).sort();
+    expect(found).toEqual(["address.zip:required", "age:min", "email:pattern", "extra:unknown-field", "items[0].qty:min", "name:minLength", "plan:option"]);
+    expect(r.ok).toBe(false);
+  });
+
+  it("flags missing required values and an empty array", () => {
+    const found = submit(form, {}).issues.map((i) => `${i.path}:${i.code}`).sort();
+    expect(found).toEqual(["address.zip:required", "email:required", "items:minItems", "plan:required"]);
+  });
+
+  it("skips hidden and disabled fields", () => {
+    expect(submit([{ component: "input", key: "a", required: true, hidden: true }], {}).ok).toBe(true);
+  });
+
+  it("answers over MCP", async () => {
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    await createServer().connect(a);
+    const client = new Client({ name: "test", version: "0" });
+    await client.connect(b);
+    const res = await client.callTool({ name: "submit_form", arguments: { form, values: { email: "x" } } });
+    const body = JSON.parse((res as { content: { text: string }[] }).content[0]!.text);
+    expect(body.ok).toBe(false);
   });
 });

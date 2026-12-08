@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { submit } from "./submit";
 import { cheatsheet, getFieldSchema, listFields, normalize, preview, validate } from "./tools";
 
 /** Anything a tool returns is shown to the model as JSON text; `isError` marks a failed call. */
@@ -29,7 +30,7 @@ function parseForm(form: z.infer<typeof formArg>): { form: unknown } | { error: 
   }
 }
 
-/** The MCP server with the five Preforms tools. Connect it to a transport to serve it. */
+/** The MCP server with the six Preforms tools. Connect it to a transport to serve it. */
 export function createServer(version = "0.1.0"): McpServer {
   const server = new McpServer({ name: "preforms", version });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
@@ -112,6 +113,24 @@ export function createServer(version = "0.1.0"): McpServer {
           { type: "text" as const, text: JSON.stringify(result, null, 2) },
         ],
       };
+    },
+  );
+
+  server.registerTool(
+    "submit_form",
+    {
+      title: "Submit values to a form",
+      description:
+        "Check values against a form as a submit would: required, type, options, min/max, length, pattern, array size. Returns `ok`, the typed `values` (numbers and booleans converted) and `issues`, each with a path, code and message. Fix the values and call again until `ok` is true. Triggers and cross-field rules are not run.",
+      inputSchema: {
+        form: formArg,
+        values: z.record(z.string(), z.unknown()).describe("An object of field key to value; groups and arrays nest."),
+      },
+      annotations: readOnly,
+    },
+    ({ form, values }) => {
+      const parsed = parseForm(form);
+      return "error" in parsed ? failure(parsed.error) : json(submit(parsed.form, values));
     },
   );
 

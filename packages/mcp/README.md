@@ -12,6 +12,7 @@ instead of guessing at them. It runs over stdio and has no Angular in it.
 | `validate_form` | Checks a form written as JSON. Each issue has a path, code, message and fix; repair until `ok` is true |
 | `normalize_form` | Fills in `id`, `name`, `label`, `kind` and option objects as the renderer does, then validates |
 | `render_preview` | One static HTML page for the form, plus its issues |
+| `submit_form` | Check values against a form: typed values plus issues with a path and code. Declared rules only; triggers and cross-field rules are not run |
 
 A form is the field list, or an object with `fields`. Pass it as JSON (a string is accepted too).
 Pass `components` to accept custom component names.
