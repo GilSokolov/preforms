@@ -33,4 +33,6 @@ untrusted input. These are in scope:
 These are not vulnerabilities in Preforms, but your application's job: authentication on
 the endpoints a form calls, validating submitted values on the server, and deciding
 which hosts a form may reach. [docs/security.md](docs/security.md) explains how the
-sandbox works, what it forbids, and what is still left to you.
+sandbox works, what it forbids, and what is still left to you. Its
+[trust model](docs/security.md#trust-model-forms-written-by-a-model) covers forms written by
+a language model.

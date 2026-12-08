@@ -6,6 +6,34 @@ you a way to limit where a form can send requests.
 
 This page covers what is enforced today and what is still your job.
 
+## Trust model: forms written by a model
+
+A form from a language model is untrusted input, like one from a user. Treat it that way
+even when the model means well, since a prompt-injected model writes what the attacker wants.
+
+**What a form can do**, in any mode: show built-in fields with any text (drawn as text, never
+as HTML), validate, run triggers (show, hide, set values, compute with the sandboxed
+evaluator) and, with a fetch policy, request the hosts you list.
+
+**What a form cannot do**: run code (no `eval`, no `new Function`; expressions are
+interpreted), inject markup, reach a host outside `providePreformsFetchPolicy`, or, with
+`[trusted]="false"`, use a component you did not build in, show a URL you did not allow, or
+cost more than the limits below.
+
+**What it can still do that you must decide**: ask for sensitive data (a field labelled
+"Password" or "Card number" is just a field), point a link or image at an allowed host,
+send submitted values to whatever `action` or submit handler you wire up, and mislead with
+its wording.
+
+**Your checklist for a model-built form**
+
+1. Render it with `[trusted]="false"` and `providePreformsFetchPolicy({ allowedHosts: [...] })`.
+2. Check it first with `validateForm(form, { json: true })` (or the MCP `validate_form`
+   tool) and feed the issues back to the model.
+3. Choose where submitted data goes. Never let the form pick the endpoint.
+4. Re-validate and authorise every submitted value on the server.
+5. Keep custom and lazy components out of reach: untrusted mode removes them.
+
 ## Expressions
 
 `OutputField.calculation` and the icon `visible` and `expressions` options hold small
