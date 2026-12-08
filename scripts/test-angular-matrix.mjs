@@ -18,8 +18,8 @@ const root = resolve(import.meta.dirname, "..");
 const work = mkdtempSync(join(tmpdir(), `preforms-ng${major}-`));
 const skip = new Set(["node_modules", "dist", ".git", ".angular", ".claude"]);
 
-// `docs` and `scripts` are read by the specs that keep the generated doc pages current.
-for (const entry of ["package.json", "packages/ts", "packages/angular", "packages/data", "docs", "scripts"]) {
+// `docs`, `scripts` and `agent-skills` are read by the specs that keep the generated doc pages current.
+for (const entry of ["package.json", "packages/ts", "packages/angular", "packages/data", "docs", "scripts", "agent-skills"]) {
   cpSync(join(root, entry), join(work, entry), {
     recursive: true,
     filter: (src) => !skip.has(basename(src)),
