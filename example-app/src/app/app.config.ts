@@ -1,4 +1,14 @@
-﻿import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+﻿import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Meta } from '@angular/platform-browser';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
+import { applyMeta, pageMetaFor } from './seo';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideRouter } from '@angular/router';
 import { DECORATIVE_FORM_ELEMENTS, FieldActionContext } from '@preforms/angular/core';
@@ -60,5 +70,14 @@ export const appConfig: ApplicationConfig = {
       },
     },
     provideClientHydration(withEventReplay()),
+    // Each route sets its own description, canonical link and Open Graph tags (SEO-2).
+    provideAppInitializer(() => {
+      const router = inject(Router);
+      const meta = inject(Meta);
+      const doc = inject(DOCUMENT);
+      router.events
+        .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+        .subscribe((e) => applyMeta(doc, meta, pageMetaFor(e.urlAfterRedirects)));
+    }),
   ],
 };

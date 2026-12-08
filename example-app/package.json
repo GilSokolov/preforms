@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "npm run sync:examples && ng serve",
-    "build": "npm run sync:examples && ng build",
+    "build": "npm run sync:examples && ng build && node scripts/build-sitemap.mjs",
     "watch": "npm run sync:examples && ng build --watch --configuration development",
     "test": "npm run sync:examples && ng test",
     "sync:examples": "node scripts/copy-to-txt.js && node ../scripts/build-llms.mjs",
