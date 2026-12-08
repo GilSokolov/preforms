@@ -1,0 +1,1107 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "signup-password-confirm",
+      "prompt": "A signup form with name, email, password and a confirm-password field that must match.",
+      "expect": {
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "password",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "confirmPassword",
+            "component": "input",
+            "required": true
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "validate"
+          }
+        ],
+        "accepts": [
+          {
+            "name": "Ada",
+            "email": "ada@example.com",
+            "password": "s3cretpass",
+            "confirmPassword": "s3cretpass"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "name": "Ada",
+              "password": "x",
+              "confirmPassword": "x"
+            },
+            "path": "email"
+          }
+        ]
+      }
+    },
+    {
+      "id": "login",
+      "prompt": "A login form with email and password, and a remember-me checkbox.",
+      "expect": {
+        "fields": [
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "password",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "remember",
+            "component": "checkbox"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "email": "a@b.co",
+            "password": "pw"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "email": "a@b.co"
+            },
+            "path": "password"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkout-address",
+      "prompt": "A checkout form with a shipping address (street, city, postal code, country) and an email.",
+      "expect": {
+        "fields": [
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "street",
+            "required": true
+          },
+          {
+            "key": "city",
+            "required": true
+          },
+          {
+            "key": "postalCode",
+            "required": true
+          },
+          {
+            "key": "country",
+            "component": "select",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "email": "a@b.co",
+            "street": "1 Main St",
+            "city": "Oslo",
+            "postalCode": "0150",
+            "country": "Norway"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "email": "a@b.co"
+            },
+            "path": "street"
+          }
+        ]
+      }
+    },
+    {
+      "id": "survey-conditional",
+      "prompt": "A survey that asks 'Would you recommend us?' (yes/no) and, only when the answer is no, asks why in a text area.",
+      "expect": {
+        "fields": [
+          {
+            "key": "recommend",
+            "component": "radio",
+            "required": true
+          },
+          {
+            "key": "reason",
+            "component": "textarea"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "recommend": "yes"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "recommend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "prompt": "A contact form: name, email, message (at least 10 characters).",
+      "expect": {
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "message",
+            "component": "textarea",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "name": "A",
+            "email": "a@b.co",
+            "message": "Hello there, friend"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "name": "A",
+              "email": "a@b.co",
+              "message": "hi"
+            },
+            "path": "message"
+          }
+        ]
+      }
+    },
+    {
+      "id": "newsletter",
+      "prompt": "A one-field newsletter signup with an email and a consent checkbox that must be ticked.",
+      "expect": {
+        "fields": [
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "consent",
+            "component": "checkbox",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "email": "a@b.co",
+            "consent": true
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "consent": true
+            },
+            "path": "email"
+          }
+        ]
+      }
+    },
+    {
+      "id": "job-application",
+      "prompt": "A job application: name, email, a CV file upload (PDF only) and a cover letter.",
+      "expect": {
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "cv",
+            "component": "file",
+            "required": true
+          },
+          {
+            "key": "coverLetter",
+            "component": "textarea"
+          }
+        ],
+        "triggers": [],
+        "accepts": [],
+        "rejects": [
+          {
+            "values": {
+              "email": "a@b.co"
+            },
+            "path": "name"
+          }
+        ]
+      }
+    },
+    {
+      "id": "invoice-lines",
+      "prompt": "An invoice with repeating lines (description, quantity, unit price) and a read-only total.",
+      "expect": {
+        "fields": [
+          {
+            "key": "lines",
+            "component": "array"
+          },
+          {
+            "key": "total",
+            "component": "output"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "lines": [
+              {
+                "description": "Hosting",
+                "quantity": 2,
+                "unitPrice": 10
+              }
+            ]
+          }
+        ],
+        "rejects": []
+      }
+    },
+    {
+      "id": "billing-same-as-shipping",
+      "prompt": "Shipping address, a 'billing is the same' checkbox, and a billing address that hides when it is ticked.",
+      "expect": {
+        "fields": [
+          {
+            "key": "shippingStreet",
+            "required": true
+          },
+          {
+            "key": "sameAsShipping",
+            "component": "checkbox"
+          },
+          {
+            "key": "billingStreet"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "shippingStreet": "1 Main St",
+            "sameAsShipping": true
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "shippingStreet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "country-state",
+      "prompt": "A country select; when the country is United States show a required state select, otherwise hide it.",
+      "expect": {
+        "fields": [
+          {
+            "key": "country",
+            "component": "select",
+            "required": true
+          },
+          {
+            "key": "state",
+            "component": "select"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "country": "Norway"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "country"
+          }
+        ]
+      }
+    },
+    {
+      "id": "feedback-rating",
+      "prompt": "A feedback form with a 1 to 5 star rating and an optional comment.",
+      "expect": {
+        "fields": [
+          {
+            "key": "rating",
+            "component": "rating",
+            "required": true
+          },
+          {
+            "key": "comment",
+            "component": "textarea"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "rating": 4
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "rating"
+          }
+        ]
+      }
+    },
+    {
+      "id": "event-rsvp",
+      "prompt": "An RSVP form: your name, attending yes/no, and a list of guests (name, dietary needs) with at most 5 guests.",
+      "expect": {
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "attending",
+            "component": "radio",
+            "required": true
+          },
+          {
+            "key": "guests",
+            "component": "array"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "name": "A",
+            "attending": "yes",
+            "guests": [
+              {
+                "guestName": "B"
+              }
+            ]
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "name": "A"
+            },
+            "path": "attending"
+          }
+        ]
+      }
+    },
+    {
+      "id": "password-reset",
+      "prompt": "A password reset: new password (min 8 characters) and confirmation.",
+      "expect": {
+        "fields": [
+          {
+            "key": "password",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "confirm",
+            "component": "input",
+            "required": true
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "validate"
+          }
+        ],
+        "accepts": [
+          {
+            "password": "longenough",
+            "confirm": "longenough"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "password": "short",
+              "confirm": "short"
+            },
+            "path": "password"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notification-settings",
+      "prompt": "A settings page with toggles for email, SMS and push notifications.",
+      "expect": {
+        "fields": [
+          {
+            "key": "email",
+            "component": "toggle"
+          },
+          {
+            "key": "sms",
+            "component": "toggle"
+          },
+          {
+            "key": "push",
+            "component": "toggle"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "email": true,
+            "sms": false,
+            "push": true
+          }
+        ],
+        "rejects": []
+      }
+    },
+    {
+      "id": "loan-calculator",
+      "prompt": "A loan calculator: amount, years and rate in, monthly payment shown as a calculated read-only output.",
+      "expect": {
+        "fields": [
+          {
+            "key": "amount",
+            "component": "number",
+            "required": true
+          },
+          {
+            "key": "years",
+            "component": "number",
+            "required": true
+          },
+          {
+            "key": "rate",
+            "component": "number",
+            "required": true
+          },
+          {
+            "key": "payment",
+            "component": "output"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "amount": 10000,
+            "years": 5,
+            "rate": 4
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "years": 5
+            },
+            "path": "amount"
+          }
+        ]
+      }
+    },
+    {
+      "id": "booking-dates",
+      "prompt": "A hotel booking with check-in and check-out dates and number of guests (1 to 6).",
+      "expect": {
+        "fields": [
+          {
+            "key": "checkIn",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "checkOut",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "guests",
+            "component": "number",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "checkIn": "2027-01-10",
+            "checkOut": "2027-01-12",
+            "guests": 2
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "checkIn": "2027-01-10",
+              "checkOut": "2027-01-12",
+              "guests": 9
+            },
+            "path": "guests"
+          }
+        ]
+      }
+    },
+    {
+      "id": "support-ticket",
+      "prompt": "A support ticket: subject, priority (low, normal, high, urgent) and description.",
+      "expect": {
+        "fields": [
+          {
+            "key": "subject",
+            "required": true
+          },
+          {
+            "key": "priority",
+            "component": "select",
+            "required": true
+          },
+          {
+            "key": "description",
+            "component": "textarea",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "subject": "Broken",
+            "priority": "high",
+            "description": "It does not work"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "subject": "x",
+              "priority": "bogus",
+              "description": "d"
+            },
+            "path": "priority"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cancel-subscription",
+      "prompt": "A cancel-subscription form with a reason select; picking 'Other' reveals a required text box.",
+      "expect": {
+        "fields": [
+          {
+            "key": "reason",
+            "component": "select",
+            "required": true
+          },
+          {
+            "key": "otherReason",
+            "component": "textarea"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "reason": "Too expensive"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "reason"
+          }
+        ]
+      }
+    },
+    {
+      "id": "age-gate",
+      "prompt": "Ask for date of birth; if the person is under 18 show a required parent email field.",
+      "expect": {
+        "fields": [
+          {
+            "key": "birthDate",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "parentEmail",
+            "component": "input"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "birthDate": "1990-05-01"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "birthDate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "otp-verify",
+      "prompt": "A verification screen with a 6-digit one-time code.",
+      "expect": {
+        "fields": [
+          {
+            "key": "code",
+            "component": "otp",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "code": "123456"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "donation",
+      "prompt": "A donation form with a preset amount choice (10, 25, 50), a custom amount and an email for the receipt.",
+      "expect": {
+        "fields": [
+          {
+            "key": "amount",
+            "component": "money"
+          },
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "amount": 25,
+            "email": "a@b.co"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "amount": 25
+            },
+            "path": "email"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medical-intake",
+      "prompt": "A medical intake: name, date of birth, allergies yes/no, and when yes, a required list of allergies.",
+      "expect": {
+        "fields": [
+          {
+            "key": "name",
+            "required": true
+          },
+          {
+            "key": "birthDate",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "hasAllergies",
+            "component": "radio",
+            "required": true
+          },
+          {
+            "key": "allergies",
+            "component": "textarea"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "name": "A",
+            "birthDate": "1980-01-01",
+            "hasAllergies": "no"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "name": "A"
+            },
+            "path": "birthDate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-line",
+      "prompt": "An order form with product select, quantity, unit price and a calculated line total.",
+      "expect": {
+        "fields": [
+          {
+            "key": "product",
+            "component": "select",
+            "required": true
+          },
+          {
+            "key": "quantity",
+            "component": "number",
+            "required": true
+          },
+          {
+            "key": "total",
+            "component": "output"
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "product": "Widget",
+            "quantity": 3
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "product": "Widget"
+            },
+            "path": "quantity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-picker",
+      "prompt": "A form to tag a post: title and one or more tags chosen from a list.",
+      "expect": {
+        "fields": [
+          {
+            "key": "title",
+            "required": true
+          },
+          {
+            "key": "tags",
+            "component": "select",
+            "multiple": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "title": "Hello",
+            "tags": [
+              "news"
+            ]
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "tags": [
+                "news"
+              ]
+            },
+            "path": "title"
+          }
+        ]
+      }
+    },
+    {
+      "id": "company-vat",
+      "prompt": "A customer form: type (person or company); a company must give a company name and a VAT number.",
+      "expect": {
+        "fields": [
+          {
+            "key": "type",
+            "component": "radio",
+            "required": true
+          },
+          {
+            "key": "companyName"
+          },
+          {
+            "key": "vat"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "toggle"
+          }
+        ],
+        "accepts": [
+          {
+            "type": "person"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "type"
+          }
+        ]
+      }
+    },
+    {
+      "id": "phone-verify",
+      "prompt": "A form that collects a phone number and sends it to the server to check it is not already registered.",
+      "expect": {
+        "fields": [
+          {
+            "key": "phone",
+            "component": "phone",
+            "required": true
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "validateAsync"
+          }
+        ],
+        "accepts": [
+          {
+            "phone": "+4712345678"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "phone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "address-autocomplete",
+      "prompt": "A delivery form where typing in the city box suggests cities fetched from /api/cities?q=.",
+      "expect": {
+        "fields": [
+          {
+            "key": "city",
+            "component": "autocomplete",
+            "required": true
+          },
+          {
+            "key": "street",
+            "required": true
+          }
+        ],
+        "triggers": [
+          {
+            "on": "input",
+            "do": "fetch"
+          }
+        ],
+        "accepts": [
+          {
+            "city": "Oslo",
+            "street": "1 Main St"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "city": "Oslo"
+            },
+            "path": "street"
+          }
+        ]
+      }
+    },
+    {
+      "id": "autosave-settings",
+      "prompt": "A profile settings form (display name, bio) that saves itself 1 second after the user stops typing.",
+      "expect": {
+        "fields": [
+          {
+            "key": "displayName",
+            "required": true
+          },
+          {
+            "key": "bio",
+            "component": "textarea"
+          }
+        ],
+        "triggers": [
+          {
+            "on": "change",
+            "do": "submit"
+          }
+        ],
+        "accepts": [
+          {
+            "displayName": "Ada"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {},
+            "path": "displayName"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "prompt": "A three-question multiple-choice quiz, each question a radio group, all required.",
+      "expect": {
+        "fields": [
+          {
+            "key": "q1",
+            "component": "radio",
+            "required": true
+          },
+          {
+            "key": "q2",
+            "component": "radio",
+            "required": true
+          },
+          {
+            "key": "q3",
+            "component": "radio",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "q1": "a",
+            "q2": "b",
+            "q3": "c"
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "q1": "a",
+              "q2": "b"
+            },
+            "path": "q3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms-registration",
+      "prompt": "A registration form: username (3 to 20 characters), email, and a checkbox accepting the terms that must be ticked.",
+      "expect": {
+        "fields": [
+          {
+            "key": "username",
+            "required": true
+          },
+          {
+            "key": "email",
+            "component": "input",
+            "required": true
+          },
+          {
+            "key": "terms",
+            "component": "checkbox",
+            "required": true
+          }
+        ],
+        "triggers": [],
+        "accepts": [
+          {
+            "username": "ada",
+            "email": "a@b.co",
+            "terms": true
+          }
+        ],
+        "rejects": [
+          {
+            "values": {
+              "username": "ab",
+              "email": "a@b.co",
+              "terms": true
+            },
+            "path": "username"
+          }
+        ]
+      }
+    }
+  ]
+}
