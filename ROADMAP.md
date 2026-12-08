@@ -383,7 +383,7 @@ components in native and/or Material (native has no date-range component).
 | ⬜ | PERF-2 | Virtualize or defer large arrays (`@defer` for off-screen rows) | M | Measured gain |
 | ⬜ | PERF-3 | Memoize trigger-engine dependency graph | M | Benchmark improves |
 | ✅ | PERF-4 | Tree-shake check: `pnpm treeshake` (`scripts/check-treeshake.mjs`) bundles an `Email` import (and `Email` + `Submit`) from the built `@preforms/ts` with esbuild and fails if another field's `component` string shows up or the gzip size passes its budget (4.0 kB against 4.4; everything is 16 kB). Does not cover `@preforms/angular/native` and `/material`, which ship every renderer on purpose (`check-size.mjs` budgets them), nor an app's own Angular build. Run by hand for now, not in CI | S | `pnpm treeshake` passes |
-| ⬜ | PERF-5 | Ensure Material and native entry points are fully separate chunks | S | Verified |
+| ✅ | PERF-5 | Ensure Material and native entry points are fully separate chunks | S | **Done (2026-12-08):** in the built package `native` and `material` are separate files that import only `@preforms/angular/core` and `@preforms/ts`; `core` imports neither. `scripts/check-size.mjs` (`pnpm size`, run in CI) now fails when an entry point imports one it should not; checked by letting `native` import nothing: it failed. It reads the published ESM, not an app's own bundle. |
 
 ### COMM: community
 | Status | Id | Step | Size | Done when |

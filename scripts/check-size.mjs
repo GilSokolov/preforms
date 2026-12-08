@@ -8,7 +8,7 @@
 // change that grows it, so the increase is reviewed. (Before that date the unminified file
 // was measured, so older figures do not compare.)
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
@@ -52,7 +52,26 @@ for (const [file, budget] of Object.entries(budgets)) {
   console.log(`${ok ? "ok  " : "FAIL"} ${file}: ${kb(size)} minified gzip (budget ${kb(budget)})`);
 }
 
+// PERF-5: the renderers are separate chunks. An app that imports `native` must not receive
+// `material` (or the reverse), and `core` must not import either, so each entry point may
+// import only what is listed here. A new import between entry points fails the build.
+const allowed = {
+  "preforms-angular-core.mjs": [],
+  "preforms-angular-native.mjs": ["@preforms/angular/core"],
+  "preforms-angular-material.mjs": ["@preforms/angular/core"],
+};
+for (const [file, may] of Object.entries(allowed)) {
+  const source = readFileSync(dist + file, "utf8");
+  const imports = [...new Set([...source.matchAll(/(?:from|import)\s*\(?\s*['"](@preforms\/[^'"]+)['"]/g)].map((m) => m[1]))];
+  const extra = imports.filter((name) => name !== "@preforms/ts" && !may.includes(name));
+  failed ||= extra.length > 0;
+  console.log(
+    `${extra.length ? "FAIL" : "ok  "} ${file}: imports ${imports.join(", ") || "no entry point"}` +
+      (extra.length ? ` (not allowed: ${extra.join(", ")})` : ""),
+  );
+}
+
 if (failed) {
-  console.error("\nAn entry point is over its budget. Shrink it, or raise the budget in scripts/check-size.mjs.");
+  console.error("\nAn entry point is over its budget, or imports one it should not. Shrink it, or raise the budget in scripts/check-size.mjs.");
   process.exit(1);
 }
