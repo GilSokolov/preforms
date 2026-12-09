@@ -71,7 +71,7 @@ const full = `# Preforms: full documentation for language models
 
 > Preforms is a form engine for Angular where a form is data. This file holds the cheatsheet, a JSON example for every component, the concepts, the cookbook, the repair loop and the security notes, so one fetch is enough to write a working form. The index is at ${SITE}/llms.txt. Links to repository files point at ${REPO}.
 
-Install: \`npm i @preforms/ts @preforms/angular\`. JSON Schemas ship in \`@preforms/ts\` as \`form.strict.schema.json\` and \`form.schema.json\`.
+Install: \`ng add @preforms/angular\` in an Angular CLI app (adds both packages and the native renderer's provider; \`--renderer material\` for Material), or \`npm i @preforms/ts @preforms/angular\` by hand. JSON Schemas ship in \`@preforms/ts\` as \`form.strict.schema.json\` and \`form.schema.json\`.
 
 ${PIECES.map(([path]) => `---\n\n<!-- source: ${path} -->\n\n${absoluteLinks(read(path), path)}`).join("\n\n")}
 `;

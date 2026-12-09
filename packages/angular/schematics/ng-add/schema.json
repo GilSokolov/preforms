@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "PreformsNgAdd",
+  "title": "Preforms ng-add",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "The application to add Preforms to. Defaults to the workspace's default project.",
+      "$default": { "$source": "projectName" }
+    },
+    "renderer": {
+      "type": "string",
+      "enum": ["native", "material"],
+      "default": "native",
+      "description": "Which renderer draws the fields: plain HTML controls, or Angular Material."
+    }
+  },
+  "required": []
+}

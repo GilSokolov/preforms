@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './home.scss',
 })
 export class Home {
-  readonly heroInstall = 'npm i @preforms/ts @preforms/angular';
+  readonly heroInstall = 'ng add @preforms/angular';
 
   readonly heroSnippet = [
     { n: 1, html: '<span class="kw">new</span> <span class="fn">UserName</span>({' },

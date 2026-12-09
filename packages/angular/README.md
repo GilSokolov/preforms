@@ -20,6 +20,16 @@ engine that makes complex forms feel simple.
 
 ## Quick Start
 
+In an Angular CLI app, one command installs both packages and registers the native
+renderer in your root providers:
+
+```sh
+ng add @preforms/angular
+```
+
+Use `--renderer material` for Angular Material, and `--project <name>` when the workspace
+has several applications. Or install by hand:
+
 ```sh
 npm i @preforms/ts @preforms/angular
 ```

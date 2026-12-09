@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Angular renderer and field components for Preforms dynamic forms.",
   "type": "module",
+  "schematics": "./schematics/collection.json",
+  "ng-add": {
+    "save": "dependencies"
+  },
   "peerDependencies": {
     "@angular/common": "^20 || ^21",
     "@angular/core": "^20 || ^21",
@@ -29,11 +33,13 @@
   },
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "^3.0.1",
+    "@angular-devkit/schematics": "^21.2.4",
     "@angular/build": "^21.2.4",
     "@angular/platform-browser": ">=21 <22",
     "@angular/platform-server": "^21.2.6",
     "@angular/router": "^21.2.6",
     "@preforms/ts": "workspace:*",
+    "@schematics/angular": "^21.2.4",
     "jsdom": "^27.4.0",
     "vitest": "^3.2.4"
   },
@@ -56,10 +62,11 @@
   "author": "Gil Sokolov",
   "license": "MIT",
   "scripts": {
-    "build": "ng-packagr -p ng-package.json",
+    "build": "ng-packagr -p ng-package.json && node schematics/build.mjs",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "vitest run && pnpm test:schematics",
     "bench": "vitest run --config vitest.perf.config.ts",
-    "typecheck:cookbook": "tsc -p tsconfig.cookbook.json"
+    "typecheck:cookbook": "tsc -p tsconfig.cookbook.json",
+    "test:schematics": "node schematics/build.mjs .schematics-test && node --test schematics/ng-add/index.test.mjs"
   }
 }
