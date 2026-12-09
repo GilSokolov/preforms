@@ -21,5 +21,5 @@ import { MarkdownModule, LanguagePipe } from 'ngx-markdown';
   ],
 })
 export class ResultViewerComponent {
-  @Input() value: any;
+  @Input() value?: Record<string, unknown>;
 }

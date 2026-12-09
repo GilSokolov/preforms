@@ -14,7 +14,7 @@ export class HttpFetchAdapter implements LoadAdapter {
 
     return this.http.request(method, source.url!, {
       body: source.body,
-      params: source.params as any,
+      params: source.params as Record<string, string | number | boolean>,
     });
   }
 }

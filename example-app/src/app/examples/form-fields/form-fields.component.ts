@@ -25,7 +25,7 @@ import { Email, Password } from '@preforms/ts/semantic';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class FormFieldsComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new TextField({ key: 'username', placeholder: 'Username', required: true }),
@@ -51,7 +51,8 @@ export class FormFieldsComponent {
       label: 'Interests',
       multiple: true,
       chips: true,
-      value: ['music'] as any,
+      // `value` is typed as one option; a `multiple` select takes an array.
+      value: ['music'] as never,
       options: ['music', 'sport', 'travel'],
     }),
     new CheckboxGroup('notifications', ['email', 'sms'], ['email']),
@@ -61,7 +62,7 @@ export class FormFieldsComponent {
     new Submit('Save'),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

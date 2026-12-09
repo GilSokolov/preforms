@@ -35,7 +35,7 @@ const COUNTRIES = ['Cyprus', 'Czechia', 'France', 'Finland', 'Germany', 'Greece'
   ],
 })
 export class AutocompleteSearchComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Autocomplete('country', [], {
@@ -61,7 +61,7 @@ export class AutocompleteSearchComponent {
     new Submit(),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

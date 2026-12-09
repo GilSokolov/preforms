@@ -81,7 +81,7 @@ import { Observable, of } from 'rxjs';
   ],
 })
 export class DynamicFormFetchComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Select({
@@ -115,7 +115,7 @@ export class DynamicFormFetchComponent {
     new Submit(),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

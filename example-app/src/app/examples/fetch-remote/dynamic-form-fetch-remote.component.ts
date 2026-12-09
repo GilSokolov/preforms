@@ -153,7 +153,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
   encapsulation: ViewEncapsulation.None,
 })
 export class DynamicFormFetchRemoteComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new OutputField({
@@ -297,7 +297,7 @@ export class DynamicFormFetchRemoteComponent {
     }),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     console.log(data);
 
     // this.formChange.emit(data);

@@ -12,7 +12,7 @@ import { TextField } from '@preforms/ts/fields';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class ValidationFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
   fields = [
     new TextField({
       key: 'username',
@@ -25,7 +25,7 @@ export class ValidationFormComponent {
 
     new Submit('Save'),
   ];
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

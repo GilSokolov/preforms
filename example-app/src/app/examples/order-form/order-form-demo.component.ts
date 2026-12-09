@@ -63,7 +63,7 @@ import { Observable, of } from 'rxjs';
 export class OrderFormDemoComponent {
   showDebug = false;
 
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new NumberField({ key: 'id', value: 2316, hidden: true }),
@@ -163,7 +163,7 @@ export class OrderFormDemoComponent {
     }),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

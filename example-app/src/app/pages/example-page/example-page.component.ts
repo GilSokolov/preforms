@@ -14,7 +14,7 @@ import { Subscription } from 'rxjs';
 import { CodeTabsComponent } from 'src/app/components/code-tabs/code-tabs.component';
 import { DemoCardComponent } from 'src/app/components/demo-card/demo-card.component';
 import { ResultViewerComponent } from 'src/app/components/result-viewer/result-viewer.component';
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleComponent, ExampleDefinition } from 'src/app/example-registry';
 import { EXAMPLES } from 'src/app/examples';
 
 @Component({
@@ -29,9 +29,9 @@ export class ExamplePageComponent implements AfterViewInit, OnDestroy {
 
   example!: ExampleDefinition;
 
-  private compRef?: ComponentRef<any>;
+  private compRef?: ComponentRef<ExampleComponent>;
 
-  formValue: any;
+  formValue?: Record<string, unknown>;
 
   codeAssets: { label: string; language: string; content: string }[] = [];
 
@@ -47,7 +47,7 @@ export class ExamplePageComponent implements AfterViewInit, OnDestroy {
 
     this.compRef = this.container.createComponent(this.example.component, {
       bindings: [
-        outputBinding('formChange', (value) => {
+        outputBinding<Record<string, unknown>>('formChange', (value) => {
           this.formValue = value;
         }),
       ],

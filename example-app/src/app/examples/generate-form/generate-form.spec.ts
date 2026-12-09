@@ -11,7 +11,7 @@ describe('generateForm', () => {
     const result = await run('A signup form');
     expect(result.attempts.map((a) => a.problems.length > 0)).toEqual([true, false]);
     expect(result.attempts[0]!.problems[0]).toContain('compnay');
-    const company = (result.form!.fields as any[]).find((f) => f.key === 'company');
+    const company = (result.form!.fields as { key?: string }[]).find((f) => f.key === 'company');
     expect(company).toMatchObject({ id: 'company', name: 'company', label: 'Company' });
   });
 

@@ -53,7 +53,7 @@ import { scriptedModel } from './scripted-model';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class GenerateFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   readonly prompt = signal('A signup form with email, password and plan. Ask for the company on a team plan.');
   readonly busy = signal(false);

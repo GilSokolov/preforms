@@ -14,7 +14,7 @@ import { Email, Password } from '@preforms/ts/semantic';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class CrossValidationFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Password({
@@ -106,7 +106,7 @@ export class CrossValidationFormComponent {
     new Submit('Create Account'),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

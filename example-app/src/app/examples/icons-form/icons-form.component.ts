@@ -23,7 +23,7 @@ import { Password } from '@preforms/ts/semantic';
   ],
 })
 export class IconsFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Password({
@@ -141,7 +141,7 @@ export class IconsFormComponent {
     new Submit(),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

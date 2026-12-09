@@ -15,7 +15,7 @@ import { WizardField } from './wizard.field';
   providers: [NATIVE_FORM_ELEMENTS, WizardFieldComponent],
 })
 export class ExtensibleFormWizardComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new WizardField({
@@ -46,7 +46,7 @@ export class ExtensibleFormWizardComponent {
     }),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

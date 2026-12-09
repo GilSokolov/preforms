@@ -12,7 +12,7 @@ import { FieldGroup, OutputField, Select, TextField } from '@preforms/ts';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class NestedGroupsComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new TextField({ key: 'name', label: 'Name', required: true }),
@@ -59,7 +59,7 @@ export class NestedGroupsComponent {
     new Submit('Save'),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

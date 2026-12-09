@@ -22,7 +22,7 @@ import { FormRow, Divider, Dialog, FormGrid } from '@preforms/ts/layout';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class CartBuilderComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new FieldArray({
@@ -138,7 +138,7 @@ export class CartBuilderComponent {
     }),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

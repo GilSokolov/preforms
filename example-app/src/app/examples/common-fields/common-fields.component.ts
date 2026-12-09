@@ -33,7 +33,7 @@ import {
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class CommonFieldsComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new FormRow([new FirstName(), new MiddleName(), new LastName()]),
@@ -66,7 +66,7 @@ export class CommonFieldsComponent {
     new FormRow([new Submit(), new Reset(), new Confirm()]),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

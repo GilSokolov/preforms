@@ -13,7 +13,7 @@ import { Fieldset, FormGrid, Details } from '@preforms/ts/layout';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class LayoutsFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Fieldset({
@@ -40,7 +40,7 @@ export class LayoutsFormComponent {
     new Submit('Save'),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

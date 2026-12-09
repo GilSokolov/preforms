@@ -13,7 +13,7 @@ import { Divider, Title, TitleLevel, Caption } from '@preforms/ts/layout';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class RoomSelectionComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Select({
@@ -75,7 +75,7 @@ design touches make it perfect for travelers who want efficiency with style.`,
     new Submit('Book Room'),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

@@ -13,7 +13,7 @@ import { Email } from '@preforms/ts/semantic';
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class BasicFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
   fields = [
     new TextField({
       key: 'name',
@@ -28,7 +28,7 @@ export class BasicFormComponent {
 
     new Submit('Save'),
   ];
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

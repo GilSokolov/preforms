@@ -177,7 +177,7 @@ const TOKENS: { name: string; fallback: string }[] = [
   providers: [NATIVE_FORM_ELEMENTS],
 })
 export class ThemingComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   presets = PRESETS;
   tokens = TOKENS;
@@ -266,7 +266,7 @@ export class ThemingComponent {
     return `.my-theme {\n  color-scheme: ${this.scheme};${lines.length ? '\n' + lines.join('\n') : ''}\n}`;
   }
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }

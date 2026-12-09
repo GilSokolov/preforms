@@ -14,7 +14,7 @@ import { PasswordStenghtFieldComponent } from './password-strength';
   providers: [NATIVE_FORM_ELEMENTS, PasswordStenghtFieldComponent],
 })
 export class ExtensibleFormComponent {
-  @Output() formChange = new EventEmitter<any>();
+  @Output() formChange = new EventEmitter<Record<string, unknown>>();
 
   fields = [
     new Password({ key: 'password', hint: 'At least 8 characters' }),
@@ -29,7 +29,7 @@ export class ExtensibleFormComponent {
     new Submit('Save'),
   ];
 
-  logData(data: any) {
+  logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
 }
