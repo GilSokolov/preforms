@@ -1,4 +1,4 @@
-@if (example) {
+@if (example(); as example) {
   <h1>{{ example.title }}</h1>
   <div class="info">
     <markdown [data]="example.description"></markdown>
@@ -10,7 +10,7 @@
     </demo-card>
 
     <demo-card title="Result">
-      <result-viewer [value]="formValue"></result-viewer>
+      <result-viewer [value]="formValue()"></result-viewer>
     </demo-card>
   </div>
 

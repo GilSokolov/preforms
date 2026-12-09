@@ -1,76 +1,53 @@
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
   Component,
-  ComponentRef,
-  OnDestroy,
+  computed,
+  effect,
+  input,
   outputBinding,
-  ViewChild,
+  signal,
+  untracked,
+  viewChild,
   ViewContainerRef,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { MarkdownModule } from 'ngx-markdown';
-import { Subscription } from 'rxjs';
 import { CodeTabsComponent } from 'src/app/components/code-tabs/code-tabs.component';
 import { DemoCardComponent } from 'src/app/components/demo-card/demo-card.component';
 import { ResultViewerComponent } from 'src/app/components/result-viewer/result-viewer.component';
-import { ExampleComponent, ExampleDefinition } from 'src/app/example-registry';
 import { EXAMPLES } from 'src/app/examples';
 
+/** `/examples/:id` shows one example: the live form, what it submitted, and its code. */
 @Component({
   selector: 'app-example-page',
   templateUrl: './example-page.component.html',
   styleUrl: './example-page.component.scss',
   imports: [DemoCardComponent, ResultViewerComponent, MarkdownModule, CodeTabsComponent],
 })
-export class ExamplePageComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('demoContainer', { read: ViewContainerRef })
-  container!: ViewContainerRef;
+export class ExamplePageComponent {
+  /** The `:id` route parameter (router input binding). */
+  readonly id = input.required<string>();
 
-  example!: ExampleDefinition;
+  readonly example = computed(() => EXAMPLES.find((e) => e.id === this.id()));
+  readonly formValue = signal<Record<string, unknown> | undefined>(undefined);
 
-  private compRef?: ComponentRef<ExampleComponent>;
+  private readonly container = viewChild('demoContainer', { read: ViewContainerRef });
 
-  formValue?: Record<string, unknown>;
-
-  codeAssets: { label: string; language: string; content: string }[] = [];
-
-  sub?: Subscription;
-
-  constructor(
-    private route: ActivatedRoute,
-    private cd: ChangeDetectorRef,
-  ) {}
-
-  loadComponent() {
-    this.container.clear();
-
-    this.compRef = this.container.createComponent(this.example.component, {
-      bindings: [
-        outputBinding<Record<string, unknown>>('formChange', (value) => {
-          this.formValue = value;
-        }),
-      ],
+  constructor() {
+    // Show the chosen example in the live demo; the container is cleared with the view.
+    effect(() => {
+      const container = this.container();
+      const example = this.example();
+      if (!container || !example) return;
+      untracked(() => {
+        container.clear();
+        this.formValue.set(undefined);
+        container.createComponent(example.component, {
+          bindings: [
+            outputBinding<Record<string, unknown>>('formChange', (value) =>
+              this.formValue.set(value),
+            ),
+          ],
+        });
+      });
     });
-  }
-
-  ngAfterViewInit() {
-    this.sub = this.route.params.subscribe((params) => {
-      this.example = EXAMPLES.find((e) => e.id === params['id'])!;
-      this.formValue = undefined;
-      this.cd.detectChanges();
-      this.loadComponent();
-    });
-  }
-
-  ngOnDestroy() {
-    if (this.compRef) {
-      this.compRef.destroy();
-      this.compRef = undefined;
-    }
-
-    this.container?.clear();
-
-    this.sub?.unsubscribe();
   }
 }

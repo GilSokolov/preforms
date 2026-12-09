@@ -10,7 +10,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { applyMeta, pageMetaFor } from './seo';
 import { provideNativeDateAdapter } from '@angular/material/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { DECORATIVE_FORM_ELEMENTS, FieldActionContext } from '@preforms/angular/core';
 import { PREFORMS_FIELD_ACTIONS } from '@preforms/angular/core';
 import { routes } from './app.routes';
@@ -29,7 +29,7 @@ export const appConfig: ApplicationConfig = {
     provideMarkdown({ loader: HttpClient }),
     provideBrowserGlobalErrorListeners(),
     provideNativeDateAdapter(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     providePreformsLazyFields([
       {
         type: 'editor',
