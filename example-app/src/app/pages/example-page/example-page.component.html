@@ -16,6 +16,21 @@
 
   <code-tabs [codeAssets]="example.assets"> </code-tabs>
 
+  <nav class="related" aria-label="Related docs">
+    <h2>Related docs</h2>
+    <ul>
+      @for (doc of example.docs; track doc.href) {
+        <li>
+          @if (doc.href.startsWith('/')) {
+            <a [routerLink]="doc.href">{{ doc.label }}</a>
+          } @else {
+            <a [href]="doc.href" target="_blank" rel="noopener">{{ doc.label }}</a>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
   <br />
   <br />
 }

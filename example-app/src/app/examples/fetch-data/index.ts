@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import content from './dynamic-form-fetch.component.ts.txt';
 import { DynamicFormFetchComponent } from './dynamic-form-fetch.component';
 export const DYNAMIC_SELECT_FETCH_EXAMPLE: ExampleDefinition = {
@@ -51,7 +51,8 @@ if (selection === 'productA') {
 Perfect example of how @preforms/angular turns static forms into fully dynamic, backend-driven experiences.
   `,
   // 'Shows a select field that triggers a fetch to load different form fields based on the selection using mode "replace". Useful for product forms, country-specific forms, or workflow-specific fields.',
-  category: 'Reactivity & Validation',
+  category: 'data-driven',
+  docs: [guideDoc('cookbook', 'Cookbook')],
   component: DynamicFormFetchComponent,
   assets: [
     {

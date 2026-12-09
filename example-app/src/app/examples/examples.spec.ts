@@ -9,6 +9,9 @@ import {
   providePreformsLoadAdapter,
 } from '@preforms/angular/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CATEGORIES } from '../example-registry';
+import { GUIDES } from '../guides.generated';
+import { SidebarComponent } from '../layout/sidebar/sidebar.component';
 import { HttpFetchAdapter } from '../services/fetch';
 import { EXAMPLES } from '.';
 
@@ -38,6 +41,33 @@ describe('examples', () => {
         expect(a.content.trim().length, `${e.id} / ${a.label} is empty`).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('sit in a known category and link to docs that exist', () => {
+    const categories = CATEGORIES.map((c) => c.id) as string[];
+    const guides = GUIDES.map((g) => g.id);
+    for (const e of EXAMPLES) {
+      expect(categories, `${e.id} category`).toContain(e.category);
+      expect(e.docs.length, `${e.id} has a related doc`).toBeGreaterThan(0);
+      for (const doc of e.docs) {
+        expect(doc.label.trim(), `${e.id} doc label`).not.toBe('');
+        if (doc.href.startsWith('/guides/')) {
+          expect(guides, `${e.id} links ${doc.href}`).toContain(doc.href.slice('/guides/'.length));
+        } else {
+          expect(doc.href, `${e.id} doc link`).toMatch(/^https:\/\/github\.com\/GilSokolov\/preforms\/blob\/main\/docs\/[\w-]+\.md$/);
+        }
+      }
+    }
+  });
+
+  it('lists every example in the sidebar, groups in the order of CATEGORIES', () => {
+    const sidebar = TestBed.runInInjectionContext(() => new SidebarComponent());
+    const titles = CATEGORIES.map((c) => c.title) as string[];
+    const names = sidebar.groupedExamples.map((g) => g.name);
+    expect(names).toEqual(titles.filter((t) => names.includes(t)));
+    expect(sidebar.groupedExamples.flatMap((g) => g.examples.map((e) => e.id)).sort()).toEqual(
+      EXAMPLES.map((e) => e.id).sort(),
+    );
   });
 
   describe('mount', () => {

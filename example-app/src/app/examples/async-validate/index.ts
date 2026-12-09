@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import content from './async-validate.component.ts.txt';
 import { AsyncValidationComponent } from './async-validate.component';
 
@@ -10,7 +10,8 @@ Demonstrates how to use fetch triggers to perform asynchronous validation.
 This example shows a username field that checks availability via an API endpoint
 and displays validation hints dynamically.
   `,
-  category: 'Reactivity & Validation',
+  category: 'validation',
+  docs: [guideDoc('cookbook', 'Cookbook')],
 
   component: AsyncValidationComponent,
 

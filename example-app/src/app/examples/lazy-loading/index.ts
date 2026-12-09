@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import { LazyLoadingFieldsComponent } from './lazy-loading.component';
 
 import ts from './lazy-loading.component.ts.txt';
@@ -10,7 +10,8 @@ export const LAZY_LOADING_FIELDS_EXAMPLE: ExampleDefinition = {
   title: 'Lazy Loaded Fields',
   description:
     'Demonstrates lazy-loading custom fields. The editor field component is loaded only when required.',
-  category: 'Extensibility',
+  category: 'customising',
+  docs: [guideDoc('cookbook', 'Cookbook')],
   component: LazyLoadingFieldsComponent,
   assets: [
     {

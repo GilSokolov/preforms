@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import content from './dynamic-form-fetch-remote.component.ts.txt';
 import { DynamicFormFetchRemoteComponent } from './dynamic-form-fetch-remote.component';
 export const DYNAMIC_SELECT_FETCH_REMOTE_EXAMPLE: ExampleDefinition = {
@@ -122,7 +122,8 @@ It is a declarative, event-driven form engine where behavior is defined using tr
 > When something happens, trigger an action that updates field state, and the UI updates automatically.
   
   `,
-  category: 'Examples',
+  category: 'showcase',
+  docs: [guideDoc('cookbook', 'Cookbook')],
   component: DynamicFormFetchRemoteComponent,
   assets: [
     {

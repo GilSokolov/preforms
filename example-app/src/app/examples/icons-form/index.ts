@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, repoDoc } from 'src/app/example-registry';
 import content from './icons-form.component.ts.txt';
 import config from './app.config.snippet.txt';
 
@@ -15,7 +15,8 @@ Demonstrates interactive field icons. Includes:
 - Plain icons beside a label, description and hint
 - Custom event triggers
 `,
-  category: 'Form Fields',
+  category: 'fields',
+  docs: [repoDoc('icons', 'Icons')],
 
   component: IconsFormComponent,
 

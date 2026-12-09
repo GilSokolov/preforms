@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 
 import ts from './extensible-form.component.ts.txt';
 import password from './password-strength.ts.txt';
@@ -10,7 +10,8 @@ export const EXTENSIBILITY_EXAMPLE: ExampleDefinition = {
   id: 'extensibility',
   title: 'Custom Fields',
   description: 'Shows custom fields like PasswordStrengthField and how to use the event system.',
-  category: 'Extensibility',
+  category: 'customising',
+  docs: [guideDoc('cookbook', 'Cookbook')],
   component: ExtensibleFormComponent,
   assets: [
     {

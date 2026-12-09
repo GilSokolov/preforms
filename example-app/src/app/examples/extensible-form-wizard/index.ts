@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import { ExtensibleFormWizardComponent } from './extensible-form-wizard.component';
 
 import ts from './extensible-form-wizard.component.ts.txt';
@@ -11,7 +11,8 @@ export const EXTENSIBLE_WIZARD_EXAMPLE: ExampleDefinition = {
   title: 'Wizard Form',
   description:
     'Demonstrates how the form engine can be extended with custom fields. This example implements a WizardField component that renders multi-step form sections.',
-  category: 'Examples',
+  category: 'showcase',
+  docs: [guideDoc('cookbook', 'Cookbook')],
   component: ExtensibleFormWizardComponent,
 
   assets: [

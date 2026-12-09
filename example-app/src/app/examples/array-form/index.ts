@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 
 import ts from './cart-builder.component.ts.txt';
 import scss from './cart-builder.component.scss.txt';
@@ -62,7 +62,8 @@ TypeScriptaggregates: [
 - "product" — multiplies two fields per item then aggregates the results (ideal for price × quantity scenarios)
 - "unique" — ensures all values in the specified field are distinct
 `,
-  category: 'Advanced Components',
+  category: 'fields',
+  docs: [guideDoc('cookbook', 'Cookbook')],
 
   component: CartBuilderComponent,
 

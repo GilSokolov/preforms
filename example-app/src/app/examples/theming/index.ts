@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, repoDoc } from 'src/app/example-registry';
 import { ThemingComponent } from './theming.component';
 import ts from './theming.component.ts.txt';
 
@@ -30,7 +30,8 @@ differently from another. Try the presets below, or edit individual tokens.
 | \`--preforms-shadow\` | dialog | \`0 8px 24px rgb(0 0 0 / 0.2)\` |
 | \`--preforms-font-size-sm\` | hints, descriptions, labels, divider labels | \`0.85rem\` |
 | \`--preforms-line-height\` | hints, descriptions | \`1.4\` |`,
-  category: 'Extensibility',
+  category: 'customising',
+  docs: [repoDoc('theming', 'Theming')],
   component: ThemingComponent,
   assets: [{ label: 'TS', language: 'typescript', content: ts }],
 };

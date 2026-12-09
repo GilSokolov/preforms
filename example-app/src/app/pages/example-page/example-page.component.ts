@@ -9,6 +9,7 @@ import {
   viewChild,
   ViewContainerRef,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MarkdownModule } from 'ngx-markdown';
 import { CodeTabsComponent } from 'src/app/components/code-tabs/code-tabs.component';
 import { DemoCardComponent } from 'src/app/components/demo-card/demo-card.component';
@@ -20,7 +21,7 @@ import { EXAMPLES } from 'src/app/examples';
   selector: 'app-example-page',
   templateUrl: './example-page.component.html',
   styleUrl: './example-page.component.scss',
-  imports: [DemoCardComponent, ResultViewerComponent, MarkdownModule, CodeTabsComponent],
+  imports: [DemoCardComponent, ResultViewerComponent, MarkdownModule, CodeTabsComponent, RouterLink],
 })
 export class ExamplePageComponent {
   /** The `:id` route parameter (router input binding). */

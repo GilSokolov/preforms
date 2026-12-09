@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import content from './autocomplete-search.component.ts.txt';
 import { AutocompleteSearchComponent } from './autocomplete-search.component';
 
@@ -10,7 +10,8 @@ Suggestions come from the server as the user types. There is no special option: 
 \`input\` trigger with a \`debounce\` runs a \`fetch\`, and the projection writes the
 response into the field's \`options\`. A newer request cancels the one still in flight.
   `,
-  category: 'Data & Fetching',
+  category: 'data-driven',
+  docs: [guideDoc('cookbook', 'Cookbook')],
 
   component: AutocompleteSearchComponent,
 

@@ -22,3 +22,21 @@ h1 {
   max-width: 760px;
   color: var(--muted);
 }
+
+.related {
+  margin-top: 2rem;
+
+  h2 {
+    font-size: 1rem;
+    color: var(--bright);
+  }
+
+  ul {
+    padding-left: 1.2rem;
+    line-height: 1.9;
+  }
+
+  a {
+    color: var(--teal, #3dcfb6);
+  }
+}

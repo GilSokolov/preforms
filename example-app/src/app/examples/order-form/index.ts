@@ -1,4 +1,4 @@
-import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 import { OrderFormDemoComponent } from './order-form-demo.component';
 
 import ts from './order-form-demo.component.ts.txt';
@@ -22,7 +22,8 @@ export const SIMPLE_FORM_EXAMPLE: ExampleDefinition = {
   No handwritten template HTML or reactive forms boilerplate — everything is defined in clean TypeScript objects.
   `,
   component: OrderFormDemoComponent,
-  category: 'Examples',
+  category: 'showcase',
+  docs: [guideDoc('cookbook', 'Cookbook')],
   assets: [
     {
       label: 'TS',
