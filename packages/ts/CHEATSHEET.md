@@ -12,6 +12,10 @@ Machine-readable versions ship in this package:
 - `validateForm(form)` lists mistakes a renderer would ignore quietly (unknown component, a
   trigger aimed at a missing id, a bad `{placeholder}`), each with a path and a fix.
   `normalizeForm(form)` fills the defaults. From a shell: `npx @preforms/ts validate form.json`.
+- `validateValue(form, value)` checks a submitted value against the form that produced it
+  (required, type, options, min, max, step, length, pattern, array size, unknown keys) and
+  returns `{ valid, value, errors }`: the value typed, each error with a path such as
+  `items[1].qty`. Hidden and disabled fields are skipped; triggers and cross-field rules do not run.
 
 ## A form
 

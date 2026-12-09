@@ -122,7 +122,7 @@ export function createServer(version = "0.1.0"): McpServer {
     {
       title: "Submit values to a form",
       description:
-        "Check values against a form as a submit would: required, type, options, min/max, length, pattern, array size. Returns `ok`, the typed `values` (numbers and booleans converted) and `issues`, each with a path, code and message. Fix the values and call again until `ok` is true. Triggers and cross-field rules are not run.",
+        "Check values against a form as a submit would: required, type, options, min/max, step, length, pattern, array size. Returns `ok`, the typed `values` (numbers and booleans converted) and `issues`, each with a path, code and message. Fix the values and call again until `ok` is true. Triggers and cross-field rules are not run.",
       inputSchema: {
         form: formArg,
         values: z.record(z.string(), z.unknown()).describe("An object of field key to value; groups and arrays nest."),
