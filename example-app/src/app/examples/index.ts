@@ -18,6 +18,10 @@ import { AUTOCOMPLETE_SEARCH_EXAMPLE } from './autocomplete-search';
 import { GENERATE_FORM_EXAMPLE } from './generate-form';
 import { NESTED_GROUPS_EXAMPLE } from './nested-groups';
 import { LAYOUTS_FORM_EXAMPLE } from './layouts-form';
+import { JSON_FORM_EXAMPLE } from './json-form';
+import { SERVER_VALIDATION_EXAMPLE } from './server-validation';
+import { NORMALIZE_FORM_EXAMPLE } from './normalize-form';
+import { MODEL_TO_JSON_EXAMPLE } from './model-to-json';
 
 export const EXAMPLES = [
   BASIC_FORM_EXAMPLE,
@@ -40,4 +44,8 @@ export const EXAMPLES = [
   GENERATE_FORM_EXAMPLE,
   NESTED_GROUPS_EXAMPLE,
   LAYOUTS_FORM_EXAMPLE,
+  JSON_FORM_EXAMPLE,
+  SERVER_VALIDATION_EXAMPLE,
+  NORMALIZE_FORM_EXAMPLE,
+  MODEL_TO_JSON_EXAMPLE,
 ];
