@@ -1,16 +1,12 @@
-// import { ExampleDefinition } from 'src/app/example-registry';
+import { ExampleDefinition } from 'src/app/example-registry';
+import { LayoutsFormComponent } from './layouts-form.component';
+import content from './layouts-form.component.ts.txt';
 
-// export const LAYOUTS_STRUCTURE_EXAMPLE: ExampleDefinition = {
-//   id: 'layouts-structure',
-//   title: 'Layouts & Structure',
-//   description: 'Demonstrates Fieldsets, FormGrid, FormRow, and Details for layout control.',
-//   category: 'Layouts & Structure',
-//   loadComponent: () => import('./layouts-form.component').then((m) => m.LayoutsFormComponent),
-//   assets: [
-//     {
-//       label: 'TS',
-//       language: 'typescript',
-//       load: () => import('./layouts-form.component.ts.txt').then((m) => m.default),
-//     },
-//   ],
-// };
+export const LAYOUTS_FORM_EXAMPLE: ExampleDefinition = {
+  id: 'layouts-form',
+  title: 'Layouts and Structure',
+  description: `Fieldset, FormGrid and Details group and arrange fields without any template HTML.`,
+  category: 'Examples',
+  component: LayoutsFormComponent,
+  assets: [{ label: 'TS', language: 'typescript', content }],
+};

@@ -5,6 +5,7 @@ import { GUIDES } from './guides.generated';
 export const SITE = 'https://preforms.dev';
 export const SITE_NAME = 'Preforms';
 
+export const NOT_FOUND_TITLE = `Page not found | ${SITE_NAME}`;
 export const HOME_TITLE = 'Preforms: dynamic forms for Angular, written as data';
 export const HOME_DESCRIPTION =
   'Preforms is a form engine for Angular where a form is data: fields declare their own validation, triggers and options, and a server or a model can send the whole form as JSON.';
@@ -51,7 +52,7 @@ const exampleOf = (id: string | null | undefined) => EXAMPLES.find((e) => e.id =
 /** Route `title` for `examples/:id`: the example's own title, so each page has its own. */
 export const exampleTitle: ResolveFn<string> = (route) => {
   const example = exampleOf(route.paramMap.get('id'));
-  return example ? `${example.title} | ${SITE_NAME}` : `Example not found | ${SITE_NAME}`;
+  return example ? `${example.title} | ${SITE_NAME}` : NOT_FOUND_TITLE;
 };
 
 /** Description, title and path for a URL path, for the tags a route's `title` does not cover. */

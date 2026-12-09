@@ -9,8 +9,10 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () => GUIDES.map(({ id }) => ({ id })),
   },
   {
-    path: '**',
+    path: 'examples/:id',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => EXAMPLES.map(({ id }) => ({ id })),
   },
+  // Every other route (home, guides, leave-guard, not-found) takes no parameters.
+  { path: '**', renderMode: RenderMode.Prerender },
 ];

@@ -298,8 +298,6 @@ export class DynamicFormFetchRemoteComponent {
   ];
 
   logData(data: Record<string, unknown>) {
-    console.log(data);
-
-    // this.formChange.emit(data);
+    this.formChange.emit(data);
   }
 }

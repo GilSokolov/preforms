@@ -17,6 +17,7 @@ import { THEMING_EXAMPLE } from './theming';
 import { AUTOCOMPLETE_SEARCH_EXAMPLE } from './autocomplete-search';
 import { GENERATE_FORM_EXAMPLE } from './generate-form';
 import { NESTED_GROUPS_EXAMPLE } from './nested-groups';
+import { LAYOUTS_FORM_EXAMPLE } from './layouts-form';
 
 export const EXAMPLES = [
   BASIC_FORM_EXAMPLE,
@@ -38,4 +39,5 @@ export const EXAMPLES = [
   AUTOCOMPLETE_SEARCH_EXAMPLE,
   GENERATE_FORM_EXAMPLE,
   NESTED_GROUPS_EXAMPLE,
+  LAYOUTS_FORM_EXAMPLE,
 ];

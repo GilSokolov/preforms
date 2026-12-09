@@ -1,9 +1,16 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
 import { canDeactivatePreforms } from '@preforms/angular/router';
 import { LeaveGuardComponent } from './pages/leave-guard/leave-guard.component';
 import { ExamplePageComponent } from './pages/example-page/example-page.component';
+import { EXAMPLES } from './examples';
 import { Home } from './pages/home/home';
-import { exampleTitle, guideTitle, GUIDES_TITLE, HOME_TITLE } from './seo';
+import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { exampleTitle, guideTitle, GUIDES_TITLE, HOME_TITLE, NOT_FOUND_TITLE } from './seo';
+
+/** An unknown example id goes to the not-found page instead of rendering an empty example. */
+const exampleExists: CanActivateFn = (route) =>
+  EXAMPLES.some((e) => e.id === route.paramMap.get('id')) || inject(Router).parseUrl('/not-found');
 
 export const routes: Routes = [
   { path: '', component: Home, title: HOME_TITLE },
@@ -16,6 +23,8 @@ export const routes: Routes = [
   {
     path: 'examples/:id',
     component: ExamplePageComponent,
+    canActivate: [exampleExists],
     title: exampleTitle,
   },
+  { path: '**', component: NotFoundComponent, title: NOT_FOUND_TITLE },
 ];
