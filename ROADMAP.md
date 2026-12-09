@@ -528,6 +528,26 @@ re-checking its claim. Not part of the 1.0.0 gate.
 | ✅ | CLEAN-9 | Native components are plain and Material ones carry `Mat` **Done (2026-11-26)**: kept. The rule was already in `docs/api-decisions.md` (a `Mat` prefix so the two never share a name), and the native-only components are Material coverage gaps already tracked in `docs/field-matrix.md`; I added one sentence linking the two. No code change | - | - |
 | ✅ | CLEAN-10 | `@preforms/ts` 0.1.2 and `@preforms/angular` 0.2.0 versions **Done (2026-11-26)**: confirmed, no change. They version independently (`fixed` and `linked` are empty), and the pending changesets are all minor or patch (no major). Ran `changeset version` on a scratch copy: `ts` 0.1.2 → 0.2.0, `angular` 0.2.0 → 0.3.0, and the Angular peer range on `@preforms/ts` moves `^0.1.2` → `^0.2.0` with no accidental major (the feared peer-out-of-range bump did not happen). `docs/migrating-to-0.2.md` already titles it "ts 0.2 and angular 0.3" | - | - |
 
+### EXAMPLE: make the example app tested, typed and data-first (added 2026-12-09)
+Audit of `example-app`: 19 examples, but 5 unit specs and 3 e2e specs; the axe spec covers only
+some pages; `ExampleDefinition.component` is `Type<any>` and about 44 explicit `any`s remain;
+`ExamplePage` uses constructor injection, `@ViewChild`, a manual subscription and
+`ChangeDetectorRef`; `layouts-form` is commented out but still on disk; `fetch-remote` has a
+`console.log`; `example-app/README.md` is the Angular CLI boilerplate. Most examples build fields
+in code, so the site barely shows the headline idea (a form is data from a server) or
+`validateForm`, `validateValue` and `normalizeForm`. Do 1 to 4 first (they protect the site), then
+the content. Not part of the 1.0.0 gate.
+
+| Status | Id | Step | Size | Done when |
+|---|---|---|---|---|
+| ⬜ | EXAMPLE-1 | One parametrized spec over `EXAMPLES`: each example mounts without console errors, has non-empty code tabs and a unique id; extend the axe e2e to loop over `EXAMPLES` so a new example is covered once registered | S | Registering a broken or duplicate example fails a spec |
+| ⬜ | EXAMPLE-2 | Type the contract: generic `ExampleDefinition` (component type, optional `emits` type), `order` and `tags` in place of loose `category` strings; drop `any` in `example-registry.ts`, `result-viewer` and the examples | M | No `Type<any>`; `any` count in `example-app/src` near zero |
+| ⬜ | EXAMPLE-3 | Remove leftovers: the dead `layouts-form` folder (or register it), the `console.log` in `fetch-remote`; an unknown example id redirects to a not-found page instead of throwing on `find(...)!` | XS | Grep for both is empty; `/examples/nope` shows a 404 page |
+| ⬜ | EXAMPLE-4 | Modernise `ExamplePage`: signals, `inject()`, route input binding, no `ChangeDetectorRef` or manual subscription | S | No `@ViewChild`, `Subscription` or `ChangeDetectorRef` in the page; e2e passes |
+| ⬜ | EXAMPLE-5 | A "form as data" track of 3 or 4 examples: a form fetched as JSON then `validateForm`'d, rendered and submitted; `validateValue` on the "server" side; `normalizeForm` on a loose payload; the same form as model code and as JSON side by side | M | Each runs on the site and has a spec or e2e |
+| ⬜ | EXAMPLE-6 | Order the sidebar as a path (Getting started, Fields, Validation, Data-driven, Customising); one-line description on every example and a "Related docs" link to the matching `docs/` page or cookbook recipe | S | Every example has a category, order, description and link; `seo.spec.ts` still passes |
+| ⬜ | EXAMPLE-7 | Replace `example-app/README.md` with how examples work and how to add one; split `pages/home/home.scss` (570 lines) | S | README has no Angular CLI boilerplate; no style file over about 300 lines |
+
 ---
 
 ## 1.0.0 gate
