@@ -58,7 +58,7 @@
   "bugs": {
     "url": "https://github.com/GilSokolov/preforms/issues"
   },
-  "homepage": "https://github.com/GilSokolov/preforms#readme",
+  "homepage": "https://preforms.dev",
   "author": "Gil Sokolov",
   "license": "MIT",
   "scripts": {
