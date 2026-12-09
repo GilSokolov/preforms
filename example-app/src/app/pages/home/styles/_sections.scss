@@ -1,0 +1,146 @@
+// The feature grid, the split section and the band that follow the hero.
+
+.band,
+.cta-section {
+  padding: 6rem 1.5rem;
+}
+
+.section-inner {
+  width: 100%;
+}
+
+.section-label {
+  margin-bottom: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--indigo);
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  color: var(--bright);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.section-sub,
+.cta-sub {
+  max-width: 540px;
+  margin: 0 0 3rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.feat {
+  padding: 1.75rem 1.5rem;
+  background: var(--surface);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.feat:hover {
+  background: var(--card);
+  transform: translateY(-1px);
+}
+
+.feat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.feat-icon.indigo {
+  background: var(--indigo-dim);
+}
+
+.feat-title {
+  margin-bottom: 0.5rem;
+  color: var(--bright);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.feat-desc {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.875rem;
+}
+
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.split-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.point {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: var(--body);
+  line-height: 1.6;
+}
+
+.point span {
+  width: 6px;
+  height: 6px;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--indigo);
+  flex-shrink: 0;
+}
+
+.point p {
+  margin: 0;
+}
+
+.mini-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.mini-code {
+  overflow: hidden;
+}
+
+.mini-code-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.mini-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}

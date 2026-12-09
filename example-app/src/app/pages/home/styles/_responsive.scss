@@ -1,0 +1,26 @@
+// Narrow screens: adjusts the pieces above, so it stays last.
+
+@media (max-width: 800px) {
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero-inner,
+  .split-section,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}

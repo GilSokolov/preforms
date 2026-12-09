@@ -1,0 +1,219 @@
+// The hero: headline, install box, call-to-action buttons and the code card.
+
+:host {
+  display: block;
+  color: var(--body);
+}
+
+.btn-primary,
+.btn-ghost,
+.feat-title,
+.ex-title,
+.mini-code-title,
+.cta-title,
+.section-title,
+.section-label,
+.hero-eyebrow,
+.hero-headline {
+  font-family: var(--mono);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 1.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 900px;
+  height: 600px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(124, 107, 255, 0.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner,
+.section-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.hero-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--teal);
+  background: var(--teal-dim);
+  border: 1px solid rgba(61, 207, 182, 0.25);
+}
+
+.hero-headline {
+  margin: 0 0 1.25rem;
+  color: var(--bright);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.hero-headline .hl {
+  color: var(--indigo);
+}
+
+.hero-sub {
+  max-width: 440px;
+  margin: 0 0 2rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.install-box {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.install-prompt {
+  padding: 0.65rem 0.9rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+.install-cmd {
+  padding: 0.65rem 1.1rem 0.65rem 0;
+  color: var(--green);
+}
+
+.copy-btn {
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.hero-ctas,
+.cta-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.5rem;
+  border-radius: 7px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--indigo);
+  border-color: transparent;
+}
+
+.btn-ghost {
+  color: var(--body);
+}
+
+.code-card,
+.mini-code,
+.ex-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.code-card {
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.code-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-r {
+  background: #ff5f56;
+}
+.dot-y {
+  background: #ffbd2e;
+}
+.dot-g {
+  background: #27c93f;
+}
+
+.code-filename {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.code-body,
+.mini-code-body {
+  margin: 0;
+  padding: 1.25rem;
+  overflow: auto;
+  color: var(--body);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: start;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}
+
+.ln {
+  color: #3b4048;
+  text-align: right;
+  padding-right: 1rem;
+  user-select: none;
+}

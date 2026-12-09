@@ -1,59 +1,72 @@
-# ExampleApp
+# example-app
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+The demo and documentation site at [preforms.dev](https://preforms.dev). Every example is also
+documentation: a visitor sees the live form, what it submitted, and the code that made it.
 
-## Development server
+It depends on the workspace packages, so run everything from the repository root.
+[AGENTS.md](AGENTS.md) has the rules for working here; the root [AGENTS.md](../AGENTS.md)
+covers the library.
 
-To start a local development server, run:
-
-```bash
-ng serve
+```sh
+pnpm install
+pnpm start:example                      # ng serve on http://localhost:4200
+pnpm build:example                      # production build, prerendered to dist/example-app/browser
+pnpm --filter example-app test --no-watch   # unit specs (Vitest)
+pnpm test:e2e                           # Playwright against this app (port 4310)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+`start`, `build` and `test` first run `sync:examples`, which copies each example's source into
+the code tabs and regenerates `llms.txt` and the guide pages. Do not edit the `*.ts.txt`,
+`*.html.txt` or `*.scss.txt` copies.
 
-## Code scaffolding
+## What is where
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Path | What lives there |
+|---|---|
+| `src/app/examples/<name>/` | One example: a standalone component and an `index.ts` with its definition |
+| `src/app/examples/index.ts` | `EXAMPLES`, the list that drives the sidebar, the routes and the prerender |
+| `src/app/example-registry.ts` | `ExampleDefinition`, `CATEGORIES` and the `guideDoc` and `repoDoc` link helpers |
+| `src/app/pages/` | The home page, the example page, guide pages and the not-found page |
+| `src/app/custom-form-fields/`, `custom-elements/` | Fields and elements that examples register themselves |
+| `src/app/seo.ts` | Per-route titles, descriptions and canonical links |
+| `scripts/` | Build steps: code-tab copies, guide pages, the sitemap |
 
-```bash
-ng generate component component-name
-```
+## Add an example
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+1. Create `src/app/examples/<name>/<name>.component.ts`: a standalone component that
+   renders `<preforms>`, provides `NATIVE_FORM_ELEMENTS`, and has
+   `@Output() formChange = new EventEmitter<Record<string, unknown>>()`. Emit the submitted
+   values from it; the page shows them under "Result".
+2. Create `index.ts` next to it and export an `ExampleDefinition`:
 
-```bash
-ng generate --help
-```
+   ```ts
+   import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
+   import { MyComponent } from './my.component';
+   import content from './my.component.ts.txt';
 
-## Building
+   export const MY_EXAMPLE: ExampleDefinition = {
+     id: 'my-example',            // the URL: /examples/my-example
+     title: 'My example',
+     description: `One plain sentence first: search results show it. Then Markdown.`,
+     category: 'fields',          // an id from CATEGORIES
+     docs: [guideDoc('cookbook', 'Cookbook')],
+     component: MyComponent,
+     assets: [{ label: 'TS', language: 'typescript', content }],
+   };
+   ```
 
-To build the project run:
+3. Add it to `EXAMPLES` in `src/app/examples/index.ts`, inside its category. Examples show in
+   that order within their group.
+4. Run `pnpm --filter example-app test --no-watch`. `examples.spec.ts` mounts every example
+   and fails on a console error, an empty code tab, a bad category or a broken doc link;
+   `seo.spec.ts` checks the title and description. Add a spec of your own if the example has
+   logic worth testing (see `json-form/load-form.spec.ts`).
 
-```bash
-ng build
-```
+Keep an example small and focused on one idea, and import from the published entry points
+(`@preforms/ts/fields`, `@preforms/angular/native`), as an app would.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## How the site is built
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`ng build` prerenders every route to static HTML (`app.routes.server.ts`), then
+`scripts/build-sitemap.mjs` writes `sitemap.xml` and `404.html`. `pnpm --filter example-app deploy:docs`
+publishes `dist/example-app/browser` to GitHub Pages with the `preforms.dev` CNAME.

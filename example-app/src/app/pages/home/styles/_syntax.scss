@@ -1,0 +1,66 @@
+// Syntax colours and margin notes inside the hero code card (the markup is built in home.ts).
+
+:host ::ng-deep .kw {
+  color: #c792ea;
+}
+:host ::ng-deep .fn {
+  color: #82aaff;
+}
+:host ::ng-deep .str {
+  color: #c3e88d;
+}
+:host ::ng-deep .num {
+  color: #f78c6c;
+}
+:host ::ng-deep .cm {
+  color: #546e7a;
+  font-style: italic;
+}
+:host ::ng-deep .prop {
+  color: #ffcb6b;
+}
+:host ::ng-deep .cls {
+  color: var(--teal);
+}
+:host ::ng-deep .op {
+  color: #89ddff;
+}
+
+:host ::ng-deep .annot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.75rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: Inter, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+:host ::ng-deep .annot::before {
+  content: '←';
+  opacity: 0.7;
+  font-size: 0.6rem;
+}
+
+:host ::ng-deep .annot-indigo {
+  color: var(--indigo);
+  background: var(--indigo-dim);
+  border: 1px solid rgba(124, 107, 255, 0.25);
+}
+
+:host ::ng-deep .annot-teal {
+  color: var(--teal);
+  background: var(--teal-dim);
+  border: 1px solid rgba(61, 207, 182, 0.25);
+}
+
+:host ::ng-deep .annot-amber {
+  color: var(--amber);
+  background: rgba(240, 160, 80, 0.1);
+  border: 1px solid rgba(240, 160, 80, 0.25);
+}

@@ -1,0 +1,119 @@
+// The example cards, the closing call to action and the footer.
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.ex-card:hover {
+  border-color: var(--indigo);
+  transform: translateY(-2px);
+}
+
+.ex-tag {
+  width: fit-content;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green);
+  background: rgba(126, 231, 135, 0.1);
+  font-size: 0.65rem;
+}
+
+.ex-tag.wild {
+  color: var(--amber);
+  background: rgba(240, 160, 80, 0.1);
+}
+
+.ex-title {
+  color: var(--bright);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ex-desc {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.8rem;
+}
+
+.ex-arrow {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--indigo);
+  font-size: 0.75rem;
+}
+
+.cta-section {
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.cta-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-section .cta-sub {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.cta-section .cta-btns {
+  justify-content: center;
+}
+
+.cta-title {
+  margin: 0 0 1rem;
+  color: var(--bright);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.footer {
+  padding: 1.5rem 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  max-width: none;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer p {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--bright);
+}
