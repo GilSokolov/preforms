@@ -12,6 +12,7 @@
     "check:matrix": "node scripts/test-angular-matrix.mjs 20 && node scripts/test-angular-matrix.mjs 21",
     "check:exports": "pnpm build && publint packages/ts --strict && attw --pack packages/ts --profile node16 --exclude-entrypoints ./CHEATSHEET.md && publint dist/angular --strict && attw --pack dist/angular --profile esm-only",
     "size": "pnpm build && node scripts/check-size.mjs",
+    "lighthouse": "node scripts/check-lighthouse.mjs",
     "treeshake": "pnpm build && node scripts/check-treeshake.mjs",
     "docs:api": "typedoc",
     "docs:theming": "node scripts/theming-docs.mjs",

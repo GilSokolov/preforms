@@ -411,7 +411,7 @@ the site found.
 | ⬜ | SEO-6 | Register `preforms.dev` in Google Search Console and Bing Webmaster Tools (DNS TXT record), submit the sitemap, request indexing of the home page. **Yours to do**: needs your accounts and DNS | XS | Both consoles show the site as verified |
 | ⬜ | SEO-7 | Inbound links, since a new domain with none ranks nowhere: GitHub repo "website" field and topics (`angular`, `forms`, `dynamic-forms`), the `homepage` in both package.json files, README badges and links, npm package pages, the launch post (COMM-3) | S | Each of those links to `preforms.dev` |
 | ⬜ | SEO-8 | Content for the searches people make ("angular dynamic forms from json", "angular signal forms alternative", "ngx-formly alternative"): turn the Formly migration guide (DOCS-5) and the cookbook into pages on the site, not only markdown in the repo | M | Pages live, listed in the sitemap |
-| ⬜ | SEO-9 | Measure: Lighthouse SEO score at 100 in CI (or a script), and after 4 weeks read Search Console for impressions, queries and indexed pages; adjust titles to the queries that show up | S | Score checked; first query report read |
+| 🟡 | SEO-9 | Measure: Lighthouse SEO score at 100 in CI (or a script; `pnpm lighthouse` checks SEO 100 and accessibility 95 on three pages and is wired into CI, not yet run there), and after 4 weeks read Search Console for impressions, queries and indexed pages; adjust titles to the queries that show up | S | Score checked; first query report read |
 
 Not planned: paid placement, link buying, or keyword-stuffed pages.
 

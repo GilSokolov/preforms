@@ -39,6 +39,9 @@ jobs:
       - name: Bundle size (@preforms/angular)
         run: pnpm size
 
+      - name: Lighthouse (SEO and accessibility at the budget)
+        run: pnpm exec playwright install chromium && pnpm lighthouse
+
       - name: Package exports (publint, attw)
         run: pnpm check:exports
 
