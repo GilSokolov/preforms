@@ -1,0 +1,57 @@
+name: Docs
+
+# Builds the example app (the demo and docs site) and pushes it to the gh-pages
+# branch with its CNAME, the same as `pnpm --filter example-app deploy:docs` by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "example-app/**"
+      - "docs/**"
+      - "packages/**"
+      - "scripts/build-llms.mjs"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write # push to the gh-pages branch
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the packages
+        run: pnpm build
+
+      - name: Build the example app
+        run: pnpm build:example
+
+      - name: Deploy to gh-pages
+        run: >
+          npx --yes angular-cli-ghpages
+          --cname=preforms.dev
+          --dir=dist/example-app/browser
+          --name="github-actions[bot]"
+          --email="41898282+github-actions[bot]@users.noreply.github.com"
+          --no-silent
+        working-directory: example-app
+        env:
+          GH_TOKEN: ${{ github.token }}
