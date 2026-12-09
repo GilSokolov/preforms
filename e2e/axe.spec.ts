@@ -40,7 +40,14 @@ test("axe: every example page", async ({ page }) => {
   for (const route of routes) {
     await page.goto(route);
     // Fields resolve in an async ngOnInit; wait for the form to render and settle.
-    await page.locator("preforms").first().waitFor({ state: "attached" });
+    // Not every example draws a <preforms> (the generate-form one is a custom page), so the
+    // heading is what proves the page loaded; a form, when there is one, gets a moment to render.
+    await page.locator("h1").first().waitFor();
+    await page
+      .locator("preforms")
+      .first()
+      .waitFor({ state: "attached", timeout: 3000 })
+      .catch(() => undefined);
     await page.waitForTimeout(500);
 
     const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();

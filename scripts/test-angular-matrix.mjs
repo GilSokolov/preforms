@@ -19,7 +19,8 @@ const work = mkdtempSync(join(tmpdir(), `preforms-ng${major}-`));
 const skip = new Set(["node_modules", "dist", ".git", ".angular", ".claude"]);
 
 // `docs`, `scripts` and `agent-skills` are read by the specs that keep the generated doc pages current.
-for (const entry of ["package.json", "packages/ts", "packages/angular", "packages/data", "docs", "scripts", "agent-skills"]) {
+// `evals` and the generate-form example are read by specs in packages/ts.
+for (const entry of ["package.json", "packages/ts", "packages/angular", "packages/data", "docs", "scripts", "agent-skills", "evals", "example-app/src/app/examples/generate-form"]) {
   cpSync(join(root, entry), join(work, entry), {
     recursive: true,
     filter: (src) => !skip.has(basename(src)),
@@ -36,7 +37,8 @@ for (const name of Object.keys(pkg.devDependencies)) {
     pkg.devDependencies[name] = range;
   }
   // lint is not part of the matrix and its tooling is pinned to one Angular major
-  if (/eslint|angular-eslint/.test(name)) delete pkg.devDependencies[name];
+  // (plain `eslint` stays: the eslint-plugin spec runs it)
+  if (name !== "eslint" && /eslint/.test(name)) delete pkg.devDependencies[name];
 }
 pkg.devDependencies["@angular/compiler-cli"] = range;
 pkg.devDependencies["@angular/platform-browser"] = range;
