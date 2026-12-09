@@ -35,12 +35,12 @@ async function settle(fixture: { detectChanges(): void; whenStable(): Promise<un
   }
 }
 
-async function render(value?: string) {
+async function render(value?: string, optionsOnly?: boolean) {
   TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
   stripExternalStyles();
   const fixture = TestBed.createComponent(HostComponent);
   fixture.componentInstance.fields = [
-    new Autocomplete("country", COUNTRIES, { label: "Country", value }),
+    new Autocomplete("country", COUNTRIES, { label: "Country", value, optionsOnly }),
   ];
   fixture.detectChanges();
   await settle(fixture);
@@ -128,5 +128,19 @@ describe("native autocomplete labels", () => {
 
     f.input().dispatchEvent(new Event("blur"));
     expect(f.control().touched).toBe(true);
+  });
+
+  it("fails validation for text matching no option when optionsOnly is set", async () => {
+    const f = await render(undefined, true);
+    await f.type("Cyp");
+    expect(f.control().errors).toHaveProperty("option");
+    await f.type("Cyprus");
+    expect(f.control().errors).toBeNull();
+  });
+
+  it("leaves free text valid when optionsOnly is not set", async () => {
+    const f = await render();
+    await f.type("Cyp");
+    expect(f.control().errors).toBeNull();
   });
 });

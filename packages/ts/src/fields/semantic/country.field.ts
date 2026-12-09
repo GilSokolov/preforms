@@ -1,12 +1,12 @@
-import { Select } from "../inputs/select.field";
+import { Autocomplete } from "../inputs/autocomplete.field";
 
 import COUNTRY_LIST from "../../../../data/countries.json";
 import { TextFieldConfig } from "../inputs";
 
 /**
- * A pre-configured select field for choosing a country.
+ * A pre-configured autocomplete field for choosing a country: the user types and the list filters.
  *
- * Extends `Select<string>` and enforces:
+ * Extends `Autocomplete` and enforces:
  * - `key = "country"`
  * - Options defaulting to a predefined `COUNTRY_LIST`
  *
@@ -25,8 +25,9 @@ import { TextFieldConfig } from "../inputs";
  * @remarks
  * The field value is a string representing the selected country code or name.
  * You can override the default `COUNTRY_LIST` by providing your own `options`.
+ * `optionsOnly` is on, so text that matches no option fails validation; set `optionsOnly: false` to allow free text.
  */
-export class Country extends Select<string> {
+export class Country extends Autocomplete {
   constructor(
     configOrValue: string | TextFieldConfig = "",
     required = true,
@@ -36,10 +37,6 @@ export class Country extends Select<string> {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super({
-      ...config,
-      key: "country",
-      options: config.options ?? COUNTRY_LIST,
-    });
+    super("country", config.options ?? COUNTRY_LIST, { optionsOnly: true, ...config, key: "country" });
   }
 }

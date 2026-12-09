@@ -59,10 +59,10 @@ Name in `component`, with the class that sets it.
 | Inputs | `input` | `TextField`, `InputField`, `Email`, `Password`, `Telephone`, `DateField`, name and address parts |
 | | `number` | `NumberField` |
 | | `textarea` | `Textarea` |
-| | `select`, `radio` | `Select`, `Radio`, `Country`, `Currency`, `Gender` |
+| | `select`, `radio` | `Select`, `Radio`, `Currency`, `Gender` |
 | | `checkbox`, `toggle` | `Checkbox`, `Toggle` |
 | | `checkbox-group` | `CheckboxGroup` (a group of checkboxes; `fields`) |
-| | `autocomplete` | `Autocomplete` (`maxSuggestions`) |
+| | `autocomplete` | `Autocomplete` (`maxSuggestions`, `optionsOnly`), `Country`, `Timezone` |
 | | `datepicker`, `date-range` | Material datepicker; `DateRange` |
 | | `file` | `FileField` (`accept`, `maxSize`, `minSize`, `maxFiles`) |
 | | `money`, `otp`, `phone`, `rating` | `Money`, `Otp`, `Phone`, `Rating` |

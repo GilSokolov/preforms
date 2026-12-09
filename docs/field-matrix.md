@@ -29,8 +29,8 @@ independent (registered by the core entry point).
 | `FileField` | `file` | ✅ | ✅ | Type, size and count validation; no upload progress (FIELD-4b) |
 | `ImageField` | `input` | 🔁 | 🔁 | `type="image"` (a graphical submit button), not an image upload |
 | `Textarea` | `textarea` | ✅ | ✅ | |
-| `Select`, `Country`, `Currency` | `select` | ✅ | ✅ | |
-| `Autocomplete` | `autocomplete` | ✅ | ✅ | |
+| `Select`, `Currency` | `select` | ✅ | ✅ | |
+| `Autocomplete`, `Country`, `Timezone` | `autocomplete` | ✅ | ✅ | |
 | `Radio`, `Gender` | `radio` | ✅ | ✅ | |
 | `Checkbox` | `checkbox` | ✅ | ✅ | |
 | `CheckboxGroup` | `checkbox-group` | ✅ | ✅ | |

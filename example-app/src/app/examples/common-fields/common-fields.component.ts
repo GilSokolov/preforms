@@ -22,6 +22,7 @@ import {
   PostalCode,
   State,
   Street,
+  Timezone,
   UserName,
 } from '@preforms/ts/semantic';
 
@@ -61,6 +62,7 @@ export class CommonFieldsComponent {
       ],
     }),
     new Currency(),
+    new Timezone('Europe/Oslo'),
     new Description(),
 
     new FormRow([new Submit(), new Reset(), new Confirm()]),

@@ -13,6 +13,7 @@ export * from "./middle-name.field";
 export * from "./name.field";
 export * from "./password.field";
 export * from "./telephone.field";
+export * from "./timezone.field";
 export * from "./postal-code.field";
 export * from "./state.field";
 export * from "./street.field";

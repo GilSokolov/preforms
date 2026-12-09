@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { Country } from "./country.field";
 
 describe("Country", () => {
-  it("sets the key to 'country' and component to 'select'", () => {
+  it("sets the key to 'country' and component to 'autocomplete'", () => {
     const field = new Country();
     expect(field.key).toBe("country");
-    expect(field.component).toBe("select");
+    expect(field.component).toBe("autocomplete");
   });
 
   it("defaults required to true and loads the built-in country list", () => {
@@ -30,5 +30,10 @@ describe("Country", () => {
       "USA",
       "Mexico",
     ]);
+  });
+
+  it("is options-only by default and can be relaxed", () => {
+    expect(new Country().optionsOnly).toBe(true);
+    expect(new Country({ optionsOnly: false }).optionsOnly).toBe(false);
   });
 });

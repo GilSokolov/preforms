@@ -1846,6 +1846,9 @@
         },
         "maxSuggestions": {
           "type": "integer"
+        },
+        "optionsOnly": {
+          "type": "boolean"
         }
       },
       "required": [

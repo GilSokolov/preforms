@@ -86,7 +86,7 @@ const COMPONENTS = {
   datepicker: [FIELD, []],
   rating: [FIELD, []],
   select: [{ ...FIELD, chips: bool }, []],
-  autocomplete: [{ ...FIELD, maxSuggestions: int }, []],
+  autocomplete: [{ ...FIELD, maxSuggestions: int, optionsOnly: bool }, []],
   file: [{ ...FIELD, accept: str, maxSize: num, minSize: num, maxFiles: int }, []],
   money: [{ ...FIELD, currency: str, locale: str }, []],
   otp: [{ ...FIELD, length: int, numeric: bool, masked: bool }, []],

@@ -12,6 +12,7 @@ import {
   Money,
   Otp,
 } from "@preforms/ts";
+import { optionsOnlyValidator } from "../validators/options-only.validator";
 import {
   acceptValidator,
   arrayAggregateValidator,
@@ -67,6 +68,8 @@ export class FormValidationService {
       v.push(otpValidator(length, numeric));
     }
     if (field.component === "phone") v.push(phoneValidator());
+    if (field.component === "autocomplete" && (field as { optionsOnly?: boolean }).optionsOnly)
+      v.push(optionsOnlyValidator(() => field.options));
     if (field.type === "file") v.push(...this.getFileValidators(field as Partial<FileField>));
     if (typeof field.step === "number")
       v.push(stepValidator(field.step, field.type));

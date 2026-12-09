@@ -1849,6 +1849,9 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
         },
         "maxSuggestions": {
           "type": "integer"
+        },
+        "optionsOnly": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -6921,6 +6924,7 @@ type ElementAutocompleteJson = {
   size?: number;
   checked?: boolean;
   maxSuggestions?: number;
+  optionsOnly?: boolean;
 };
 type ElementFileJson = {
   component: "file";

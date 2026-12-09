@@ -178,7 +178,7 @@ export function validateValue(form: unknown, values: unknown): ValueResult {
       if (raw === false || raw === "false") return false;
       return add(at, "type", `${label} must be true or false.`);
     }
-    if (Array.isArray(item["options"])) {
+    if (Array.isArray(item["options"]) && (component !== "autocomplete" || item["optionsOnly"] === true)) {
       const allowed = optionValues(item["options"]);
       const pick = (v: unknown) => allowed.find((a) => a === v || String(a) === String(v));
       const picked = item["multiple"] === true || Array.isArray(raw) ? (Array.isArray(raw) ? raw : [raw]) : [raw];
