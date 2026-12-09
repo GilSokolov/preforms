@@ -1,9 +1,11 @@
 # @preforms/angular
 
 [![npm](https://img.shields.io/npm/v/@preforms/angular?label=%40preforms%2Fangular)](https://www.npmjs.com/package/@preforms/angular)
+[![npm](https://img.shields.io/npm/v/@preforms/ts?label=%40preforms%2Fts)](https://www.npmjs.com/package/@preforms/ts)
 [![CI](https://img.shields.io/github/actions/workflow/status/GilSokolov/preforms/ci.yml?branch=main&label=CI)](https://github.com/GilSokolov/preforms/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/@preforms/angular)](https://github.com/GilSokolov/preforms/blob/main/LICENSE)
 [![@preforms/ts size](https://img.shields.io/bundlejs/size/@preforms/ts?label=%40preforms%2Fts%20gzip)](https://bundlejs.com/?q=@preforms/ts)
+[![docs](https://img.shields.io/badge/docs-preforms.dev-blue)](https://preforms.dev)
 
 **Define fields. Attach triggers. Let the form handle the rest.**
 

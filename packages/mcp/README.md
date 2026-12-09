@@ -3,6 +3,8 @@
 An [MCP](https://modelcontextprotocol.io) server that lets an AI agent work with Preforms forms
 instead of guessing at them. It runs over stdio and has no Angular in it.
 
+**[Full docs and examples ->](https://preforms.dev/)**
+
 ## Tools
 
 | Tool | What it does |

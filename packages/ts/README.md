@@ -1,5 +1,10 @@
 # @preforms/ts
 
+[![npm](https://img.shields.io/npm/v/@preforms/ts?label=%40preforms%2Fts)](https://www.npmjs.com/package/@preforms/ts)
+[![CI](https://img.shields.io/github/actions/workflow/status/GilSokolov/preforms/ci.yml?branch=main&label=CI)](https://github.com/GilSokolov/preforms/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@preforms/ts)](https://github.com/GilSokolov/preforms/blob/main/LICENSE)
+[![docs](https://img.shields.io/badge/docs-preforms.dev-blue)](https://preforms.dev)
+
 TypeScript field models, schemas, trigger types, and transformation utilities
 for Preforms.
 
