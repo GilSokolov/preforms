@@ -26,8 +26,26 @@ function hostMatches(pattern: string, url: URL): boolean {
   return subject === p;
 }
 
-/** Schemes a request may use. Only websocket triggers add `ws:` and `wss:`. */
+/**
+ * Schemes a request may use. Only websocket triggers add `ws:` and `wss:`.
+ *
+ * @example
+ * ```ts
+ * import { FETCH_SCHEMES } from "@preforms/angular/core";
+ *
+ * FETCH_SCHEMES.includes("https:"); // true
+ * FETCH_SCHEMES.includes("javascript:"); // false
+ * ```
+ */
 export const FETCH_SCHEMES: readonly string[] = ["http:", "https:"];
+/**
+ * @example
+ * ```ts
+ * import { WEBSOCKET_SCHEMES } from "@preforms/angular/core";
+ *
+ * WEBSOCKET_SCHEMES.includes("wss:"); // true
+ * ```
+ */
 export const WEBSOCKET_SCHEMES: readonly string[] = ["ws:", "wss:", "http:", "https:"];
 
 /**
@@ -38,6 +56,16 @@ export const WEBSOCKET_SCHEMES: readonly string[] = ["ws:", "wss:", "http:", "ht
  * hosts: if the host changes with the base, it came from the base, so the URL is
  * relative. This also classifies `//evil.com`, `/\evil.com` and tab-obfuscated
  * variants the way a browser will, instead of by how they look.
+ *
+ * @example
+ * ```ts
+ * import { isFetchAllowed } from "@preforms/angular/core";
+ *
+ * const policy = { allowedHosts: ["api.example.com"] };
+ * isFetchAllowed("https://api.example.com/items", policy); // true
+ * isFetchAllowed("https://evil.example.net/items", policy); // false
+ * isFetchAllowed("/items", policy); // true: relative URLs stay on the page's origin
+ * ```
  */
 export function isFetchAllowed(
   url: string,

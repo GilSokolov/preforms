@@ -9,6 +9,17 @@ import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Select } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "select".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Select("color", ["Red", "Blue"])];
+ * ```
+ */
 @PreformsElement({ component: "select" })
 @Component({
   selector: "preforms-mat-select",

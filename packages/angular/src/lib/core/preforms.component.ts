@@ -55,6 +55,29 @@ function hasErrorSummary(fields: FormElement[]): boolean {
   );
 }
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms } from "@preforms/angular/core";
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Email, Submit } from "@preforms/ts";
+ *
+ * @Component({
+ *   selector: "app-login",
+ *   imports: [Preforms],
+ *   providers: [provideNativeForms()],
+ *   template: `<preforms [fields]="fields" (submittedData)="save($event)" />`,
+ * })
+ * export class LoginComponent {
+ *   fields = [new Email(), new Submit("Sign in")];
+ *
+ *   save(value: unknown) {
+ *     console.log(value);
+ *   }
+ * }
+ * ```
+ */
 @Component({
   // The root element is the library name itself, so there is nothing after the prefix.
   // eslint-disable-next-line @angular-eslint/component-selector

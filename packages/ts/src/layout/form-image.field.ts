@@ -7,6 +7,14 @@ export interface FormImageConfig extends Partial<FieldDecorative> {
   height?: string;
 }
 
+/**
+ * @example
+ * ```ts
+ * import { FormImage } from "@preforms/ts";
+ *
+ * new FormImage({ src: "/logo.png", alt: "Company logo" });
+ * ```
+ */
 export class FormImage extends FieldDecorative {
   src: string;
   alt?: string;

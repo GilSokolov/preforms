@@ -33,6 +33,13 @@ export interface DialogConfig<T> extends FieldWrapperConfig<T> {
  *   ],
  * });
  * ```
+ *
+ * @example
+ * ```ts
+ * import { Dialog, TextField } from "@preforms/ts";
+ *
+ * new Dialog({ key: "edit", label: "Edit", fields: [new TextField({ key: "note" })] });
+ * ```
  */
 export class Dialog<T = unknown> extends FieldWrapper<T> {
   /** Whether the dialog shows a close button */

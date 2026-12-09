@@ -1,5 +1,14 @@
 import { AbstractControl, ValidatorFn } from "@angular/forms";
 
+/**
+ * @example
+ * ```ts
+ * import { FormControl } from "@angular/forms";
+ * import { stepValidator } from "@preforms/angular/core";
+ *
+ * const control = new FormControl(7, stepValidator(5, "number")); // invalid: not a multiple of 5
+ * ```
+ */
 export function stepValidator(step: number, type?: string): ValidatorFn {
   return (control: AbstractControl): { [key: string]: any } | null => {
     if ((!control.value && control.value !== 0) || type !== "number") {

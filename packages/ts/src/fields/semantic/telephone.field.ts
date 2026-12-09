@@ -12,6 +12,13 @@ import { InputField, TextFieldConfig } from "../inputs";
  *
  * This is a plain text box with no country picker and no format check. For a country
  * picker and E.164 validation, use {@link Phone} instead.
+ *
+ * @example
+ * ```ts
+ * import { Telephone } from "@preforms/ts";
+ *
+ * new Telephone({ label: "Mobile" });
+ * ```
  */
 export class Telephone extends InputField<string> {
   /**

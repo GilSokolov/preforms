@@ -9,6 +9,16 @@ import { BaseFieldComponent } from "./base-field.component";
  * `File[]` when the field is `multiple`), not the fake path a bound file input would give. A file
  * input cannot be given a value, so a value set from outside (a reset, `[value]`) clears the
  * native input, which the template marks `#native`.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { FileFieldBase, PreformsElement } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "file" })
+ * @Component({ selector: "app-file", template: `<input type="file" (change)="pick($event)" />` })
+ * export class MyFileComponent extends FileFieldBase {}
+ * ```
  */
 @Component({ selector: "preforms-file-base", template: `` })
 export abstract class FileFieldBase

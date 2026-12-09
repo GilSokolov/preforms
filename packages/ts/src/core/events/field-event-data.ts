@@ -1,5 +1,12 @@
 /**
  * Events that can trigger a field action
+ *
+ * @example
+ * ```ts
+ * import { FieldEventType } from "@preforms/ts";
+ *
+ * const on = FieldEventType.CHANGE;
+ * ```
  */
 export enum FieldEventType {
   CLICK = "click",

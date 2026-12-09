@@ -9,6 +9,16 @@ import { BaseFieldComponent } from "./base-field.component";
  * component's own state, kept in step with it both ways. Typing moves on to the next box,
  * Backspace on an empty box goes back, the arrow keys move, and a pasted or auto-filled code is
  * spread over the boxes.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { OtpFieldBase, PreformsElement } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "otp" })
+ * @Component({ selector: "app-otp", template: `<input inputmode="numeric" />` })
+ * export class MyOtpComponent extends OtpFieldBase {}
+ * ```
  */
 @Component({ selector: "preforms-otp-base", template: `` })
 export abstract class OtpFieldBase

@@ -1,3 +1,11 @@
+/**
+ * @example
+ * ```ts
+ * import { deepMerge } from "@preforms/angular/core";
+ *
+ * deepMerge<Record<string, unknown>, Record<string, unknown>>({ a: 1, b: { c: 2 } }, { b: { d: 3 } }); // { a: 1, b: { c: 2, d: 3 } }
+ * ```
+ */
 export function deepMerge<T extends object, U extends Partial<T>>(
   target: T,
   source: U,

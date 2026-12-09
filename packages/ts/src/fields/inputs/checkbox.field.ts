@@ -6,7 +6,7 @@ import { FixedTypeInputConfig } from "./input.field";
  *
  * Can be instantiated with a label string or full config
  *
- * Example:
+ * @example
  * ```ts
  * new Checkbox("Accept Terms");
  * new Checkbox({ key: "acceptTerms", value: true });

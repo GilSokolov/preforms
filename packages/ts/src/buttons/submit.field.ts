@@ -5,11 +5,11 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  *
  * Can be instantiated with a label string or full config.
  *
- * Examples:
+ * @example
  * ```ts
  * new Submit(); // label defaults to "Submit"
  * new Submit("Save"); // label set to "Save"
- * new Submit({ key: "saveBtn", class: "primary" });
+ * new Submit({ key: "saveBtn", className: "primary" });
  * ```
  */
 export class Submit extends FieldButton {

@@ -6,6 +6,15 @@ import { IconView } from "@preforms/angular/core";
 /**
  * The Material icon view: draws the icon's `name` with `<mat-icon>`, so it is a Material
  * icon name (`"person"`). Replace it with `providePreformsIconView()` to use another icon set.
+ *
+ * @example
+ * ```ts
+ * import { PREFORMS_ICON_VIEW } from "@preforms/angular/core";
+ * import { MatIconViewComponent } from "@preforms/angular/material";
+ *
+ * // provideMaterialForms() already does this; provide it yourself to swap in another view.
+ * const provider = { provide: PREFORMS_ICON_VIEW, useValue: MatIconViewComponent };
+ * ```
  */
 @Component({
   selector: "preforms-mat-icon-view",

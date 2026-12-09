@@ -1,6 +1,17 @@
 import { DestroyRef, inject } from "@angular/core";
 import { PreformsEventService } from "./services";
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { FormHost, PreformsEventService } from "@preforms/angular/core";
+ *
+ * // Components that host a form extend this so @FormEvent and @FieldEvent work on them.
+ * @Component({ selector: "app-wizard", providers: [PreformsEventService], template: "" })
+ * export class Wizard extends FormHost {}
+ * ```
+ */
 export abstract class FormHost {
   readonly #eventService = inject(PreformsEventService, {
     optional: true,

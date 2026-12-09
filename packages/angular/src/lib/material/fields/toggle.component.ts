@@ -7,6 +7,17 @@ import { InputField } from "@preforms/ts";
 import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Toggle } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "toggle".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Toggle({ key: "notify", label: "Notify me" })];
+ * ```
+ */
 @PreformsElement({ component: "toggle" })
 @Component({
   selector: "preforms-mat-toggle",

@@ -14,6 +14,16 @@ import {
 } from "@preforms/ts";
 
 // --- Aggregate computation ---
+/**
+ * @example
+ * ```ts
+ * import { computeAggregate } from "@preforms/angular/core";
+ *
+ * computeAggregate([10, 20, 30], "sum"); // 60
+ * computeAggregate([10, 20, 30], "avg"); // 20
+ * computeAggregate([10, 20, 30], "count"); // 3
+ * ```
+ */
 export function computeAggregate(
   values: number[],
   action: BaseArrayAggregate["action"],
@@ -26,6 +36,15 @@ export function computeAggregate(
 }
 
 // --- Operators ---
+/**
+ * @example
+ * ```ts
+ * import { operators } from "@preforms/angular/core";
+ *
+ * operators["gt"](2, 1); // true
+ * operators["lte"](2, 1); // false
+ * ```
+ */
 export const operators: Record<string, (a: number, b: number) => boolean> = {
   eq: (a, b) => Math.round(a * 100) / 100 === Math.round(b * 100) / 100,
   gt: (a, b) => a > b,
@@ -34,6 +53,14 @@ export const operators: Record<string, (a: number, b: number) => boolean> = {
   lte: (a, b) => a <= b,
 };
 
+/**
+ * @example
+ * ```ts
+ * import { operatorLabels } from "@preforms/angular/core";
+ *
+ * operatorLabels["gte"]; // "greater than or equal to"
+ * ```
+ */
 export const operatorLabels: Record<string, string> = {
   eq: "equal to",
   gt: "greater than",
@@ -43,6 +70,15 @@ export const operatorLabels: Record<string, string> = {
 };
 
 // --- Error messages ---
+/**
+ * @example
+ * ```ts
+ * import { formatAggregateErrorMessage } from "@preforms/angular/core";
+ *
+ * formatAggregateErrorMessage("price", "sum", "lte", 1000); // "price sum must be less than or equal to 1000"
+ * formatAggregateErrorMessage("price", "sum", "lte", 1000, "Over budget"); // "Over budget"
+ * ```
+ */
 export function formatAggregateErrorMessage(
   field: string,
   action: string,
@@ -57,6 +93,19 @@ export function formatAggregateErrorMessage(
 }
 
 // --- Duplicate check ---
+/**
+ * @example
+ * ```ts
+ * import { FormArray, FormControl, FormGroup } from "@angular/forms";
+ * import { hasDuplicates } from "@preforms/angular/core";
+ *
+ * const rows = new FormArray([
+ *   new FormGroup({ email: new FormControl("a@b.c") }),
+ *   new FormGroup({ email: new FormControl("a@b.c") }),
+ * ]);
+ * hasDuplicates(rows, "email"); // true
+ * ```
+ */
 export function hasDuplicates(
   formArray: FormArray,
   fields: string | string[],
@@ -125,6 +174,15 @@ export interface ArrayAggregateValidationErrors extends ValidationErrors {
   [key: string]: AggregateError;
 }
 
+/**
+ * @example
+ * ```ts
+ * import { FormArray } from "@angular/forms";
+ * import { arrayAggregateValidator } from "@preforms/angular/core";
+ *
+ * const rows = new FormArray([], arrayAggregateValidator([{ action: "sum", field: "price", value: 1000, operator: "lte" }]));
+ * ```
+ */
 export function arrayAggregateValidator(rules: ArrayAggregate[]): ValidatorFn {
   return (
     formArray: AbstractControl,

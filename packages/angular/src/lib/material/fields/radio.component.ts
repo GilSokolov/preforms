@@ -6,6 +6,17 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { flattenOptions, Radio } from "@preforms/ts";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Radio } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "radio".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Radio("size", ["S", "M", "L"])];
+ * ```
+ */
 @PreformsElement({ component: "radio" })
 @Component({
   selector: "preforms-mat-radio",

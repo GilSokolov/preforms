@@ -6,6 +6,19 @@ import { normalizeOption } from "../../utils/field-option";
 import { PatternRule } from "../interfaces/pattern-rule";
 import { normalizePattern } from "../../utils/normalize-pattern";
 
+/**
+ * @example
+ * ```ts
+ * import { FormField } from "@preforms/ts";
+ *
+ * // A custom field: set the `component` your renderer registers.
+ * class ColorField extends FormField<string> {
+ *   constructor(key: string, value = "#000000") {
+ *     super({ key, value, component: "color" });
+ *   }
+ * }
+ * ```
+ */
 export class FormField<T = unknown> extends AbstractFormElement<T> {
   kind = "field" as const;
   declare key: string;

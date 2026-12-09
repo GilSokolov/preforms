@@ -18,6 +18,13 @@ import { resolveFieldId } from "./resolve-field-id";
  *   and you need to create live `FormField` instances for rendering or runtime manipulation.
  *
  * @returns An array of FormField instances representing one row of the array.
+ *
+ * @example
+ * ```ts
+ * import { instantiateArrayRow, TextField } from "@preforms/ts";
+ *
+ * const row = instantiateArrayRow([new TextField({ key: "name" })], 0, { name: "Ada" });
+ * ```
  */
 export function instantiateArrayRow(
   fields: FormElement[],
@@ -71,6 +78,15 @@ export function instantiateArrayRow(
   });
 }
 
+/**
+ * @example
+ * ```ts
+ * import { FieldArray, isArrayField, TextField } from "@preforms/ts";
+ *
+ * const field = new FieldArray({ key: "people", fields: [new TextField({ key: "name" })] });
+ * isArrayField(field); // true
+ * ```
+ */
 export function isArrayField(field: FormElement): field is FieldArray {
   return field.kind === "array";
 }
@@ -119,6 +135,15 @@ function withIndexedId<T extends FormElement>(config: T, index: number): T {
  * @param live - the instantiated row, mutated in place
  * @param from - the index the row currently carries
  * @param to - the index it should carry
+ *
+ * @example
+ * ```ts
+ * import { instantiateArrayRow, reindexArrayRow, TextField } from "@preforms/ts";
+ *
+ * const template = [new TextField({ key: "name" })];
+ * const live = instantiateArrayRow(template, 2); // ids end in [2]
+ * reindexArrayRow(template, live, 2, 1); // the row moved up: ids now end in [1]
+ * ```
  */
 export function reindexArrayRow(
   template: FormElement[],

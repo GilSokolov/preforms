@@ -6,6 +6,17 @@ import { PreformsElement, FormEvent } from "@preforms/angular/core";
 import { Preforms } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Dialog, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "dialog".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Dialog({ key: "edit", label: "Edit", fields: [new TextField({ key: "note" })] })];
+ * ```
+ */
 @PreformsElement({ component: "dialog" })
 @Component({
   selector: "preforms-dialog",

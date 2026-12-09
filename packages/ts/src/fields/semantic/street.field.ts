@@ -7,6 +7,13 @@ import { TextField, TextFieldConfig } from "../inputs/text.field";
  * - Defaults the field key to `"street"`
  * - Is required by default
  * - Accepts either a raw string value or a full field configuration
+ *
+ * @example
+ * ```ts
+ * import { Street } from "@preforms/ts";
+ *
+ * new Street({ label: "Street address" });
+ * ```
  */
 export class Street extends TextField {
   /**

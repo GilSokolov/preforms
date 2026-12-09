@@ -4,6 +4,17 @@ import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 import { ControlIconsComponent } from "../../icons";
 
+/**
+ * @example
+ * ```ts
+ * import { preformsProviders } from "@preforms/angular/core";
+ * import { Link } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "link".
+ * const providers = [preformsProviders()];
+ * const fields = [new Link({ label: "Terms of service", href: "/terms" })];
+ * ```
+ */
 @PreformsElement({ component: "link" })
 @Component({
   selector: "preforms-link",

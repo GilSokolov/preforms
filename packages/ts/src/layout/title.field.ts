@@ -4,6 +4,13 @@ import { FormFieldConfig, FieldDecorative } from "../core";
  * Enumeration for form title heading levels.
  *
  * Maps directly to HTML heading tags H1–H6.
+ *
+ * @example
+ * ```ts
+ * import { TitleLevel } from "@preforms/ts";
+ *
+ * const level: TitleLevel = TitleLevel.H2;
+ * ```
  */
 export enum TitleLevel {
   H1 = 1,

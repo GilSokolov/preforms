@@ -7,6 +7,16 @@ import { CONTROL_STYLES } from "./native-styles";
  * A country picker and a number box that the form sees as one E.164 string. The control
  * holds `"+35799123456"`; the picker and the box are this component's own state, kept in
  * step with it both ways.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Phone } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "phone".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Phone({ key: "mobile", label: "Mobile" })];
+ * ```
  */
 @PreformsElement({ component: "phone" })
 @Component({

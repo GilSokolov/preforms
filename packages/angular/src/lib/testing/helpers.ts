@@ -21,6 +21,20 @@ const root = (fixture: PreformsTestFixture): HTMLElement => fixture.nativeElemen
 /**
  * Lets pending work finish: timers, async validation, change detection. Call it after
  * anything that is not one of these helpers (such as `fixture.componentInstance.fields = ...`).
+ *
+ * @example
+ * ```ts
+ * import { TestBed } from "@angular/core/testing";
+ * import { settle } from "@preforms/angular/testing";
+ *
+ * const fixture = TestBed.createComponent(LoginPage); // your component with a <preforms> form
+ * fixture.componentInstance.fields = [];
+ * await settle(fixture); // timers, async validation and change detection finish
+ *
+ * declare class LoginPage {
+ *   fields: unknown[];
+ * }
+ * ```
  */
 export async function settle(fixture: PreformsTestFixture): Promise<void> {
   for (let i = 0; i < 3; i++) {
@@ -30,7 +44,21 @@ export async function settle(fixture: PreformsTestFixture): Promise<void> {
   }
 }
 
-/** The controls drawn for a field: one for most, several for a radio group. */
+/**
+ * The controls drawn for a field: one for most, several for a radio group.
+ *
+ * @example
+ * ```ts
+ * import { TestBed } from "@angular/core/testing";
+ * import { fieldControls } from "@preforms/angular/testing";
+ *
+ * const fixture = TestBed.createComponent(LoginPage);
+ * const [input] = fieldControls(fixture, "email"); // the <input> drawn for key "email"
+ * const radios = fieldControls(fixture, "size"); // one entry per radio option
+ *
+ * declare class LoginPage {}
+ * ```
+ */
 export function fieldControls(
   fixture: PreformsTestFixture,
   key: string,
@@ -98,7 +126,21 @@ export async function fillField(fixture: PreformsTestFixture, key: string, value
   await settle(fixture);
 }
 
-/** Submits the form, as pressing a submit button does, then settles. */
+/**
+ * Submits the form, as pressing a submit button does, then settles.
+ *
+ * @example
+ * ```ts
+ * import { TestBed } from "@angular/core/testing";
+ * import { fillField, submit } from "@preforms/angular/testing";
+ *
+ * const fixture = TestBed.createComponent(LoginPage);
+ * await fillField(fixture, "email", "ada@example.com");
+ * await submit(fixture); // click the submit button and settle
+ *
+ * declare class LoginPage {}
+ * ```
+ */
 export async function submit(fixture: PreformsTestFixture): Promise<void> {
   const form = root(fixture).querySelector("form");
   if (!form) throw new Error("No <form> is drawn.");
@@ -106,7 +148,21 @@ export async function submit(fixture: PreformsTestFixture): Promise<void> {
   await settle(fixture);
 }
 
-/** The error text shown for a field, or `null` when it shows none. */
+/**
+ * The error text shown for a field, or `null` when it shows none.
+ *
+ * @example
+ * ```ts
+ * import { TestBed } from "@angular/core/testing";
+ * import { fieldError, submit } from "@preforms/angular/testing";
+ *
+ * const fixture = TestBed.createComponent(LoginPage);
+ * await submit(fixture);
+ * fieldError(fixture, "email"); // "Email is required", or null when the field is valid
+ *
+ * declare class LoginPage {}
+ * ```
+ */
 export function fieldError(fixture: PreformsTestFixture, key: string): string | null {
   const control = fieldControls(fixture, key)[0]!;
   const wrapper = control.closest("preforms-form-field") ?? control.parentElement;

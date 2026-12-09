@@ -8,6 +8,16 @@ import { BaseFieldComponent } from "./base-field.component";
  * An amount the form holds as a plain decimal string (`"1234.50"`) and the user sees grouped
  * (`1,234.50`) while the box is not focused. What is typed is never rewritten under the
  * cursor: the box is formatted on blur and goes back to plain digits on focus.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { MoneyFieldBase, PreformsElement } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "money" })
+ * @Component({ selector: "app-money", template: `<input inputmode="decimal" />` })
+ * export class MyMoneyComponent extends MoneyFieldBase {}
+ * ```
  */
 @Component({ selector: "preforms-money-base", template: `` })
 export abstract class MoneyFieldBase

@@ -15,6 +15,17 @@ import {
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { NumberField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "number".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new NumberField({ key: "age", label: "Age" })];
+ * ```
+ */
 @PreformsElement({ component: "number" })
 @Component({
   selector: "preforms-mat-number",
@@ -38,6 +49,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [id]="field.id"
         [preformsAria]="field.aria"
         [formControl]="control"
+        [readonly]="isReadonly"
         [attr.aria-busy]="busy || null"
         [attr.step]="field.step"
         [attr.placeholder]="field.placeholder"
@@ -75,6 +87,11 @@ export class MatNumberComponent {
 
   get busy(): boolean {
     return this.forms?.isBusy(this.field.id) ?? false;
+  }
+
+  /** True when the form is `readonly` or this field is. */
+  get isReadonly(): boolean {
+    return !!(this.forms?.readOnly() || this.field?.readonly);
   }
 
   get listName() {

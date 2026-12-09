@@ -7,6 +7,13 @@ import { Textarea } from "../inputs/textarea.field";
  *
  * This is a semantic wrapper around {@link Textarea} with a predefined
  * field key of `"description"`.
+ *
+ * @example
+ * ```ts
+ * import { Description } from "@preforms/ts";
+ *
+ * new Description({ label: "About you", rows: 4 });
+ * ```
  */
 export class Description extends Textarea {
   /**

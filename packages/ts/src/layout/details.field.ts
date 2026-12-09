@@ -16,6 +16,13 @@ import { FieldWrapper } from "../core";
  *   ],
  * });
  * ```
+ *
+ * @example
+ * ```ts
+ * import { Details, TextField } from "@preforms/ts";
+ *
+ * new Details({ key: "more", label: "More options", fields: [new TextField({ key: "nickname" })] });
+ * ```
  */
 export class Details extends FieldWrapper {
   /** The control type identifier for UI renderers */

@@ -8,6 +8,16 @@ import { BaseFieldComponent } from "./base-field.component";
  * A country picker and a number box that the form sees as one E.164 string. The control
  * holds `"+35799123456"`; the picker and the box are this component's own state, kept in
  * step with it both ways.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { PhoneFieldBase, PreformsElement } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "phone" })
+ * @Component({ selector: "app-phone", template: `<input type="tel" />` })
+ * export class MyPhoneComponent extends PhoneFieldBase {}
+ * ```
  */
 @Component({ selector: "preforms-phone-base", template: `` })
 export abstract class PhoneFieldBase

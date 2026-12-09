@@ -16,6 +16,13 @@ const BUILT_IN: Record<ValueTransformName, ValueTransformFn> = {
  * through untouched. With `typing` set, `trim` is skipped: trimming while the user types
  * would eat the space they are about to follow with a letter, so it waits for blur.
  * An unknown name is reported with `console.error` and skipped.
+ *
+ * @example
+ * ```ts
+ * import { applyValueTransform } from "@preforms/ts";
+ *
+ * applyValueTransform(["trim", "uppercase"], "  de "); // "DE"
+ * ```
  */
 export function applyValueTransform(
   names: string | string[] | undefined,

@@ -30,6 +30,17 @@ interface ArrayRow {
   index: number;
 }
 
+/**
+ * @example
+ * ```ts
+ * import { preformsProviders } from "@preforms/angular/core";
+ * import { FieldArray, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "array".
+ * const providers = [preformsProviders()];
+ * const fields = [new FieldArray({ key: "phones", fields: [new TextField({ key: "number" })] })];
+ * ```
+ */
 @PreformsElement({ component: "array" })
 @Component({
   selector: "preforms-array",

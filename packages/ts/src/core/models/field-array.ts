@@ -3,6 +3,18 @@ import { FieldArrayConfig } from "../interfaces/field-array-config";
 
 import { AbstractFormElement } from "./abstract-form-element";
 
+/**
+ * @example
+ * ```ts
+ * import { FieldArray, TextField } from "@preforms/ts";
+ *
+ * new FieldArray({
+ *   key: "phones",
+ *   label: "Phone numbers",
+ *   fields: [new TextField({ key: "number", label: "Number" })],
+ * });
+ * ```
+ */
 export class FieldArray<T = unknown> extends AbstractFormElement<T[]> {
   readonly kind = "array" as const;
   override key: string;

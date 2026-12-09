@@ -5,6 +5,15 @@ import { FormActionsComponent } from "./form-actions.component";
 import { FormRowComponent } from "./form-row.component";
 import { WrapperComponent } from "./wrapper.component";
 
+/**
+ * @example
+ * ```ts
+ * import { ADVANCED_ELEMENTS } from "@preforms/angular/core";
+ *
+ * // The array, group, row, grid, actions and wrapper components. preformsProviders() includes them.
+ * const providers = [ADVANCED_ELEMENTS];
+ * ```
+ */
 export const ADVANCED_ELEMENTS = [
   FormRowComponent,
   FormActionsComponent,

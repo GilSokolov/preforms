@@ -7,6 +7,16 @@ import { CONTROL_STYLES } from "./native-styles";
  * An amount the form holds as a plain decimal string (`"1234.50"`) and the user sees grouped
  * (`1,234.50`) while the box is not focused. What is typed is never rewritten under the
  * cursor: the box is formatted on blur and goes back to plain digits on focus.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Money } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "money".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Money({ key: "price", label: "Price", currency: "EUR" })];
+ * ```
  */
 @PreformsElement({ component: "money" })
 @Component({

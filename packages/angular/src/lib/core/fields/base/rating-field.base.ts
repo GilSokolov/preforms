@@ -8,6 +8,16 @@ import { BaseFieldComponent } from "./base-field.component";
  * A star rating on real radio buttons, so keyboard use (arrows), screen readers and form
  * semantics are the browser's own. The value is a whole number or `null`; clicking the
  * chosen star again clears it.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { PreformsElement, RatingFieldBase } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "rating" })
+ * @Component({ selector: "app-rating", template: `<button type="button" (click)="select(1)">1</button>` })
+ * export class MyRatingComponent extends RatingFieldBase {}
+ * ```
  */
 @Component({ selector: "preforms-rating-base", template: `` })
 export abstract class RatingFieldBase

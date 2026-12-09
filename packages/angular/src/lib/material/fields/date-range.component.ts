@@ -7,6 +7,17 @@ import { DateField, DateRange } from "@preforms/ts";
 import { MatInputModule } from "@angular/material/input";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { DateRange } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "date-range".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new DateRange({ key: "stay", label: "Stay" })];
+ * ```
+ */
 @PreformsElement({ component: "date-range" })
 @Component({
   selector: "preforms-mat-date-range",
@@ -30,6 +41,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
           [id]="fields[0].id"
           [name]="fields[0].name"
           [formControlName]="fields[0].key"
+          [readonly]="isReadonly"
           [attr.placeholder]="fields[0].placeholder"
         />
 
@@ -38,11 +50,12 @@ import { DESCRIPTION_STYLES } from "./description-styles";
           [id]="fields[1].id"
           [name]="fields[1].name"
           [formControlName]="fields[1].key"
+          [readonly]="isReadonly"
           [attr.placeholder]="fields[1].placeholder"
         />
       </mat-date-range-input>
 
-      <mat-datepicker-toggle matIconSuffix [for]="picker" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker" [disabled]="isReadonly" />
       <mat-date-range-picker [touchUi]="isMobile" #picker />
 
       @if (field.hint) {

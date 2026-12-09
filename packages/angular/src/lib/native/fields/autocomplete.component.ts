@@ -14,6 +14,17 @@ import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 import { OptionLabelsDirective } from "./option-labels.directive";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Autocomplete } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "autocomplete".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Autocomplete("country", ["Germany", "France"], { label: "Country" })];
+ * ```
+ */
 @PreformsElement({ component: "autocomplete" })
 @Component({
   selector: "preforms-autocomplete",

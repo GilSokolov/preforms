@@ -6,11 +6,11 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  * Can optionally trigger form submission, save callbacks, or dialog toggling.
  * Defaults to `type="submit"` and label `"Confirm"`.
  *
- * Examples:
+ * @example
  * ```ts
  * new Confirm(); // label: "Confirm"
  * new Confirm("Save"); // label: "Save"
- * new Confirm({ key: "confirmBtn", class: "primary" });
+ * new Confirm({ key: "confirmBtn", className: "primary" });
  * ```
  */
 export class Confirm extends FieldButton {

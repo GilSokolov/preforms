@@ -28,6 +28,23 @@ import {
 } from "../validators";
 import { buildPatternValidators } from "../validators/pattern.validator";
 
+/**
+ * @example
+ * ```ts
+ * import { inject, Injectable } from "@angular/core";
+ * import { FormValidationService } from "@preforms/angular/core";
+ * import { TextField } from "@preforms/ts";
+ *
+ * @Injectable({ providedIn: "root" })
+ * export class Checks {
+ *   private readonly validation = inject(FormValidationService);
+ *
+ *   validatorsFor(field: TextField) {
+ *     return this.validation.getValidators(field);
+ *   }
+ * }
+ * ```
+ */
 @Injectable({ providedIn: "root" })
 export class FormValidationService {
   getValidators(field: Partial<FormField>): ValidatorFn[] {

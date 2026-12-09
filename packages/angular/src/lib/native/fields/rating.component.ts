@@ -7,6 +7,16 @@ import { CONTROL_STYLES } from "./native-styles";
  * A star rating on real radio buttons, so keyboard use (arrows), screen readers and form
  * semantics are the browser's own. The value is a whole number or `null`; clicking the
  * chosen star again clears it.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Rating } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "rating".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Rating({ key: "stars", label: "Rating" })];
+ * ```
  */
 @PreformsElement({ component: "rating" })
 @Component({

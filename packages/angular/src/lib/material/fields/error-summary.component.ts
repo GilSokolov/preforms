@@ -11,6 +11,16 @@ import {
  * The `ErrorSummary` field, Material renderer: the same alert box, drawn with the
  * Material system colors (`--mat-sys-*`, set by the Material theme) in place of the
  * `--preforms-*` tokens. It renders nothing until a submit fails.
+ *
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { ErrorSummary } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "error-summary".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new ErrorSummary()];
+ * ```
  */
 @PreformsElement({ component: "error-summary" })
 @Component({

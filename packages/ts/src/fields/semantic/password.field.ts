@@ -9,6 +9,13 @@ import { InputField } from "../inputs/input.field";
  * - Defaults the field key to `"password"`
  * - Is required by default
  * - Accepts either a raw string value or a full field configuration
+ *
+ * @example
+ * ```ts
+ * import { Password } from "@preforms/ts";
+ *
+ * new Password({ label: "Password", minLength: 12 });
+ * ```
  */
 export class Password extends InputField<string> {
   /**

@@ -5,6 +5,15 @@ import {
   ValidatorFn,
 } from "@angular/forms";
 
+/**
+ * @example
+ * ```ts
+ * import { FormArray } from "@angular/forms";
+ * import { requiredArrayValidator } from "@preforms/angular/core";
+ *
+ * const rows = new FormArray([], requiredArrayValidator()); // invalid while it has no rows
+ * ```
+ */
 export const requiredArrayValidator = (): ValidatorFn => {
   return (control: AbstractControl): ValidationErrors | null => {
     if (!(control instanceof FormArray)) return null;
@@ -12,6 +21,15 @@ export const requiredArrayValidator = (): ValidatorFn => {
   };
 };
 
+/**
+ * @example
+ * ```ts
+ * import { FormArray } from "@angular/forms";
+ * import { minItemsValidator } from "@preforms/angular/core";
+ *
+ * const rows = new FormArray([], minItemsValidator(2));
+ * ```
+ */
 export const minItemsValidator = (min: number): ValidatorFn => {
   return (control: AbstractControl): ValidationErrors | null => {
     if (!(control instanceof FormArray)) return null;
@@ -21,6 +39,15 @@ export const minItemsValidator = (min: number): ValidatorFn => {
   };
 };
 
+/**
+ * @example
+ * ```ts
+ * import { FormArray } from "@angular/forms";
+ * import { maxItemsValidator } from "@preforms/angular/core";
+ *
+ * const rows = new FormArray([], maxItemsValidator(5));
+ * ```
+ */
 export const maxItemsValidator = (max: number): ValidatorFn => {
   return (control: AbstractControl): ValidationErrors | null => {
     if (!(control instanceof FormArray)) return null;
@@ -31,6 +58,15 @@ export const maxItemsValidator = (max: number): ValidatorFn => {
   };
 };
 
+/**
+ * @example
+ * ```ts
+ * import { buildUniqueByErrorMessage } from "@preforms/angular/core";
+ *
+ * buildUniqueByErrorMessage("email"); // a message that names the field
+ * buildUniqueByErrorMessage(["first", "last"], "Already listed");
+ * ```
+ */
 export function buildUniqueByErrorMessage(
   fieldNames: string[] | string,
   message?: string,
@@ -39,6 +75,15 @@ export function buildUniqueByErrorMessage(
   return message || `${fields} must be unique`;
 }
 
+/**
+ * @example
+ * ```ts
+ * import { FormArray } from "@angular/forms";
+ * import { uniqueByValidator } from "@preforms/angular/core";
+ *
+ * const rows = new FormArray([], uniqueByValidator("email", "Each email may appear once"));
+ * ```
+ */
 export function uniqueByValidator(
   fieldKeys: string[] | string,
   message?: string,

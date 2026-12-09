@@ -8,6 +8,17 @@ import { DateField } from "@preforms/ts";
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { DateField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "datepicker".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new DateField({ key: "birthday", label: "Birthday" })];
+ * ```
+ */
 @PreformsElement({ component: "datepicker" })
 @Component({
   selector: "preforms-mat-datepicker",

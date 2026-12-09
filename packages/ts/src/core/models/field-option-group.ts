@@ -9,6 +9,7 @@ import { FieldOption } from "./field-option";
  * @template T - The type of the option values (string, number, or custom type)
  *
  * Usage:
+ * @example
  * ```ts
  * new FieldOptionGroup("Fruits", [
  *   new FieldOption("apple"),

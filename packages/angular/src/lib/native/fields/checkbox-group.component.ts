@@ -6,6 +6,17 @@ import { PreformsElement, FocusedDirective, IconSlotComponent } from "@preforms/
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES } from "./native-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { CheckboxGroup } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "checkbox-group".
+ * const providers = [provideNativeForms()];
+ * const fields = [new CheckboxGroup("toppings", ["Cheese", "Ham"])];
+ * ```
+ */
 @PreformsElement({ component: "checkbox-group" })
 @Component({
   selector: "preforms-checkbox-group",
@@ -38,6 +49,8 @@ import { CHOICE_STYLES } from "./native-styles";
       <span class="preforms-field-live" aria-live="polite">
         @if (error) {
           <small class="preforms-field-error" [id]="errorId">{{ error }}</small>
+        } @else if (checking) {
+          <small class="preforms-field-checking">{{ checkingText }}</small>
         }
       </span>
     </fieldset>

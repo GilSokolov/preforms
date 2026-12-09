@@ -13,6 +13,17 @@ import {
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "input".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new TextField({ key: "name", label: "Name" })];
+ * ```
+ */
 @PreformsElement({ component: "input" })
 @Component({
   selector: "preforms-mat-input",
@@ -37,6 +48,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [preformsAria]="field.aria"
         [attr.step]="field.step"
         [formControl]="control"
+        [readonly]="isReadonly"
         [attr.aria-busy]="busy || null"
         [attr.placeholder]="field.placeholder"
         [attr.autocomplete]="field.autocomplete"

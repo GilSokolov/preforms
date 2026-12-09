@@ -5,6 +5,17 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Checkbox } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "checkbox".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Checkbox({ key: "agree", label: "I agree" })];
+ * ```
+ */
 @PreformsElement({ component: "checkbox" })
 @Component({
   selector: "preforms-mat-checkbox",

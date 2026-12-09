@@ -3,7 +3,7 @@ import { Component, provideZonelessChangeDetection, ViewChild } from "@angular/c
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { Preforms } from "@preforms/angular/core";
-import { Autocomplete, Checkbox, FormElement, Money, Radio, Select, Toggle, Otp, OutputField, Phone, Rating, Submit, TextField } from "@preforms/ts";
+import { Autocomplete, Checkbox, FormElement, Money, NumberField, Textarea, Radio, Select, Toggle, Otp, OutputField, Phone, Rating, Submit, TextField } from "@preforms/ts";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { stripExternalStyles } from "../testing-utils";
 import { MATERIAL_FORM_ELEMENTS } from "./fields";
@@ -209,6 +209,20 @@ describe("material extra fields", () => {
         expect(el.hasAttribute("inert"), sel).toBe(true);
         expect(el.getAttribute("aria-readonly"), sel).toBe("true");
       }
+    });
+
+    it("makes text, textarea, number and date-range inputs readonly (SIG-7)", async () => {
+      const r = await render(
+        [
+          new TextField({ key: "t", label: "T" }),
+          new Textarea({ key: "a", label: "A" } as any),
+          new NumberField({ key: "n", label: "N" } as any),
+        ],
+        true,
+      );
+      const inputs = Array.from(r.el.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea"));
+      expect(inputs.length).toBe(3);
+      for (const input of inputs) expect(input.readOnly, input.id).toBe(true);
     });
 
     it("makes the autocomplete box readonly and leaves editable forms alone", async () => {

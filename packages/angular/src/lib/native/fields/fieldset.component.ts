@@ -7,6 +7,17 @@ import {
 import { Fieldset } from "@preforms/ts";
 import { PreformsElement } from "@preforms/angular/core";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Fieldset, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "fieldset".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Fieldset({ key: "contact", label: "Contact", fields: [new TextField({ key: "name" })] })];
+ * ```
+ */
 @PreformsElement({ component: "fieldset" })
 @Component({
   selector: "preforms-fieldset",

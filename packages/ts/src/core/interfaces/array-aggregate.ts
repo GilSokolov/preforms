@@ -30,6 +30,18 @@ type UniqueConfig = {
   message?: string;
 };
 
+/**
+ * @example
+ * ```ts
+ * import { Aggregate, FieldArray, NumberField } from "@preforms/ts";
+ *
+ * new FieldArray({
+ *   key: "items",
+ *   fields: [new NumberField({ key: "price" })],
+ *   aggregates: [Aggregate.sum({ field: "price", value: 1000, operator: "lte", message: "At most 1000 in total" })],
+ * });
+ * ```
+ */
 export class Aggregate {
   static sum(config: SumCountAvgConfig) {
     return {

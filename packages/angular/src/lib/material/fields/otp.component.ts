@@ -4,7 +4,19 @@ import { MatInputModule } from "@angular/material/input";
 import { OtpFieldBase, PreformsElement } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
-/** A one-time code as one Material box per character; the form sees one string. */
+/**
+ * A one-time code as one Material box per character; the form sees one string.
+ *
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Otp } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "otp".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Otp({ key: "code", label: "Code" })];
+ * ```
+ */
 @PreformsElement({ component: "otp" })
 @Component({
   selector: "preforms-mat-otp",

@@ -26,6 +26,21 @@ export interface TriggerTrace {
   outcome: TriggerOutcome;
 }
 
+/**
+ * @example
+ * ```ts
+ * import { FieldEventType, TriggerEngine, TextField, TriggerAction, type TriggerContext } from "@preforms/ts";
+ *
+ * declare const context: TriggerContext; // the form service implements this
+ *
+ * const engine = new TriggerEngine(context, (entry) => console.log(entry.action, entry.outcome));
+ * const field = new TextField({
+ *   key: "name",
+ *   triggers: [{ on: FieldEventType.CHANGE, do: TriggerAction.UPDATE, target: "greeting", state: { label: "Hi" } }],
+ * });
+ * engine.runFieldTriggers(field.triggers ?? [], { id: field.id, name: "name", type: FieldEventType.CHANGE, value: "Ada" });
+ * ```
+ */
 export class TriggerEngine {
   private firedSet = new Set<string>();
   private debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();

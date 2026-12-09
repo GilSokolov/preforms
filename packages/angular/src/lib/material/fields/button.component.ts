@@ -4,6 +4,17 @@ import { MatButtonAppearance, MatButtonModule } from "@angular/material/button";
 import { FieldButton } from "@preforms/ts";
 import { PreformsElement, BaseFieldComponent, FormService, FocusedDirective } from "@preforms/angular/core";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Submit } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "button".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Submit("Save")];
+ * ```
+ */
 @PreformsElement({ component: "button" })
 @Component({
   selector: "preforms-mat-button",

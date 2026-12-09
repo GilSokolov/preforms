@@ -34,6 +34,7 @@ export interface FieldButtonConfig<T = unknown> extends Omit<
  * Can be used to submit forms, reset values, or trigger custom actions.
  *
  * ## Example
+ * @example
  * ```ts
  * new FieldButton({
  *   key: "saveBtn",

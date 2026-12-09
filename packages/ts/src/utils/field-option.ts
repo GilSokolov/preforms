@@ -11,6 +11,14 @@ import { FieldOptionGroup } from "../core/models/field-option-group";
  *
  * @param option - The option to check
  * @returns true if the option is a group
+ *
+ * @example
+ * ```ts
+ * import { FieldOption, FieldOptionGroup, isOptionGroup } from "@preforms/ts";
+ *
+ * isOptionGroup(new FieldOptionGroup("EU", ["DE", "FR"])); // true
+ * isOptionGroup(new FieldOption("a")); // false
+ * ```
  */
 export function isOptionGroup<T>(
   option: FieldOption<T> | FieldOptionGroup<T> | T,
@@ -61,6 +69,13 @@ export function normalizeOptions<T>(
  * Normalizes one entry of an `options` list. Groups (instances or plain
  * `{ label, options }` objects) become `FieldOptionGroup`s; everything else
  * becomes a `FieldOption`.
+ *
+ * @example
+ * ```ts
+ * import { normalizeOption } from "@preforms/ts";
+ *
+ * const option = normalizeOption({ value: "de", label: "Germany" });
+ * ```
  */
 export function normalizeOption<T>(
   opt: FieldOptionsInput<T>[number],
@@ -89,6 +104,13 @@ export function normalizeOption<T>(
 /**
  * Expands groups into their options, for controls that have no group concept
  * (radio, autocomplete, datalist).
+ *
+ * @example
+ * ```ts
+ * import { flattenOptions, normalizeOptions } from "@preforms/ts";
+ *
+ * const all = flattenOptions(normalizeOptions([{ value: "a", label: "A" }]));
+ * ```
  */
 export function flattenOptions<T>(
   options: readonly (FieldOption<T> | FieldOptionGroup<T>)[] | undefined,
@@ -98,7 +120,17 @@ export function flattenOptions<T>(
   );
 }
 
-/** A plain `{ label, options: [...] }` object (no `value`) is a group. */
+/**
+ * A plain `{ label, options: [...] }` object (no `value`) is a group.
+ *
+ * @example
+ * ```ts
+ * import { isOptionGroupConfig } from "@preforms/ts";
+ *
+ * isOptionGroupConfig({ label: "EU", options: [] }); // true
+ * isOptionGroupConfig({ value: "a", label: "A" }); // false
+ * ```
+ */
 export function isOptionGroupConfig<T>(
   opt: unknown,
 ): opt is FieldOptionGroupConfig<T> {
@@ -111,6 +143,15 @@ export function isOptionGroupConfig<T>(
   );
 }
 
+/**
+ * @example
+ * ```ts
+ * import { isOptionObject } from "@preforms/ts";
+ *
+ * isOptionObject({ value: "a", label: "A" }); // true
+ * isOptionObject("a"); // false
+ * ```
+ */
 export function isOptionObject<T>(
   opt: any,
 ): opt is { value: T; label: string } {

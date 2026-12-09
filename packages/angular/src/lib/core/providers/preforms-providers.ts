@@ -5,6 +5,23 @@ import { FormFactoryService } from "../services/form-factory.service";
 import { FormStateService } from "../services/form-state.service";
 import { PreformsLoadAdapterRegistry } from "../services/preforms-load-adapter-registry";
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms, preformsProviders } from "@preforms/angular/core";
+ *
+ * @Component({
+ *   selector: "app-form",
+ *   imports: [Preforms],
+ *   providers: [preformsProviders()],
+ *   template: `<preforms [fields]="fields" />`,
+ * })
+ * export class FormComponent {
+ *   fields = [];
+ * }
+ * ```
+ */
 export function preformsProviders(): Provider[] {
   return [
     ADVANCED_ELEMENTS,

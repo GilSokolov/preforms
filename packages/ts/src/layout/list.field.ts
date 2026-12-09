@@ -4,6 +4,14 @@ export interface ListConfig extends Partial<FieldDecorative> {
   options: string[];
 }
 
+/**
+ * @example
+ * ```ts
+ * import { List } from "@preforms/ts";
+ *
+ * new List(["One", "Two"]);
+ * ```
+ */
 export class List extends FieldDecorative {
   options: string[];
   constructor(optionsOrConfig: string[] | ListConfig) {

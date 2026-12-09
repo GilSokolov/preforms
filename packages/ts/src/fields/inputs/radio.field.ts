@@ -10,7 +10,7 @@ export interface RadioConfig<T> extends Partial<FormFieldConfig<T>> {
  *
  * Allows single selection from an options array.
  *
- * Example:
+ * @example
  * ```ts
  * new Radio("gender", ["male", "female"]);
  * new Radio("gender", [

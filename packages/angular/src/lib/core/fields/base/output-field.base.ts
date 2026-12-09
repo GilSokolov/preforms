@@ -28,6 +28,17 @@ function isWithin(control: AbstractControl, ancestor: AbstractControl): boolean 
   return false;
 }
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { OutputFieldBase, PreformsElement } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "output" })
+ * @Component({ selector: "app-output", template: `<output>{{ display }}</output>` })
+ * export class MyOutputComponent extends OutputFieldBase {}
+ * ```
+ */
 @Component({ selector: "preforms-output-base", template: `` })
 export abstract class OutputFieldBase
   extends BaseFieldComponent<FormControl, OutputField>

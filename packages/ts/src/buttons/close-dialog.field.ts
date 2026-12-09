@@ -7,10 +7,10 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  * Automatically attaches a trigger to close the target dialog when clicked.
  * `targetId` specifies which dialog to close. If omitted, defaults to current button key.
  *
- * Examples:
+ * @example
  * ```ts
  * new CloseDialog("settingsDialog", "Cancel");
- * new CloseDialog("settingsDialog", { class: "danger" });
+ * new CloseDialog("settingsDialog", { className: "danger" });
  * ```
  */
 export class CloseDialog extends FieldButton {

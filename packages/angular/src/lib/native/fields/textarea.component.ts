@@ -8,6 +8,17 @@ import { CommonModule } from "@angular/common";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Textarea } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "textarea".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Textarea({ key: "bio", label: "About you" })];
+ * ```
+ */
 @PreformsElement({ component: "textarea" })
 @Component({
   selector: "preforms-textarea",

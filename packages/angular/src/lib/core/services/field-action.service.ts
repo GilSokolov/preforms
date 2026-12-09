@@ -8,6 +8,23 @@ export interface FieldActionContext {
   icon?: any; // optional icon metadata
 }
 
+/**
+ * @example
+ * ```ts
+ * import { inject, Injectable } from "@angular/core";
+ * import { AbstractControl } from "@angular/forms";
+ * import { FieldActionService } from "@preforms/angular/core";
+ *
+ * @Injectable()
+ * export class IconClicks {
+ *   private readonly actions = inject(FieldActionService);
+ *
+ *   clear(field: unknown, control: AbstractControl) {
+ *     this.actions.execute("clear", { field, control });
+ *   }
+ * }
+ * ```
+ */
 @Injectable({ providedIn: "root" })
 export class FieldActionService {
   private readonly customActions = inject(PREFORMS_FIELD_ACTIONS, { optional: true });

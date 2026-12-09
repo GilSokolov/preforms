@@ -31,6 +31,7 @@ export interface FieldExternalConfig<T = unknown>
  * validators react to it exactly like any other field's value.
  *
  * ## Example
+ * @example
  * ```ts
  * new FieldExternal({
  *   key: "paymentMethod",

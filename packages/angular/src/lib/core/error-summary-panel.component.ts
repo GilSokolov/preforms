@@ -17,6 +17,21 @@ let nextId = 0;
  * an alert that takes focus when it appears, and each entry is a link that focuses
  * its field (instead of following `#id`), so keyboard and screen-reader users learn
  * the submit failed and where.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { ErrorSummaryPanelComponent } from "@preforms/angular/core";
+ *
+ * @Component({
+ *   selector: "app-errors",
+ *   imports: [ErrorSummaryPanelComponent],
+ *   template: `<preforms-error-summary-panel [errors]="errors" title="Please fix these" />`,
+ * })
+ * export class ErrorsComponent {
+ *   errors = [{ id: "email", label: "Email", message: "is required" }];
+ * }
+ * ```
  */
 @Component({
   selector: "preforms-error-summary-panel",

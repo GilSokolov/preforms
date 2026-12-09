@@ -9,6 +9,17 @@ import {
   PreformsFieldGroupComponent,
 } from "@preforms/angular/core";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Details, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "details".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Details({ key: "more", label: "More", fields: [new TextField({ key: "nickname" })] })];
+ * ```
+ */
 @PreformsElement({ component: "details" })
 @Component({
   selector: "preforms-details",

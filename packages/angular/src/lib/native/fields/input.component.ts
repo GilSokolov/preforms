@@ -9,6 +9,17 @@ import { BaseFieldComponent } from "@preforms/angular/core";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "input".
+ * const providers = [provideNativeForms()];
+ * const fields = [new TextField({ key: "name", label: "Name" })];
+ * ```
+ */
 @PreformsElement({ component: "input" })
 @Component({
   selector: "preforms-input",

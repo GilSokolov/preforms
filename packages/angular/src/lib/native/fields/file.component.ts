@@ -10,6 +10,16 @@ import { CONTROL_STYLES } from "./native-styles";
 /**
  * Native `<input type="file">`. The control holds the chosen `File` (or `File[]` when the field
  * is `multiple`); the chosen names are listed under the input with a Clear button.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { FileField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "file".
+ * const providers = [provideNativeForms()];
+ * const fields = [new FileField({ key: "cv", label: "CV", accept: ".pdf" })];
+ * ```
  */
 @PreformsElement({ component: "file" })
 @Component({

@@ -63,6 +63,14 @@ export interface DateRangeConfig extends Omit<
  * value in parent form: { vacation: { from: "...", to: "..." } }
  */
 
+/**
+ * @example
+ * ```ts
+ * import { DateRange } from "@preforms/ts";
+ *
+ * new DateRange({ key: "stay", label: "Stay" });
+ * ```
+ */
 export class DateRange<T = unknown> extends FieldWrapper<T> {
   override fields: [DateField, DateField];
   constructor(config?: DateRangeConfig) {

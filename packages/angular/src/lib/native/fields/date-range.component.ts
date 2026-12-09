@@ -13,6 +13,16 @@ import {
  * Native date range: a fieldset labelled with the field's label, holding the two child date
  * inputs side by side (stacked when narrow). Each child is an ordinary field, so it keeps its
  * own label, error and ARIA wiring, and the end-after-start check lands on the end date.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { DateRange } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "date-range".
+ * const providers = [provideNativeForms()];
+ * const fields = [new DateRange({ key: "stay", label: "Stay" })];
+ * ```
  */
 @PreformsElement({ component: "date-range" })
 @Component({

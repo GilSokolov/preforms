@@ -9,7 +9,19 @@ import {
 } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
-/** An amount held as a plain decimal string and shown grouped while the box is not focused. */
+/**
+ * An amount held as a plain decimal string and shown grouped while the box is not focused.
+ *
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Money } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "money".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Money({ key: "price", label: "Price", currency: "EUR" })];
+ * ```
+ */
 @PreformsElement({ component: "money" })
 @Component({
   selector: "preforms-mat-money",

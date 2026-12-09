@@ -24,6 +24,28 @@ type IconViewInputs = {
  *
  * This component is the logic: it evaluates `visible` and runs the action on click. The look comes
  * from the `IconView` registered with `PREFORMS_ICON_VIEW`. Without one, nothing is drawn.
+ *
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { AbstractControl } from "@angular/forms";
+ * import { ControlIconsComponent } from "@preforms/angular/core";
+ * import { FormField } from "@preforms/ts";
+ *
+ * @Component({
+ *   selector: "app-input",
+ *   imports: [ControlIconsComponent],
+ *   template: `
+ *     <preforms-control-icons side="left" [field]="field" [control]="control" />
+ *     <input />
+ *     <preforms-control-icons side="right" [field]="field" [control]="control" />
+ *   `,
+ * })
+ * export class InputComponent {
+ *   @Input() field!: FormField<string>;
+ *   @Input() control!: AbstractControl;
+ * }
+ * ```
  */
 @Component({
   selector: "preforms-control-icons",

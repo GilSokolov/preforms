@@ -21,6 +21,17 @@ import {
   PreformsSubmitEvent,
 } from "@preforms/angular/core";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Dialog, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "dialog".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Dialog({ key: "edit", label: "Edit", fields: [new TextField({ key: "note" })] })];
+ * ```
+ */
 @PreformsElement({ component: "dialog" })
 @Component({
   selector: "preforms-mat-dialog",

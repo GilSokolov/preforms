@@ -10,12 +10,33 @@ import { IconView } from "./icon-view";
  */
 export type PreformsSvgIcons = Record<string, readonly string[]>;
 
+/**
+ * @example
+ * ```ts
+ * import { PREFORMS_SVG_ICONS, SvgIconView, PREFORMS_ICON_VIEW } from "@preforms/angular/core";
+ *
+ * const providers = [
+ *   { provide: PREFORMS_ICON_VIEW, useValue: SvgIconView },
+ *   { provide: PREFORMS_SVG_ICONS, useValue: { search: ["M21 21l-4.3-4.3", "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"] } },
+ * ];
+ * ```
+ */
 export const PREFORMS_SVG_ICONS = new InjectionToken<PreformsSvgIcons>("PREFORMS_SVG_ICONS");
 
 /**
  * Draws a name found in `PREFORMS_SVG_ICONS` as an inline SVG; any other name (an emoji, a
  * ligature) is drawn as text, like the native default. No `innerHTML`: only path data from the
  * host app's own map reaches the DOM.
+ *
+ * @example
+ * ```ts
+ * import { PREFORMS_ICON_VIEW, PREFORMS_SVG_ICONS, SvgIconView } from "@preforms/angular/core";
+ *
+ * const providers = [
+ *   { provide: PREFORMS_ICON_VIEW, useValue: SvgIconView },
+ *   { provide: PREFORMS_SVG_ICONS, useValue: { close: ["M18 6L6 18", "M6 6l12 12"] } },
+ * ];
+ * ```
  */
 @Component({
   selector: "preforms-svg-icon-view",

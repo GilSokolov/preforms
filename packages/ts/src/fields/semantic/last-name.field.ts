@@ -7,6 +7,13 @@ import { TextField, TextFieldConfig } from "../inputs/text.field";
  * - Defaults the field key to `"lastName"`
  * - Is required by default
  * - Accepts either a raw string value or a full field configuration
+ *
+ * @example
+ * ```ts
+ * import { LastName } from "@preforms/ts";
+ *
+ * new LastName({ label: "Family name" });
+ * ```
  */
 export class LastName extends TextField {
   /**

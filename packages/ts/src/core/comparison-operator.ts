@@ -1,5 +1,19 @@
 /**
  * ComparisonOperator defines the set of operators available for validation triggers.
+ *
+ * @example
+ * ```ts
+ * import { ComparisonOperator, NumberField } from "@preforms/ts";
+ *
+ * new NumberField({
+ *   key: "age",
+ *   triggers: [{
+ *     on: "change",
+ *     do: "validate",
+ *     validation: { compareTo: "minAge", operator: ComparisonOperator.GTE, message: "Too young" },
+ *   }],
+ * });
+ * ```
  */
 export enum ComparisonOperator {
   /** Equal to */

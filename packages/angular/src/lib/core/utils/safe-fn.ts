@@ -15,6 +15,17 @@ import { evaluateExpression } from "./expression";
  * sandboxed interpreter in `expression.ts`. Only `field` and `icon` are in scope;
  * reading or writing `field.value` is routed to the form control. Assignment is
  * allowed here (`field.value++`, `field.value = null`) because icon actions edit it.
+ *
+ * @example
+ * ```ts
+ * import { FormControl } from "@angular/forms";
+ * import { safeEval } from "@preforms/angular/core";
+ * import { TextField } from "@preforms/ts";
+ *
+ * const field = new TextField({ key: "name", value: "Ada" });
+ * const control = new FormControl("Ada");
+ * safeEval(field, { name: "x", side: "left" }, control, "field.value = null"); // clears the control, not the model
+ * ```
  */
 export function safeEval(
   field: FormField | FieldButton | Select | Link,

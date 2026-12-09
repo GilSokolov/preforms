@@ -10,6 +10,23 @@ import type { FormElement } from "@preforms/ts";
  * ```
  *
  * For a field with several controls (radios, checkboxes) bind it on the first only.
+ *
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { FocusedDirective } from "@preforms/angular/core";
+ * import { FormField } from "@preforms/ts";
+ *
+ * // Focuses the control when a trigger or a failed submit asks for this field.
+ * @Component({
+ *   selector: "app-input",
+ *   imports: [FocusedDirective],
+ *   template: `<input [preformsFocused]="field" />`,
+ * })
+ * export class InputComponent {
+ *   @Input() field!: FormField<string>;
+ * }
+ * ```
  */
 @Directive({
   selector: "[preformsFocused]",

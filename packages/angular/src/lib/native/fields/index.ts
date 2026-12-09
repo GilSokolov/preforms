@@ -24,6 +24,23 @@ import { CheckboxComponent } from "./checkbox.component";
 import { NumberComponent } from "./number.component";
 import { OutputComponent } from "./output.component";
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms } from "@preforms/angular/core";
+ * import { NATIVE_FORM_ELEMENTS } from "@preforms/angular/native";
+ *
+ * @Component({
+ *   imports: [Preforms],
+ *   providers: [NATIVE_FORM_ELEMENTS],
+ *   template: `<preforms [fields]="fields" />`,
+ * })
+ * export class ContactForm {
+ *   fields = [];
+ * }
+ * ```
+ */
 export const NATIVE_FORM_ELEMENTS = [
   CheckboxComponent,
   ToggleComponent,
@@ -54,12 +71,18 @@ export const NATIVE_FORM_ELEMENTS = [
  * application providers; it is the one-line form of listing `NATIVE_FORM_ELEMENTS` by hand.
  *
  * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms } from "@preforms/angular/core";
+ * import { provideNativeForms } from "@preforms/angular/native";
+ *
  * @Component({
  *   imports: [Preforms],
  *   providers: [provideNativeForms()],
  *   template: `<preforms [fields]="fields" />`,
  * })
  * export class LoginComponent {}
+ * ```
  */
 export function provideNativeForms(): Provider[] {
   return [NATIVE_FORM_ELEMENTS, { provide: PREFORMS_ICON_VIEW, useValue: IconViewComponent }];

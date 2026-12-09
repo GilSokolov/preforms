@@ -72,6 +72,23 @@ function copyValue(value: unknown): unknown {
 /** The error key `setServerErrors` uses. */
 const SERVER_ERROR = "server";
 
+/**
+ * @example
+ * ```ts
+ * import { Component, inject } from "@angular/core";
+ * import { FormService } from "@preforms/angular/core";
+ *
+ * // Inside any field component of a <preforms> form:
+ * @Component({ selector: "app-helper", template: "" })
+ * export class HelperComponent {
+ *   private readonly forms = inject(FormService);
+ *
+ *   showAllErrors() {
+ *     this.forms.touchAll();
+ *   }
+ * }
+ * ```
+ */
 @Injectable()
 export class FormService implements TriggerContext {
   formId = `preforms-${crypto.randomUUID()}`;

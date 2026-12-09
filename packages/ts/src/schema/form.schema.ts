@@ -69,6 +69,16 @@ export interface FormSchemaConfig {
  *
  * A headless, framework-agnostic form schema.
  * Responsible for describing form structure, metadata, and behavior.
+ *
+ * @example
+ * ```ts
+ * import { FormSchema, Submit, TextField } from "@preforms/ts";
+ *
+ * const schema = new FormSchema({
+ *   id: "contact",
+ *   fields: [new TextField({ key: "name" }), new Submit("Send")],
+ * });
+ * ```
  */
 export class FormSchema {
   readonly fields: FormElement[];

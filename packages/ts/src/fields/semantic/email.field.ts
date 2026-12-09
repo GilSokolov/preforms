@@ -6,6 +6,14 @@ import { InputField } from "../inputs/input.field";
  *
  * This is a semantic wrapper around {@link InputField} that configures
  * the input type as `"email"` and defaults the field key to `"email"`.
+ *
+ * @example
+ * ```ts
+ * import { Email } from "@preforms/ts";
+ *
+ * new Email(); // required, key "email"
+ * new Email({ label: "Work email", required: false });
+ * ```
  */
 export class Email extends InputField<string> {
   /**

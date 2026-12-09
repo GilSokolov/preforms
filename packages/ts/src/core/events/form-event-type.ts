@@ -7,6 +7,13 @@
  *
  * Enum keys: SCREAMING_SNAKE_CASE
  * Enum values: camelCase strings used in configs and JSON (the old snake_case strings still work, see `canonicalEvent`)
+ *
+ * @example
+ * ```ts
+ * import { FormEventType } from "@preforms/ts";
+ *
+ * const on = FormEventType.SUBMIT;
+ * ```
  */
 export enum FormEventType {
   INIT = "init",

@@ -11,4 +11,17 @@ export interface FormTranslation {
   language?: Signal<unknown> | (() => unknown);
 }
 
+/**
+ * @example
+ * ```ts
+ * import { signal } from "@angular/core";
+ * import { PREFORMS_FORM_TRANSLATION } from "@preforms/angular/core";
+ *
+ * const language = signal("de");
+ * const provider = {
+ *   provide: PREFORMS_FORM_TRANSLATION,
+ *   useValue: { translate: (_key: string, fallback: string) => (language() === "de" ? `de: ${fallback}` : fallback), language },
+ * };
+ * ```
+ */
 export const PREFORMS_FORM_TRANSLATION = new InjectionToken<FormTranslation>("PREFORMS_FORM_TRANSLATION");

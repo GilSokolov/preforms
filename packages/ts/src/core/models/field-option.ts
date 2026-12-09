@@ -6,6 +6,7 @@ import { toTitleCase } from "../../utils";
  * @template T - The type of the option value. Can be a primitive or custom type.
  *
  * Usage examples:
+ * @example
  * ```ts
  * // Primitive string
  * new FieldOption("apple");

@@ -7,7 +7,19 @@ import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { CHOICE_STYLES, TOGGLE_STYLES } from "./native-styles";
 
-/** An on/off switch: a checkbox with the `switch` role, holding a boolean. */
+/**
+ * An on/off switch: a checkbox with the `switch` role, holding a boolean.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Toggle } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "toggle".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Toggle({ key: "notify", label: "Notify me" })];
+ * ```
+ */
 @PreformsElement({ component: "toggle" })
 @Component({
   selector: "preforms-toggle",
@@ -33,6 +45,8 @@ import { CHOICE_STYLES, TOGGLE_STYLES } from "./native-styles";
     <span class="preforms-field-live" aria-live="polite">
       @if (error) {
         <small class="preforms-field-error" [id]="errorId">{{ error }}</small>
+      } @else if (checking) {
+        <small class="preforms-field-checking">{{ checkingText }}</small>
       }
     </span>
   `,

@@ -17,6 +17,18 @@
  * `this`, regular expressions, statements, and named functions.
  */
 
+/**
+ * @example
+ * ```ts
+ * import { ExpressionError } from "@preforms/angular/core";
+ *
+ * try {
+ *   throw new ExpressionError("Unexpected token");
+ * } catch (error) {
+ *   if (error instanceof ExpressionError) console.warn("Bad expression in a form definition:", error.message);
+ * }
+ * ```
+ */
 export class ExpressionError extends Error {
   constructor(message: string) {
     super(message);

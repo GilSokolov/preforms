@@ -27,6 +27,28 @@ function isChoiceControl(target: EventTarget | null): boolean {
   );
 }
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { FormControl, ReactiveFormsModule } from "@angular/forms";
+ * import { BaseFieldComponent, PreformsElement } from "@preforms/angular/core";
+ *
+ * @PreformsElement({ component: "color" })
+ * @Component({
+ *   selector: "app-color-field",
+ *   imports: [ReactiveFormsModule],
+ *   template: `
+ *     <label [for]="field.id">{{ field.label }}</label>
+ *     <input type="color" [id]="field.id" [formControl]="control" [attr.aria-invalid]="error ? true : null" />
+ *     @if (error) {
+ *       <small [id]="errorId">{{ error }}</small>
+ *     }
+ *   `,
+ * })
+ * export class ColorFieldComponent extends BaseFieldComponent<FormControl<string>> {}
+ * ```
+ */
 @Component({
   selector: "preforms-base-field",
   template: ``,
@@ -55,6 +77,14 @@ export class BaseFieldComponent<
   get busy(): boolean {
     return this.formState?.isBusy(this.field.id) ?? false;
   }
+
+  /** True while a `validateAsync` started by a change to this field is in flight. */
+  get checking(): boolean {
+    return this.formState?.isValidating(this.field.id) ?? false;
+  }
+
+  /** What the live region says while `checking`. */
+  readonly checkingText = "Checking…";
 
   /** True when this field cannot be edited: the form is `readonly`, or the field is. */
   get isReadonly(): boolean {

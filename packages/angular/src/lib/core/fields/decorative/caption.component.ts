@@ -3,6 +3,17 @@ import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "..";
 import { Caption } from "@preforms/ts";
 
+/**
+ * @example
+ * ```ts
+ * import { preformsProviders } from "@preforms/angular/core";
+ * import { Caption } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "caption".
+ * const providers = [preformsProviders()];
+ * const fields = [new Caption({ label: "Fields marked * are required" })];
+ * ```
+ */
 @PreformsElement({ component: "caption" })
 @Component({
   selector: "preforms-caption",

@@ -1,8 +1,8 @@
 {
-  "@preforms/ts": 39,
+  "@preforms/ts": 116,
   "@preforms/ts/external": 1,
-  "@preforms/angular/core": 8,
-  "@preforms/angular/native": 0,
-  "@preforms/angular/material": 0,
-  "@preforms/angular/testing": 1
+  "@preforms/angular/core": 87,
+  "@preforms/angular/native": 27,
+  "@preforms/angular/material": 25,
+  "@preforms/angular/testing": 5
 }

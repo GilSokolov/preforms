@@ -17,7 +17,7 @@ export interface AutocompleteConfig extends FormFieldConfig<string> {
 /**
  * Autocomplete allows the user to type freely and see a filtered list of options.
  *
- * Example:
+ * @example
  * ```ts
  * new Autocomplete("country", ["Cyprus", "France", "Germany"]);
  *

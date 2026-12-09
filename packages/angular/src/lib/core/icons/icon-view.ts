@@ -15,6 +15,11 @@ import { Directive, Input } from "@angular/core";
  *   and `commandfor` attributes.
  *
  * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { MatIcon } from "@angular/material/icon";
+ * import { IconView } from "@preforms/angular/core";
+ *
  * @Component({
  *   selector: "app-icon-view",
  *   imports: [MatIcon],
@@ -27,6 +32,7 @@ import { Directive, Input } from "@angular/core";
  *   `,
  * })
  * export class AppIconView extends IconView {}
+ * ```
  */
 @Directive()
 export abstract class IconView {

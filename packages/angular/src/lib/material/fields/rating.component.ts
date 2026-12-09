@@ -6,6 +6,16 @@ import { DESCRIPTION_STYLES } from "./description-styles";
 /**
  * A star rating on real radio buttons, coloured from the Material theme. The value is a whole
  * number or `null`; clicking the chosen star again clears it.
+ *
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Rating } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "rating".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Rating({ key: "stars", label: "Rating" })];
+ * ```
  */
 @PreformsElement({ component: "rating" })
 @Component({

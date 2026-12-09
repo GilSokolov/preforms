@@ -17,6 +17,16 @@ import { DESCRIPTION_STYLES } from "./description-styles";
  * Material file field: a read-only input that shows the chosen names, with a Browse button
  * (and a Clear button once something is chosen) driving a hidden native file input. The control
  * holds the chosen `File` (or `File[]` when the field is `multiple`).
+ *
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { FileField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "file".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new FileField({ key: "cv", label: "CV", accept: ".pdf" })];
+ * ```
  */
 @PreformsElement({ component: "file" })
 @Component({

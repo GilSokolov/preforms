@@ -86,6 +86,13 @@ export type FixedTypeInputConfig<T = any> = Omit<
  * - If an input becomes common, promote it to a dedicated field class
  *
  * @template T The value type of the field
+ *
+ * @example
+ * ```ts
+ * import { InputField } from "@preforms/ts";
+ *
+ * new InputField({ key: "website", label: "Website", type: "url", required: true });
+ * ```
  */
 export class InputField<T = any> extends FormField<T> {
   override type: string;

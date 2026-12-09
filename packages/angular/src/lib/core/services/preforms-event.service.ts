@@ -3,6 +3,22 @@ import { FieldEventData } from "@preforms/ts";
 import { Observable, Subject, Subscription } from "rxjs";
 import { EVENT_METADATA } from "../decorators/base-events";
 
+/**
+ * @example
+ * ```ts
+ * import { inject, Injectable } from "@angular/core";
+ * import { PreformsEventService } from "@preforms/angular/core";
+ *
+ * @Injectable()
+ * export class Audit {
+ *   private readonly events = inject(PreformsEventService);
+ *
+ *   start() {
+ *     return this.events.subscribe("submit", (payload) => console.log("submitted", payload));
+ *   }
+ * }
+ * ```
+ */
 @Injectable()
 export class PreformsEventService {
   private subjects = new Map<string, Subject<any>>();

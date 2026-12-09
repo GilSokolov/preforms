@@ -9,6 +9,17 @@ import { Textarea } from "@preforms/ts";
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Textarea } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "textarea".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Textarea({ key: "bio", label: "About you" })];
+ * ```
+ */
 @PreformsElement({ component: "textarea" })
 @Component({
   selector: "preforms-mat-textarea",
@@ -26,6 +37,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [id]="field.key"
         [attr.rows]="field.rows"
         [formControl]="control"
+        [readonly]="isReadonly"
         [attr.aria-busy]="busy || null"
         [attr.placeholder]="field.placeholder"
       ></textarea>

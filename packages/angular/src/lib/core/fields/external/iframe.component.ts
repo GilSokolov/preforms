@@ -6,6 +6,17 @@ import { Iframe } from "@preforms/ts/external";
 import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "../base";
 
+/**
+ * @example
+ * ```ts
+ * import { EXTERNAL_FORM_ELEMENTS } from "@preforms/angular/core";
+ * import { Iframe } from "@preforms/ts/external";
+ *
+ * // Draws every field whose `component` is "iframe".
+ * const providers = [EXTERNAL_FORM_ELEMENTS];
+ * const fields = [new Iframe({ src: "https://example.com/terms", messageOrigin: "https://example.com" })];
+ * ```
+ */
 @PreformsElement({ component: "iframe" })
 @Component({
   selector: "preforms-iframe",

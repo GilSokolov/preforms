@@ -12,6 +12,17 @@ const CHOICE_GROUP_STYLES = `
 .preforms-choice-group > legend { padding: 0; }
 `;
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { CheckboxGroup } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "checkbox-group".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new CheckboxGroup("toppings", ["Cheese", "Ham"])];
+ * ```
+ */
 @PreformsElement({ component: "checkbox-group" })
 @Component({
   selector: "preforms-mat-checkbox-group",

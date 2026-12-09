@@ -8,9 +8,9 @@ import { FixedTypeInputConfig } from "./input.field";
  * - Toggle → enable/disable, on/off
  * - Checkbox → accept/confirm
  *
- * Examples:
+ * @example
  * ```ts
- * new Toggle("enableNotifications", setting?.enableNotifications);
+ * new Toggle("enableNotifications", true);
  *
  * new Toggle({
  *   key: "darkMode",

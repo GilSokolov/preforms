@@ -9,6 +9,29 @@ export interface FieldEventOptions {
 }
 
 // Decorator to bind methods to form field events
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms, PreformsEventService, FieldEvent } from "@preforms/angular/core";
+ * import { FieldEventData, FieldEventType } from "@preforms/ts";
+ *
+ * @Component({
+ *   selector: "app-signup",
+ *   imports: [Preforms],
+ *   providers: [PreformsEventService],
+ *   template: `<preforms [fields]="fields" />`,
+ * })
+ * export class Signup {
+ *   fields = [];
+ *
+ *   @FieldEvent({ type: FieldEventType.CHANGE, field: "email" })
+ *   onEmailChange(event: FieldEventData) {
+ *     console.log(event.value);
+ *   }
+ * }
+ * ```
+ */
 export function FieldEvent(options: FieldEventOptions) {
   const key = `form-field:event:keys`;
   const eventNames = Array.isArray(options.field)

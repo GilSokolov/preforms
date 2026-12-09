@@ -15,6 +15,26 @@ import { FieldEventData, FormElement } from "@preforms/ts";
 import { BaseFieldComponent } from "./fields/base/base-field.component";
 import { PreformsLoaderService } from "./services/preforms-loader.service";
 
+/**
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { AbstractControl } from "@angular/forms";
+ * import { PreformsFieldComponent } from "@preforms/angular/core";
+ * import { FormElement } from "@preforms/ts";
+ *
+ * // Draws one field with the component registered for its `component` name.
+ * @Component({
+ *   selector: "app-one-field",
+ *   imports: [PreformsFieldComponent],
+ *   template: `<preforms-field [field]="field" [control]="control" />`,
+ * })
+ * export class OneFieldComponent {
+ *   @Input() field!: FormElement;
+ *   @Input() control!: AbstractControl;
+ * }
+ * ```
+ */
 @Component({
   selector: "preforms-field",
   template: "",

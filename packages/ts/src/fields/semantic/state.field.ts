@@ -7,6 +7,13 @@ import { TextField, TextFieldConfig } from "../inputs/text.field";
  * - Defaults the field key to `"state"`
  * - Is optional by default
  * - Accepts either a raw string value or a full field configuration
+ *
+ * @example
+ * ```ts
+ * import { State } from "@preforms/ts";
+ *
+ * new State({ label: "State" });
+ * ```
  */
 export class State extends TextField {
   /**

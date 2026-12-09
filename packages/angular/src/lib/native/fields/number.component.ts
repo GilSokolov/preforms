@@ -9,6 +9,17 @@ import { BaseFieldComponent } from "@preforms/angular/core";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
 import { CONTROL_STYLES } from "./native-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { NumberField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "number".
+ * const providers = [provideNativeForms()];
+ * const fields = [new NumberField({ key: "age", label: "Age" })];
+ * ```
+ */
 @PreformsElement({ component: "number" })
 @Component({
   selector: "preforms-number",

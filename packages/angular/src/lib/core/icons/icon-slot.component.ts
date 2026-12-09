@@ -14,6 +14,22 @@ import { PREFORMS_ICON_VIEW } from "../tokens";
  * action, no `visible`, no expressions. The look comes from the `IconView` registered with
  * `PREFORMS_ICON_VIEW`. The gap beside the text is `--preforms-icon-gap` (default `0.35em`). The host element is yours and the component adds none of its own, so a
  * field with no icons renders exactly its text.
+ *
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { IconSlotComponent } from "@preforms/angular/core";
+ * import { FormField } from "@preforms/ts";
+ *
+ * @Component({
+ *   selector: "app-hint",
+ *   imports: [IconSlotComponent],
+ *   template: `<small preformsIconSlot="hint" [field]="field">{{ field.hint }}</small>`,
+ * })
+ * export class HintComponent {
+ *   @Input() field!: FormField<string>;
+ * }
+ * ```
  */
 @Component({
   // An attribute on the host's own element, so it cannot be an element selector.

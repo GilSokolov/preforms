@@ -13,6 +13,17 @@ import { flattenOptions, InputField } from "@preforms/ts";
 import { IconSlotComponent } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Autocomplete } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "autocomplete".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Autocomplete("country", ["Germany", "France"], { label: "Country" })];
+ * ```
+ */
 @PreformsElement({ component: "autocomplete" })
 @Component({
   selector: "preforms-mat-autocomplete",

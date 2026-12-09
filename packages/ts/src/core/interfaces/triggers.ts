@@ -41,6 +41,16 @@ export type ConditionValue<T> =
  * Actions that can be performed when a trigger fires.
  * Enum keys are SCREAMING_SNAKE_CASE for developer clarity.
  * Enum values are camelCase strings used in configs and JSON (the old snake_case strings still work, see `canonicalAction`).
+ *
+ * @example
+ * ```ts
+ * import { FieldEventType, TextField, TriggerAction } from "@preforms/ts";
+ *
+ * new TextField({
+ *   key: "code",
+ *   triggers: [{ on: FieldEventType.CHANGE, do: TriggerAction.VALIDATE_ASYNC, fetchUrl: "/api/check/$value" }],
+ * });
+ * ```
  */
 export enum TriggerAction {
   UPDATE = "update",

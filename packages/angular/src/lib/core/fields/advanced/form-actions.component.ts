@@ -9,6 +9,16 @@ import { PreformsElement } from "../../decorators";
 /**
  * A form's action buttons, drawn at the inline end in DOM order. The only
  * styling hook is the `preforms-form-actions` class and `--preforms-form-actions-gap`.
+ *
+ * @example
+ * ```ts
+ * import { preformsProviders } from "@preforms/angular/core";
+ * import { FormActions, Reset, Submit } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "form-actions": a row of buttons.
+ * const providers = [preformsProviders()];
+ * const fields = [new FormActions({ key: "actions", fields: [new Submit("Save"), new Reset("Clear")] })];
+ * ```
  */
 @PreformsElement({ component: "form-actions" })
 @Component({

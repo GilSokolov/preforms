@@ -8,6 +8,17 @@ import {
 
 import { Details } from "@preforms/ts";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Details, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "details".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Details({ key: "more", label: "More", fields: [new TextField({ key: "nickname" })] })];
+ * ```
+ */
 @PreformsElement({ component: "details" })
 @Component({
   selector: "preforms-mat-details",

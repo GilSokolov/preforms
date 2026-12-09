@@ -10,7 +10,19 @@ import {
 } from "@preforms/angular/core";
 import { DESCRIPTION_STYLES } from "./description-styles";
 
-/** A country picker and a number box that the form sees as one E.164 string. */
+/**
+ * A country picker and a number box that the form sees as one E.164 string.
+ *
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Phone } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "phone".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Phone({ key: "mobile", label: "Mobile" })];
+ * ```
+ */
 @PreformsElement({ component: "phone" })
 @Component({
   selector: "preforms-mat-phone",

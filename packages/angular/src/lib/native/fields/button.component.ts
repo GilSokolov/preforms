@@ -8,6 +8,17 @@ import {
 } from "@preforms/angular/core";
 import { FieldButton } from "@preforms/ts";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Submit } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "button".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Submit("Save")];
+ * ```
+ */
 @PreformsElement({ component: "button" })
 @Component({
   selector: "preforms-button",

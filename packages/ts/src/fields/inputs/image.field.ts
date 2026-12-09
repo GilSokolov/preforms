@@ -75,6 +75,13 @@ export interface ImageFieldConfig extends Omit<FormFieldConfig<Coordinates>, "co
  * ```
  *
  * @param config - Configuration options for the image field.
+ *
+ * @example
+ * ```ts
+ * import { ImageField } from "@preforms/ts";
+ *
+ * new ImageField({ key: "location", label: "Pick a spot", src: "/map.png" });
+ * ```
  */
 export class ImageField extends InputField<Coordinates> {
   alt?: string;

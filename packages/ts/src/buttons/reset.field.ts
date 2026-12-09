@@ -6,11 +6,11 @@ import { FieldButton, FieldButtonConfig } from "../core/models/field-button";
  * Can be instantiated with a label string or full config.
  * Defaults to `type="reset"` and label `"Reset"`.
  *
- * Examples:
+ * @example
  * ```ts
  * new Reset(); // label: "Reset"
  * new Reset("Clear"); // label: "Clear"
- * new Reset({ key: "resetBtn", class: "secondary" });
+ * new Reset({ key: "resetBtn", className: "secondary" });
  * ```
  */
 export class Reset extends FieldButton {

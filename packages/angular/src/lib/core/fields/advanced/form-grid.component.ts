@@ -6,6 +6,17 @@ import { FormGrid } from "@preforms/ts";
 import { PreformsElement } from "../../decorators";
 import { BaseFieldComponent } from "../base/base-field.component";
 
+/**
+ * @example
+ * ```ts
+ * import { preformsProviders } from "@preforms/angular/core";
+ * import { FormGrid, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "form-grid".
+ * const providers = [preformsProviders()];
+ * const fields = [new FormGrid({ key: "grid", fields: [new TextField({ key: "a" }), new TextField({ key: "b" })] })];
+ * ```
+ */
 @PreformsElement({ component: "form-grid" })
 @Component({
   selector: "preforms-form-grid",

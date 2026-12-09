@@ -24,6 +24,23 @@ import { MatSelectComponent } from "./select.component";
 import { MatTextareaComponent } from "./textarea.component";
 import { MatToggleComponent } from "./toggle.component";
 
+/**
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms } from "@preforms/angular/core";
+ * import { MATERIAL_FORM_ELEMENTS } from "@preforms/angular/material";
+ *
+ * @Component({
+ *   imports: [Preforms],
+ *   providers: [MATERIAL_FORM_ELEMENTS],
+ *   template: `<preforms [fields]="fields" />`,
+ * })
+ * export class ContactForm {
+ *   fields = [];
+ * }
+ * ```
+ */
 export const MATERIAL_FORM_ELEMENTS = [
   MatDialogComponent,
   MatButtonComponent,
@@ -54,12 +71,18 @@ export const MATERIAL_FORM_ELEMENTS = [
  * application providers; it is the one-line form of listing `MATERIAL_FORM_ELEMENTS` by hand.
  *
  * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { Preforms } from "@preforms/angular/core";
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ *
  * @Component({
  *   imports: [Preforms],
  *   providers: [provideMaterialForms()],
  *   template: `<preforms [fields]="fields" />`,
  * })
  * export class LoginComponent {}
+ * ```
  */
 export function provideMaterialForms(): Provider[] {
   return [MATERIAL_FORM_ELEMENTS, { provide: PREFORMS_ICON_VIEW, useValue: MatIconViewComponent }];

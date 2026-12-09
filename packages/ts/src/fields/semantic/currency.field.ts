@@ -70,6 +70,13 @@ export interface CurrencyConfig extends TextFieldConfig {
  *   labelFormat: "symbol-code",
  * });
  * ```
+ *
+ * @example
+ * ```ts
+ * import { Currency } from "@preforms/ts";
+ *
+ * new Currency({ key: "currency", value: "EUR" });
+ * ```
  */
 export class Currency extends Select<string> {
   constructor(config: CurrencyConfig = {}) {

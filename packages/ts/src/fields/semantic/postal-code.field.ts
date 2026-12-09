@@ -7,6 +7,13 @@ import { TextField, TextFieldConfig } from "../inputs/text.field";
  * - Defaults the field key to `"postalCode"`
  * - Is required by default
  * - Accepts either a raw string value or a full field configuration
+ *
+ * @example
+ * ```ts
+ * import { PostalCode } from "@preforms/ts";
+ *
+ * new PostalCode({ label: "ZIP code" });
+ * ```
  */
 export class PostalCode extends TextField {
   /**

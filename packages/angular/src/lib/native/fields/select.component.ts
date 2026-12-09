@@ -15,6 +15,16 @@ import { CONTROL_STYLES } from "./native-styles";
  * attribute being present, so a binding would hand every single select the
  * multiple accessor and turn its value into a one-element array. Hence the two
  * branches below: one carries a static `multiple`, the other carries none.
+ *
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Select } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "select".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Select("color", ["Red", "Blue"])];
+ * ```
  */
 @PreformsElement({ component: "select" })
 @Component({

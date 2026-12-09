@@ -50,7 +50,16 @@ export interface ValidateFormOptions {
   json?: boolean;
 }
 
-/** Component names the shipped renderers (and the captcha and value-control entries) draw. */
+/**
+ * Component names the shipped renderers (and the captcha and value-control entries) draw.
+ *
+ * @example
+ * ```ts
+ * import { BUILT_IN_COMPONENTS } from "@preforms/ts";
+ *
+ * const known = BUILT_IN_COMPONENTS.includes("input"); // true
+ * ```
+ */
 export const BUILT_IN_COMPONENTS: readonly string[] = [
   "array",
   "autocomplete",

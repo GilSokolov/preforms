@@ -1,5 +1,13 @@
 import type { FetchProjection, FormElement } from "../core";
 
+/**
+ * @example
+ * ```ts
+ * import { getValue } from "@preforms/ts";
+ *
+ * getValue({ user: { emails: ["a@b.c"] } }, "user.emails[0]"); // "a@b.c"
+ * ```
+ */
 export const getValue = (obj: any, path: string): any =>
   path
     .replace(/\[(\d+)\]/g, ".$1")
@@ -7,6 +15,18 @@ export const getValue = (obj: any, path: string): any =>
     .filter(Boolean)
     .reduce((o, key) => o?.[key], obj);
 
+/**
+ * @example
+ * ```ts
+ * import { fetchProjection } from "@preforms/ts";
+ *
+ * const patch = fetchProjection({ countries: [{ code: "DE", name: "Germany" }] }, {
+ *   source: "countries",
+ *   target: "options",
+ *   select: { value: "code", label: "name" },
+ * });
+ * ```
+ */
 export function fetchProjection(
   source: any,
   config: FetchProjection,

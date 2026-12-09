@@ -6,6 +6,17 @@ import { FormRow } from "@preforms/ts";
 import { BaseFieldComponent } from "../base/base-field.component";
 import { PreformsElement } from "../../decorators";
 
+/**
+ * @example
+ * ```ts
+ * import { preformsProviders } from "@preforms/angular/core";
+ * import { FormRow, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "form-row": its children sit side by side.
+ * const providers = [preformsProviders()];
+ * const fields = [new FormRow({ key: "name", fields: [new TextField({ key: "first" }), new TextField({ key: "last" })] })];
+ * ```
+ */
 @PreformsElement({ component: "form-row" })
 @Component({
   selector: "preforms-form-row",

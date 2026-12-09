@@ -6,6 +6,17 @@ import { BaseFieldComponent } from "@preforms/angular/core";
 import { flattenOptions, Radio } from "@preforms/ts";
 import { CHOICE_STYLES } from "./native-styles";
 
+/**
+ * @example
+ * ```ts
+ * import { provideNativeForms } from "@preforms/angular/native";
+ * import { Radio } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "radio".
+ * const providers = [provideNativeForms()];
+ * const fields = [new Radio("size", ["S", "M", "L"])];
+ * ```
+ */
 @PreformsElement({ component: "radio" })
 @Component({
   selector: "preforms-radio",
@@ -43,6 +54,8 @@ import { CHOICE_STYLES } from "./native-styles";
         <small class="preforms-field-error" [id]="errorId">
           {{ error }}
         </small>
+      } @else if (checking) {
+        <small class="preforms-field-checking">{{ checkingText }}</small>
       }
     </span>
     </fieldset>

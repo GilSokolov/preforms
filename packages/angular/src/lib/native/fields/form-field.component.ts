@@ -9,6 +9,30 @@ import { FORM_FIELD_STYLES } from "./native-styles";
 /** Announced in the field's live region while a `validateAsync` check is in flight. */
 const DEFAULT_CHECKING_MESSAGE = "Checking…";
 
+/**
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { AbstractControl } from "@angular/forms";
+ * import { FormField } from "@preforms/ts";
+ * import { FORM_FIELD_IMPORTS } from "@preforms/angular/native";
+ *
+ * // A custom native field wraps its control in the same label, hint and live region.
+ * @Component({
+ *   selector: "app-color-field",
+ *   imports: [FORM_FIELD_IMPORTS],
+ *   template: `
+ *     <preforms-form-field [field]="field" [control]="control">
+ *       <input type="color" [id]="field.id" [value]="control.value" />
+ *     </preforms-form-field>
+ *   `,
+ * })
+ * export class ColorFieldComponent {
+ *   @Input() field!: FormField<string>;
+ *   @Input() control!: AbstractControl;
+ * }
+ * ```
+ */
 @Component({
   selector: "preforms-form-field",
   styles: FORM_FIELD_STYLES,
@@ -100,6 +124,30 @@ const warnedUnnamed = new Set<string>();
  *
  * A form author's `aria` config wins: their `aria-invalid` is used as given, and
  * their `aria-describedby` ids stay in front of ours.
+ *
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { FormControl, ReactiveFormsModule } from "@angular/forms";
+ * import { FormField } from "@preforms/ts";
+ * import { FORM_FIELD_IMPORTS } from "@preforms/angular/native";
+ *
+ * // On a control with [formControl] inside <preforms-form-field>, the directive sets
+ * // aria-invalid, aria-describedby and aria-busy.
+ * @Component({
+ *   selector: "app-text-field",
+ *   imports: [ReactiveFormsModule, FORM_FIELD_IMPORTS],
+ *   template: `
+ *     <preforms-form-field [field]="field" [control]="control">
+ *       <input [formControl]="control" [id]="field.id" />
+ *     </preforms-form-field>
+ *   `,
+ * })
+ * export class TextFieldComponent {
+ *   @Input() field!: FormField<string>;
+ *   @Input() control!: FormControl;
+ * }
+ * ```
  */
 @Directive({
   // Attaches to the native controls that carry a `formControl`, so it cannot be prefixed.
@@ -151,5 +199,23 @@ export class FieldAriaDirective implements OnInit {
   }
 }
 
-/** What a native field template imports to use the wrapper with its ARIA wiring. */
+/**
+ * What a native field template imports to use the wrapper with its ARIA wiring.
+ *
+ * @example
+ * ```ts
+ * import { Component } from "@angular/core";
+ * import { FORM_FIELD_IMPORTS } from "@preforms/angular/native";
+ *
+ * @Component({
+ *   selector: "app-wrapped",
+ *   imports: [FORM_FIELD_IMPORTS],
+ *   template: `<preforms-form-field [field]="field" [control]="control">...</preforms-form-field>`,
+ * })
+ * export class WrappedComponent {
+ *   field: any;
+ *   control: any;
+ * }
+ * ```
+ */
 export const FORM_FIELD_IMPORTS = [FormFieldComponent, FieldAriaDirective] as const;

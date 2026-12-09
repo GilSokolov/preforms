@@ -10,6 +10,17 @@ import { Fieldset } from "@preforms/ts";
 
 import { MatCardModule } from "@angular/material/card";
 
+/**
+ * @example
+ * ```ts
+ * import { provideMaterialForms } from "@preforms/angular/material";
+ * import { Fieldset, TextField } from "@preforms/ts";
+ *
+ * // Draws every field whose `component` is "fieldset".
+ * const providers = [provideMaterialForms()];
+ * const fields = [new Fieldset({ key: "contact", label: "Contact", fields: [new TextField({ key: "name" })] })];
+ * ```
+ */
 @PreformsElement({ component: "fieldset" })
 @Component({
   selector: "preforms-mat-fieldset",

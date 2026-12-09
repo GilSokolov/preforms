@@ -57,6 +57,13 @@ export interface FileFieldConfig extends Omit<FormFieldConfig<FileFieldValue>, "
  * ```
  *
  * @param config - Configuration options for the file field.
+ *
+ * @example
+ * ```ts
+ * import { FileField } from "@preforms/ts";
+ *
+ * new FileField({ key: "cv", label: "CV", accept: ".pdf", maxSize: 2_000_000 });
+ * ```
  */
 export class FileField extends FormField<FileFieldValue> {
   accept?: string;

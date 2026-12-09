@@ -20,7 +20,7 @@ export interface CheckboxGroupConfig<T> extends Partial<
  *
  * Easy setup with string array or FieldOption[]
  *
- * Example:
+ * @example
  * ```ts
  * new CheckboxGroup("interests", ["music", "sports"], ["music"]);
  * new CheckboxGroup("interests", [new FieldOption(1, "Music")]);

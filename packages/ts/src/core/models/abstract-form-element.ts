@@ -4,6 +4,17 @@ import { FieldErrors } from "../interfaces/field-error";
 import { FieldKind } from "../interfaces/field-kind";
 import { FieldTrigger } from "../interfaces/triggers";
 
+/**
+ * @example
+ * ```ts
+ * import { AbstractFormElement } from "@preforms/ts";
+ *
+ * // Every field model (TextField, Select, FieldArray, Submit...) extends this class.
+ * function describe(element: AbstractFormElement): string {
+ *   return `${element.component}:${element.id}`;
+ * }
+ * ```
+ */
 export abstract class AbstractFormElement<T = unknown> {
   abstract readonly kind: FieldKind;
   /** Immutable identity */

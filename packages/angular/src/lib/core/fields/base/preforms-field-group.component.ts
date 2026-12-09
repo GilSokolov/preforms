@@ -7,6 +7,26 @@ import {
 import { FormElement } from "@preforms/ts";
 import { PreformsFieldComponent } from "../../preforms-field.component";
 
+/**
+ * @example
+ * ```ts
+ * import { Component, Input } from "@angular/core";
+ * import { AbstractControl } from "@angular/forms";
+ * import { PreformsFieldGroupComponent } from "@preforms/angular/core";
+ * import { FormElement } from "@preforms/ts";
+ *
+ * // A container component draws its children with this.
+ * @Component({
+ *   selector: "app-card",
+ *   imports: [PreformsFieldGroupComponent],
+ *   template: `<preforms-field-group [fields]="fields" [control]="control" />`,
+ * })
+ * export class CardComponent {
+ *   @Input() fields: FormElement[] = [];
+ *   @Input() control!: AbstractControl;
+ * }
+ * ```
+ */
 @Component({
   selector: "preforms-field-group",
   host: {
