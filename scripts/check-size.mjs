@@ -61,7 +61,7 @@ const allowed = {
   "preforms-angular-material.mjs": ["@preforms/angular/core"],
 };
 for (const [file, may] of Object.entries(allowed)) {
-  const source = readFileSync(dist + file, "utf8");
+  const source = readFileSync(dist + file, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""); // comments hold @example imports
   const imports = [...new Set([...source.matchAll(/(?:from|import)\s*\(?\s*['"](@preforms\/[^'"]+)['"]/g)].map((m) => m[1]))];
   const extra = imports.filter((name) => name !== "@preforms/ts" && !may.includes(name));
   failed ||= extra.length > 0;
