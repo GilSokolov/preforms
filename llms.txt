@@ -1,0 +1,29 @@
+# Preforms
+
+> Preforms is a form engine for Angular where a form is data: fields carry their own validation, triggers (an event plus an action) and options, and the whole definition can be plain JSON that a server or a model writes. `@preforms/ts` holds the field models, triggers and JSON Schemas; `@preforms/angular` renders them with native or Material components.
+
+To write a working form from scratch, read llms-full.txt (one file with everything below) or the cheatsheet and field examples. Write plain JSON, run it through `validateForm` and fix what it reports, then `normalizeForm` it before rendering.
+
+## Docs
+
+- [Cheatsheet](https://github.com/GilSokolov/preforms/blob/main/packages/ts/CHEATSHEET.md): Every component, trigger action, event and operator on one page
+- [Field examples](https://github.com/GilSokolov/preforms/blob/main/docs/field-examples.md): A minimal JSON field for each built-in component
+- [Concepts](https://github.com/GilSokolov/preforms/blob/main/docs/concepts.md): Fields, triggers, projections and aggregates, and how they connect
+- [Cookbook](https://github.com/GilSokolov/preforms/blob/main/docs/cookbook.md): Thirteen recipes in TypeScript: login, signup, dependent selects, server JSON, autosave
+- [Cookbook in JSON](https://github.com/GilSokolov/preforms/blob/main/docs/cookbook-json.md): The same recipes as plain JSON forms, ready to paste or send
+- [The repair loop](https://github.com/GilSokolov/preforms/blob/main/docs/repair-loop.md): Check a model-written form with validateForm and ask again
+- [Generate a form](https://github.com/GilSokolov/preforms/blob/main/docs/generate-form.md): Prompt, strict schema and repair loop: from a description to a valid form
+- [Security and the trust model](https://github.com/GilSokolov/preforms/blob/main/docs/security.md): What a form from a model can and cannot do
+- [Field matrix](https://github.com/GilSokolov/preforms/blob/main/docs/field-matrix.md): Which renderer draws which component
+
+## Schemas
+
+- [Strict form schema](https://unpkg.com/@preforms/ts/schema/form.strict.schema.json): closed objects, one definition per built-in component; use it for a structured-output call
+- [Permissive form schema](https://unpkg.com/@preforms/ts/schema/form.schema.json): also describes custom components
+
+## Optional
+
+- [Everything above in one file](https://preforms.dev/llms-full.txt)
+- [README](https://github.com/GilSokolov/preforms/blob/main/README.md): install, quick start, comparison with Reactive Forms, Formly and Signal Forms
+- [Public API surface](https://github.com/GilSokolov/preforms/blob/main/docs/api-surface.md)
+- [Source](https://github.com/GilSokolov/preforms)

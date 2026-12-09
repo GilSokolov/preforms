@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preforms.dev/sitemap.xml
