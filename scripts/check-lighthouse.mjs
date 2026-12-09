@@ -1,6 +1,7 @@
 // SEO-9: serve the built example app and fail when the Lighthouse SEO score of a
 // page drops below 100. Run `pnpm --dir example-app build` first, then
-// `pnpm lighthouse`. Chrome comes from CHROME_PATH or from Playwright's chromium.
+// `pnpm lighthouse`. Chrome comes from CHROME_PATH; in CI the runner's own Chrome is used;
+// otherwise Playwright's chromium.
 import { createServer } from "node:http";
 import { readFile, stat, mkdtemp, rm } from "node:fs/promises";
 import { spawn } from "node:child_process";
@@ -42,7 +43,7 @@ await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const dir = await mkdtemp(join(tmpdir(), "lh-"));
-const chrome = process.env.CHROME_PATH ?? chromium.executablePath();
+const chrome = process.env.CHROME_PATH ?? (process.env.CI ? undefined : chromium.executablePath());
 let failed = false;
 for (const page of PAGES) {
   const out = join(dir, "report.json");
@@ -50,8 +51,8 @@ for (const page of PAGES) {
     "pnpm",
     ["dlx", "lighthouse@13", base + page, "--output=json", `--output-path=${out}`,
       "--only-categories=" + Object.keys(CATEGORIES).join(","),
-      "--chrome-flags=--headless=new --no-sandbox", "--quiet"],
-    { stdio: ["ignore", "ignore", "inherit"], shell: true, env: { ...process.env, CHROME_PATH: chrome } },
+      "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage", "--quiet"],
+    { stdio: ["ignore", "ignore", "inherit"], shell: true, env: { ...process.env, ...(chrome ? { CHROME_PATH: chrome } : {}) } },
   ).on("exit", done));
   if (status !== 0) { console.error(`lighthouse failed on ${page}`); failed = true; continue; }
   const report = JSON.parse(await readFile(out, "utf8"));
