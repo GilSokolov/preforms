@@ -7,7 +7,7 @@
     "build": "npm run sync:examples && ng build && node scripts/build-sitemap.mjs",
     "watch": "npm run sync:examples && ng build --watch --configuration development",
     "test": "npm run sync:examples && ng test",
-    "sync:examples": "node scripts/copy-to-txt.js && node ../scripts/build-llms.mjs",
+    "sync:examples": "node scripts/copy-to-txt.js && node ../scripts/build-llms.mjs && node scripts/build-guides.mjs",
     "serve:ssr:example-app": "node dist/example-app/server/server.mjs",
     "deploy:docs": "npx angular-cli-ghpages --cname=preforms.dev --dir=dist/example-app/browser"
   },

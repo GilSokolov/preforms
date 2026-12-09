@@ -9,7 +9,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
 const ROOT = resolve("example-app/dist/example-app/browser");
-const PAGES = ["/", "/examples/basic-form", "/examples/common-fields"];
+const PAGES = ["/", "/examples/basic-form", "/examples/common-fields", "/guides/migrating-from-formly"];
 const CATEGORIES = { seo: 100, accessibility: 95 };
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",

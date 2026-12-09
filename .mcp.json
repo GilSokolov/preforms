@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "preforms": {
+      "command": "node",
+      "args": ["packages/mcp/bin/preforms-mcp.js"]
+    }
+  }
+}

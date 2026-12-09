@@ -1,5 +1,6 @@
 import { ResolveFn } from '@angular/router';
 import { EXAMPLES } from './examples';
+import { GUIDES } from './guides.generated';
 
 export const SITE = 'https://preforms.dev';
 export const SITE_NAME = 'Preforms';
@@ -34,6 +35,16 @@ export function summary(markdown: string, max = 160): string {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…';
 }
 
+export const GUIDES_TITLE = `Guides | ${SITE_NAME}`;
+
+const guideOf = (id: string | null | undefined) => GUIDES.find((g) => g.id === id);
+
+/** Route `title` for `guides/:id`. */
+export const guideTitle: ResolveFn<string> = (route) => {
+  const guide = guideOf(route.paramMap.get('id'));
+  return guide ? `${guide.title} | ${SITE_NAME}` : `Guide not found | ${SITE_NAME}`;
+};
+
 /** The example behind `/examples/:id`, or undefined for an unknown id. */
 const exampleOf = (id: string | null | undefined) => EXAMPLES.find((e) => e.id === id);
 
@@ -54,6 +65,18 @@ export function pageMetaFor(url: string): PageMeta {
       description: summary(example.description),
       path: `/examples/${example.id}/`,
     };
+  }
+  const g = /^\/guides\/([^/]+)\/?$/.exec(path);
+  const guide = g ? guideOf(decodeURIComponent(g[1])) : undefined;
+  if (guide) {
+    return {
+      title: `${guide.title} | ${SITE_NAME}`,
+      description: summary(guide.lead),
+      path: `/guides/${guide.id}/`,
+    };
+  }
+  if (/^\/guides\/?$/.test(path)) {
+    return { title: GUIDES_TITLE, description: 'Guides for Preforms: migrating from ngx-formly or Reactive Forms, building Angular forms from JSON, recipes and troubleshooting.', path: '/guides/' };
   }
   return { title: HOME_TITLE, description: HOME_DESCRIPTION, path: path === '/' ? '/' : path };
 }

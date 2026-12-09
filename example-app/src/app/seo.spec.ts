@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMPLES } from './examples';
+import { GUIDES } from './guides.generated';
 import { HOME_TITLE, pageMetaFor, summary } from './seo';
 
 describe('seo', () => {
@@ -27,5 +28,18 @@ describe('seo', () => {
     const long = summary('word '.repeat(100));
     expect(long.length).toBeLessThanOrEqual(160);
     expect(long.endsWith('…')).toBe(true);
+  });
+
+  it('gives every guide its own title, description and canonical path', () => {
+    expect(GUIDES.length).toBeGreaterThan(0);
+    const titles = new Set<string>();
+    for (const guide of GUIDES) {
+      const meta = pageMetaFor(`/guides/${guide.id}`);
+      expect(meta.path).toBe(`/guides/${guide.id}/`);
+      expect(meta.description.length).toBeGreaterThan(40);
+      expect(meta.title).toContain(guide.title);
+      titles.add(meta.title);
+    }
+    expect(titles.size).toBe(GUIDES.length);
   });
 });
