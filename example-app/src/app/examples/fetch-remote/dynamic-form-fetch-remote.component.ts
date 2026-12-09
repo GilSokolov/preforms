@@ -31,10 +31,12 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
       new FormImage({
         src: '',
         key: 'image',
+        id: `${playerName}-image`,
       }),
       new InputField({
         type: 'number',
         key: 'hp',
+        id: `${playerName}-hp`,
         value: 0,
         className: 'indicator',
         readonly: true,
@@ -42,6 +44,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
       new InputField({
         type: 'number',
         key: 'attack',
+        id: `${playerName}-attack`,
         value: 0,
         className: 'indicator',
         readonly: true,
@@ -49,17 +52,20 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
       new InputField({
         type: 'number',
         key: 'defense',
+        id: `${playerName}-defense`,
         value: 0,
         className: 'indicator',
         readonly: true,
       }),
       new NumberField({
         key: 'hit',
+        id: `${playerName}-hit`,
         readonly: true,
         className: 'hit',
       }),
       new OutputField({
         key: 'damage',
+        id: `${playerName}-damage`,
         calculation: `
         ${playerName}.hit ? Number(${playerName}.defense) - Number(${playerName}.hit) : 0`,
         for: ['p1', 'p2'],

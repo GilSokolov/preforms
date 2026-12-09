@@ -52,7 +52,13 @@ export class CommonFieldsComponent {
     }),
     new Fieldset({
       label: 'Address composed',
-      fields: [new Street(), new City(), new State(), new PostalCode(), new Country()],
+      fields: [
+        new Street({ id: 'composed-street' }),
+        new City({ id: 'composed-city' }),
+        new State({ id: 'composed-state' }),
+        new PostalCode({ id: 'composed-postal-code' }),
+        new Country({ id: 'composed-country' }),
+      ],
     }),
     new Currency(),
     new Description(),
