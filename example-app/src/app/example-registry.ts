@@ -46,6 +46,8 @@ export interface ExampleDefinition {
   /** Markdown. Starts with one plain sentence: search results and link previews show it. */
   description: string;
   component: Type<ExampleComponent>;
+  /** Put the live demo above the description, for an example that is meant to be played. */
+  demoFirst?: boolean;
   assets: ExampleAsset[]; // <-- array of code assets
   /** The sidebar group. Examples show in the order of `EXAMPLES` inside it. */
   category: ExampleCategory;
