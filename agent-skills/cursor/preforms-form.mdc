@@ -24,8 +24,9 @@ JSON (or the same thing with the classes in `@preforms/ts`), check it, then rend
    - Put behaviour in the field's `triggers`, not in component code: show or hide with
      `toggle`, change another field with `update`, fill options from an API with `fetch` and a
      `projection`, compare fields with `validate`.
-   - Plain JSON only: no functions and no `Date`. A `condition` is a value, a list or
-     `{ "operator", "value", "field" }`.
+   - Plain JSON only: no functions and no `Date`. A `condition` is a value, a list,
+     `{ "operator", "value", "field" }` or `{ "when": "expression" }`. Give an `update`
+     an `else` state instead of writing a second trigger for the opposite outcome.
    - Prefer a built-in component. If you need your own, name it and tell the user it must be
      registered with `@PreformsElement`.
 

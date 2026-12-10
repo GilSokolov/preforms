@@ -5440,6 +5440,18 @@
             "operator"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "when": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "when"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -5465,6 +5477,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5571,6 +5606,66 @@
                 }
               },
               "additionalProperties": false
+            },
+            "else": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/value"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "placeholder": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "hint": {
+                  "type": "string"
+                },
+                "patternMessage": {
+                  "type": "string"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "disabled": {
+                  "type": "boolean"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "readonly": {
+                  "type": "boolean"
+                },
+                "checked": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/option"
+                  }
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "step": {
+                  "type": "number"
+                },
+                "minLength": {
+                  "type": "integer"
+                },
+                "maxLength": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
             }
           },
           "required": [
@@ -5600,6 +5695,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5689,6 +5807,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5801,6 +5942,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5924,6 +6088,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6002,6 +6189,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6098,6 +6308,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6175,6 +6408,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6249,6 +6505,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6324,6 +6603,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6399,6 +6701,29 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },

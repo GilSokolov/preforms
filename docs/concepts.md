@@ -50,9 +50,9 @@ A trigger is `on` + `do`, with optional settings:
 
 | Part | Meaning |
 |---|---|
-| `on` | The event: a field event (`init`, `change`, `input`, `blur`, `focus`, `select`, `check`, `uncheck`, `click`), a form event, or `custom:name` |
+| `on` | The event, or a list of events: a field event (`init`, `change`, `input`, `blur`, `focus`, `select`, `check`, `uncheck`, `click`), a form event, or `custom:name` |
 | `do` | The action: `update`, `toggle`, `fetch`, `validate`, `validateAsync`, `load`, `submit`, `reset`, `openDialog`, `closeDialog`, `emit` |
-| `condition` | Run only when the value matches (a value, a list, an operator, or a function) |
+| `condition` | Run only when it passes: a value, a list, an operator, an expression (`{ when: "qty > 10" }`) or a function. An `update` can give `else` the state for when it does not |
 | `source` / `target` | `source`: listen to another field's events (the trigger sits on the field it acts on). `target`: which fields an `update`, `toggle` or dialog action changes; it defaults to the field that owns the trigger. A `fetch` patches the owning field and ignores `target` |
 | `once` / `debounce` | Fire a single time, or wait until the user stops typing (milliseconds) |
 

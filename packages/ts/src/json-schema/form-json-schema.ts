@@ -5443,6 +5443,18 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
             "operator"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "when": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "when"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -5468,6 +5480,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5574,6 +5609,66 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 }
               },
               "additionalProperties": false
+            },
+            "else": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/value"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "placeholder": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "hint": {
+                  "type": "string"
+                },
+                "patternMessage": {
+                  "type": "string"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "disabled": {
+                  "type": "boolean"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "readonly": {
+                  "type": "boolean"
+                },
+                "checked": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/option"
+                  }
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "step": {
+                  "type": "number"
+                },
+                "minLength": {
+                  "type": "integer"
+                },
+                "maxLength": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
             }
           },
           "required": [
@@ -5603,6 +5698,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5692,6 +5810,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5804,6 +5945,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -5927,6 +6091,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6005,6 +6192,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6101,6 +6311,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6178,6 +6411,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6252,6 +6508,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6327,6 +6606,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -6402,6 +6704,29 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "click",
+                          "change",
+                          "input",
+                          "blur",
+                          "focus",
+                          "init",
+                          "select",
+                          "check",
+                          "uncheck"
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -7905,9 +8230,11 @@ type ConditionJson = string | number | boolean | {
   field?: string;
   operator: "eq" | "neq" | "in" | "notIn" | "gt" | "gte" | "lt" | "lte" | "contains" | "startsWith" | "endsWith" | "matches" | "empty" | "notEmpty";
   value?: string | number | boolean | Array<string | number>;
+} | {
+  when: string;
 };
 type TriggerJson = {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -7935,8 +8262,27 @@ type TriggerJson = {
     minLength?: number;
     maxLength?: number;
   };
+  else?: {
+    value?: ValueJson;
+    label?: string;
+    placeholder?: string;
+    description?: string;
+    hint?: string;
+    patternMessage?: string;
+    hidden?: boolean;
+    disabled?: boolean;
+    required?: boolean;
+    readonly?: boolean;
+    checked?: boolean;
+    options?: Array<OptionJson>;
+    min?: number;
+    max?: number;
+    step?: number;
+    minLength?: number;
+    maxLength?: number;
+  };
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -7947,7 +8293,7 @@ type TriggerJson = {
   do: "toggle";
   toggle: Array<"checked" | "disabled" | "hidden" | "multiple" | "readonly" | "required" | "autofocus">;
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -7963,7 +8309,7 @@ type TriggerJson = {
     errorKey?: string;
   };
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -7984,7 +8330,7 @@ type TriggerJson = {
     source?: string;
   };
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -7995,7 +8341,7 @@ type TriggerJson = {
   do: "validateAsync";
   fetchUrl: string;
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -8010,7 +8356,7 @@ type TriggerJson = {
   query?: string;
   event?: string;
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -8021,7 +8367,7 @@ type TriggerJson = {
   do: "submit";
   skipValidation?: boolean;
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -8031,7 +8377,7 @@ type TriggerJson = {
   once?: boolean;
   do: "reset";
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -8041,7 +8387,7 @@ type TriggerJson = {
   once?: boolean;
   do: "openDialog";
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;
@@ -8051,7 +8397,7 @@ type TriggerJson = {
   once?: boolean;
   do: "closeDialog";
 } | {
-  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string;
+  on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;
   source?: string | Array<string>;
   condition?: ConditionJson;

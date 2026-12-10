@@ -36,8 +36,8 @@ its wording.
 
 ## Expressions
 
-`OutputField.calculation` and the icon `visible` and `expressions` options hold small
-expressions. They are parsed and interpreted by a sandboxed evaluator
+`OutputField.calculation`, a trigger condition's `when` and the icon `visible` and
+`expressions` options hold small expressions. They are parsed and interpreted by a sandboxed evaluator
 (`evaluateExpression`, exported from `@preforms/angular/core`). Nothing is passed to
 `eval` or `new Function`, and ESLint forbids both in this repo.
 
@@ -99,7 +99,8 @@ an error, not a string.
 | String length | 100,000 characters |
 
 Going over a limit, or any other problem, throws an `ExpressionError`. An output field
-logs it and shows nothing; an icon that cannot be evaluated stays hidden.
+logs it and shows nothing; a trigger logs it and changes nothing; an icon that cannot be
+evaluated stays hidden.
 
 ## URL placeholders
 

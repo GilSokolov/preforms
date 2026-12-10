@@ -20,6 +20,12 @@ export type FieldState<T> = Partial<FormElementConfig<T>> & {
 
 export interface ConditionContext {
   values(): object;
+  /**
+   * Evaluates a `{ when }` condition's expression for the field that owns the trigger.
+   * The renderer supplies it (`@preforms/angular` does), as this package interprets no
+   * expressions of its own.
+   */
+  evaluate?(expression: string, fieldId?: string): unknown;
 }
 
 export type ConditionValue<T> =
@@ -34,6 +40,15 @@ export type ConditionValue<T> =
        * written as JSON look at another field, as a function does with `ctx.values()`.
        */
       field?: string;
+    }
+  | {
+      /**
+       * An expression over the form's values, such as `"p1.left === 0 || p2.left === 0"`.
+       * The condition passes when it is truthy. It is interpreted in the same sandbox as an
+       * `OutputField` calculation, never compiled; in an array row it sees the row's own
+       * fields by name.
+       */
+      when: string;
     }
   | ((ctx: ConditionContext) => boolean);
 
@@ -77,7 +92,7 @@ export type TriggerEvent =
  * Base trigger interface
  */
 export interface BaseTrigger<T = any> {
-  on: TriggerEvent; // event that triggers this action
+  on: OneOrMany<TriggerEvent>; // event, or events, that trigger this action
   do: TriggerAction | `${TriggerAction}`; // the operation to perform
   target?: OneOrMany<string>; // which field(s) to affect; defaults to self
   source?: OneOrMany<string>; // which field(s) to listen;
@@ -127,6 +142,12 @@ export interface UpdateTrigger<T = any> extends BaseTrigger<T> {
   do: TriggerAction.UPDATE | `${TriggerAction.UPDATE}`;
   // Record<any, any> allows patching properties on user-defined custom field types that extend FormField
   state: Partial<FormElementConfig<T> & Record<any, any> & { value: any }>;
+  /**
+   * The state to apply when `condition` does not pass, so one trigger covers both
+   * outcomes: `state: { hidden: true }, else: { hidden: false }`. Without a condition it
+   * is never used.
+   */
+  else?: Partial<FormElementConfig<T> & Record<any, any> & { value: any }>;
 }
 
 /**

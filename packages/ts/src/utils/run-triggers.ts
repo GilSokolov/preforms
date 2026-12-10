@@ -8,6 +8,10 @@ function isConditionFn<T>(
   return typeof v === "function";
 }
 
+function isExpression<T>(v: ConditionValue<T>): v is { when: string } {
+  return typeof v === "object" && v !== null && "when" in v;
+}
+
 /**
  * Evaluates whether a trigger should fire based on the current field value
  * and the trigger's optional condition.
@@ -36,10 +40,17 @@ function isConditionFn<T>(
  * The function is runtime-safe and defensive by design, as form values
  * often originate from user input, DOM events, or async data sources.
  *
+ * 3. An expression over the form's values, evaluated by `ctx.evaluate`:
+ * ```ts
+ * condition: { when: "qty > 10 && country === 'NL'" }
+ * ```
+ *
  * @template T - The expected value type of the field
  *
  * @param trigger - The trigger definition containing an optional condition
  * @param value - The current value of the field being evaluated
+ * @param ctx - Reads the form's values and evaluates `{ when }` expressions
+ * @param fieldId - The field that owns the trigger, for a `{ when }` condition
  *
  * @returns `true` if the trigger should fire, otherwise `false`
  *
@@ -90,6 +101,7 @@ export function shouldTrigger<T>(
   trigger: FieldTrigger<T>,
   value: unknown,
   ctx: ConditionContext,
+  fieldId?: string,
 ): boolean {
   if (trigger?.condition == null) return true;
 
@@ -104,6 +116,11 @@ export function shouldTrigger<T>(
     const actual = typeof field === "string" && field ? getValue(ctx.values(), field) : value;
 
     return evaluateComparison(operator, actual, target);
+  }
+
+  if (isExpression(trigger.condition)) {
+    if (!ctx.evaluate) throw new Error("A `when` condition needs a context with `evaluate`.");
+    return Boolean(ctx.evaluate(trigger.condition.when, fieldId));
   }
 
   // simple equality fallback

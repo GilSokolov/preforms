@@ -87,7 +87,7 @@ export function scoreForm(entry: CorpusEntry, form: unknown): Score {
   const triggers = all.flatMap((f) => (Array.isArray(f["triggers"]) ? f["triggers"].filter(isNode) : []));
   let triggersOk = true;
   for (const want of entry.expect.triggers) {
-    if (!triggers.some((t) => flat(t["on"]) === flat(want.on) && flat(t["do"]) === flat(want.do))) {
+    if (!triggers.some((t) => [t["on"]].flat().some((on) => flat(on) === flat(want.on)) && flat(t["do"]) === flat(want.do))) {
       triggersOk = false;
       problems.push(`no trigger on "${want.on}" doing "${want.do}"`);
     }

@@ -29,6 +29,7 @@ import { PREFORMS_DEBUG, PREFORMS_FETCHER, PREFORMS_FETCH_POLICY } from "../toke
 import { FetchPolicyOptions, isFetchAllowed, WEBSOCKET_SCHEMES } from "../utils/fetch-policy";
 import { UNTRUSTED_FETCH_POLICY } from "../utils/restrict-untrusted";
 import { untilDestroyed } from "../utils";
+import { evaluateExpression } from "../utils/expression";
 import { convertToNestedObject } from "../utils/convert-to-nested-object";
 import { deepMerge } from "../utils/deep-merge";
 import { PreformsEventService } from "./preforms-event.service";
@@ -199,7 +200,7 @@ export class FormService implements TriggerContext {
       const problem =
         needsTarget.includes(trigger.do) && !trigger.target
           ? `"${trigger.do}" needs a target`
-          : trigger.do === "submit" && trigger.on === FormEventType.SUBMIT
+          : trigger.do === "submit" && [trigger.on].flat().includes(FormEventType.SUBMIT)
             ? 'a "submit" that runs on "submit" would loop'
             : undefined;
       if (problem && (typeof ngDevMode === "undefined" || ngDevMode)) {
@@ -309,6 +310,22 @@ export class FormService implements TriggerContext {
     buttonData: Record<string, unknown> = {},
   ): T {
     return { ...convertToNestedObject(this.form.value), ...buttonData };
+  }
+
+  /**
+   * @internal A trigger's `{ when }` condition, in the same sandbox as an output's
+   * calculation. Disabled fields are read too, and in an array row the row's own fields
+   * go by name.
+   */
+  evaluate(expression: string, fieldId?: string): unknown {
+    let row = fieldId ? this.controlOf(fieldId) : undefined;
+    while (row?.parent && !(row.parent instanceof FormArray)) row = row.parent;
+
+    const values = convertToNestedObject(this.form.getRawValue()) as Record<string, unknown>;
+    return evaluateExpression(
+      expression,
+      row?.parent ? { ...values, ...row.getRawValue() } : values,
+    );
   }
 
   getFormData(buttonData?: Record<string, unknown>): FormData {

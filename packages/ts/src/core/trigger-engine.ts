@@ -76,7 +76,9 @@ export class TriggerEngine {
     source?: string,
   ) {
     return triggers
-      .filter((trigger) => canonicalEvent(trigger.on) === canonicalEvent(event.type))
+      .filter((trigger) =>
+        [trigger.on].flat().some((on) => canonicalEvent(on) === canonicalEvent(event.type)),
+      )
       .forEach((trigger) => {
         if (!trigger.source) {
           return this.scheduleOrRunTrigger(trigger, event);
@@ -166,7 +168,19 @@ export class TriggerEngine {
     const trigger = { ...configured, do: canonicalAction(configured.do) } as FieldTrigger<T>;
     const firedKey = `${event.id}:${event.type}`;
 
-    if (!shouldTrigger(trigger, event.value, this.context)) {
+    let matched: boolean;
+    try {
+      matched = shouldTrigger(trigger, event.value, this.context, event.id);
+    } catch (error) {
+      // A condition function is the app's own code: its errors are the app's to see.
+      if (typeof trigger.condition === "function") throw error;
+      // An expression that cannot be evaluated says nothing either way: change nothing.
+      console.error("Error evaluating a trigger condition", error);
+      return this.report(trigger, event, "skipped: condition");
+    }
+
+    const otherwise = !matched && trigger.do === TriggerAction.UPDATE ? trigger.else : undefined;
+    if (!matched && !otherwise) {
       return this.report(trigger, event, "skipped: condition");
     }
 
@@ -180,7 +194,7 @@ export class TriggerEngine {
       case TriggerAction.UPDATE:
         this.context.update(
           ids,
-          this.replaceIndexPlaceholders(trigger.state, event.value),
+          this.replaceIndexPlaceholders(otherwise ?? trigger.state, event.value),
         );
         break;
 

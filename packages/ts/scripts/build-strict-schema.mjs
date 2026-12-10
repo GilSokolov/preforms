@@ -131,7 +131,7 @@ const COMPONENTS = {
 };
 
 const triggerBase = {
-  on: anyOf({ enum: EVENTS }, str),
+  on: anyOf({ enum: EVENTS }, str, { type: "array", items: anyOf({ enum: EVENTS }, str) }),
   target: anyOf(str, strings),
   source: anyOf(str, strings),
   condition: ref("condition"),
@@ -222,10 +222,11 @@ export function buildStrictSchema() {
           },
           ["operator"],
         ),
+        closed({ when: str }, ["when"]),
       ),
       trigger: {
         anyOf: [
-          triggerVariant("update", { state: closed(STATE) }, ["state"]),
+          triggerVariant("update", { state: closed(STATE), else: closed(STATE) }, ["state"]),
           triggerVariant("toggle", { toggle: { type: "array", items: { enum: TOGGLES } } }, ["toggle"]),
           triggerVariant(
             "validate",

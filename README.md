@@ -539,7 +539,8 @@ those, so a `pattern` behaves the same before and after. What does not come thro
   condition, and an ISO string for dates. An operator condition tests the value that
   fired the trigger; add `field` to test another field instead, as a function does with
   `ctx.values()`: `condition: { field: "country", operator: "eq", value: "NL" }` (a dotted
-  path such as `address.country` reaches into a group). `validateForm(form, { json: true })`
+  path such as `address.country` reaches into a group), or an expression:
+  `condition: { when: "country === 'NL' && qty > 10" }`. `validateForm(form, { json: true })`
   reports any function left in a form, and a `field` that matches no key.
 - **Class instances as such.** The parsed form is plain data, which is all `<preforms>`
   needs; `instanceof TextField` is false on it.
@@ -549,7 +550,7 @@ those, so a `pattern` behaves the same before and after. What does not come thro
 `@preforms/ts/form.strict.schema.json` describes a form for structured output, where the API
 forces a model's answer to match a schema. Every object is closed, each built-in component has
 its own definition (so a `divider` cannot take `options`, and a `button` needs a `type`), triggers
-are one shape per action, and a condition is `{ field, operator, value }`. `id`, `name`, `label`
+are one shape per action, and a condition is `{ field, operator, value }` or `{ when }`. `id`, `name`, `label`
 and `kind` are optional: run the answer through `normalizeForm`, then `validateForm(form, { json: true })`.
 When there are errors, send them back to the model and ask again: [docs/repair-loop.md](docs/repair-loop.md)
 has the loop, and [docs/generate-form.md](docs/generate-form.md) puts the prompt, the schema and the

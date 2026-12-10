@@ -131,6 +131,12 @@
             "field": { "type": "string" }
           },
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["when"],
+          "properties": { "when": { "type": "string" } },
+          "additionalProperties": false
         }
       ]
     },
@@ -165,8 +171,11 @@
       "required": ["on", "do"],
       "properties": {
         "on": {
-          "type": "string",
-          "description": "A field or form event name, or `custom:` plus a name."
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ],
+          "description": "A field or form event name, or `custom:` plus a name; or a list of them."
         },
         "do": {
           "enum": [
@@ -200,6 +209,7 @@
           }
         },
         "state": { "type": "object" },
+        "else": { "type": "object", "description": "For `update`: the state to apply when `condition` does not pass." },
         "toggle": {
           "type": "array",
           "items": {

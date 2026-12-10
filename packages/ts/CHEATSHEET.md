@@ -107,7 +107,13 @@ A trigger is `on` (an event) plus `do` (an action), with optional settings.
 **Settings on any trigger**: `target` (field id or list; defaults to the owner), `source` (listen to
 another field's events), `condition`, `once`, `debounce` (ms), `priority`, `id`.
 
-**`condition`**: a value (`"US"`), a list (any of), or `{ "operator", "value", "field" }`.
+**`on`** is one event or a list of them (`["change", "click"]`).
+
+**`condition`**: a value (`"US"`), a list (any of), `{ "operator", "value", "field" }`, or
+`{ "when": "p1.left === 0 || p2.left === 0" }`, an expression over the form's values (same
+sandbox and syntax as a `calculation`). An `update` may also have `else`, the state for when
+the condition does not pass: one trigger with `state: { "hidden": true }` and
+`else: { "hidden": false }` replaces a show/hide pair.
 `field` names another field's key (a dotted path works); without it the condition tests the
 value that fired the trigger. In code it can also be a function `(ctx) => boolean`; a function
 cannot be sent as JSON.

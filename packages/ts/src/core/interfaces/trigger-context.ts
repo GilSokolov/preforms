@@ -4,6 +4,8 @@ import { FieldUIState } from "./ui-config";
 
 export interface TriggerContext {
   values(): object;
+  /** Evaluates a `{ when }` condition. Without it such a trigger does not run. */
+  evaluate?(expression: string, fieldId?: string): unknown;
   /** `sourceId` is the field (e.g. a button) whose trigger requested the submit. */
   submit(sourceId?: string, options?: { skipValidation?: boolean }): void;
   reset(): void;

@@ -222,6 +222,32 @@ Two `update` triggers state the outcome for each value, so the field always foll
 flips a property each time it is pressed, and `update` when the state should follow a value. A
 hidden field stays in the DOM with the `hidden` attribute.
 
+### One trigger for both outcomes
+
+An `update` trigger takes `else`, the state for when its condition does not pass, and a
+condition can be an expression over the form's values. `on` and `source` take lists, so one
+trigger can keep a property right however many fields it depends on:
+
+```ts
+new TextField({
+  key: "company",
+  triggers: [
+    {
+      on: ["init", "change"],
+      source: ["type", "country"],
+      do: "update",
+      condition: { when: "type === 'business' && country !== ''" },
+      state: { hidden: false },
+      else: { hidden: true },
+    },
+  ],
+});
+```
+
+The expression has the syntax and sandbox of an output's `calculation`
+([security](security.md#expressions)). It is only checked when one of the listed events fires,
+so list every field it reads in `source`. `validateForm` does not look inside it.
+
 The same two triggers drive `required` and `disabled`, not only `hidden`. The state you pass to
 `update` can hold any field property, so one trigger can change several at once:
 
