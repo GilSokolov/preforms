@@ -22,6 +22,12 @@ It shows how far data alone can go:
 - **Calculated fields:** the HP and the result are expression strings, so a server could send
   the rules.
 - **A custom field:** the HP bar is the one component written for this game.
+
+---
+
+Data and sprites from [PokeAPI](https://pokeapi.co); the animated sprites come from
+[Pokémon Showdown](https://pokemonshowdown.com). Pokémon is a trademark of Nintendo, Creatures
+and GAME FREAK. This demo is not affiliated with or endorsed by them.
   `,
   category: 'showcase',
   demoFirst: true,
