@@ -1,6 +1,4 @@
 import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
-import content from './autocomplete-search.component.ts.txt';
-import { AutocompleteSearchComponent } from './autocomplete-search.component';
 
 export const AUTOCOMPLETE_SEARCH_EXAMPLE: ExampleDefinition = {
   id: 'autocomplete-search',
@@ -13,7 +11,5 @@ response into the field's \`options\`. A newer request cancels the one still in 
   category: 'data-driven',
   docs: [guideDoc('cookbook', 'Cookbook')],
 
-  component: AutocompleteSearchComponent,
-
-  assets: [{ label: 'TS', language: 'typescript', content }],
+  load: async () => (await import('./content')).default,
 };

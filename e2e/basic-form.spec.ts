@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // prints whatever `(submittedData)` emits into the result viewer.
 test.describe("basic form example", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/examples/basic-form");
+    await page.goto("/examples/basic-form", { waitUntil: "networkidle" });
     await expect(page.getByLabel("Full name")).toBeVisible();
   });
 

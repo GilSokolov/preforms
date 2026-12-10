@@ -13,15 +13,16 @@ pnpm test:e2e                 # Playwright against this app (port 4310)
 
 ## How examples work
 
-- One example is a folder under `src/app/examples/<name>/` with a standalone component and an
+- One example is a folder under `src/app/examples/<name>/` with a standalone component, an
   `index.ts` that exports its `ExampleDefinition` (`id`, `title`, `description`, `category`,
-  `component`, `assets`, `docs`; see `src/app/example-registry.ts` and
-  `examples/form-fields/index.ts`). `category` is an id from `CATEGORIES`. Add the definition to
+  `load`, `docs`) and a `content.ts` that exports the `component` and the code-tab `assets`
+  (see `src/app/example-registry.ts` and `examples/form-fields/`). `load` imports `content.ts`
+  lazily: `index.ts` must not import the component or a `.txt`, or it ships in the initial bundle. `category` is an id from `CATEGORIES`. Add the definition to
   `EXAMPLES` in `src/app/examples/index.ts`, inside its category: the sidebar follows that
   order. `README.md` walks through adding one.
 - The code tabs on the site are generated: `npm run sync:examples` (`scripts/copy-to-txt.js`)
   copies each example's `.ts`, `.html` and `.scss` to `.ts.txt`, `.html.txt` and `.scss.txt`.
-  An example's `index.ts` imports its `.ts.txt` as the code tab, so the sync must have run
+  An example's `content.ts` imports its `.ts.txt` as the code tab, so the sync must have run
   before it compiles. The copies are git-ignored; never edit them. `start`, `build` and
   `test` run the sync for you.
 - Keep an example small and focused on one idea. It is documentation, so the code a visitor

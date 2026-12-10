@@ -1,10 +1,5 @@
 import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
 
-import ts from './cart-builder.component.ts.txt';
-import scss from './cart-builder.component.scss.txt';
-
-import { CartBuilderComponent } from './cart-builder.component';
-
 export const CART_BUILDER_EXAMPLE: ExampleDefinition = {
   id: 'cart-builder',
   title: 'Dynamic FieldArray',
@@ -65,18 +60,5 @@ TypeScriptaggregates: [
   category: 'fields',
   docs: [guideDoc('cookbook', 'Cookbook')],
 
-  component: CartBuilderComponent,
-
-  assets: [
-    {
-      label: 'TS',
-      language: 'typescript',
-      content: ts,
-    },
-    {
-      label: 'SCSS',
-      language: 'css',
-      content: scss,
-    },
-  ],
+  load: async () => (await import('./content')).default,
 };

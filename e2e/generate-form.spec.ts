@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // version has a mistake, the repair loop sends it back, and the corrected form renders.
 test.describe("describe a form example", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/examples/generate-form");
+    await page.goto("/examples/generate-form", { waitUntil: "networkidle" });
     await expect(page.getByLabel("Describe a form")).toBeVisible();
   });
 

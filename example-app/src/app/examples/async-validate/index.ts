@@ -1,6 +1,4 @@
 import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
-import content from './async-validate.component.ts.txt';
-import { AsyncValidationComponent } from './async-validate.component';
 
 export const ASYNC_VALIDATION_EXAMPLE: ExampleDefinition = {
   id: 'async-validation',
@@ -13,13 +11,5 @@ and displays validation hints dynamically.
   category: 'validation',
   docs: [guideDoc('cookbook', 'Cookbook')],
 
-  component: AsyncValidationComponent,
-
-  assets: [
-    {
-      label: 'TS',
-      language: 'typescript',
-      content,
-    },
-  ],
+  load: async () => (await import('./content')).default,
 };

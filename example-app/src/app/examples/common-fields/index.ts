@@ -1,6 +1,4 @@
 import { ExampleDefinition, repoDoc } from 'src/app/example-registry';
-import content from './common-fields.component.ts.txt';
-import { CommonFieldsComponent } from './common-fields.component';
 
 export const COMMON_FIELDS_EXAMPLE: ExampleDefinition = {
   id: 'common-fields',
@@ -11,13 +9,5 @@ export const COMMON_FIELDS_EXAMPLE: ExampleDefinition = {
   category: 'fields',
   docs: [repoDoc('field-matrix', 'Field matrix')],
 
-  component: CommonFieldsComponent,
-
-  assets: [
-    {
-      label: 'TS',
-      language: 'typescript',
-      content,
-    },
-  ],
+  load: async () => (await import('./content')).default,
 };

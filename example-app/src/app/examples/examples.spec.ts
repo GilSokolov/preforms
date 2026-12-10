@@ -24,18 +24,19 @@ describe('examples', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it('have a title, a description and a component', () => {
+  it('have a title, a description and a component', async () => {
     for (const e of EXAMPLES) {
       expect(e.title.trim(), e.id).not.toBe('');
       expect(e.description.trim(), e.id).not.toBe('');
-      expect(e.component, e.id).toBeTruthy();
+      expect((await e.load()).component, e.id).toBeTruthy();
     }
   });
 
-  it('have non-empty code tabs with a label and a language', () => {
+  it('have non-empty code tabs with a label and a language', async () => {
     for (const e of EXAMPLES) {
-      expect(e.assets.length, `${e.id} has code tabs`).toBeGreaterThan(0);
-      for (const a of e.assets) {
+      const { assets } = await e.load();
+      expect(assets.length, `${e.id} has code tabs`).toBeGreaterThan(0);
+      for (const a of assets) {
         expect(a.label.trim(), `${e.id} tab label`).not.toBe('');
         expect(a.language.trim(), `${e.id} tab language`).not.toBe('');
         expect(a.content.trim().length, `${e.id} / ${a.label} is empty`).toBeGreaterThan(0);
@@ -103,7 +104,8 @@ describe('examples', () => {
 
     for (const example of EXAMPLES) {
       it(`${example.id} renders without console errors`, async () => {
-        const fixture = TestBed.createComponent(example.component);
+        const { component } = await example.load();
+        const fixture = TestBed.createComponent(component);
         await fixture.whenStable();
         fixture.detectChanges();
 

@@ -1,8 +1,5 @@
 import { ExampleDefinition, repoDoc } from 'src/app/example-registry';
-import content from './icons-form.component.ts.txt';
-import config from './app.config.snippet.txt';
 
-import { IconsFormComponent } from './icons-form.component';
 export const ICONS_FIELDS_EXAMPLE: ExampleDefinition = {
   id: 'icons-fields',
   title: 'Icons & Input Actions',
@@ -18,18 +15,5 @@ Demonstrates interactive field icons. Includes:
   category: 'fields',
   docs: [repoDoc('icons', 'Icons')],
 
-  component: IconsFormComponent,
-
-  assets: [
-    {
-      label: 'TS',
-      language: 'typescript',
-      content,
-    },
-    {
-      label: 'App Config',
-      language: 'typescript',
-      content: config,
-    },
-  ],
+  load: async () => (await import('./content')).default,
 };

@@ -1,6 +1,4 @@
 import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
-import content from './dynamic-form-fetch.component.ts.txt';
-import { DynamicFormFetchComponent } from './dynamic-form-fetch.component';
 export const DYNAMIC_SELECT_FETCH_EXAMPLE: ExampleDefinition = {
   id: 'dynamic-select-fetch',
   title: 'Fetch Form',
@@ -53,12 +51,5 @@ Perfect example of how @preforms/angular turns static forms into fully dynamic, 
   // 'Shows a select field that triggers a fetch to load different form fields based on the selection using mode "replace". Useful for product forms, country-specific forms, or workflow-specific fields.',
   category: 'data-driven',
   docs: [guideDoc('cookbook', 'Cookbook')],
-  component: DynamicFormFetchComponent,
-  assets: [
-    {
-      label: 'TS',
-      language: 'typescript',
-      content,
-    },
-  ],
+  load: async () => (await import('./content')).default,
 };

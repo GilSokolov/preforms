@@ -14,6 +14,7 @@ function copyFiles(dir) {
     } else if (
       entry.isFile() &&
       entry.name !== 'index.ts' &&
+      entry.name !== 'content.ts' &&
       (entry.name.endsWith('.ts') || entry.name.endsWith('.html') || entry.name.endsWith('.scss'))
     ) {
       const dest = fullPath + '.txt';

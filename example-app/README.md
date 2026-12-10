@@ -23,7 +23,7 @@ the code tabs and regenerates `llms.txt` and the guide pages. Do not edit the `*
 
 | Path | What lives there |
 |---|---|
-| `src/app/examples/<name>/` | One example: a standalone component and an `index.ts` with its definition |
+| `src/app/examples/<name>/` | One example: a standalone component, an `index.ts` with its definition and a `content.ts` with what loads when it opens |
 | `src/app/examples/index.ts` | `EXAMPLES`, the list that drives the sidebar, the routes and the prerender |
 | `src/app/example-registry.ts` | `ExampleDefinition`, `CATEGORIES` and the `guideDoc` and `repoDoc` link helpers |
 | `src/app/pages/` | The home page, the example page, guide pages and the not-found page |
@@ -37,12 +37,26 @@ the code tabs and regenerates `llms.txt` and the guide pages. Do not edit the `*
    renders `<preforms>`, provides `provideNativeForms()`, and has
    `@Output() formChange = new EventEmitter<Record<string, unknown>>()`. Emit the submitted
    values from it; the page shows them under "Result".
-2. Create `index.ts` next to it and export an `ExampleDefinition`:
+2. Create `content.ts` next to it, with the component and its code tabs. The site loads it only
+   when the example is opened, so do not import either from `index.ts`:
+
+   ```ts
+   import { ExampleContent } from 'src/app/example-registry';
+   import { MyComponent } from './my.component';
+   import code from './my.component.ts.txt';
+
+   const exampleContent: ExampleContent = {
+     component: MyComponent,
+     assets: [{ label: 'TS', language: 'typescript', content: code }],
+   };
+
+   export default exampleContent;
+   ```
+
+   Then create `index.ts` and export an `ExampleDefinition`:
 
    ```ts
    import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
-   import { MyComponent } from './my.component';
-   import content from './my.component.ts.txt';
 
    export const MY_EXAMPLE: ExampleDefinition = {
      id: 'my-example',            // the URL: /examples/my-example
@@ -50,8 +64,7 @@ the code tabs and regenerates `llms.txt` and the guide pages. Do not edit the `*
      description: `One plain sentence first: search results show it. Then Markdown.`,
      category: 'fields',          // an id from CATEGORIES
      docs: [guideDoc('cookbook', 'Cookbook')],
-     component: MyComponent,
-     assets: [{ label: 'TS', language: 'typescript', content }],
+     load: async () => (await import('./content')).default,
    };
    ```
 

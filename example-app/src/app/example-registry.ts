@@ -3,7 +3,7 @@ import { EventEmitter, Type } from '@angular/core';
 export interface ExampleAsset {
   label: string; // Tab label, e.g. "TS", "HTML", "SCSS"
   language: string; // Highlight.js language, e.g. "typescript", "html", "scss"
-  content: string; // Lazy loader function
+  content: string; // The source code shown in the tab
 }
 
 /** What an example component must offer: `formChange` carries the submitted values to the page. */
@@ -40,15 +40,21 @@ export const repoDoc = (file: string, label: string): ExampleDoc => ({
   href: `${REPO_DOCS}${file}.md`,
 });
 
+/** What an example shows when it is opened: its `content.ts`, loaded on demand. */
+export interface ExampleContent {
+  component: Type<ExampleComponent>;
+  assets: ExampleAsset[];
+}
+
 export interface ExampleDefinition {
   id: string;
   title: string;
   /** Markdown. Starts with one plain sentence: search results and link previews show it. */
   description: string;
-  component: Type<ExampleComponent>;
+  /** Imports the component and code tabs, so they stay out of the initial bundle. */
+  load: () => Promise<ExampleContent>;
   /** Put the live demo above the description, for an example that is meant to be played. */
   demoFirst?: boolean;
-  assets: ExampleAsset[]; // <-- array of code assets
   /** The sidebar group. Examples show in the order of `EXAMPLES` inside it. */
   category: ExampleCategory;
   /** Where to read more: at least one link. */

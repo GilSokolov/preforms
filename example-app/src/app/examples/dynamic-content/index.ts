@@ -1,6 +1,4 @@
 import { ExampleDefinition, guideDoc } from 'src/app/example-registry';
-import content from './room-selection.component.ts.txt';
-import { RoomSelectionComponent } from './room-selection.component';
 export const DYNAMIC_CONTENT: ExampleDefinition = {
   id: 'room-selection',
   title: 'Dynamic Content',
@@ -9,13 +7,5 @@ export const DYNAMIC_CONTENT: ExampleDefinition = {
   category: 'validation',
   docs: [guideDoc('cookbook', 'Cookbook')],
 
-  component: RoomSelectionComponent,
-
-  assets: [
-    {
-      label: 'TS',
-      language: 'typescript',
-      content,
-    },
-  ],
+  load: async () => (await import('./content')).default,
 };

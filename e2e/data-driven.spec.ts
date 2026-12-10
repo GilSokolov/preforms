@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // and a class-built form read back from its own JSON.
 test.describe("data-driven examples", () => {
   test("json-form renders the JSON and refuses a broken trigger target", async ({ page }) => {
-    await page.goto("/examples/json-form");
+    await page.goto("/examples/json-form", { waitUntil: "networkidle" });
     await expect(page.getByLabel("Email")).toBeVisible();
 
     const source = page.getByLabel("Form JSON");
@@ -17,7 +17,7 @@ test.describe("data-driven examples", () => {
   });
 
   test("server-validation rejects a tampered request and accepts the form", async ({ page }) => {
-    await page.goto("/examples/server-validation");
+    await page.goto("/examples/server-validation", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Send a tampered request" }).click();
     await expect(page.getByLabel("Server answer")).toContainText("Rejected");
     await expect(page.getByLabel("Server answer")).toContainText("isAdmin");
@@ -31,7 +31,7 @@ test.describe("data-driven examples", () => {
   });
 
   test("normalize-form fills in ids and labels", async ({ page }) => {
-    await page.goto("/examples/normalize-form");
+    await page.goto("/examples/normalize-form", { waitUntil: "networkidle" });
     await expect(page.getByLabel("Normalized form")).toContainText('"label": "Email"');
     await expect(page.getByLabel("Normalized form")).toContainText('"id": "size"');
   });
@@ -45,7 +45,7 @@ test.describe("data-driven examples", () => {
       await expect(page.locator("result-viewer")).toContainText("ann@example.com");
       return page.locator("result-viewer").innerText();
     };
-    await page.goto("/examples/model-to-json");
+    await page.goto("/examples/model-to-json", { waitUntil: "networkidle" });
     const fromCode = await submit("Code");
     const fromJson = await submit("JSON");
     expect(fromCode).toContain("ann@example.com");

@@ -1,6 +1,4 @@
 import { ExampleDefinition, repoDoc } from 'src/app/example-registry';
-import { ThemingComponent } from './theming.component';
-import ts from './theming.component.ts.txt';
 
 export const THEMING_EXAMPLE: ExampleDefinition = {
   id: 'theming',
@@ -32,6 +30,5 @@ differently from another. Try the presets below, or edit individual tokens.
 | \`--preforms-line-height\` | hints, descriptions | \`1.4\` |`,
   category: 'customising',
   docs: [repoDoc('theming', 'Theming')],
-  component: ThemingComponent,
-  assets: [{ label: 'TS', language: 'typescript', content: ts }],
+  load: async () => (await import('./content')).default,
 };
