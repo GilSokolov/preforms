@@ -34,7 +34,7 @@ the code tabs and regenerates `llms.txt` and the guide pages. Do not edit the `*
 ## Add an example
 
 1. Create `src/app/examples/<name>/<name>.component.ts`: a standalone component that
-   renders `<preforms>`, provides `NATIVE_FORM_ELEMENTS`, and has
+   renders `<preforms>`, provides `provideNativeForms()`, and has
    `@Output() formChange = new EventEmitter<Record<string, unknown>>()`. Emit the submitted
    values from it; the page shows them under "Result".
 2. Create `index.ts` next to it and export an `ExampleDefinition`:

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { Submit } from '@preforms/ts/buttons';
 import { TextField, InputField } from '@preforms/ts/fields';
 import { Fieldset, FormGrid, Details } from '@preforms/ts/layout';
@@ -10,7 +10,7 @@ import { Fieldset, FormGrid, Details } from '@preforms/ts/layout';
   template: `<preforms (submittedData)="logData($event)" [fields]="fields" />`,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class LayoutsFormComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

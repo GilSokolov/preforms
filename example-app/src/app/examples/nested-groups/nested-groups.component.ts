@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { Submit } from '@preforms/ts/buttons';
 import { FieldGroup, OutputField, Select, TextField } from '@preforms/ts';
 
@@ -9,7 +9,7 @@ import { FieldGroup, OutputField, Select, TextField } from '@preforms/ts';
   template: `<preforms (submittedData)="logData($event)" [fields]="fields" />`,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class NestedGroupsComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

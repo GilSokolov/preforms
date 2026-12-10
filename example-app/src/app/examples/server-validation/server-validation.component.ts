@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, signal, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { normalizeForm, type FormElement } from '@preforms/ts';
 import type { ValueResult } from '@preforms/ts';
 import { handleSignup, SIGNUP_FORM, TAMPERED_BODY } from './server';
@@ -32,7 +32,7 @@ import { handleSignup, SIGNUP_FORM, TAMPERED_BODY } from './server';
   `,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class ServerValidationComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

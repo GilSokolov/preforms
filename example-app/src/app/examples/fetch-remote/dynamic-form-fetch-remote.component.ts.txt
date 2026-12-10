@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { PREFORMS_FETCHER } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import {
   FieldButton,
   FieldGroup,
@@ -142,7 +142,7 @@ function createPlayer(playerName: string, url = '$value', showdown = 'back_defau
     `,
   ],
   providers: [
-    NATIVE_FORM_ELEMENTS,
+    provideNativeForms(),
     {
       provide: PREFORMS_FETCHER,
       useValue: (url: string) => {

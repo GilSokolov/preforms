@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { Submit } from '@preforms/ts/buttons';
 import { Password } from '@preforms/ts/semantic';
 import { PasswordStrengthField } from './password-strength.field';
@@ -11,7 +11,7 @@ import { PasswordStenghtFieldComponent } from './password-strength';
   template: `<preforms (submittedData)="logData($event)" [fields]="fields" />`,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS, PasswordStenghtFieldComponent],
+  providers: [provideNativeForms(), PasswordStenghtFieldComponent],
 })
 export class ExtensibleFormComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

@@ -2,7 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
 import { PREFORMS_FETCHER } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import { UserName } from '@preforms/ts/semantic';
@@ -13,7 +13,7 @@ import { of } from 'rxjs';
   template: `<preforms (submittedData)="logData($event)" [fields]="fields" />`,
   imports: [Preforms],
   providers: [
-    NATIVE_FORM_ELEMENTS,
+    provideNativeForms(),
     {
       provide: PREFORMS_FETCHER,
       useValue: (url: string) => {

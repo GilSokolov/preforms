@@ -2,7 +2,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
 import { PREFORMS_FETCHER } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import {
   ComparisonOperator,
   FieldEventType,
@@ -19,7 +19,7 @@ const COUNTRIES = ['Cyprus', 'Czechia', 'France', 'Finland', 'Germany', 'Greece'
   template: `<preforms (submittedData)="logData($event)" [fields]="fields" />`,
   imports: [Preforms],
   providers: [
-    NATIVE_FORM_ELEMENTS,
+    provideNativeForms(),
     {
       // Stands in for a real endpoint. A server would do the filtering.
       provide: PREFORMS_FETCHER,

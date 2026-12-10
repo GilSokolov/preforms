@@ -1,7 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { HasPreforms } from '@preforms/angular/router';
 import { Submit } from '@preforms/ts/buttons';
 import { TextField } from '@preforms/ts/fields';
@@ -15,7 +15,7 @@ import { Email } from '@preforms/ts/semantic';
 @Component({
   selector: 'app-leave-guard',
   imports: [Preforms, RouterLink],
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
   template: `
     <main class="demo">
       <h1>Unsaved changes</h1>

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FieldArray, FieldButton, Aggregate } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import {
@@ -19,7 +19,7 @@ import { FormRow, Divider, Dialog, FormGrid } from '@preforms/ts/layout';
   styleUrl: './cart-builder.component.scss',
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class CartBuilderComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

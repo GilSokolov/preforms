@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FieldButton, FieldOption } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import {
@@ -174,7 +174,7 @@ const TOKENS: { name: string; fallback: string }[] = [
   `,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class ThemingComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

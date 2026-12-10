@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, signal, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FormElement, normalizeForm } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import { Select, TextField } from '@preforms/ts/fields';
@@ -34,7 +34,7 @@ import { Email } from '@preforms/ts/semantic';
   `,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class ModelToJsonComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();

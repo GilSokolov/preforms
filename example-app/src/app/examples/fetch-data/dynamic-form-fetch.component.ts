@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { PREFORMS_FETCHER } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FormElement, FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import { NumberField, Select, TextField } from '@preforms/ts/fields';
@@ -14,7 +14,7 @@ import { Observable, of } from 'rxjs';
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
   providers: [
-    NATIVE_FORM_ELEMENTS,
+    provideNativeForms(),
     {
       provide: PREFORMS_FETCHER,
       useValue: (url: string): Observable<Partial<FormElement>[]> => {

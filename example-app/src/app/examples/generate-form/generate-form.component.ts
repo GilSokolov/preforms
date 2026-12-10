@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, signal, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
-import { NATIVE_FORM_ELEMENTS } from '@preforms/angular/native';
+import { provideNativeForms } from '@preforms/angular/native';
 import { FormElement } from '@preforms/ts';
 import { FORM_JSON_SCHEMA } from '@preforms/ts/json-schema';
 import { Attempt, generateForm } from './generate-form';
@@ -50,7 +50,7 @@ import { scriptedModel } from './scripted-model';
   `,
   imports: [Preforms],
   encapsulation: ViewEncapsulation.None,
-  providers: [NATIVE_FORM_ELEMENTS],
+  providers: [provideNativeForms()],
 })
 export class GenerateFormComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();
