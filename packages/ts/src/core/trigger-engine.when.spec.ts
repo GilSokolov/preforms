@@ -96,3 +96,16 @@ describe("TriggerEngine: expression conditions, else and event lists", () => {
     vi.useRealTimers();
   });
 });
+
+describe("TriggerEngine: an empty string in `state`", () => {
+  it("is written as it is, not read as a path to the whole form value", () => {
+    const context = { ...createContext(), values: () => ({ move: "tackle" }) };
+
+    new TriggerEngine(context).runFieldTriggers(
+      [{ on: "change", do: "update", state: { value: "" } }],
+      event(FieldEventType.CHANGE),
+    );
+
+    expect(context.update).toHaveBeenCalledWith(["button"], { value: "" });
+  });
+});

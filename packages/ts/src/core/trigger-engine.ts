@@ -295,7 +295,8 @@ export class TriggerEngine {
 
   private replaceIndexPlaceholders(obj: any, value: any): any {
     if (typeof obj === "string") {
-      const found = getValue(this.context.values(), obj);
+      // An empty string names no field: as a path it would read the whole form value.
+      const found = obj ? getValue(this.context.values(), obj) : undefined;
 
       if (typeof found === "string") {
         return found.replace("$value", value);
