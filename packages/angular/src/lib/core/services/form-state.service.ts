@@ -86,7 +86,8 @@ export class FormStateService {
       }
     }
 
-    for (const source of sources) {
+    // A listener runs all its triggers, so a source they share must be filed once.
+    for (const source of new Set(sources)) {
       const listeners = this.listeners.get(source) ?? [];
       this.listeners.set(source, [...listeners, { field, control }]);
     }
