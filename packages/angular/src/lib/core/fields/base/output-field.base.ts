@@ -3,7 +3,6 @@ import { AbstractControl, FormArray, FormControl } from "@angular/forms";
 import { FieldEventData, FieldEventType, OutputField } from "@preforms/ts";
 import { FieldEvent } from "../../decorators";
 import { FormService } from "../../services/form.service";
-import { FormStateService } from "../../services/form-state.service";
 import { evaluateExpression } from "../../utils";
 import { BaseFieldComponent } from "./base-field.component";
 
@@ -48,7 +47,6 @@ export abstract class OutputFieldBase
   output: unknown = null;
 
   private readonly formService = inject(FormService);
-  private readonly stateService = inject(FormStateService, { optional: true });
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   /** True while this output tells others it changed, so a cycle of outputs ends here. */
@@ -64,11 +62,13 @@ export abstract class OutputFieldBase
     this.calculate();
   }
 
-  /** An output has no input events: one that depends on another listens for its `change`. */
+  /**
+   * `change` too: a select sends `input` before its value is updated, and an output that
+   * depends on another output only ever hears its `change`.
+   */
   @FieldEvent({ type: FieldEventType.CHANGE, field: "*" })
-  onOutputChange(e: FieldEventData): void {
-    const source = this.stateService?.get(e.id)?.field;
-    if (source && "calculation" in source && this.dependsOn(e.id)) this.calculate();
+  onFieldChange(e: FieldEventData): void {
+    if (this.dependsOn(e.id)) this.calculate();
   }
 
   @FieldEvent({ type: FieldEventType.INPUT, field: "*" })
