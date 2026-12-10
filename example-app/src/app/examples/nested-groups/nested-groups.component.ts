@@ -32,10 +32,11 @@ export class NestedGroupsComponent {
             {
               // A dotted path names a field inside a group.
               on: 'change',
-              do: 'toggle',
+              do: 'update',
               target: 'state',
-              toggle: ['hidden'],
-              condition: { field: 'address.country', operator: 'neq', value: 'United States' },
+              condition: { field: 'address.country', operator: 'eq', value: 'United States' },
+              state: { hidden: false },
+              else: { hidden: true },
             },
           ],
         }),

@@ -1,10 +1,21 @@
-import { FieldButton, FieldEventType, FormActions, FormRow, TriggerAction } from '@preforms/ts';
+import {
+  FieldButton,
+  FieldEventType,
+  FormActions,
+  FormRow,
+  TriggerAction,
+  fetchOptions,
+  hideWhen,
+} from '@preforms/ts';
 import { FormImage } from '@preforms/ts/layout';
 import { NumberField, OutputField, Radio, Select } from '@preforms/ts/fields';
 
 import { damage, ENEMY_HP, PLAYER_HP, RESULT } from './battle-rules';
 import { createPlayer } from './player-card';
 import { fetchMove, fetchPokemon, POKEAPI, RANDOM_POKEMON } from './pokemon-api';
+
+/** True once one side is out of HP. */
+const FAINTED = 'p1.left === 0 || p2.left === 0';
 
 /** The whole game, top to bottom: two selects, the arena, the result and the buttons. */
 export function createBattleForm() {
@@ -14,17 +25,7 @@ export function createBattleForm() {
       label: '1. Choose a Pokemon type',
       options: [],
       triggers: [
-        {
-          on: FieldEventType.INIT,
-          do: TriggerAction.FETCH,
-          fetchUrl: `${POKEAPI}/type/`,
-          mode: 'patch',
-          projection: {
-            target: 'options',
-            select: { value: 'url', label: 'name' },
-            source: 'results',
-          },
-        },
+        fetchOptions(`${POKEAPI}/type/`, { from: 'results', value: 'url', label: 'name' }),
       ],
     }),
     new Select({
@@ -33,18 +34,12 @@ export function createBattleForm() {
       hidden: true,
       options: [],
       triggers: [
-        {
-          on: FieldEventType.CHANGE,
+        fetchOptions('$value', {
           source: 'type',
-          do: TriggerAction.FETCH,
-          fetchUrl: '$value',
-          mode: 'patch',
-          projection: {
-            target: 'options',
-            select: { value: 'pokemon.url', label: 'pokemon.name' },
-            source: 'pokemon',
-          },
-        },
+          from: 'pokemon',
+          value: 'pokemon.url',
+          label: 'pokemon.name',
+        }),
         {
           on: FieldEventType.SELECT,
           source: 'type',
@@ -60,16 +55,10 @@ export function createBattleForm() {
       key: 'strike',
       hidden: true,
       triggers: [
+        // A new Pokemon or a new opponent starts the battle over.
         {
-          on: FieldEventType.SELECT,
-          source: 'pokemon',
-          do: TriggerAction.UPDATE,
-          target: ['strike', 'settled'],
-          state: { value: 0 },
-        },
-        {
-          on: FieldEventType.CLICK,
-          source: 'newOpponent',
+          on: [FieldEventType.SELECT, FieldEventType.CLICK],
+          source: ['pokemon', 'newOpponent'],
           do: TriggerAction.UPDATE,
           target: ['strike', 'settled'],
           state: { value: 0 },
@@ -144,27 +133,7 @@ export function createBattleForm() {
       alt: 'Fireworks',
       className: 'fireworks',
       hidden: true,
-      triggers: [
-        {
-          on: FieldEventType.CHANGE,
-          source: 'result',
-          do: TriggerAction.UPDATE,
-          condition: { operator: 'eq', value: 0, field: 'p2.left' },
-          state: { hidden: false },
-        },
-        {
-          on: FieldEventType.CLICK,
-          source: 'newOpponent',
-          do: TriggerAction.UPDATE,
-          state: { hidden: true },
-        },
-        {
-          on: FieldEventType.SELECT,
-          source: 'pokemon',
-          do: TriggerAction.UPDATE,
-          state: { hidden: true },
-        },
-      ],
+      triggers: [hideWhen('p2.left !== 0', 'result')],
     }),
     new OutputField({
       key: 'result',
@@ -182,18 +151,13 @@ export function createBattleForm() {
       hidden: true,
       options: [],
       triggers: [
-        {
-          on: FieldEventType.SELECT,
+        fetchOptions('$value', {
           source: 'pokemon',
-          do: TriggerAction.FETCH,
-          fetchUrl: '$value',
-          mode: 'patch',
-          projection: {
-            target: 'options',
-            select: { value: 'url', label: 'name' },
-            source: 'attacks',
-          },
-        },
+          on: FieldEventType.SELECT,
+          from: 'attacks',
+          value: 'url',
+          label: 'name',
+        }),
         {
           on: FieldEventType.SELECT,
           source: 'pokemon',
@@ -204,6 +168,7 @@ export function createBattleForm() {
     }),
 
     // One button at a time: Attack during a battle, New opponent once someone has fainted.
+    // `result` changes whenever a battle ends or starts over, so both listen to it.
     new FormActions([
       new FieldButton({
         key: 'attack',
@@ -211,53 +176,12 @@ export function createBattleForm() {
         label: 'Attack!',
         hidden: true,
         triggers: [
-          {
-            on: FieldEventType.SELECT,
-            source: 'pokemon',
-            do: TriggerAction.UPDATE,
-            state: { hidden: true },
-          },
-          {
-            on: FieldEventType.CHANGE,
-            source: 'move',
-            do: TriggerAction.UPDATE,
-            state: { hidden: false },
-          },
-          // Picking a move after the end must not bring the button back.
-          {
-            on: FieldEventType.CHANGE,
-            source: 'move',
-            do: TriggerAction.UPDATE,
-            condition: { operator: 'eq', value: 0, field: 'p1.left' },
-            state: { hidden: true },
-          },
-          {
-            on: FieldEventType.CHANGE,
-            source: 'move',
-            do: TriggerAction.UPDATE,
-            condition: { operator: 'eq', value: 0, field: 'p2.left' },
-            state: { hidden: true },
-          },
-          {
-            on: FieldEventType.CLICK,
-            source: 'newOpponent',
-            do: TriggerAction.UPDATE,
-            state: { hidden: false },
-          },
-          {
-            on: FieldEventType.CHANGE,
-            source: 'result',
-            do: TriggerAction.UPDATE,
-            condition: { operator: 'eq', value: 0, field: 'p1.left' },
-            state: { hidden: true },
-          },
-          {
-            on: FieldEventType.CHANGE,
-            source: 'result',
-            do: TriggerAction.UPDATE,
-            condition: { operator: 'eq', value: 0, field: 'p2.left' },
-            state: { hidden: true },
-          },
+          // A new Pokemon has no move picked yet.
+          hideWhen(
+            `!move || ${FAINTED}`,
+            ['pokemon', 'move', 'result'],
+            [FieldEventType.SELECT, FieldEventType.CHANGE],
+          ),
           // Submitting is what fills the page's Result panel.
           { on: FieldEventType.CLICK, do: TriggerAction.SUBMIT, skipValidation: true },
         ],
@@ -267,29 +191,7 @@ export function createBattleForm() {
         type: 'button',
         label: 'New opponent',
         hidden: true,
-        triggers: [
-          {
-            on: FieldEventType.CHANGE,
-            source: 'result',
-            do: TriggerAction.UPDATE,
-            condition: { operator: 'eq', value: 0, field: 'p1.left' },
-            state: { hidden: false },
-          },
-          {
-            on: FieldEventType.CHANGE,
-            source: 'result',
-            do: TriggerAction.UPDATE,
-            condition: { operator: 'eq', value: 0, field: 'p2.left' },
-            state: { hidden: false },
-          },
-          { on: FieldEventType.CLICK, do: TriggerAction.UPDATE, state: { hidden: true } },
-          {
-            on: FieldEventType.SELECT,
-            source: 'pokemon',
-            do: TriggerAction.UPDATE,
-            state: { hidden: true },
-          },
-        ],
+        triggers: [hideWhen(`!(${FAINTED})`, 'result')],
       }),
     ]),
   ];

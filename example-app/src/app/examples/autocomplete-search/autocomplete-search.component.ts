@@ -3,11 +3,7 @@ import { Preforms } from '@preforms/angular/core';
 
 import { PREFORMS_FETCHER } from '@preforms/angular/core';
 import { provideNativeForms } from '@preforms/angular/native';
-import {
-  ComparisonOperator,
-  FieldEventType,
-  TriggerAction,
-} from '@preforms/ts';
+import { ComparisonOperator, FieldEventType, fetchOptions } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import { Autocomplete } from '@preforms/ts/fields';
 import { of } from 'rxjs';
@@ -44,17 +40,14 @@ export class AutocompleteSearchComponent {
       triggers: [
         {
           // `input` fires as the user types; `change` only fires when the box is committed.
-          on: FieldEventType.INPUT,
-          do: TriggerAction.FETCH,
-          fetchUrl: '/api/countries?q=$value',
+          ...fetchOptions('/api/countries?q=$value', {
+            on: FieldEventType.INPUT,
+            from: 'results',
+            value: 'name',
+            label: 'code',
+          }),
           debounce: 250,
-          mode: 'patch',
-          condition: { operator: ComparisonOperator.NOT_EMPTY, value: "" }, // `value` is required by the type, unused here
-          projection: {
-            target: 'options',
-            select: { value: 'name', label: 'code' },
-            source: 'results',
-          },
+          condition: { operator: ComparisonOperator.NOT_EMPTY, value: '' }, // `value` is required by the type, unused here
         },
       ],
     }),
