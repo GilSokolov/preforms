@@ -118,6 +118,11 @@ the condition does not pass: one trigger with `state: { "hidden": true }` and
 value that fired the trigger. In code it can also be a function `(ctx) => boolean`; a function
 cannot be sent as JSON.
 
+**Helpers** (code only; each returns a plain trigger, so JSON writes the object itself):
+`fetchOptions(url, { value, label, from?, source?, on? })` fills `options` on `init`, or on
+`change` of `source`. `hideWhen(expression, source, on = "change")` is the `when` / `else`
+pair that hides the field while the expression passes. Import both from `@preforms/ts`.
+
 **Operators**: `eq`, `neq`, `in`, `notIn`, `gt`, `gte`, `lt`, `lte`, `contains`, `startsWith`,
 `endsWith`, `matches`, `empty`, `notEmpty` (the last two take no `value`).
 
