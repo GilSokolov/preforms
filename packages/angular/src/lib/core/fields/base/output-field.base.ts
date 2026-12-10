@@ -1,8 +1,9 @@
-import { Component, inject, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, inject, OnInit } from "@angular/core";
 import { AbstractControl, FormArray, FormControl } from "@angular/forms";
 import { FieldEventData, FieldEventType, OutputField } from "@preforms/ts";
 import { FieldEvent } from "../../decorators";
 import { FormService } from "../../services/form.service";
+import { FormStateService } from "../../services/form-state.service";
 import { evaluateExpression } from "../../utils";
 import { BaseFieldComponent } from "./base-field.component";
 
@@ -47,9 +48,27 @@ export abstract class OutputFieldBase
   output: unknown = null;
 
   private readonly formService = inject(FormService);
+  private readonly stateService = inject(FormStateService, { optional: true });
+  private readonly changeDetector = inject(ChangeDetectorRef);
+
+  /** True while this output tells others it changed, so a cycle of outputs ends here. */
+  private announcing = false;
 
   ngOnInit() {
     this.calculate();
+  }
+
+  override afterFirstRender() {
+    super.afterFirstRender();
+    // An output this one names may have calculated before this one was listening.
+    this.calculate();
+  }
+
+  /** An output has no input events: one that depends on another listens for its `change`. */
+  @FieldEvent({ type: FieldEventType.CHANGE, field: "*" })
+  onOutputChange(e: FieldEventData): void {
+    const source = this.stateService?.get(e.id)?.field;
+    if (source && "calculation" in source && this.dependsOn(e.id)) this.calculate();
   }
 
   @FieldEvent({ type: FieldEventType.INPUT, field: "*" })
@@ -97,7 +116,7 @@ export abstract class OutputFieldBase
   }
 
   private calculate() {
-    if (this.field.disabled) return;
+    if (this.announcing || this.field.disabled) return;
     const formValue = this.formService.values();
     const row = this.row();
     const rowValue = row?.group.value;
@@ -117,11 +136,17 @@ export abstract class OutputFieldBase
       // update control and reactive output
       this.control.setValue(result, { emitEvent: false });
 
-      if (this.output !== result) {
-        this.emit("change");
-      }
+      if (Object.is(this.output, result)) return;
 
       this.output = result;
+      this.changeDetector.markForCheck();
+
+      this.announcing = true;
+      try {
+        this.emit("change");
+      } finally {
+        this.announcing = false;
+      }
     } catch (err) {
       console.error("Error evaluating output calculation", err);
       this.output = null;
