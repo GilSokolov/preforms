@@ -20,7 +20,13 @@ import { FieldGroup } from "@preforms/ts";
 @PreformsElement({ component: "group" })
 @Component({
   selector: "preforms-group",
-  template: ` <preforms-field-group [fields]="field.fields" [control]="control" /> `,
+  template: `
+    <preforms-field-group
+      [fields]="field.fields"
+      [control]="control"
+      [class]="field.className"
+    />
+  `,
   imports: [ReactiveFormsModule, PreformsFieldGroupComponent],
 })
 export class GroupComponent extends BaseFieldComponent<
