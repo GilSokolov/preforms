@@ -107,7 +107,7 @@ export class CartBuilderComponent {
       ],
 
       aggregates: [
-        // Special action: Î£(price Ã— qty) across all items
+        // Sum of price × qty across all items
         Aggregate.product({
           field: ['price', 'qty'], // Fields to multiply per item
           value: 2000,
@@ -127,7 +127,7 @@ export class CartBuilderComponent {
         "$" + items.reduce(
           (sum, i) => sum + (Number(i.price) * Number(i.qty)),
           0
-        )
+        ).toFixed(2)
       `,
       for: ['price[*]', 'qty[*]', 'items'],
     }),
