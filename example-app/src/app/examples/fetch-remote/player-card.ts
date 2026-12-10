@@ -18,25 +18,46 @@ export function createPlayer(
   fetches: FetchTrigger[],
 ) {
   // The raw numbers, kept as data for the calculations and not drawn.
-  const data = (name: string, type: 'text' | 'number' = 'number') =>
-    new InputField({ type, key: name, id: `${key}-${name}`, hidden: true });
+  const data = (name: string) =>
+    new InputField({ type: 'text', key: name, id: `${key}-${name}`, hidden: true });
 
   const card = new FieldWrapper({
     className: 'card',
     fields: [
       new Divider({ label: title }),
       new FormImage({ src: '', alt: `${title} Pokemon`, key: 'image', id: `${key}-image` }),
-      data('name', 'text'),
-      data('hp'),
-      data('attack'),
-      data('defense'),
+      // The pictures say nothing to a screen reader: `typeText` below does.
+      new FieldWrapper({
+        className: 'badges',
+        fields: ['badge1', 'badge2'].map(
+          (badge) =>
+            new FormImage({
+              src: '',
+              alt: '',
+              key: badge,
+              id: `${key}-${badge}`,
+              className: 'badge',
+            }),
+        ),
+      }),
+      new OutputField({
+        key: 'typeText',
+        id: `${key}-typeText`,
+        label: '',
+        className: 'type-text',
+        for: [key],
+        calculation: `${key}.types ? 'Type: ' + ${key}.types.join(', ') : ''`,
+      }),
+      ...['name', 'types', 'hp', 'attack', 'defense', 'speed'].map(data),
+      ...['moveName', 'power', 'double', 'half', 'none'].map(data),
       new OutputField({
         key: 'stats',
         id: `${key}-stats`,
         label: '',
         for: [key],
         calculation: `${key}.name
-          ? ${key}.name + ' · ATK ' + ${key}.attack + ' · DEF ' + ${key}.defense
+          ? ${key}.name + ' · ATK ' + ${key}.attack
+            + ' · DEF ' + ${key}.defense + ' · SPD ' + ${key}.speed
           : ''`,
       }),
       new HpMeterField({ key: 'left', id: `${key}-left`, for: ['strike'], calculation: hpLeft }),
