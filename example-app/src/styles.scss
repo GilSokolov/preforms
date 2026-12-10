@@ -44,6 +44,8 @@ body {
   --bright: #e8e6e1;
   --indigo: #7c6bff;
   --indigo-dim: rgba(124, 107, 255, 0.12);
+  /* Behind white text: --indigo itself is too light for the 4.5:1 contrast minimum. */
+  --indigo-fill: #6552e8;
   --teal: #3dcfb6;
   --teal-dim: rgba(61, 207, 182, 0.1);
   --amber: #f0a050;
@@ -65,7 +67,7 @@ a {
   --preforms-surface: var(--card);
   --preforms-muted: var(--muted);
   --preforms-danger: var(--red);
-  --preforms-accent: var(--indigo);
+  --preforms-accent: var(--indigo-fill);
   --preforms-on-accent: #fff;
   --preforms-backdrop: rgb(1 4 9 / 0.7);
   --preforms-shadow: 0 16px 40px rgb(1 4 9 / 0.6);
@@ -76,6 +78,11 @@ a {
 preforms {
   display: block;
   max-width: 400px;
+}
+
+/* The Prism theme's comment grey is too faint on the code background. */
+code[class*='language-'] .token.comment {
+  color: var(--muted);
 }
 
 /* Quill dark theme overrides */

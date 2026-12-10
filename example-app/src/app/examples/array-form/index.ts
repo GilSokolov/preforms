@@ -14,32 +14,32 @@ export const CART_BUILDER_EXAMPLE: ExampleDefinition = {
   and the powerful **aggregates** system to enforce business rules all declaratively.
 \nUsers can add up to 8 items, remove items, edit product names, prices, and quantities. Subtotals and the grand total update automatically. 
 Validation prevents duplicate product names and ensures the cart total does not exceed $2000.
-### Features Demonstrated
+## Features Demonstrated
 - Dynamic array of items with **add** and **remove** buttons
 - Per-item real-time subtotal calculation
 - Grand total calculation using JavaScript expressions
 - Cross-item validation using **aggregates**
 - Clean tabular layout with **FormRow**
 - Initial value seeding
-### How It Works
-#### 1 FieldArray
+## How It Works
+### 1 FieldArray
 The FieldArray manages a dynamic list of cart items.
 - minItems: 1 and maxItems: 8 enforce limits.
 - addButton and removeButton provide built-in UI controls.
 - value seeds the array with an initial item.
 
-#### 2. Per-Item Row (FormRow)
+### 2. Per-Item Row (FormRow)
 Each row contains:
 - TextField for product name
 - NumberField for price and quantity
 - OutputField for subtotal (read-only)
 
 Inside a row, the subtotal names the row's own fields directly (\`price\`, \`qty\`), and so does its **for** list.
-#### 3. Real-Time Calculations
+### 3. Real-Time Calculations
 - Subtotal (inside array): Number(price) * Number(qty)
 - Grand Total (outside array): Uses .reduce() over all items with the **[*]** wildcard to watch every price and quantity.
 The **for** property tells Preforms which fields should trigger recalculation.
-#### 4. Aggregates (Advanced Validation)
+### 4. Aggregates (Advanced Validation)
 Aggregates let you define rules over the entire array without writing custom validators.
 \`\`\`ts
 TypeScriptaggregates: [
