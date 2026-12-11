@@ -4,6 +4,8 @@
 
 Install: `ng add @preforms/angular` in an Angular CLI app (adds both packages and the native renderer's provider; `--renderer material` for Material), or `npm i @preforms/ts @preforms/angular` by hand. JSON Schemas ship in `@preforms/ts` as `form.strict.schema.json` and `form.schema.json`.
 
+MCP server (optional): `@preforms/mcp` gives an agent tools to list fields, get a field's schema, validate, normalize and preview a form, build one from a JSON Schema or OpenAPI document, and check submitted values. In Claude Code: `claude mcp add preforms -- npx -y @preforms/mcp`. Other clients: `{ "mcpServers": { "preforms": { "command": "npx", "args": ["-y", "@preforms/mcp"] } } }`.
+
 ---
 
 <!-- source: packages/ts/CHEATSHEET.md -->
