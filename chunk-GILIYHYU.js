@@ -1,0 +1,1 @@
+import{a as p}from"./chunk-BRBHQZLL.js";import{a as t,b as o}from"./chunk-PGHOU3HN.js";var r=class extends p{constructor(e,m,u=!1){let n=typeof e=="string"?{key:e,value:m,required:u}:e;super(o(t({},n),{key:n.key,type:"number",component:"number"}))}};export{r as a};

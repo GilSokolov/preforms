@@ -1,0 +1,1 @@
+import{a as i}from"./chunk-SB54JQWR.js";import{a as t}from"./chunk-PGHOU3HN.js";var o=class extends i{constructor(e="",r=!0){let s=typeof e=="string"?{value:e,required:r}:e;super(t({key:"username",autocomplete:"username",aria:{"aria-label":"User Name"}},s))}};export{o as a};

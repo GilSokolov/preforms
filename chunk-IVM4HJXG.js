@@ -1,0 +1,1 @@
+import{a as o}from"./chunk-SMQ72Q4A.js";import{a as t,b as i}from"./chunk-PGHOU3HN.js";var r=class extends o{constructor(e="",n=!0){let s=typeof e=="string"?{value:e,required:n}:e;super(i(t({key:"email",autocomplete:"email"},s),{type:"email"}))}};export{r as a};

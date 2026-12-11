@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-UVFE7QMK.js";import{a as e,b as i}from"./chunk-PGHOU3HN.js";var o=class extends n{closeBtn;width;height;constructor(t){super(i(e({},t),{component:"dialog"})),this.closeBtn=t.closeBtn??!0,this.width=t.width,this.height=t.height}};export{o as a};

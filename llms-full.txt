@@ -31,19 +31,20 @@ Machine-readable versions ship in this package:
 
 ```json
 [
-  { "component": "input", "key": "email", "id": "email", "type": "email", "label": "Email", "required": true },
-  { "component": "select", "key": "country", "id": "country", "options": ["Norway", "Peru"],
+  { "component": "input", "key": "email", "type": "email", "label": "Email", "required": true },
+  { "component": "select", "key": "country", "options": ["Norway", "Peru"],
     "triggers": [{ "on": "change", "do": "toggle", "target": "state", "toggle": ["hidden"],
                    "condition": { "operator": "neq", "value": "Peru" } }] },
-  { "component": "input", "key": "state", "id": "state", "hidden": true },
+  { "component": "input", "key": "state", "hidden": true },
   { "component": "button", "type": "submit", "label": "Send" }
 ]
 ```
 
-A field needs `component`. `key` is its name in the submitted value. Give every field an `id`
-too: triggers, `for` and the error summary look fields up by it. `normalizeForm` fills a missing
-`id` from `key`, but `validateForm` on raw JSON reports the gap. A field with no `label` gets one
-made from `key`; pass `""` for none.
+A field needs `component`. `key` is its name in the submitted value. Leave `id` out:
+`<preforms>`, `normalizeForm` and the CLI fill it from `key`, and triggers, `for` and the error
+summary look fields up by it. Write an `id` only when two fields share a `key` (in different
+groups), or when a trigger targets a field with no `key`. A field with no `label` gets one made
+from `key`; pass `""` for none.
 
 ## Settings every field has
 
@@ -117,16 +118,29 @@ A trigger is `on` (an event) plus `do` (an action), with optional settings.
 **Settings on any trigger**: `target` (field id or list; defaults to the owner), `source` (listen to
 another field's events), `condition`, `once`, `debounce` (ms), `priority`, `id`.
 
-**`condition`**: a value (`"US"`), a list (any of), or `{ "operator", "value", "field" }`.
+**`on`** is one event or a list of them (`["change", "click"]`).
+
+**`condition`**: a value (`"US"`), a list (any of), `{ "operator", "value", "field" }`, or
+`{ "when": "p1.left === 0 || p2.left === 0" }`, an expression over the form's values (same
+sandbox and syntax as a `calculation`). An `update` may also have `else`, the state for when
+the condition does not pass: one trigger with `state: { "hidden": true }` and
+`else: { "hidden": false }` replaces a show/hide pair.
 `field` names another field's key (a dotted path works); without it the condition tests the
 value that fired the trigger. In code it can also be a function `(ctx) => boolean`; a function
 cannot be sent as JSON.
+
+**Helpers** (code only; each returns a plain trigger, so JSON writes the object itself):
+`fetchOptions(url, { value, label, from?, source?, on? })` fills `options` on `init`, or on
+`change` of `source`. `hideWhen(expression, source, on = "change")` is the `when` / `else`
+pair that hides the field while the expression passes. Import both from `@preforms/ts`.
 
 **Operators**: `eq`, `neq`, `in`, `notIn`, `gt`, `gte`, `lt`, `lte`, `contains`, `startsWith`,
 `endsWith`, `matches`, `empty`, `notEmpty` (the last two take no `value`).
 
 **URLs**: `$value` in `fetchUrl` and `url` inserts the value of the field that fired the trigger;
 `{key}` and `{path.to.key}` insert another field's value. Both are percent-encoded.
+**Always set `"mode": "patch"` on a `fetch` that fills a field**: the default is `replace`, which
+replaces the whole form with the response.
 A `fetch` patches the field that owns the trigger, shaped by `projection`:
 `{ "target": "options", "source": "results", "select": { "value": "id", "label": "name" } }`
 sets that field's `options` from `response.results` (`target` is the property to set;
@@ -151,10 +165,10 @@ whole form, groups included.
 ## Rules for a form that comes from a model or a server
 
 - Plain JSON only: no functions, no `Date`. `validateForm(form, { json: true })` flags them.
-- Give every field a unique `key` and a unique `id`.
+- Give every field a unique `key`; ids must be unique too (see above).
 - Expressions (`OutputField.calculation`) run in a sandbox, not `eval`. Requests go where the
   host's fetch policy allows. See `docs/security.md` in the repository.
-- Run the result through `validateForm`, fix what it reports, then `normalizeForm`.
+- Run the result through `normalizeForm`, then `validateForm`, and fix what it reports.
 
 ---
 
@@ -459,17 +473,20 @@ send it (see "Definition is portable data" in the [README](https://github.com/Gi
 
 ## How the pieces connect
 
-```mermaid
-flowchart LR
-  E["Event<br/>init, change, blur, custom:*"] --> T{"Trigger<br/>condition?"}
-  T -- "no match" --> X["nothing happens"]
-  T -- "match" --> A["Action (do)<br/>update, toggle, fetch,<br/>validate, validateAsync, load,<br/>submit, reset, dialogs, emit"]
-  A -- "fetch" --> P["Projection<br/>response to field props"]
-  P --> S["Field state<br/>value, options, label, hidden..."]
-  A -- "update, toggle" --> S
-  A -- "validate, validateAsync" --> V["Errors on the field"]
-  R["FieldArray rows"] --> G["Aggregates<br/>sum, count, avg, product, unique"]
-  G --> V
+```text
+Event: init, change, blur, custom:*
+  │
+  ▼
+Trigger: does the condition pass? ── no ──▶ nothing happens
+  │ yes
+  ▼
+Action (do)
+  ├─ fetch ───────────────────▶ Projection ──▶ Field state: value, options, hidden...
+  ├─ update, toggle ──────────────────────────▶ Field state
+  ├─ validate, validateAsync ─────────────────▶ Errors on the field
+  └─ load, submit, reset, dialogs, emit
+
+FieldArray rows ──▶ Aggregate: sum, count, avg, product, unique ──▶ Errors on the array
 ```
 
 An event comes in. A trigger that listens for it checks its `condition`, then runs its action.
@@ -497,9 +514,9 @@ A trigger is `on` + `do`, with optional settings:
 
 | Part | Meaning |
 |---|---|
-| `on` | The event: a field event (`init`, `change`, `input`, `blur`, `focus`, `select`, `check`, `uncheck`, `click`), a form event, or `custom:name` |
+| `on` | The event, or a list of events: a field event (`init`, `change`, `input`, `blur`, `focus`, `select`, `check`, `uncheck`, `click`), a form event, or `custom:name` |
 | `do` | The action: `update`, `toggle`, `fetch`, `validate`, `validateAsync`, `load`, `submit`, `reset`, `openDialog`, `closeDialog`, `emit` |
-| `condition` | Run only when the value matches (a value, a list, an operator, or a function) |
+| `condition` | Run only when it passes: a value, a list, an operator, an expression (`{ when: "qty > 10" }`) or a function. An `update` can give `else` the state for when it does not |
 | `source` / `target` | `source`: listen to another field's events (the trigger sits on the field it acts on). `target`: which fields an `update`, `toggle` or dialog action changes; it defaults to the field that owns the trigger. A `fetch` patches the owning field and ignores `target` |
 | `once` / `debounce` | Fire a single time, or wait until the user stops typing (milliseconds) |
 
@@ -613,9 +630,9 @@ whenever a row changes.
 
 ## Where next
 
+- [Cookbook](https://github.com/GilSokolov/preforms/blob/main/docs/cookbook.md): recipes for common forms
 - [README](https://github.com/GilSokolov/preforms/blob/main/README.md): the same ideas with more examples, forms from JSON and from a server
 - [Accessibility](https://github.com/GilSokolov/preforms/blob/main/docs/accessibility.md) and [Security](https://github.com/GilSokolov/preforms/blob/main/docs/security.md)
-- Roadmap steps DOCS-1 (API reference) and DOCS-3 (cookbook) will cover every export and more recipes
 
 ---
 
@@ -677,7 +694,7 @@ const loginFields = [
 fires only when the form is valid, with the values keyed by field `key`:
 `{ email, password }`. Nothing to wire for labels, error text or the disabled state.
 
-Live example: `basic-form`.
+Live example: [`basic-form`](https://preforms.dev/examples/basic-form).
 
 ## 2. Signup with matching passwords and date order
 
@@ -729,7 +746,7 @@ A `validate` trigger compares the field's own value with another field, named by
 user has touched it. There are 14 operators (`eq`, `gt`, `gte`, `in`, `matches`, `empty`...).
 Put the trigger on the field the user fills in last, so the message shows where they are.
 
-Live example: `cross-field-validation`.
+Live example: [`cross-field-validation`](https://preforms.dev/examples/cross-field-validation).
 
 ## 3. Check a username while the user types
 
@@ -760,7 +777,7 @@ answer cannot overwrite a newer one, and the form is not valid while a check is 
 fetcher is `HttpClient` through `providePreformsHttpFetcher()` or your own function under
 `PREFORMS_FETCHER`. An empty array, or `errors: null`, means the value is fine.
 
-Live example: `async-validation`.
+Live example: [`async-validation`](https://preforms.dev/examples/async-validation).
 
 ## 4. Country, then city: a dependent select
 
@@ -805,7 +822,7 @@ chosen), the `projection` shapes each item into `{ value, label }`, and the resu
 field's `options`. A `fetch` always patches the field that owns the trigger, which is why the
 trigger is on `city` and not on `country`.
 
-Live example: `dynamic-select-fetch`.
+Live example: [`dynamic-select-fetch`](https://preforms.dev/examples/dynamic-select-fetch).
 
 ## 5. Show and hide fields by another field's value
 
@@ -844,6 +861,32 @@ Two `update` triggers state the outcome for each value, so the field always foll
 `condition` runs the trigger only when the changed value matches. Use `toggle` for a button that
 flips a property each time it is pressed, and `update` when the state should follow a value. A
 hidden field stays in the DOM with the `hidden` attribute.
+
+### One trigger for both outcomes
+
+An `update` trigger takes `else`, the state for when its condition does not pass, and a
+condition can be an expression over the form's values. `on` and `source` take lists, so one
+trigger can keep a property right however many fields it depends on:
+
+```ts
+new TextField({
+  key: "company",
+  triggers: [
+    {
+      on: ["init", "change"],
+      source: ["type", "country"],
+      do: "update",
+      condition: { when: "type === 'business' && country !== ''" },
+      state: { hidden: false },
+      else: { hidden: true },
+    },
+  ],
+});
+```
+
+The expression has the syntax and sandbox of an output's `calculation`
+([security](https://github.com/GilSokolov/preforms/blob/main/docs/security.md#expressions)). It is only checked when one of the listed events fires,
+so list every field it reads in `source`. `validateForm` does not look inside it.
 
 The same two triggers drive `required` and `disabled`, not only `hidden`. The state you pass to
 `update` can hold any field property, so one trigger can change several at once:
@@ -891,7 +934,7 @@ cleared. The button uses `toggle`, which flips each listed property (`hidden`, `
 state should follow a value, because it says the outcome and can be replayed; use `toggle` for a
 control that is only ever pressed.
 
-Live example: `room-selection`.
+Live example: [`room-selection`](https://preforms.dev/examples/room-selection).
 
 ## 6. Order lines with subtotals and a total cap
 
@@ -934,7 +977,7 @@ recalculate. The aggregates look at all rows together: `product` multiplies the 
 each row and adds the rows up before comparing, and `unique` rejects a repeated name. Rows can be
 added and removed and the rules keep working.
 
-Live examples: `cart-builder` and `order-form`.
+Live examples: [`cart-builder`](https://preforms.dev/examples/cart-builder) and [`order-form`](https://preforms.dev/examples/order-form).
 
 ## 7. Edit form with an unsaved-changes guard
 
@@ -970,7 +1013,7 @@ edit. The router guard asks `window.confirm` when the form is dirty (provide
 for closing or reloading the tab. A clean form leaves without a prompt. The guard reads the
 `Preforms` from the routed component, which is what `HasPreforms` asks for.
 
-Live example: the `leave-guard` route of the example app.
+Live example: the [`leave-guard`](https://preforms.dev/leave-guard) route of the example app.
 
 ## 8. Show a server's errors after submit
 
@@ -1004,7 +1047,7 @@ field's own rule errors stay.
 A wizard is not a built-in field. The example app builds one as a custom field on top of
 `mat-stepper`, about 35 lines of component, which is also the pattern for adding any other layout
 to Preforms: a field model plus a component registered for it. Read it in
-`example-app/src/app/examples/extensible-form-wizard`, and run it as the `extensible-wizard`
+`example-app/src/app/examples/extensible-form-wizard`, and run it as the [`extensible-wizard`](https://preforms.dev/examples/extensible-wizard)
 example. It has no snippet here because it is a component, not a form definition, and its gaps
 (per-step validation, a native renderer) are listed on the roadmap (FLOW-4).
 
@@ -1037,7 +1080,7 @@ sent. See "Forms as JSON" in the [README](https://github.com/GilSokolov/preforms
 
 Preforms ships no rich-text field, and should not: an editor is tens of kilobytes the library
 cannot spare. Build it as a custom field and register it lazily, so its code is a separate chunk
-that downloads only when a form with that field is rendered. This is the `lazy-loading` example
+that downloads only when a form with that field is rendered. This is the [`lazy-loading`](https://preforms.dev/examples/lazy-loading-fields) example
 (`example-app/src/app/examples/lazy-loading`), with [Quill](https://quilljs.com) through `ngx-quill`.
 
 ```ts
@@ -1455,7 +1498,7 @@ code checks it and sends the problems back until it passes. Three parts:
 3. **The repair loop** ([repair-loop.md](https://github.com/GilSokolov/preforms/blob/main/docs/repair-loop.md)), for what a schema cannot see, such as
    a trigger that targets a field nobody has.
 
-The demo is the **Describe a form** example in the example app. It uses a scripted stand-in for
+The demo is the [**Describe a form**](https://preforms.dev/examples/generate-form) example in the example app. It uses a scripted stand-in for
 the model, so it runs offline and answers the same way every time: its first answer has a
 mistake, the loop sends it back, and the second answer is rendered.
 
@@ -1478,8 +1521,9 @@ export type Attempt = { answer: string; problems: string[] };
 
 export const SYSTEM_PROMPT = `You write forms for Preforms, as JSON.
 Reply with one JSON object, {"fields": [...]}, and nothing else.
-- Give every field a unique "key" and "id". Use only the components and settings in the schema.
-- A trigger's "target" is the "id" of another field. Show and hide with "update" and a "state".
+- Give every field that holds a value a unique "key". Leave "id" out; it is filled from "key".
+- Use only the components and settings in the schema.
+- A trigger's "target" is the "key" of another field. Show and hide with "update" and a "state".
 - No functions, no code, no comments. Every URL is relative or https.`;
 
 /** Models often wrap JSON in a code fence; take it off. */
@@ -1625,8 +1669,8 @@ its wording.
 
 ## Expressions
 
-`OutputField.calculation` and the icon `visible` and `expressions` options hold small
-expressions. They are parsed and interpreted by a sandboxed evaluator
+`OutputField.calculation`, a trigger condition's `when` and the icon `visible` and
+`expressions` options hold small expressions. They are parsed and interpreted by a sandboxed evaluator
 (`evaluateExpression`, exported from `@preforms/angular/core`). Nothing is passed to
 `eval` or `new Function`, and ESLint forbids both in this repo.
 
@@ -1688,7 +1732,8 @@ an error, not a string.
 | String length | 100,000 characters |
 
 Going over a limit, or any other problem, throws an `ExpressionError`. An output field
-logs it and shows nothing; an icon that cannot be evaluated stays hidden.
+logs it and shows nothing; a trigger logs it and changes nothing; an icon that cannot be
+evaluated stays hidden.
 
 ## URL placeholders
 
@@ -1713,7 +1758,7 @@ example a select option whose value is an API link. Pair this with a fetch polic
 
 ## Sending requests through HttpClient
 
-By default a form does not fetch anything: you provide a `PREFORMS_FETCHER`. To use
+By default a form does not fetch anything: you add one with `providePreformsFetcher(...)`. To use
 Angular's `HttpClient`, so that your interceptors, auth, base URL, test backend and
 SSR transfer cache apply, add:
 

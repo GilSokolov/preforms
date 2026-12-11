@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-BRBHQZLL.js";import{a as e,b as t}from"./chunk-PGHOU3HN.js";var p=class extends n{constructor(o,i){let c=typeof o=="string"?{key:o,value:i}:o;super(t(e({},c),{type:"checkbox",component:"checkbox"}))}};export{p as a};

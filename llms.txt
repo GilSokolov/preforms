@@ -2,7 +2,7 @@
 
 > Preforms is a form engine for Angular where a form is data: fields carry their own validation, triggers (an event plus an action) and options, and the whole definition can be plain JSON that a server or a model writes. `@preforms/ts` holds the field models, triggers and JSON Schemas; `@preforms/angular` renders them with native or Material components.
 
-To write a working form from scratch, read llms-full.txt (one file with everything below) or the cheatsheet and field examples. Write plain JSON, run it through `validateForm` and fix what it reports, then `normalizeForm` it before rendering.
+To write a working form from scratch, read the cheatsheet, and the field examples if you need one component's shape; llms-full.txt holds everything below in one file and is much larger. If the data already has a JSON Schema or OpenAPI description, the `form_from_schema` tool of `@preforms/mcp` builds the form. Write plain JSON, run it through `normalizeForm` and `validateForm`, and fix what it reports.
 
 ## Docs
 
@@ -20,6 +20,36 @@ To write a working form from scratch, read llms-full.txt (one file with everythi
 
 - [Strict form schema](https://unpkg.com/@preforms/ts/schema/form.strict.schema.json): closed objects, one definition per built-in component; use it for a structured-output call
 - [Permissive form schema](https://unpkg.com/@preforms/ts/schema/form.schema.json): also describes custom components
+
+## Examples
+
+Complete Angular components from the live site, each with all of its files.
+
+- [Basic Form Example](https://preforms.dev/examples/basic-form.md): Minimal form with text and email fields to get started quickly.
+- [Form Fields Reference](https://preforms.dev/examples/form-fields.md): Shows all built-in fields with quick examples for each type.
+- [Common Fields](https://preforms.dev/examples/common-fields.md): Displays all the prebuilt common fields available in the library, including name, email, address, phone, date of birth, gender, currency, description, and action buttons.
+- [Icons & Input Actions](https://preforms.dev/examples/icons-fields.md): Demonstrates interactive field icons.
+- [Layouts and Structure](https://preforms.dev/examples/layouts-form.md): Fieldset, FormGrid and Details group and arrange fields without any template HTML.
+- [Nested groups](https://preforms.dev/examples/nested-groups.md): A group holds an object in the value.
+- [Dynamic FieldArray](https://preforms.dev/examples/cart-builder.md): A shopping cart with no template HTML.
+- [Simple validation](https://preforms.dev/examples/simple-validation-form.md): A text field with required, minimum and maximum length and a pattern rule, each with its own error message.
+- [Cross Field Validation](https://preforms.dev/examples/cross-field-validation.md): Demonstrates real-world validation scenarios such as password confirmation, email confirmation, date ranges, and order validation.
+- [Async Validation](https://preforms.dev/examples/async-validation.md): Check a value against your server while the user fills in the form, here whether a username is taken.
+- [Captcha (Turnstile)](https://preforms.dev/examples/captcha.md): A Captcha field draws a Cloudflare Turnstile widget and holds submit back until it has a token.
+- [Dynamic Content](https://preforms.dev/examples/room-selection.md): Shows how triggers can dynamically reveal content based on a selected value.
+- [A form from JSON](https://preforms.dev/examples/json-form.md): A form is data.
+- [Code or JSON, the same form](https://preforms.dev/examples/model-to-json.md): A form built from classes is already data.
+- [Fill in the defaults](https://preforms.dev/examples/normalize-form.md): A form can be written loosely: no ids, no labels, options as plain strings, an old component name.
+- [Check the value on the server](https://preforms.dev/examples/server-validation.md): The server owns the form definition, so it can check a submitted value against it with validateValue: required, type, options, min and max, and unknown keys.
+- [Fetch Form](https://preforms.dev/examples/dynamic-select-fetch.md): Pick a product and the rest of the form changes to match it.
+- [Autocomplete with Server Search](https://preforms.dev/examples/autocomplete-search.md): Suggestions come from the server as the user types.
+- [Describe a form](https://preforms.dev/examples/generate-form.md): A model writes the form as JSON from a description.
+- [Custom Fields](https://preforms.dev/examples/extensibility.md): Shows custom fields like PasswordStrengthField and how to use the event system.
+- [Lazy Loaded Fields](https://preforms.dev/examples/lazy-loading-fields.md): Demonstrates lazy-loading custom fields.
+- [Theming](https://preforms.dev/examples/theming.md): Native fields take their colours, spacing and corners from `--preforms-*` CSS custom properties.
+- [Order Form](https://preforms.dev/examples/order-form.md): A product order page built from field objects alone, with no form template.
+- [Wizard Form](https://preforms.dev/examples/extensible-wizard.md): Demonstrates how the form engine can be extended with custom fields.
+- [Pokemon Game](https://preforms.dev/examples/dynamic-select-fetch-remote.md): A small battle game made of form fields: pick a Pokemon and a move, then attack until one side faints.
 
 ## Optional
 

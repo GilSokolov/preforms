@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-HLM7BISG.js";import{a as s,b as e}from"./chunk-PGHOU3HN.js";var g=class extends r{src;alt;width;height;constructor(i){let t=typeof i=="string"?{src:i}:i;super(e(s({className:t.className||"preforms-form-image"},t),{component:"form-image"})),this.src=t.src,this.alt=t.alt,this.width=t.width,this.height=t.height}};export{g as a};
