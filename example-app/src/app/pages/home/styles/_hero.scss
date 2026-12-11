@@ -147,6 +147,16 @@
   color: var(--body);
 }
 
+.hero-ai {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+
+  a {
+    color: var(--teal);
+  }
+}
+
 .code-card,
 .mini-code,
 .ex-card {
