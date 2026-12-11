@@ -1,0 +1,31 @@
+<div class="card">
+  <header>
+    <h3>Create your account</h3>
+    <p>Prove you are human, then sign up.</p>
+  </header>
+
+  <preforms (submittedData)="send($event)" [fields]="fields" />
+
+  @if (result(); as result) {
+    <section class="answer" [class.rejected]="!result.valid" aria-label="Server answer">
+      @if (result.valid) {
+        <p><strong>Accepted.</strong> The token is genuine.</p>
+      } @else {
+        <p role="alert"><strong>Rejected by the server.</strong></p>
+        <ul>
+          @for (error of result.errors; track error.path) {
+            <li><code>{{ error.path }}</code> {{ error.message }}</li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>
+
+<div class="bot">
+  <p>A script can post to your server without ever showing the widget. Try it:</p>
+  <button type="button" (click)="send({ email: 'bot@example.com' })">Send without a token</button>
+  <button type="button" (click)="send({ email: 'bot@example.com', captcha: 'made-up' })">
+    Send a made-up token
+  </button>
+</div>

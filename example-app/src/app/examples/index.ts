@@ -1,5 +1,6 @@
 import { ExampleDefinition } from '../example-registry';
 import { CART_BUILDER_EXAMPLE } from './array-form';
+import { CAPTCHA_EXAMPLE } from './captcha';
 import { ASYNC_VALIDATION_EXAMPLE } from './async-validate';
 import { BASIC_FORM_EXAMPLE } from './basic-form';
 import { COMMON_FIELDS_EXAMPLE } from './common-fields';
@@ -39,6 +40,7 @@ export const EXAMPLES: ExampleDefinition[] = [
   SIMPLE_VALIDATION_FORM,
   CROSS_VALIDATION_EXAMPLE,
   ASYNC_VALIDATION_EXAMPLE,
+  CAPTCHA_EXAMPLE,
   DYNAMIC_CONTENT,
   // Data-driven forms
   JSON_FORM_EXAMPLE,

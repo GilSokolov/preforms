@@ -1,0 +1,95 @@
+// Not encapsulated, so that the width and button rules reach inside <preforms>.
+// Everything is scoped under the component's own element.
+app-captcha {
+  display: block;
+  max-width: 26rem;
+  margin-inline: auto;
+  --preforms-field-width: 100%;
+
+  .card,
+  .bot {
+    border: 1px solid var(--preforms-border, #d0d7de);
+    border-radius: 0.75rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+    background: var(--preforms-surface, #f6f8fa);
+  }
+
+  header {
+    margin-bottom: 1.25rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+      color: var(--preforms-muted, #656d76);
+      font-size: 0.875rem;
+    }
+  }
+
+  preforms .preforms-input,
+  preforms button {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .answer {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid #2da44e;
+    border-radius: 0.375rem;
+    background: rgb(45 164 78 / 0.12);
+    font-size: 0.875rem;
+
+    &.rejected {
+      border-color: var(--preforms-danger, #dc2626);
+      background: rgb(220 38 38 / 0.12);
+    }
+
+    p,
+    ul {
+      margin: 0;
+    }
+
+    ul {
+      padding-left: 1.1rem;
+    }
+  }
+
+  .bot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    border-style: dashed;
+
+    p {
+      flex-basis: 100%;
+      margin: 0;
+      color: var(--preforms-muted, #656d76);
+      font-size: 0.875rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--preforms-border, #d0d7de);
+      border-radius: var(--preforms-radius, 0.5rem);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--preforms-accent, #6552e8);
+      }
+    }
+  }
+}
