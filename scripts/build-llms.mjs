@@ -54,7 +54,7 @@ const index = `# Preforms
 
 > Preforms is a form engine for Angular where a form is data: fields carry their own validation, triggers (an event plus an action) and options, and the whole definition can be plain JSON that a server or a model writes. \`@preforms/ts\` holds the field models, triggers and JSON Schemas; \`@preforms/angular\` renders them with native or Material components.
 
-To write a working form from scratch, read the cheatsheet, and the field examples if you need one component's shape; llms-full.txt holds everything below in one file and is much larger. If the data already has a JSON Schema or OpenAPI description, the \`form_from_schema\` tool of \`@preforms/mcp\` builds the form. Write plain JSON, run it through \`normalizeForm\` and \`validateForm\`, and fix what it reports.
+To write a working form from scratch, read the cheatsheet, and the field examples if you need one component's shape; llms-full.txt holds everything below in one file and is much larger. If the data already has a JSON Schema or OpenAPI description, the \`form_from_schema\` tool of \`@preforms/mcp\` builds the form; add that MCP server with \`claude mcp add preforms -- npx -y @preforms/mcp\`, or in another client run \`npx -y @preforms/mcp\` as a stdio server. Write plain JSON, run it through \`normalizeForm\` and \`validateForm\`, and fix what it reports.
 
 ## Docs
 
@@ -84,6 +84,8 @@ const full = `# Preforms: full documentation for language models
 > Preforms is a form engine for Angular where a form is data. This file holds the cheatsheet, a JSON example for every component, the concepts, the cookbook, the repair loop and the security notes, so one fetch is enough to write a working form. The index is at ${SITE}/llms.txt. Links to repository files point at ${REPO}.
 
 Install: \`ng add @preforms/angular\` in an Angular CLI app (adds both packages and the native renderer's provider; \`--renderer material\` for Material), or \`npm i @preforms/ts @preforms/angular\` by hand. JSON Schemas ship in \`@preforms/ts\` as \`form.strict.schema.json\` and \`form.schema.json\`.
+
+MCP server (optional): \`@preforms/mcp\` gives an agent tools to list fields, get a field's schema, validate, normalize and preview a form, build one from a JSON Schema or OpenAPI document, and check submitted values. In Claude Code: \`claude mcp add preforms -- npx -y @preforms/mcp\`. Other clients: \`{ "mcpServers": { "preforms": { "command": "npx", "args": ["-y", "@preforms/mcp"] } } }\`.
 
 ${PIECES.map(([path]) => `---\n\n<!-- source: ${path} -->\n\n${absoluteLinks(read(path), path)}`).join("\n\n")}
 `;
