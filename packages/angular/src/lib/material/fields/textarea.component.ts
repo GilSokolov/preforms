@@ -3,7 +3,7 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 
-import { PreformsElement, BaseFieldComponent, FocusedDirective } from "@preforms/angular/core";
+import { PreformsElement, BaseFieldComponent, FocusedDirective, AriaAttributesDirective } from "@preforms/angular/core";
 
 import { Textarea } from "@preforms/ts";
 import { IconSlotComponent } from "@preforms/angular/core";
@@ -32,6 +32,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       <mat-label [attr.for]="field.key" preformsIconSlot="label" [field]="field">{{ field.label }}</mat-label>
       <textarea
         matInput
+        [preformsAria]="field.aria"
         [aria-describedby]="field.description ? descriptionId : null"
         [preformsFocused]="field"
         [id]="field.key"
@@ -49,7 +50,7 @@ import { DESCRIPTION_STYLES } from "./description-styles";
       }
     </mat-form-field>
   `,
-  imports: [IconSlotComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FocusedDirective],
+  imports: [IconSlotComponent, ReactiveFormsModule, MatFormFieldModule, MatInputModule, FocusedDirective, AriaAttributesDirective],
 })
 export class MatTextareaComponent extends BaseFieldComponent<
   FormControl,

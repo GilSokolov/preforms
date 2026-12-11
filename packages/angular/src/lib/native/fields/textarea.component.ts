@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { FocusedDirective } from "@preforms/angular/core";
+import { AriaAttributesDirective, FocusedDirective } from "@preforms/angular/core";
 import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { Textarea } from "@preforms/ts";
@@ -32,6 +32,7 @@ import { CONTROL_STYLES } from "./native-styles";
         [attr.rows]="field.rows"
         [attr.cols]="field.cols"
         [attr.wrap]="field.wrap"
+        [preformsAria]="field.aria"
         [formControl]="control"
         [readonly]="isReadonly"
         class="preforms-textarea"
@@ -43,7 +44,7 @@ import { CONTROL_STYLES } from "./native-styles";
       </textarea>
     </preforms-form-field>
   `,
-  imports: [ReactiveFormsModule, CommonModule, ...FORM_FIELD_IMPORTS, FocusedDirective],
+  imports: [ReactiveFormsModule, CommonModule, ...FORM_FIELD_IMPORTS, AriaAttributesDirective, FocusedDirective],
 })
 export class TextareaComponent extends BaseFieldComponent<
   FormControl,
