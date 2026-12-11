@@ -19,16 +19,23 @@ Machine-readable versions ship in this package:
 
 ## A form
 
+A form is an object with `fields`. This is what the strict schema requires, so return this shape.
+
 ```json
-[
-  { "component": "input", "key": "email", "type": "email", "label": "Email", "required": true },
-  { "component": "select", "key": "country", "options": ["Norway", "Peru"],
-    "triggers": [{ "on": "change", "do": "toggle", "target": "state", "toggle": ["hidden"],
-                   "condition": { "operator": "neq", "value": "Peru" } }] },
-  { "component": "input", "key": "state", "hidden": true },
-  { "component": "button", "type": "submit", "label": "Send" }
-]
+{
+  "fields": [
+    { "component": "input", "key": "email", "type": "email", "label": "Email", "required": true },
+    { "component": "select", "key": "country", "options": ["Norway", "Peru"],
+      "triggers": [{ "on": "change", "do": "toggle", "target": "state", "toggle": ["hidden"],
+                     "condition": { "operator": "neq", "value": "Peru" } }] },
+    { "component": "input", "key": "state", "hidden": true },
+    { "component": "button", "type": "submit", "label": "Send" }
+  ]
+}
 ```
+
+In Angular, pass the array inside to `<preforms [fields]>`, not the whole object. `validateForm`
+and `normalizeForm` accept either.
 
 A field needs `component`. `key` is its name in the submitted value. Leave `id` out:
 `<preforms>`, `normalizeForm` and the CLI fill it from `key`, and triggers, `for` and the error

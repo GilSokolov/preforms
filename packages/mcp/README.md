@@ -33,6 +33,8 @@ as text: save it as a `.html` file to open it. There is no screenshot.
 
 ## Use it
 
+> **Not yet on npm.** The `npx` commands below work once `@preforms/mcp` is published.
+
 Claude Code:
 
 ```sh
