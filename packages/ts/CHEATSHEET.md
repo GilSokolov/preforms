@@ -129,6 +129,8 @@ pair that hides the field while the expression passes. Import both from `@prefor
 
 **URLs**: `$value` in `fetchUrl` and `url` inserts the value of the field that fired the trigger;
 `{key}` and `{path.to.key}` insert another field's value. Both are percent-encoded.
+**Always set `"mode": "patch"` on a `fetch` that fills a field**: the default is `replace`, which
+replaces the whole form with the response.
 A `fetch` patches the field that owns the trigger, shaped by `projection`:
 `{ "target": "options", "source": "results", "select": { "value": "id", "label": "name" } }`
 sets that field's `options` from `response.results` (`target` is the property to set;
