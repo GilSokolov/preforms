@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- 409084c: New entry point `@preforms/angular/testing` with `fillField`, `submit`, `settle`, `fieldError` and `fieldControls`: test helpers that type into a field, pick an option, tick a box and submit a `<preforms>` form drawn by the native renderer, working on a `ComponentFixture`'s DOM.
+- 362724d: `FieldArray` has a `deferRowsAfter` setting for long arrays: rows from that position on are drawn only when they scroll into view (`@defer (on viewport)`), and a submit with an error in the array draws them all. In a benchmark, 500 rows of three fields render in about 275 ms instead of 1.6 s. Off by default.
+- 114070e: Radio, checkbox, toggle and checkbox group fields write "Checking…" into their live region while an async validation runs, as text fields do (`BaseFieldComponent` gains `checking` and `checkingText`). The Material text, textarea, number and date-range fields honour `readonly`.
+- 0948960: The debug panel (`<preforms-debug>`) has a "Copy form as JSON" button, and a public `formJson()` method, that export the form's fields as JSON to paste back to a model.
+- 6af502d: A dotted path now reaches a field inside a group in more places: `validation.compareTo` of a `validate` trigger, the `for` list of an `OutputField`, and the keys of `setErrors` (`{ "address.city": "No such city" }`). Conditions and URL placeholders already took paths.
+- 5d34758: Add an `ng add @preforms/angular` schematic. It adds `@preforms/ts`, registers `provideNativeForms()` (or `provideMaterialForms()` with `--renderer material`, which also adds Angular Material) in the app's root providers, and takes `--project` for workspaces with several applications.
+- 6fa5b92: Add `Timezone`, an autocomplete preconfigured with the IANA time zone list (`key: "timezone"`; the value is the zone id such as `Europe/Oslo`). `Country` is now an autocomplete too instead of a select, so a long list is typed and filtered rather than scrolled.
+  
+  `Autocomplete` has an `optionsOnly` setting: a non-empty value that is not one of the options fails with an `option` error, in the renderer and in `validateForm`. `Country` and `Timezone` turn it on; set `optionsOnly: false` to allow free text. Off by default for a plain `Autocomplete`, which in `validateForm` no longer rejects values outside its options.
+- 27f924a: Add `providePreformsFieldActions`, `providePreformsFetcher`, `providePreformsDebug` and
+  `providePreformsLeaveConfirm`, so an app does not write the provider objects for these tokens.
+- e27a3aa: One `update` trigger can now keep a property right for both outcomes. A `condition` may be an expression over the form's values (`{ when: "p1.left === 0 || p2.left === 0" }`, run in the same sandbox as an output's calculation), `else` is the state to apply when the condition does not pass, and `on` also takes a list of events.
+  
+  `BaseTrigger.on` is now `OneOrMany<TriggerEvent>`: code that reads it must handle a list. A custom `TriggerContext` needs `evaluate` to run `when` conditions.
+- d35afea: New `[trusted]` input on `<preforms>`. With `[trusted]="false"` (for a form from a server, a user or a model) only built-in components render, an `iframe`, `form-image` or `link` whose URL the fetch policy does not allow is removed, and the fetch policy is on even if the app set none: it then allows no host and no relative URL. Each removal and blocked request is reported with `console.error`. The default is `true`, so existing forms are unchanged.
+- 8bb49ab: `<preforms [trusted]="false">` now bounds render cost: a form with more than 500 fields or nested deeper than 12 levels is rejected with a `console.error`, and an `array` field holds at most 100 rows.
+
+### Patch Changes
+
+- Require `@preforms/ts` `^1.1.0` (peer dependency, also what `ng add` installs): this release uses what that version adds.
+- 40f1b36: Clear the captcha field's "required" error as soon as the widget returns a token. The error stayed on screen although the form then submitted.
+- f10b5c0: A `FieldGroup`'s `className` is now put on the group's element.
+- 120f0c8: Point the package `homepage` at https://preforms.dev, so the npm pages link to the docs site.
+- 6f05a1c: `<preforms [fields]>` accepts plain JSON, such as an imported `.json` file, without a cast.
+- 8de617a: An `OutputField` that names another `OutputField` in `for` now recalculates when that output changes. Outputs that name themselves or each other do not recurse.
+- f998d2f: An `OutputField` that reads a `select` showed the previous selection, because it recalculated on `input`, before the select's value was updated. It now recalculates on `change` too.
+- 1b34182: Check the events of a `submit` trigger without `Array.prototype.flat`. No change in behaviour.
+- 4af514c: A `Textarea`'s `aria` attributes are now put on the textarea, as they are on inputs. Without them a textarea with no visible label had no name for screen readers.
+- 4e2b613: A field with several triggers that listen to the same `source` ran each of them once per trigger. They now run once per event, so a `toggle` no longer flips back and a request is not sent twice.
+
 ## 1.0.0
 
 ### Major Changes
@@ -23,6 +57,7 @@
 
 ### Patch Changes
 
+- Require `@preforms/ts` `^1.1.0` (peer dependency, also what `ng add` installs): this release uses what that version adds.
 - 637014f: The Material autocomplete shows an option's label in the box while the form holds its value. Picking an option used to put its value (an id, say) in the box. Text that matches no option is kept as typed.
 - ad36551: The native autocomplete shows an option's label in the box while the form holds its value. Typing or picking a label stores that option's value, and a loaded or patched value shows its label. Text that matches no option is kept as typed.
 - Updated dependencies [ead1ef2]

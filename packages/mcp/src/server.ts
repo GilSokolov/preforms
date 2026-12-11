@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { formFromSchema } from "./from-schema";
@@ -31,8 +32,11 @@ function parseForm(form: z.infer<typeof formArg>): { form: unknown } | { error: 
   }
 }
 
+// Resolves from both src/ and dist/.
+const PACKAGE_VERSION = (createRequire(import.meta.url)("../package.json") as { version: string }).version;
+
 /** The MCP server with the seven Preforms tools. Connect it to a transport to serve it. */
-export function createServer(version = "0.1.0"): McpServer {
+export function createServer(version = PACKAGE_VERSION): McpServer {
   const server = new McpServer({ name: "preforms", version });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 

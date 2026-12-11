@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- 362724d: `FieldArray` has a `deferRowsAfter` setting for long arrays: rows from that position on are drawn only when they scroll into view (`@defer (on viewport)`), and a submit with an error in the array draws them all. In a benchmark, 500 rows of three fields render in about 275 ms instead of 1.6 s. Off by default.
+- 409084c: Adds `@preforms/ts/eslint-plugin` with the rule `preforms/for-key-exists`, which warns when an `OutputField`'s `for` names a key no field in the form has.
+- 6fa5b92: Add `Timezone`, an autocomplete preconfigured with the IANA time zone list (`key: "timezone"`; the value is the zone id such as `Europe/Oslo`). `Country` is now an autocomplete too instead of a select, so a long list is typed and filtered rather than scrolled.
+  
+  `Autocomplete` has an `optionsOnly` setting: a non-empty value that is not one of the options fails with an `option` error, in the renderer and in `validateForm`. `Country` and `Timezone` turn it on; set `optionsOnly: false` to allow free text. Off by default for a plain `Autocomplete`, which in `validateForm` no longer rejects values outside its options.
+- ad7e76a: Add `fetchOptions` and `hideWhen`, which return the two most verbose trigger shapes: filling `options` from a URL, and hiding a field while an expression passes.
+- e27a3aa: One `update` trigger can now keep a property right for both outcomes. A `condition` may be an expression over the form's values (`{ when: "p1.left === 0 || p2.left === 0" }`, run in the same sandbox as an output's calculation), `else` is the state to apply when the condition does not pass, and `on` also takes a list of events.
+  
+  `BaseTrigger.on` is now `OneOrMany<TriggerEvent>`: code that reads it must handle a list. A custom `TriggerContext` needs `evaluate` to run `when` conditions.
+- 0b84b16: Add `validateValue(form, value)` to `@preforms/ts`: it checks a submitted value against the form definition that produced it (required, type, options, min, max, step, length, pattern, array size, unknown keys) and returns `{ valid, value, errors }` with a path for each error, so a server can trust or reject a payload. `submit_form` in `@preforms/mcp` now uses it and also checks `step`.
+- 409084c: The package ships VS Code snippets (`snippets/preforms.code-snippets`) for the common fields and triggers, in TypeScript and in a form's JSON. Copy the file into `.vscode/`; see `snippets/README.md`.
+
+### Patch Changes
+
+- 677cf8c: `validateValue` (and `submit_form` in `@preforms/mcp`) now accepts a captcha token and returns it in `value`, where it reported it as `unknown-field`. A missing token is now a `required` error. Verifying the token with the provider is still the server's job.
+- e4c893d: The cheatsheet now says that a `fetch` trigger needs `mode: "patch"` to fill a field: the default, `replace`, replaces the whole form.
+- 120f0c8: Point the package `homepage` at https://preforms.dev, so the npm pages link to the docs site.
+- a3f3a08: Fix: `normalizeForm` turned the strings of a `list` field into `{ value, label }` objects, so a `list` written as JSON (`"options": ["One", "Two"]`) drew `[object Object]`. A list keeps its strings.
+- 8036fe9: The strict form schema now accepts an object `select` in a fetch `projection` (`{ "value": "id", "label": "name" }`), as the types and the cookbook already did. Before, a model held to `form.strict.schema.json` could not write a dependent select.
+- 30a857e: An `update` trigger with an empty string in its `state` (such as `{ value: "" }`) wrote the whole form's values into the property. It now writes the empty string.
+- 9cc4fe2: Ship `CHEATSHEET.md`: a one-page list of every component, trigger action, event and operator, for people and models that write form definitions. It is also exported as `@preforms/ts/CHEATSHEET.md`.
+
 ## 1.0.0
 
 ### Major Changes

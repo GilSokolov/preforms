@@ -13,7 +13,7 @@ export interface NgAddOptions {
 }
 
 /** Versions written to the app's package.json. Keep in step with this package's peers. */
-const PREFORMS_TS = "^1.0.0";
+const PREFORMS_TS = "^1.1.0";
 const ANGULAR_MATERIAL = "^21.0.0";
 
 const PROVIDERS = {

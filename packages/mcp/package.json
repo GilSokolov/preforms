@@ -1,6 +1,6 @@
 {
   "name": "@preforms/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An MCP server that lets an AI agent list Preforms fields, validate and normalize a form, and preview it.",
   "type": "module",
   "main": "dist/index.js",
