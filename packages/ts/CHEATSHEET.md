@@ -21,19 +21,20 @@ Machine-readable versions ship in this package:
 
 ```json
 [
-  { "component": "input", "key": "email", "id": "email", "type": "email", "label": "Email", "required": true },
-  { "component": "select", "key": "country", "id": "country", "options": ["Norway", "Peru"],
+  { "component": "input", "key": "email", "type": "email", "label": "Email", "required": true },
+  { "component": "select", "key": "country", "options": ["Norway", "Peru"],
     "triggers": [{ "on": "change", "do": "toggle", "target": "state", "toggle": ["hidden"],
                    "condition": { "operator": "neq", "value": "Peru" } }] },
-  { "component": "input", "key": "state", "id": "state", "hidden": true },
+  { "component": "input", "key": "state", "hidden": true },
   { "component": "button", "type": "submit", "label": "Send" }
 ]
 ```
 
-A field needs `component`. `key` is its name in the submitted value. Give every field an `id`
-too: triggers, `for` and the error summary look fields up by it. `normalizeForm` fills a missing
-`id` from `key`, but `validateForm` on raw JSON reports the gap. A field with no `label` gets one
-made from `key`; pass `""` for none.
+A field needs `component`. `key` is its name in the submitted value. Leave `id` out:
+`<preforms>`, `normalizeForm` and the CLI fill it from `key`, and triggers, `for` and the error
+summary look fields up by it. Write an `id` only when two fields share a `key` (in different
+groups), or when a trigger targets a field with no `key`. A field with no `label` gets one made
+from `key`; pass `""` for none.
 
 ## Settings every field has
 
@@ -152,7 +153,7 @@ whole form, groups included.
 ## Rules for a form that comes from a model or a server
 
 - Plain JSON only: no functions, no `Date`. `validateForm(form, { json: true })` flags them.
-- Give every field a unique `key` and a unique `id`.
+- Give every field a unique `key`; ids must be unique too (see above).
 - Expressions (`OutputField.calculation`) run in a sandbox, not `eval`. Requests go where the
   host's fetch policy allows. See `docs/security.md` in the repository.
-- Run the result through `validateForm`, fix what it reports, then `normalizeForm`.
+- Run the result through `normalizeForm`, then `validateForm`, and fix what it reports.

@@ -48,7 +48,7 @@ const index = `# Preforms
 
 > Preforms is a form engine for Angular where a form is data: fields carry their own validation, triggers (an event plus an action) and options, and the whole definition can be plain JSON that a server or a model writes. \`@preforms/ts\` holds the field models, triggers and JSON Schemas; \`@preforms/angular\` renders them with native or Material components.
 
-To write a working form from scratch, read llms-full.txt (one file with everything below) or the cheatsheet and field examples. Write plain JSON, run it through \`validateForm\` and fix what it reports, then \`normalizeForm\` it before rendering.
+To write a working form from scratch, read the cheatsheet, and the field examples if you need one component's shape; llms-full.txt holds everything below in one file and is much larger. If the data already has a JSON Schema or OpenAPI description, the \`form_from_schema\` tool of \`@preforms/mcp\` builds the form. Write plain JSON, run it through \`normalizeForm\` and \`validateForm\`, and fix what it reports.
 
 ## Docs
 

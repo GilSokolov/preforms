@@ -248,8 +248,14 @@ export class Preforms<
    */
   readonly validate = input(true, { transform: booleanAttribute });
 
-  /** The form's fields. With `schema` bound as well, `schema` wins. */
-  readonly inputFields = input<FormElement[] | undefined>(undefined, { alias: "fields" });
+  /**
+   * The form's fields: class instances or plain JSON (an imported `.json` file, a server
+   * response). With `schema` bound as well, `schema` wins.
+   */
+  readonly inputFields = input<FormElement[] | readonly { readonly component: string }[] | undefined>(
+    undefined,
+    { alias: "fields" },
+  );
 
   /** The whole form definition: fields, triggers and `<form>` attributes. Wins over `fields`. */
   readonly schema = input<FormSchema | undefined>(undefined);
@@ -279,7 +285,7 @@ export class Preforms<
     const schema = this.schema();
     const form: FormSchema = schema
       ? normalizeForm(schema)
-      : { fields: normalizeForm(this.inputFields() ?? []) };
+      : { fields: normalizeForm((this.inputFields() ?? []) as FormElement[]) };
     if (this.trusted()) return form;
     const policy = this.formService.effectivePolicy ?? UNTRUSTED_FETCH_POLICY;
     const report = (m: string) => console.error(m);

@@ -13,13 +13,17 @@ JSON (or the same thing with the classes in `@preforms/ts`), check it, then rend
 
 1. **Read the reference first.** Open `node_modules/@preforms/ts/CHEATSHEET.md` (every
    component, trigger action, event and operator on one page). If it is not installed, or the
-   package is older than the file, read https://preforms.dev/llms-full.txt instead. For one
+   package is older than the file, read https://preforms.dev/llms-full.txt instead (about eight
+   times the size, so only then). For one
    component's exact shape, see `docs/field-examples.md` in https://github.com/GilSokolov/preforms.
    Do not guess a component name, a setting or an action: use only what the reference lists.
 
-2. **Write the form** as JSON: a list of fields, or `{ "id": "...", "fields": [...] }`.
-   - Every field has a `component` (such as `input`, `select`, `button`), a unique `key` (its
-     name in the submitted value) and a unique `id`. Layout and text fields have an `id` only.
+2. **Write the form** as JSON: a list of fields, or `{ "id": "...", "fields": [...] }`. If the
+   data already has a JSON Schema or OpenAPI description and the `@preforms/mcp` tools are
+   available, call `form_from_schema` instead of writing the fields yourself.
+   - Every field has a `component` (such as `input`, `select`, `button`) and, if it holds a
+     value, a unique `key` (its name in the submitted value). Leave `id` out: it is filled from
+     `key`. Write one only when two fields share a `key`, or a trigger targets a field with none.
    - Put behaviour in the field's `triggers`, not in component code: show or hide with
      `toggle`, change another field with `update`, fill options from an API with `fetch` and a
      `projection`, compare fields with `validate`.

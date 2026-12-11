@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ComparisonOperator, FieldEventType, FormEventType, TriggerAction } from "../core";
+import { normalizeForm } from "./normalize-form";
 import { BUILT_IN_COMPONENTS, validateForm } from "./validate-form";
 
 // CHEATSHEET.md ships in the package for people and models that write forms. It is written by
@@ -22,6 +23,7 @@ describe("CHEATSHEET.md", () => {
 
   it("has an example form that validates as JSON", () => {
     const json = sheet.split("```json")[1].split("```")[0];
-    expect(validateForm(JSON.parse(json), { json: true })).toEqual([]);
+    // The example leaves `id` out, as the page tells authors to: `normalizeForm` fills it.
+    expect(validateForm(normalizeForm(JSON.parse(json)), { json: true })).toEqual([]);
   });
 });
