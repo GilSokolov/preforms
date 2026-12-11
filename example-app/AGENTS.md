@@ -25,6 +25,9 @@ pnpm test:e2e                 # Playwright against this app (port 4310)
   An example's `content.ts` imports its `.ts.txt` as the code tab, so the sync must have run
   before it compiles. The copies are git-ignored; never edit them. `start`, `build` and
   `test` run the sync for you.
+- The same sync writes each example with every tab to `public/examples/<id>.md` and lists it in
+  `llms.txt` (`scripts/build-example-pages.mjs`). It reads `index.ts` and `content.ts` as source, so
+  keep `id`, `title`, `description`, `label` and `language` plain strings.
 - Keep an example small and focused on one idea. It is documentation, so the code a visitor
   reads must be code you would want copied.
 - Examples import from the published entry points (`@preforms/ts/fields`,

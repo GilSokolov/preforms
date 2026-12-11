@@ -2,6 +2,7 @@
 //
 //   llms.txt       a short index: what Preforms is, and links to the pieces an agent needs
 //   llms-full.txt  the same pieces inline, so one fetch is enough to write a working form
+//   examples/*.md  each example of the site with all its code, listed in llms.txt
 //
 // Both come from files in this repository (the cheatsheet, field examples and docs), so they
 // cannot drift from them. They are written to example-app/public, which the site serves from
@@ -9,6 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeExamplePages } from "../example-app/scripts/build-example-pages.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = fileURLToPath(new URL("../example-app/public/", import.meta.url));
@@ -44,6 +46,10 @@ function absoluteLinks(markdown, from) {
   });
 }
 
+const examples = writeExamplePages(SITE);
+/** The first sentence of a description, on one line. */
+const summary = (text) => text.replace(/\s+/g, " ").split(/(?<=\.) /)[0];
+
 const index = `# Preforms
 
 > Preforms is a form engine for Angular where a form is data: fields carry their own validation, triggers (an event plus an action) and options, and the whole definition can be plain JSON that a server or a model writes. \`@preforms/ts\` holds the field models, triggers and JSON Schemas; \`@preforms/angular\` renders them with native or Material components.
@@ -58,6 +64,12 @@ ${PIECES.map(([path, title, note]) => `- [${title}](${BLOB}${path}): ${note}`).j
 
 - [Strict form schema](${UNPKG}schema/form.strict.schema.json): closed objects, one definition per built-in component; use it for a structured-output call
 - [Permissive form schema](${UNPKG}schema/form.schema.json): also describes custom components
+
+## Examples
+
+Complete Angular components from the live site, each with all of its files.
+
+${examples.map((e) => `- [${e.title}](${SITE}/examples/${e.id}.md): ${summary(e.description)}`).join("\n")}
 
 ## Optional
 
@@ -79,4 +91,4 @@ ${PIECES.map(([path]) => `---\n\n<!-- source: ${path} -->\n\n${absoluteLinks(rea
 mkdirSync(out, { recursive: true });
 writeFileSync(out + "llms.txt", index);
 writeFileSync(out + "llms-full.txt", full);
-console.log(`llms.txt ${index.length} bytes, llms-full.txt ${full.length} bytes -> ${out}`);
+console.log(`${examples.length} example pages, llms.txt ${index.length} bytes, llms-full.txt ${full.length} bytes -> ${out}`);
