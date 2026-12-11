@@ -9,6 +9,8 @@ const REPO = 'https://github.com/GilSokolov/preforms/blob/main/';
 
 /** Source file in docs/, and the title a search result should show (what people type). */
 const GUIDES = [
+  ['quickstart', 'Preforms quickstart: your first Angular form'],
+  ['concepts', 'Preforms concepts: fields, triggers, projections and aggregates'],
   ['migrating-from-formly', 'Migrating from ngx-formly to Preforms: an ngx-formly alternative'],
   ['migrating-from-reactive-forms', 'Migrating from Angular Reactive Forms to Preforms'],
   ['cookbook-json', 'Angular dynamic forms from JSON: cookbook'],
@@ -18,9 +20,14 @@ const GUIDES = [
 ];
 const ids = new Set(GUIDES.map(([id]) => id));
 
-/** Relative links: another guide becomes a site route, anything else a link into the repo. */
+/**
+ * Relative links: another guide becomes a site route, anything else a link into the repo. A bare
+ * `#section` gets the guide's own route, or `<base href="/">` would send it to the home page.
+ */
 function rewriteLinks(markdown, from) {
-  return markdown.replace(/\]\((?!https?:|#|mailto:)([^)\s]+)\)/g, (_, href) => {
+  // The docs link to preforms.dev so they work on GitHub; on the site those stay on this server.
+  markdown = markdown.replace(/\]\(https:\/\/preforms\.dev\//g, '](/');
+  return markdown.replace(/\]\(#/g, `](/guides/${from}#`).replace(/\]\((?!https?:|\/|#|mailto:)([^)\s]+)\)/g, (_, href) => {
     const [target, hash = ''] = href.split(/(?=#)/);
     const abs = posix.normalize(posix.join(posix.dirname(`docs/${from}.md`), target));
     const guide = /^docs\/([^/]+)\.md$/.exec(abs)?.[1];

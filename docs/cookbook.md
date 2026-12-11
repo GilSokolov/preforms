@@ -54,7 +54,7 @@ const loginFields = [
 fires only when the form is valid, with the values keyed by field `key`:
 `{ email, password }`. Nothing to wire for labels, error text or the disabled state.
 
-Live example: `basic-form`.
+Live example: [`basic-form`](https://preforms.dev/examples/basic-form).
 
 ## 2. Signup with matching passwords and date order
 
@@ -106,7 +106,7 @@ A `validate` trigger compares the field's own value with another field, named by
 user has touched it. There are 14 operators (`eq`, `gt`, `gte`, `in`, `matches`, `empty`...).
 Put the trigger on the field the user fills in last, so the message shows where they are.
 
-Live example: `cross-field-validation`.
+Live example: [`cross-field-validation`](https://preforms.dev/examples/cross-field-validation).
 
 ## 3. Check a username while the user types
 
@@ -137,7 +137,7 @@ answer cannot overwrite a newer one, and the form is not valid while a check is 
 fetcher is `HttpClient` through `providePreformsHttpFetcher()` or your own function under
 `PREFORMS_FETCHER`. An empty array, or `errors: null`, means the value is fine.
 
-Live example: `async-validation`.
+Live example: [`async-validation`](https://preforms.dev/examples/async-validation).
 
 ## 4. Country, then city: a dependent select
 
@@ -182,7 +182,7 @@ chosen), the `projection` shapes each item into `{ value, label }`, and the resu
 field's `options`. A `fetch` always patches the field that owns the trigger, which is why the
 trigger is on `city` and not on `country`.
 
-Live example: `dynamic-select-fetch`.
+Live example: [`dynamic-select-fetch`](https://preforms.dev/examples/dynamic-select-fetch).
 
 ## 5. Show and hide fields by another field's value
 
@@ -294,7 +294,7 @@ cleared. The button uses `toggle`, which flips each listed property (`hidden`, `
 state should follow a value, because it says the outcome and can be replayed; use `toggle` for a
 control that is only ever pressed.
 
-Live example: `room-selection`.
+Live example: [`room-selection`](https://preforms.dev/examples/room-selection).
 
 ## 6. Order lines with subtotals and a total cap
 
@@ -337,7 +337,7 @@ recalculate. The aggregates look at all rows together: `product` multiplies the 
 each row and adds the rows up before comparing, and `unique` rejects a repeated name. Rows can be
 added and removed and the rules keep working.
 
-Live examples: `cart-builder` and `order-form`.
+Live examples: [`cart-builder`](https://preforms.dev/examples/cart-builder) and [`order-form`](https://preforms.dev/examples/order-form).
 
 ## 7. Edit form with an unsaved-changes guard
 
@@ -373,7 +373,7 @@ edit. The router guard asks `window.confirm` when the form is dirty (provide
 for closing or reloading the tab. A clean form leaves without a prompt. The guard reads the
 `Preforms` from the routed component, which is what `HasPreforms` asks for.
 
-Live example: the `leave-guard` route of the example app.
+Live example: the [`leave-guard`](https://preforms.dev/leave-guard) route of the example app.
 
 ## 8. Show a server's errors after submit
 
@@ -407,7 +407,7 @@ field's own rule errors stay.
 A wizard is not a built-in field. The example app builds one as a custom field on top of
 `mat-stepper`, about 35 lines of component, which is also the pattern for adding any other layout
 to Preforms: a field model plus a component registered for it. Read it in
-`example-app/src/app/examples/extensible-form-wizard`, and run it as the `extensible-wizard`
+`example-app/src/app/examples/extensible-form-wizard`, and run it as the [`extensible-wizard`](https://preforms.dev/examples/extensible-wizard)
 example. It has no snippet here because it is a component, not a form definition, and its gaps
 (per-step validation, a native renderer) are listed on the roadmap (FLOW-4).
 
@@ -440,7 +440,7 @@ sent. See "Forms as JSON" in the [README](../README.md).
 
 Preforms ships no rich-text field, and should not: an editor is tens of kilobytes the library
 cannot spare. Build it as a custom field and register it lazily, so its code is a separate chunk
-that downloads only when a form with that field is rendered. This is the `lazy-loading` example
+that downloads only when a form with that field is rendered. This is the [`lazy-loading`](https://preforms.dev/examples/lazy-loading-fields) example
 (`example-app/src/app/examples/lazy-loading`), with [Quill](https://quilljs.com) through `ngx-quill`.
 
 ```ts

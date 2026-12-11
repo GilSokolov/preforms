@@ -12,17 +12,20 @@ send it (see "Definition is portable data" in the [README](../README.md)).
 
 ## How the pieces connect
 
-```mermaid
-flowchart LR
-  E["Event<br/>init, change, blur, custom:*"] --> T{"Trigger<br/>condition?"}
-  T -- "no match" --> X["nothing happens"]
-  T -- "match" --> A["Action (do)<br/>update, toggle, fetch,<br/>validate, validateAsync, load,<br/>submit, reset, dialogs, emit"]
-  A -- "fetch" --> P["Projection<br/>response to field props"]
-  P --> S["Field state<br/>value, options, label, hidden..."]
-  A -- "update, toggle" --> S
-  A -- "validate, validateAsync" --> V["Errors on the field"]
-  R["FieldArray rows"] --> G["Aggregates<br/>sum, count, avg, product, unique"]
-  G --> V
+```text
+Event: init, change, blur, custom:*
+  │
+  ▼
+Trigger: does the condition pass? ── no ──▶ nothing happens
+  │ yes
+  ▼
+Action (do)
+  ├─ fetch ───────────────────▶ Projection ──▶ Field state: value, options, hidden...
+  ├─ update, toggle ──────────────────────────▶ Field state
+  ├─ validate, validateAsync ─────────────────▶ Errors on the field
+  └─ load, submit, reset, dialogs, emit
+
+FieldArray rows ──▶ Aggregate: sum, count, avg, product, unique ──▶ Errors on the array
 ```
 
 An event comes in. A trigger that listens for it checks its `condition`, then runs its action.
@@ -166,6 +169,6 @@ whenever a row changes.
 
 ## Where next
 
+- [Cookbook](cookbook.md): recipes for common forms
 - [README](../README.md): the same ideas with more examples, forms from JSON and from a server
 - [Accessibility](accessibility.md) and [Security](security.md)
-- Roadmap steps DOCS-1 (API reference) and DOCS-3 (cookbook) will cover every export and more recipes

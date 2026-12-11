@@ -16,8 +16,9 @@ export type Attempt = { answer: string; problems: string[] };
 
 export const SYSTEM_PROMPT = `You write forms for Preforms, as JSON.
 Reply with one JSON object, {"fields": [...]}, and nothing else.
-- Give every field a unique "key" and "id". Use only the components and settings in the schema.
-- A trigger's "target" is the "id" of another field. Show and hide with "update" and a "state".
+- Give every field that holds a value a unique "key". Leave "id" out; it is filled from "key".
+- Use only the components and settings in the schema.
+- A trigger's "target" is the "key" of another field. Show and hide with "update" and a "state".
 - No functions, no code, no comments. Every URL is relative or https.`;
 
 /** Models often wrap JSON in a code fence; take it off. */

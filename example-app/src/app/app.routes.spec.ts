@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it } from 'vitest';
 import { routes } from './app.routes';
 import { EXAMPLES } from './examples';
+import { Home } from './pages/home/home';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 describe('routes', () => {
@@ -26,6 +27,11 @@ describe('routes', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create();
     expect(await harness.navigateByUrl('/nowhere/at/all')).toBeInstanceOf(NotFoundComponent);
+  });
+
+  it('links every home page card to a registered example', () => {
+    const known = EXAMPLES.map((e) => `/examples/${e.id}`);
+    expect(new Home().examples.map((e) => e.route).filter((r) => !known.includes(r))).toEqual([]);
   });
 
   it('keeps a known example id', async () => {

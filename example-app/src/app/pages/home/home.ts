@@ -114,7 +114,7 @@ export class Home {
     { title: 'Async validation', tag: 'async', route: '/examples/async-validation', desc: 'Server-side checks wired from a single trigger.' },
     { title: 'Dependent selects', tag: 'fetch', route: '/examples/dynamic-select-fetch', desc: 'Cascading dropdowns driven by parent field changes.' },
     { title: 'Cart builder', tag: 'arrays', route: '/examples/cart-builder', desc: 'Dynamic rows, subtotals, and aggregate cart rules.' },
-    { title: 'Lazy-loaded fields', tag: 'lazy', route: '/examples/lazy-loading', desc: 'Custom components that load only when they are needed.' },
+    { title: 'Lazy-loaded fields', tag: 'lazy', route: '/examples/lazy-loading-fields', desc: 'Custom components that load only when they are needed.' },
     { title: 'Pokemon battle', tag: 'wild', route: '/examples/dynamic-select-fetch-remote', desc: 'A full Pokemon battle powered by form state. Yes, really.' },
   ];
 

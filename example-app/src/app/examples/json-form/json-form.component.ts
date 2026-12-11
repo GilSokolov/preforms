@@ -9,11 +9,10 @@ const FROM_SERVER = JSON.stringify(
   {
     fields: [
       { component: 'title', label: 'Join the team' },
-      { component: 'input', key: 'email', id: 'email', type: 'email', label: 'Email', required: true },
+      { component: 'input', key: 'email', type: 'email', label: 'Email', required: true },
       {
         component: 'select',
         key: 'plan',
-        id: 'plan',
         label: 'Plan',
         value: 'personal',
         options: ['personal', 'team'],
@@ -22,7 +21,7 @@ const FROM_SERVER = JSON.stringify(
           { on: 'change', do: 'update', target: 'company', condition: 'personal', state: { hidden: true } },
         ],
       },
-      { component: 'input', key: 'company', id: 'company', label: 'Company', hidden: true },
+      { component: 'input', key: 'company', label: 'Company', hidden: true },
       { component: 'button', type: 'submit', id: 'submit', label: 'Join' },
     ],
   },
