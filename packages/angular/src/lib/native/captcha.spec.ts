@@ -114,6 +114,20 @@ describe("captcha field (native)", () => {
     expect(host.submissions[0]["captcha"]).toBe("tok-1");
   });
 
+  it("clears the required error once the token arrives", async () => {
+    const { provider, calls } = fakeProvider();
+    const { el, submit, fixture } = await render({ fake: provider });
+    const error = () => el.querySelector("preforms-captcha .preforms-captcha-error");
+
+    await submit();
+    expect(error()?.textContent).toContain("required");
+
+    calls.render[0].onToken("tok-1");
+    await settle(fixture);
+
+    expect(error()).toBeNull();
+  });
+
   it("drops the token when it expires, so submit is held back again", async () => {
     const { provider, calls } = fakeProvider();
     const { host, submit } = await render({ fake: provider });

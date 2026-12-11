@@ -1,6 +1,7 @@
 import {
   afterNextRender,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
@@ -48,6 +49,8 @@ export class CaptchaComponent extends BaseFieldComponent<FormControl<string | nu
   /** Why the widget is missing or broken, shown instead of leaving a silent blank. */
   protected readonly failure = signal("");
 
+  private readonly changeDetector = inject(ChangeDetectorRef);
+
   private widget?: CaptchaWidget;
   private destroyed = false;
 
@@ -91,7 +94,12 @@ export class CaptchaComponent extends BaseFieldComponent<FormControl<string | nu
       return;
     }
 
-    const set = (token: string | null) => this.control.setValue(token);
+    // The widget calls back from outside Angular, and this view is OnPush: without the mark
+    // the "required" error stays on screen after the check has passed.
+    const set = (token: string | null) => {
+      this.control.setValue(token);
+      this.changeDetector.markForCheck();
+    };
 
     try {
       const widget = await provider.render(el, {
