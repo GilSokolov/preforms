@@ -4,17 +4,21 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { BaseFieldComponent } from '@preforms/angular/core';
 import { FormField } from '@preforms/ts';
 import { QuillModule } from 'ngx-quill';
+import type Quill from 'quill';
 
 export class EditorField extends FormField<string> {
-  constructor(key: string) {
-    super({ component: 'editor', key });
+  constructor(key: string, label: string) {
+    super({ component: 'editor', key, label });
   }
 }
 
 @Component({
   selector: 'app-editor',
   imports: [QuillModule, ReactiveFormsModule],
-  template: '<quill-editor [formControl]="control" />',
+  template: `
+    <span class="editor-label" [id]="field.id + '-label'">{{ field.label }}</span>
+    <quill-editor [formControl]="control" (onEditorCreated)="nameEditor($event)" />
+  `,
 })
 export class EditorComponent
   extends BaseFieldComponent<FormControl<string>, EditorField>
@@ -22,6 +26,13 @@ export class EditorComponent
 {
   // The injected document works on the server too (a prerender has no global `document`).
   private readonly document = inject(DOCUMENT);
+
+  // Quill's editing area is a plain div, so it has to be told what it is.
+  nameEditor(editor: Quill) {
+    editor.root.setAttribute('role', 'textbox');
+    editor.root.setAttribute('aria-multiline', 'true');
+    editor.root.setAttribute('aria-labelledby', `${this.field.id}-label`);
+  }
 
   // lazy load css
   ngOnInit() {

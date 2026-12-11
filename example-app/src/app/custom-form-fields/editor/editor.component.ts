@@ -18,15 +18,18 @@ const PICKER_NAMES: Record<string, string> = {
 };
 
 export class EditorField extends FormField<string> {
-  constructor(key: string) {
-    super({ component: 'editor', key });
+  constructor(key: string, label: string) {
+    super({ component: 'editor', key, label });
   }
 }
 
 @Component({
   selector: 'app-editor',
   imports: [QuillModule, ReactiveFormsModule],
-  template: '<quill-editor [formControl]="control" (onEditorCreated)="namePickers($event)" />',
+  template: `
+    <span class="editor-label" [id]="field.id + '-label'">{{ field.label }}</span>
+    <quill-editor [formControl]="control" (onEditorCreated)="nameControls($event)" />
+  `,
   styleUrl: './editor.component.scss',
 })
 export class EditorComponent
@@ -49,7 +52,12 @@ export class EditorComponent
     }
   }
 
-  namePickers(editor: Quill) {
+  nameControls(editor: Quill) {
+    // Quill's editing area is a plain div, so it has to be told what it is.
+    editor.root.setAttribute('role', 'textbox');
+    editor.root.setAttribute('aria-multiline', 'true');
+    editor.root.setAttribute('aria-labelledby', `${this.field.id}-label`);
+
     const toolbar = (editor.getModule('toolbar') as Toolbar | undefined)?.container;
     toolbar?.querySelectorAll('.ql-picker').forEach((picker) => {
       const kind = Object.keys(PICKER_NAMES).find((name) => picker.classList.contains(name));

@@ -15,7 +15,7 @@ describe('EditorComponent', () => {
 
     fixture = TestBed.createComponent(EditorComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('field', new EditorField('body'));
+    fixture.componentRef.setInput('field', new EditorField('body', 'Body'));
     fixture.componentRef.setInput('control', new FormControl('', { nonNullable: true }));
     fixture.detectChanges();
   });

@@ -10,7 +10,7 @@ import { EditorField } from './editor';
 })
 export class LazyLoadingFieldsComponent {
   @Output() formChange = new EventEmitter<Record<string, unknown>>();
-  fields = [new EditorField('blogContent'), new Submit('Save')];
+  fields = [new EditorField('blogContent', 'Blog post'), new Submit('Save')];
   logData(data: Record<string, unknown>) {
     this.formChange.emit(data);
   }
