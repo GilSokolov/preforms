@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
-import { Preforms, PREFORMS_FETCHER } from '@preforms/angular/core';
+import { Preforms, providePreformsFetcher } from '@preforms/angular/core';
 import { provideNativeForms } from '@preforms/angular/native';
 
 import { createBattleForm } from './battle-form';
@@ -11,7 +11,7 @@ import { pokemonFetcher } from './pokemon-api';
   template: `<preforms (submittedData)="logData($event)" [fields]="fields" className="pokemon" />`,
   styleUrl: './dynamic-form-fetch-remote.component.scss',
   imports: [Preforms],
-  providers: [provideNativeForms(), { provide: PREFORMS_FETCHER, useValue: pokemonFetcher }],
+  providers: [provideNativeForms(), providePreformsFetcher(pokemonFetcher)],
   encapsulation: ViewEncapsulation.None,
 })
 export class DynamicFormFetchRemoteComponent {

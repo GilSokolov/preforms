@@ -125,7 +125,7 @@ example a select option whose value is an API link. Pair this with a fetch polic
 
 ## Sending requests through HttpClient
 
-By default a form does not fetch anything: you provide a `PREFORMS_FETCHER`. To use
+By default a form does not fetch anything: you add one with `providePreformsFetcher(...)`. To use
 Angular's `HttpClient`, so that your interceptors, auth, base URL, test backend and
 SSR transfer cache apply, add:
 

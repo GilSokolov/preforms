@@ -101,7 +101,7 @@ The `<preforms>` component, providers, tokens, decorators and renderer-agnostic 
 | `core/fields/external` | Extension | `IframeComponent` |
 | `core/models` | Public | `PreformsFieldLoader`&nbsp;<sub>type</sub>, `PreformsField`&nbsp;<sub>type</sub>, `LoadAdapter`&nbsp;<sub>type</sub>, `PreformsSubmitEvent`&nbsp;<sub>type</sub> |
 | `core/models` | Extension | `PreformsElementConfig`&nbsp;<sub>type</sub>, `ResolvedPreformsField`&nbsp;<sub>type</sub> |
-| `core/providers` | Public | `providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLazyFields`, `providePreformsLoadAdapter` |
+| `core/providers` | Public | `providePreformsFetchPolicy`, `providePreformsHttpFetcher`, `providePreformsLazyFields`, `providePreformsLoadAdapter`, `providePreformsFieldActions`, `providePreformsFetcher`, `providePreformsDebug` |
 | `core/providers` | Internal candidate | `preformsProviders` |
 | `core/services` | Extension | `PreformsEventService`, `FieldActionContext`&nbsp;<sub>type</sub>, `FieldActionService`, `FormService`, `FormValidationService` |
 | `core/tokens` | Public | `PREFORMS_FETCHER`, `PreformsFetcher`&nbsp;<sub>type</sub>, `PREFORMS_FIELD_ACTIONS`, `FieldActionHandler`&nbsp;<sub>type</sub>, `PREFORMS_ICON_VIEW` |

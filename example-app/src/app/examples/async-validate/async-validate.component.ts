@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
-import { PREFORMS_FETCHER } from '@preforms/angular/core';
+import { providePreformsFetcher } from '@preforms/angular/core';
 import { provideNativeForms } from '@preforms/angular/native';
 import { FieldEventType, TriggerAction } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
@@ -14,20 +14,17 @@ import { of } from 'rxjs';
   imports: [Preforms],
   providers: [
     provideNativeForms(),
-    {
-      provide: PREFORMS_FETCHER,
-      useValue: (url: string) => {
-        if (url.includes('/check-username/')) {
-          const value = url.split('/').pop();
+    providePreformsFetcher((url: string) => {
+      if (url.includes('/check-username/')) {
+        const value = url.split('/').pop();
 
-          const errors = value === 'admin' ? { taken: { message: 'already taken' } } : null;
+        const errors = value === 'admin' ? { taken: { message: 'already taken' } } : null;
 
-          return of([{ errors, id: 'username' }]);
-        }
+        return of([{ errors, id: 'username' }]);
+      }
 
-        return of([]);
-      },
-    },
+      return of([]);
+    }),
   ],
 })
 export class AsyncValidationComponent {

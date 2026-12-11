@@ -12,7 +12,7 @@ import { applyMeta, pageMetaFor } from './seo';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { DECORATIVE_FORM_ELEMENTS, FieldActionContext } from '@preforms/angular/core';
-import { PREFORMS_FIELD_ACTIONS } from '@preforms/angular/core';
+import { providePreformsFieldActions } from '@preforms/angular/core';
 import { routes } from './app.routes';
 import { generatePassword } from './utils/generate-password';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
@@ -37,38 +37,35 @@ export const appConfig: ApplicationConfig = {
           import('./custom-form-fields/editor/editor.component').then((m) => m.EditorComponent),
       },
     ]),
-    {
-      provide: PREFORMS_FIELD_ACTIONS,
-      useValue: {
-        randomize: (ctx: FieldActionContext) => {
-          // Example: set a random value
-          if (ctx.control && typeof ctx.control.setValue === 'function') {
-            ctx.control.setValue(Math.floor(Math.random() * 100));
-          }
-        },
-        uppercase: (ctx: FieldActionContext) => {
-          const val = ctx.control.value;
-          ctx.control.setValue(typeof val === 'string' ? val.toUpperCase() : val);
-        },
-        increment: (ctx: FieldActionContext) => {
-          const val = ctx.control.value;
-          ctx.control.setValue(typeof val === 'number' ? Math.min(val + 1, ctx.field.max) : val);
-        },
-        decrement: (ctx: FieldActionContext) => {
-          const val = ctx.control.value;
-          ctx.control.setValue(typeof val === 'number' ? Math.max(val - 1, ctx.field.min) : val);
-        },
-        generatePassword: (ctx: FieldActionContext) => {
-          const newPwd = generatePassword(12, {
-            uppercase: true,
-            lowercase: true,
-            numbers: true,
-            symbols: true,
-          });
-          ctx.control.setValue(newPwd);
-        },
+    providePreformsFieldActions({
+      randomize: (ctx: FieldActionContext) => {
+        // Example: set a random value
+        if (ctx.control && typeof ctx.control.setValue === 'function') {
+          ctx.control.setValue(Math.floor(Math.random() * 100));
+        }
       },
-    },
+      uppercase: (ctx: FieldActionContext) => {
+        const val = ctx.control.value;
+        ctx.control.setValue(typeof val === 'string' ? val.toUpperCase() : val);
+      },
+      increment: (ctx: FieldActionContext) => {
+        const val = ctx.control.value;
+        ctx.control.setValue(typeof val === 'number' ? Math.min(val + 1, ctx.field.max) : val);
+      },
+      decrement: (ctx: FieldActionContext) => {
+        const val = ctx.control.value;
+        ctx.control.setValue(typeof val === 'number' ? Math.max(val - 1, ctx.field.min) : val);
+      },
+      generatePassword: (ctx: FieldActionContext) => {
+        const newPwd = generatePassword(12, {
+          uppercase: true,
+          lowercase: true,
+          numbers: true,
+          symbols: true,
+        });
+        ctx.control.setValue(newPwd);
+      },
+    }),
     provideClientHydration(withEventReplay()),
     // Each route sets its own description, canonical link and Open Graph tags (SEO-2).
     provideAppInitializer(() => {

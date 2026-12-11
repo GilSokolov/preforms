@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, ViewEncapsulation } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 import { PreformsDebugPanel } from '@preforms/angular/debug';
-import { PREFORMS_FETCHER } from '@preforms/angular/core';
+import { providePreformsFetcher } from '@preforms/angular/core';
 import { provideNativeForms } from '@preforms/angular/native';
 import { FormElement, FormField, FieldOption } from '@preforms/ts';
 import { Confirm, Submit } from '@preforms/ts/buttons';
@@ -38,26 +38,23 @@ import { Observable, of } from 'rxjs';
   encapsulation: ViewEncapsulation.None,
   providers: [
     provideNativeForms(),
-    {
-      provide: PREFORMS_FETCHER,
-      useValue: (url: string): Observable<Partial<FormElement>[]> => {
-        const params = new URLSearchParams(url.split('?')[1]);
+    providePreformsFetcher((url: string): Observable<Partial<FormElement>[]> => {
+      const params = new URLSearchParams(url.split('?')[1]);
 
-        const amount = Number(params.get('amount') ?? 1);
-        const side = params.get('side');
+      const amount = Number(params.get('amount') ?? 1);
+      const side = params.get('side');
 
-        const base = 9.34;
-        const sides = { fries: 5, rice: 4.5 };
+      const base = 9.34;
+      const sides = { fries: 5, rice: 4.5 };
 
-        const price = (base + (sides[side as keyof typeof sides] ?? 0)) * amount;
+      const price = (base + (sides[side as keyof typeof sides] ?? 0)) * amount;
 
-        return of([
-          {
-            label: `Add $${price.toFixed(2)}`,
-          },
-        ]);
-      },
-    },
+      return of([
+        {
+          label: `Add $${price.toFixed(2)}`,
+        },
+      ]);
+    }),
   ],
 })
 export class OrderFormDemoComponent {

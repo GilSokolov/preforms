@@ -1,4 +1,4 @@
-import { InjectionToken } from "@angular/core";
+import { inject, InjectionToken, Injector, Provider, runInInjectionContext } from "@angular/core";
 import type { Observable } from "rxjs";
 
 /** Asks whether to leave a form with unsaved changes; the answer may arrive later. */
@@ -15,3 +15,20 @@ export const PREFORMS_LEAVE_CONFIRM = new InjectionToken<LeaveConfirm>(
     factory: () => () => window.confirm("Discard your changes?"),
   },
 );
+
+/**
+ * Replaces the `window.confirm` that `canDeactivatePreforms` asks with. `confirm` runs in an
+ * injection context, so it can `inject()` a dialog service.
+ *
+ * @example
+ * providers: [providePreformsLeaveConfirm(() => inject(MatDialog).open(DiscardDialog).afterClosed())]
+ */
+export function providePreformsLeaveConfirm(confirm: LeaveConfirm): Provider {
+  return {
+    provide: PREFORMS_LEAVE_CONFIRM,
+    useFactory: (): LeaveConfirm => {
+      const injector = inject(Injector);
+      return () => runInInjectionContext(injector, confirm);
+    },
+  };
+}

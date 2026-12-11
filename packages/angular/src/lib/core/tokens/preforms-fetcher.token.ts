@@ -10,12 +10,11 @@ export type PreformsFetcher = (
 /**
  * @example
  * ```ts
- * import { PREFORMS_FETCHER, PreformsFetcher } from "@preforms/angular/core";
+ * import { providePreformsFetcher } from "@preforms/angular/core";
  * import { of } from "rxjs";
  *
  * // Replaces how FETCH and validateAsync triggers get their data.
- * const fetcher: PreformsFetcher = (url) => of({ options: [{ value: url, label: url }] });
- * const provider = { provide: PREFORMS_FETCHER, useValue: fetcher };
+ * const providers = [providePreformsFetcher((url) => of({ options: [{ value: url, label: url }] }))];
  * ```
  */
 export const PREFORMS_FETCHER = new InjectionToken<PreformsFetcher>(

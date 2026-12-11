@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Preforms } from '@preforms/angular/core';
 
-import { PREFORMS_FETCHER } from '@preforms/angular/core';
+import { providePreformsFetcher } from '@preforms/angular/core';
 import { provideNativeForms } from '@preforms/angular/native';
 import { ComparisonOperator, FieldEventType, fetchOptions } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
@@ -16,18 +16,15 @@ const COUNTRIES = ['Cyprus', 'Czechia', 'France', 'Finland', 'Germany', 'Greece'
   imports: [Preforms],
   providers: [
     provideNativeForms(),
-    {
-      // Stands in for a real endpoint. A server would do the filtering.
-      provide: PREFORMS_FETCHER,
-      useValue: (url: string) => {
-        const q = decodeURIComponent(url.split('q=')[1] ?? '').toLowerCase();
-        const results = COUNTRIES.filter((c) => c.toLowerCase().includes(q)).map((name) => ({
-          code: name.slice(0, 2).toUpperCase(),
-          name,
-        }));
-        return of({ results });
-      },
-    },
+    // Stands in for a real endpoint. A server would do the filtering.
+    providePreformsFetcher((url: string) => {
+      const q = decodeURIComponent(url.split('q=')[1] ?? '').toLowerCase();
+      const results = COUNTRIES.filter((c) => c.toLowerCase().includes(q)).map((name) => ({
+        code: name.slice(0, 2).toUpperCase(),
+        name,
+      }));
+      return of({ results });
+    }),
   ],
 })
 export class AutocompleteSearchComponent {

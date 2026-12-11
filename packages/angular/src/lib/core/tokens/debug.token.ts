@@ -7,10 +7,10 @@ import { InjectionToken } from "@angular/core";
  *
  * @example
  * ```ts
- * import { PREFORMS_DEBUG } from "@preforms/angular/core";
+ * import { providePreformsDebug } from "@preforms/angular/core";
  *
  * // Logs what each trigger did, in the console.
- * const provider = { provide: PREFORMS_DEBUG, useValue: true };
+ * const providers = [providePreformsDebug()];
  * ```
  */
 export const PREFORMS_DEBUG = new InjectionToken<boolean>("PREFORMS_DEBUG");

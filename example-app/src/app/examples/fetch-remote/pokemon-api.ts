@@ -98,7 +98,7 @@ function shiny(pokemon: any) {
 }
 
 /**
- * Runs every `fetch` trigger of the form (provided as `PREFORMS_FETCHER`). A trigger makes
+ * Runs every `fetch` trigger of the form (given to `providePreformsFetcher`). A trigger makes
  * one request, so the responses that need more than one are joined here.
  */
 export function pokemonFetcher(url: string) {

@@ -134,14 +134,13 @@ class EditPage implements HasPreforms {
 ```
 
 A clean form leaves without a prompt. A dirty one asks `window.confirm("Discard your
-changes?")`. To show your own dialog, provide `PREFORMS_LEAVE_CONFIRM`; it returns a
+changes?")`. To show your own dialog, use `providePreformsLeaveConfirm`; your function returns a
 `boolean`, an `Observable<boolean>` or a `Promise<boolean>`:
 
 ```ts
-{ provide: PREFORMS_LEAVE_CONFIRM, useFactory: () => {
-    const dialog = inject(MatDialog);
-    return () => dialog.open(DiscardDialog).afterClosed(); // true leaves, false stays
-} }
+providePreformsLeaveConfirm(() =>
+  inject(MatDialog).open(DiscardDialog).afterClosed(), // true leaves, false stays
+)
 ```
 
 `warnOnUnload` shows the browser's own generic dialog (its text cannot be changed). The
