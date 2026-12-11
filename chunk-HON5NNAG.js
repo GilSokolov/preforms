@@ -1,1 +1,0 @@
-import{n as o}from"./chunk-VQXOBYWX.js";import{a as r}from"./chunk-PGHOU3HN.js";var t=class extends o{kind="group";fields;key;constructor(e){super(r({component:"group"},e)),this.fields=e.fields,this.key=e.key}};export{t as a};

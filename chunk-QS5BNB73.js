@@ -1,1 +1,0 @@
-import{a as e}from"./chunk-BRBHQZLL.js";import{a as n,b as o}from"./chunk-PGHOU3HN.js";var r=class extends e{for;calculation;constructor(t){super(o(n({},t),{component:"output"})),this.for=t.for,this.calculation=t.calculation}};export{r as a};

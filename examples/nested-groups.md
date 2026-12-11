@@ -64,7 +64,7 @@ export class NestedGroupsComponent {
       key: 'label',
       label: 'Ship to',
       for: ['address.city', 'address.country'],
-      calculation: "address.city + ', ' + address.country",
+      calculation: "address.city ? address.city + ', ' + address.country : address.country",
     }),
     new Submit('Save'),
   ];

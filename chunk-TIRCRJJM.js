@@ -1,0 +1,1 @@
+import{a as e}from"./chunk-N3XUONNV.js";import{a as t,b as n}from"./chunk-PGHOU3HN.js";var i=class extends e{maxSuggestions;optionsOnly;constructor(s,r,o={}){super(n(t({},o),{key:s,value:o.value??"",options:r,component:"autocomplete"})),this.maxSuggestions=o.maxSuggestions??5,this.optionsOnly=o.optionsOnly}};export{i as a};

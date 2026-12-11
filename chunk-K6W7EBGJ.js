@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-N7VXYKKQ.js";import{a as e,b as o}from"./chunk-PGHOU3HN.js";var s=class extends r{constructor(t="",i=!0){let p=typeof t=="string"?{value:t,required:i}:t;super(o(e({key:"password",autocomplete:"current-password"},p),{type:"password"}))}};export{s as a};

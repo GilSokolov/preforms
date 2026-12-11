@@ -1,1 +1,0 @@
-import{a as s}from"./chunk-SMQ72Q4A.js";import{a as n,b as i}from"./chunk-PGHOU3HN.js";var p=class extends s{constructor(t,r,g=!1){let e=typeof t=="string"?{key:t,value:r,required:g}:t;super(i(n({},e),{key:e.key,type:"text"}))}};export{p as a};

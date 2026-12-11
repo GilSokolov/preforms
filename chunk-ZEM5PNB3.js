@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-XFNGA2CV.js";import{a as i,b as o}from"./chunk-PGHOU3HN.js";var e=class extends n{constructor(t="Submit"){let s=typeof t=="string"?{type:"submit",label:t}:t;super(o(i({},s),{type:"submit"}))}};export{e as a};

@@ -1,1 +1,0 @@
-import{a as i}from"./chunk-BRBHQZLL.js";import{a as t,b as n}from"./chunk-PGHOU3HN.js";var o=class extends i{type;constructor(e){super(n(t({},e),{component:"input"})),this.type=e.type}};export{o as a};

@@ -1,1 +1,0 @@
-import{a as t}from"./chunk-UVFE7QMK.js";import{a as n,b as i}from"./chunk-PGHOU3HN.js";var s=class extends t{columns;rows;gap;alignControls;constructor(o,e={}){let r=Array.isArray(o)?i(n({},e),{fields:o}):o;super(i(n({},r),{component:"form-grid"})),this.columns=r.columns||"1fr",this.rows=r.rows||"1fr",this.gap=r.gap||"1rem",this.alignControls=r.alignControls??!1}};export{s as a};

@@ -1,1 +1,0 @@
-import{a as r}from"./chunk-HLM7BISG.js";import{a as t,b as e}from"./chunk-PGHOU3HN.js";var i=class extends r{constructor(o){let c=typeof o=="string"?{value:o}:o;super(e(t({},c),{component:"caption"}))}};export{i as a};

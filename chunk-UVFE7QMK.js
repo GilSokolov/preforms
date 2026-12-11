@@ -1,1 +1,0 @@
-import{n as o}from"./chunk-VQXOBYWX.js";import{a as r}from"./chunk-PGHOU3HN.js";var t=class extends o{kind="wrapper";fields;constructor(e){super(r({component:"wrapper"},e)),this.fields=e.fields}};export{t as a};

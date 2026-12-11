@@ -112,7 +112,7 @@ export class PasswordStenghtFieldComponent extends BaseFieldComponent<
 }
 ```
 
-## Extened Field (password-strength.field.ts)
+## Extended Field (password-strength.field.ts)
 
 ```typescript
 import { FixedTypeInputConfig } from '@preforms/ts';

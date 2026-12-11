@@ -1,1 +1,0 @@
-import{a as i}from"./chunk-BRBHQZLL.js";import{a as n,b as e}from"./chunk-PGHOU3HN.js";var s=class extends i{chips;constructor(o,p,c){let t=typeof o=="string"?{key:o,value:c,options:p}:o;super(e(n({},t),{key:t.key,component:"select"})),this.chips=t.chips}};export{s as a};

@@ -1,1 +1,0 @@
-import{a as i}from"./chunk-UVFE7QMK.js";import{a as o,b as n}from"./chunk-PGHOU3HN.js";var t=class extends i{constructor(e,s){let r=typeof e=="string"?{label:e,fields:s}:e;if(!r.fields)throw new Error("Missing fields");super(n(o({},r),{component:"fieldset",fields:r.fields}))}};export{t as a};

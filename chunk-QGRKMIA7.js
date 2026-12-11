@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-N3XUONNV.js";import{a as i,b as n}from"./chunk-PGHOU3HN.js";var e=class extends t{constructor(o,r,s){let g=typeof o=="string"?{key:o,options:r,value:s}:o;super(n(i({},g),{component:"radio"}))}};export{e as a};
