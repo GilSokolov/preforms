@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { InjectionToken, inject } from "@angular/core";
+import { InjectionToken, type Provider, inject, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { of } from "rxjs";
@@ -14,6 +14,10 @@ import { providePreformsFieldActions } from "./field-actions.provider";
 
 const NAME = new InjectionToken<string>("NAME", { providedIn: "root", factory: () => "app" });
 
+// Angular 20 needs zone.js unless zoneless is asked for.
+const configure = (provider: Provider) =>
+  TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provider] });
+
 describe("token providers", () => {
   beforeAll(() => {
     TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
@@ -23,39 +27,33 @@ describe("token providers", () => {
 
   it("providePreformsFieldActions takes a record or a factory that can inject", () => {
     const clear = () => {};
-    TestBed.configureTestingModule({ providers: [providePreformsFieldActions({ clear })] });
+    configure(providePreformsFieldActions({ clear }));
     expect(TestBed.inject(PREFORMS_FIELD_ACTIONS)).toEqual({ clear });
 
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({
-      providers: [providePreformsFieldActions(() => ({ [inject(NAME)]: clear }))],
-    });
+    configure(providePreformsFieldActions(() => ({ [inject(NAME)]: clear })));
     expect(TestBed.inject(PREFORMS_FIELD_ACTIONS)).toEqual({ app: clear });
   });
 
   it("providePreformsFetcher runs the fetcher in an injection context", () => {
-    TestBed.configureTestingModule({
-      providers: [providePreformsFetcher((url) => of({ key: `${inject(NAME)}:${url}` }))],
-    });
+    configure(providePreformsFetcher((url) => of({ key: `${inject(NAME)}:${url}` })));
     let result: unknown;
     TestBed.inject(PREFORMS_FETCHER)("/a").subscribe((value) => (result = value));
     expect(result).toEqual({ key: "app:/a" });
   });
 
   it("providePreformsLeaveConfirm runs the confirm in an injection context", () => {
-    TestBed.configureTestingModule({
-      providers: [providePreformsLeaveConfirm(() => inject(NAME) === "app")],
-    });
+    configure(providePreformsLeaveConfirm(() => inject(NAME) === "app"));
     const confirm = TestBed.inject(PREFORMS_LEAVE_CONFIRM);
     expect(confirm()).toBe(true);
   });
 
   it("providePreformsDebug turns tracing on unless told not to", () => {
-    TestBed.configureTestingModule({ providers: [providePreformsDebug()] });
+    configure(providePreformsDebug());
     expect(TestBed.inject(PREFORMS_DEBUG)).toBe(true);
 
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({ providers: [providePreformsDebug(false)] });
+    configure(providePreformsDebug(false));
     expect(TestBed.inject(PREFORMS_DEBUG)).toBe(false);
   });
 });
