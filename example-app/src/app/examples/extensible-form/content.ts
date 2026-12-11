@@ -18,7 +18,7 @@ const exampleContent: ExampleContent = {
       content: password,
     },
     {
-      label: 'Extened Field',
+      label: 'Extended Field',
       language: 'typescript',
       content: field,
     },

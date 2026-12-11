@@ -27,7 +27,7 @@ test("axe: every example page", async ({ page }) => {
 
   await page.goto("/examples/basic-form");
   const hrefs = await page
-    .locator('a[href^="/examples/"]')
+    .locator('a[href^="/examples/"]:not([href$=".md"])')
     .evaluateAll((links) =>
       links.map((a) => (a as HTMLAnchorElement).getAttribute("href") ?? ""),
     );

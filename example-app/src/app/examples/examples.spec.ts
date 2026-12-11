@@ -112,6 +112,8 @@ describe('examples', () => {
         const root = fixture.nativeElement as HTMLElement;
         expect(root.children.length + root.textContent!.trim().length, 'rendered nothing').toBeGreaterThan(0);
         expect(errors, 'console.error calls').toEqual([]);
+        // An empty value must not reach the page as the word ("Ship to null, Norway").
+        expect(root.querySelector('preforms')?.textContent ?? '').not.toMatch(/\b(null|undefined|NaN)\b/);
         fixture.destroy();
       });
     }

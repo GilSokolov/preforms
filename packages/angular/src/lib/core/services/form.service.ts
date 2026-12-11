@@ -200,7 +200,7 @@ export class FormService implements TriggerContext {
       const problem =
         needsTarget.includes(trigger.do) && !trigger.target
           ? `"${trigger.do}" needs a target`
-          : trigger.do === "submit" && [trigger.on].flat().includes(FormEventType.SUBMIT)
+          : trigger.do === "submit" && ([] as unknown[]).concat(trigger.on).includes(FormEventType.SUBMIT)
             ? 'a "submit" that runs on "submit" would loop'
             : undefined;
       if (problem && (typeof ngDevMode === "undefined" || ngDevMode)) {
