@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CheckboxGroup, Email, NumberField, Select, TextField, validateValue } from "../index";
+import { Captcha, CheckboxGroup, Email, NumberField, Select, TextField, validateValue } from "../index";
 
 const form = [
   { component: "input", key: "email", type: "email", required: true, pattern: ["@", "Needs an @."] },
@@ -52,6 +52,15 @@ describe("validateValue", () => {
 
   it("accepts a { fields } object", () => {
     expect(validateValue({ fields: form }, { email: "a" }).errors.map((e) => e.code)).not.toContain("unknown-field");
+  });
+
+  it("accepts the captcha token and returns it, and requires one", () => {
+    const built = [new Captcha({ provider: "turnstile", siteKey: "site" })];
+    const json = [{ component: "captcha", provider: "turnstile", siteKey: "site" }];
+    for (const fields of [built, json]) {
+      expect(validateValue(fields, { captcha: "tok" })).toMatchObject({ valid: true, value: { captcha: "tok" } });
+      expect(found(validateValue(fields, {}))).toEqual(["captcha:required"]);
+    }
   });
 
   describe("step", () => {

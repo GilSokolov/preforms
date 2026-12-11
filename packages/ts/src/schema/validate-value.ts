@@ -32,7 +32,7 @@ export interface ValueResult {
 
 const NON_VALUE = new Set([
   "button", "caption", "divider", "error-summary", "form-actions", "form-image", "iframe",
-  "link", "list", "output", "spacer", "title", "captcha",
+  "link", "list", "output", "spacer", "title",
 ]);
 const NUMERIC = new Set(["number", "rating", "range"]);
 const BOOLEAN = new Set(["checkbox", "toggle"]);
@@ -79,6 +79,8 @@ function patternsOf(field: Node): { rule: RegExp; message: string }[] {
  * unknown keys dropped) with an error for each problem, each with a path such as
  * `items[1].qty`. Hidden and disabled fields are skipped.
  *
+ * A captcha token is only checked to be present: verify it with the provider.
+ *
  * It does not run triggers, so a field a trigger shows, hides or requires is judged by its
  * declared state only. Cross-field rules, phone, money, OTP, `accept` and file limits are
  * not checked.
@@ -111,7 +113,8 @@ export function validateValue(form: unknown, values: unknown): ValueResult {
       for (const item of list) {
         if (!isNode(item)) continue;
         const component = String(item["component"] ?? "");
-        const key = typeof item["key"] === "string" ? item["key"] : undefined;
+        // A captcha's token is a submitted value: like the `Captcha` class, JSON may leave out the key.
+        const key = typeof item["key"] === "string" ? item["key"] : component === "captcha" ? "captcha" : undefined;
         if (NON_VALUE.has(component)) continue;
         if (!key) {
           visit(item["fields"]);
@@ -159,7 +162,8 @@ export function validateValue(form: unknown, values: unknown): ValueResult {
   function field(item: Node, component: string, raw: unknown, at: string): unknown {
     const label = typeof item["label"] === "string" ? item["label"] : at;
     if (isEmpty(raw)) {
-      if (item["required"] === true) add(at, "required", `${label} is required.`);
+      // A captcha is always required, whether or not the definition says so.
+      if (item["required"] === true || component === "captcha") add(at, "required", `${label} is required.`);
       return BOOLEAN.has(component) && raw === undefined ? false : undefined;
     }
     let value = raw;
