@@ -11,11 +11,11 @@ const REPO = 'https://github.com/GilSokolov/preforms/blob/main/';
 const GUIDES = [
   ['quickstart', 'Preforms quickstart: your first Angular form'],
   ['concepts', 'Preforms concepts: fields, triggers, projections and aggregates'],
-  ['migrating-from-formly', 'Migrating from ngx-formly to Preforms: an ngx-formly alternative'],
-  ['migrating-from-reactive-forms', 'Migrating from Angular Reactive Forms to Preforms'],
-  ['cookbook-json', 'Angular dynamic forms from JSON: cookbook'],
   ['cookbook', 'Angular form cookbook: recipes in TypeScript'],
+  ['cookbook-json', 'Angular dynamic forms from JSON: cookbook'],
   ['generate-form', 'Generate an Angular form from a description with a model'],
+  ['migrating-from-reactive-forms', 'Migrating from Angular Reactive Forms to Preforms'],
+  ['migrating-from-formly', 'Migrating from ngx-formly to Preforms: an ngx-formly alternative'],
   ['troubleshooting', 'Preforms troubleshooting'],
 ];
 const ids = new Set(GUIDES.map(([id]) => id));

@@ -34,6 +34,14 @@ describe('routes', () => {
     expect(new Home().examples.map((e) => e.route).filter((r) => !known.includes(r))).toEqual([]);
   });
 
+  it('lists every example on /examples', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create('/examples');
+    await harness.fixture.whenStable();
+    const links = harness.routeNativeElement!.querySelectorAll('a[href^="/examples/"]');
+    expect(links.length).toBe(EXAMPLES.length);
+  });
+
   it('keeps a known example id', async () => {
     const id = EXAMPLES[0].id;
     expect(await navigate(`/examples/${id}`)).toBe(`/examples/${id}`);

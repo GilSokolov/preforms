@@ -1,5 +1,14 @@
 // Narrow screens: adjusts the pieces above, so it stays last.
 
+// Beside the 250px sidebar two columns do not fit: stack them, so no code is clipped.
+@media (max-width: 1200px) {
+  .hero-inner,
+  .split-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
 @media (max-width: 800px) {
   .topbar {
     padding: 0 1rem;

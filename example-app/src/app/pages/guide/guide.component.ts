@@ -5,19 +5,19 @@ import { MarkdownModule } from 'ngx-markdown';
 import { GUIDE_MARKDOWN } from 'src/app/guides-content.generated';
 import { GUIDES } from 'src/app/guides.generated';
 
-/** `/guides/:id` shows one guide; `/guides` lists them. */
+/** `/guides/:id` shows one guide; `/guides`, the site's "Docs", lists them. */
 @Component({
   selector: 'app-guide',
   imports: [MarkdownModule, RouterLink],
   template: `
     @if (guide) {
-      <p class="crumb"><a routerLink="/guides">Guides</a></p>
+      <p class="crumb"><a routerLink="/guides">Docs</a></p>
       <h1>{{ guide.heading }}</h1>
       <div #body (click)="openSection($event, body)">
         <markdown class="guide-body" [data]="markdown" (ready)="addSectionIds(body)"></markdown>
       </div>
     } @else {
-      <h1>Guides</h1>
+      <h1>Docs</h1>
       <ul class="guide-list">
         @for (g of guides; track g.id) {
           <li><a [routerLink]="['/guides', g.id]">{{ g.title }}</a></li>

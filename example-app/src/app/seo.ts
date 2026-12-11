@@ -36,7 +36,8 @@ export function summary(markdown: string, max = 160): string {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…';
 }
 
-export const GUIDES_TITLE = `Guides | ${SITE_NAME}`;
+export const GUIDES_TITLE = `Docs | ${SITE_NAME}`;
+export const EXAMPLES_TITLE = `Examples | ${SITE_NAME}`;
 
 const guideOf = (id: string | null | undefined) => GUIDES.find((g) => g.id === id);
 
@@ -78,6 +79,9 @@ export function pageMetaFor(url: string): PageMeta {
   }
   if (/^\/guides\/?$/.test(path)) {
     return { title: GUIDES_TITLE, description: 'Guides for Preforms: migrating from ngx-formly or Reactive Forms, building Angular forms from JSON, recipes and troubleshooting.', path: '/guides/' };
+  }
+  if (/^\/examples\/?$/.test(path)) {
+    return { title: EXAMPLES_TITLE, description: 'Live Angular form examples with their code: fields, validation, forms from JSON and custom components.', path: '/examples/' };
   }
   return { title: HOME_TITLE, description: HOME_DESCRIPTION, path: path === '/' ? '/' : path };
 }

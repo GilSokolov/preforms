@@ -28,12 +28,14 @@ export class Home {
     { n: 15, html: '    <span class="prop">on</span><span class="op">:</span> <span class="cls">FieldEventType</span><span class="op">.</span><span class="prop">INIT</span>, <span class="annot annot-amber">fires on load</span>' },
     { n: 16, html: '    <span class="prop">do</span><span class="op">:</span> <span class="cls">TriggerAction</span><span class="op">.</span><span class="prop">FETCH</span>,' },
     { n: 17, html: '    <span class="prop">fetchUrl</span><span class="op">:</span> <span class="str">"/api/regions"</span>,' },
-    { n: 18, html: '    <span class="prop">projection</span><span class="op">:</span> {' },
-    { n: 19, html: '      <span class="prop">target</span><span class="op">:</span> <span class="str">"options"</span>, <span class="annot annot-teal">patches the field</span>' },
-    { n: 20, html: '      <span class="prop">source</span><span class="op">:</span> <span class="str">"results"</span>,' },
-    { n: 21, html: '    },' },
-    { n: 22, html: '  }],' },
-    { n: 23, html: '})' },
+    { n: 18, html: '    <span class="prop">mode</span><span class="op">:</span> <span class="str">"patch"</span>,' },
+    { n: 19, html: '    <span class="prop">projection</span><span class="op">:</span> {' },
+    { n: 20, html: '      <span class="prop">target</span><span class="op">:</span> <span class="str">"options"</span>, <span class="annot annot-teal">patches the field</span>' },
+    { n: 21, html: '      <span class="prop">source</span><span class="op">:</span> <span class="str">"results"</span>,' },
+    { n: 22, html: '      <span class="prop">select</span><span class="op">:</span> { <span class="prop">value</span><span class="op">:</span> <span class="str">"id"</span>, <span class="prop">label</span><span class="op">:</span> <span class="str">"name"</span> },' },
+    { n: 23, html: '    },' },
+    { n: 24, html: '  }],' },
+    { n: 25, html: '})' },
   ];
 
   readonly asyncSnippet = [
@@ -49,14 +51,19 @@ export class Home {
   readonly selectSnippet = [
     { n: 1, html: '<span class="kw">new</span> <span class="fn">Select</span>({' },
     { n: 2, html: '  <span class="prop">key</span><span class="op">:</span> <span class="str">"city"</span>,' },
-    { n: 3, html: '  <span class="prop">triggers</span><span class="op">:</span> [{' },
-    { n: 4, html: '    <span class="prop">on</span><span class="op">:</span>     <span class="cls">FieldEventType</span><span class="op">.</span><span class="prop">CHANGE</span>,' },
-    { n: 5, html: '    <span class="prop">watchField</span><span class="op">:</span> <span class="str">"country"</span>,' },
-    { n: 6, html: '    <span class="prop">do</span><span class="op">:</span> <span class="cls">TriggerAction</span><span class="op">.</span><span class="prop">FETCH</span>,' },
-    { n: 7, html: '    <span class="prop">fetchUrl</span><span class="op">:</span> <span class="str">"/api/cities/$country"</span>,' },
-    { n: 8, html: '    <span class="prop">projection</span><span class="op">:</span> { <span class="prop">target</span><span class="op">:</span> <span class="str">"options"</span> },' },
-    { n: 9, html: '  }],' },
-    { n: 10, html: '})' },
+    { n: 3, html: '  <span class="prop">options</span><span class="op">:</span> [],' },
+    { n: 4, html: '  <span class="prop">triggers</span><span class="op">:</span> [{' },
+    { n: 5, html: '    <span class="prop">on</span><span class="op">:</span>     <span class="cls">FieldEventType</span><span class="op">.</span><span class="prop">CHANGE</span>,' },
+    { n: 6, html: '    <span class="prop">source</span><span class="op">:</span> <span class="str">"country"</span>,' },
+    { n: 7, html: '    <span class="prop">do</span><span class="op">:</span> <span class="cls">TriggerAction</span><span class="op">.</span><span class="prop">FETCH</span>,' },
+    { n: 8, html: '    <span class="prop">fetchUrl</span><span class="op">:</span> <span class="str">"/api/cities?country=$value"</span>,' },
+    { n: 9, html: '    <span class="prop">mode</span><span class="op">:</span> <span class="str">"patch"</span>,' },
+    { n: 10, html: '    <span class="prop">projection</span><span class="op">:</span> {' },
+    { n: 11, html: '      <span class="prop">target</span><span class="op">:</span> <span class="str">"options"</span>,' },
+    { n: 12, html: '      <span class="prop">select</span><span class="op">:</span> { <span class="prop">value</span><span class="op">:</span> <span class="str">"id"</span>, <span class="prop">label</span><span class="op">:</span> <span class="str">"name"</span> },' },
+    { n: 13, html: '    },' },
+    { n: 14, html: '  }],' },
+    { n: 15, html: '})' },
   ];
 
   readonly customFieldSnippet = [
