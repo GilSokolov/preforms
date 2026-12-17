@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+### Patch Changes
+
+- 5ac6591: The native single select now keeps an option's value as served: a numeric option comes back as a number, not a string (`2`, not `'2'`). Triggers that compare it with `eq` or `in`, and submitted data, now see the number.
+
 ## 1.1.0
 
 ### Minor Changes
