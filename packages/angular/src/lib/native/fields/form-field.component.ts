@@ -150,9 +150,9 @@ const warnedUnnamed = new Set<string>();
  * ```
  */
 @Directive({
-  // Attaches to the native controls that carry a `formControl`, so it cannot be prefixed.
-  // eslint-disable-next-line @angular-eslint/directive-selector
-  selector: "input[formControl], select[formControl], textarea[formControl]",
+  // Attaches to the native controls that carry a `formControl` (or, for a select that
+  // writes its own control, `preformsOwnValue`), so it cannot be prefixed.
+  selector: "input[formControl], select[formControl], select[preformsOwnValue], textarea[formControl]",
   host: {
     "[attr.aria-invalid]": "invalid",
     "[attr.aria-describedby]": "describedBy",

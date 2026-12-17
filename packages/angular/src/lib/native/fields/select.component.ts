@@ -110,21 +110,24 @@ import { CONTROL_STYLES } from "./native-styles";
           [id]="field.id"
           [attr.name]="field.name"
           [attr.size]="field.size"
-          [formControl]="control"
+          preformsOwnValue
+          [disabled]="control.disabled"
           class="preforms-select-field"
           [autofocus]="field.autofocus"
           [attr.autocomplete]="field.autocomplete"
           [attr.aria-readonly]="isReadonly || null"
+          (change)="pick($event)"
+          (blur)="control.markAsTouched()"
         >
           @for (item of field.options; track $index) {
             @if (isOptionGroup(item)) {
               <optgroup [label]="item.label" [disabled]="item.disabled">
                 @for (option of item.options; track $index) {
-                  <option [value]="option.value">{{ option.label }}</option>
+                  <option [value]="option.value" [selected]="option.value === chosen">{{ option.label }}</option>
                 }
               </optgroup>
             } @else {
-              <option [value]="item.value">{{ item.label }}</option>
+              <option [value]="item.value" [selected]="item.value === chosen">{{ item.label }}</option>
             }
           }
         </select>
@@ -148,6 +151,32 @@ export class SelectComponent
   }
 
   isOptionGroup = isOptionGroup;
+
+  /**
+   * The option the single select shows: the one equal to the control's value, else the
+   * one whose text matches it (a served `"2"` for a numeric option `2`).
+   */
+  get chosen(): unknown {
+    const options = flattenOptions(this.field.options);
+    const value = this.control.value;
+    const exact = options.find((o) => o.value === value);
+    if (exact) return exact.value;
+    return options.find((o) => value != null && String(o.value) === String(value))?.value;
+  }
+
+  /**
+   * The single select writes the control itself instead of through a
+   * ControlValueAccessor: the browser hands an option's value back as a string, so the
+   * accessor would turn the number `2` into `'2'`. The DOM value stays plain
+   * (`value="2"`), unlike `ngValue`, which rewrites it to `0: 2`.
+   */
+  protected pick(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    const index = Array.from(select.querySelectorAll("option")).indexOf(select.selectedOptions[0]);
+    const picked = flattenOptions(this.field.options)[index];
+    this.control.setValue(picked ? picked.value : select.value);
+    this.control.markAsDirty();
+  }
 
   /** The chosen values with their labels; a value with no matching option shows as itself. */
   get chips(): { value: unknown; label: string }[] {
