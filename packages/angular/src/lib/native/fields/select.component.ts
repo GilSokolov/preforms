@@ -1,4 +1,15 @@
-import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import {
+  afterEveryRender,
+  afterNextRender,
+  AfterViewChecked,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { FocusedDirective } from "@preforms/angular/core";
@@ -106,6 +117,7 @@ import { CONTROL_STYLES } from "./native-styles";
         </select>
       } @else {
         <select
+          #single
           [preformsFocused]="field"
           [id]="field.id"
           [attr.name]="field.name"
@@ -119,15 +131,18 @@ import { CONTROL_STYLES } from "./native-styles";
           (change)="pick($event)"
           (blur)="control.markAsTouched()"
         >
+          @if (showBlank) {
+            <option value="" disabled hidden selected data-preforms-blank>{{ field.placeholder }}</option>
+          }
           @for (item of field.options; track $index) {
             @if (isOptionGroup(item)) {
               <optgroup [label]="item.label" [disabled]="item.disabled">
                 @for (option of item.options; track $index) {
-                  <option [value]="option.value" [selected]="option.value === chosen">{{ option.label }}</option>
+                  <option [value]="option.value" [attr.selected]="option.value === chosen ? '' : null">{{ option.label }}</option>
                 }
               </optgroup>
             } @else {
-              <option [value]="item.value" [selected]="item.value === chosen">{{ item.label }}</option>
+              <option [value]="item.value" [attr.selected]="item.value === chosen ? '' : null">{{ item.label }}</option>
             }
           }
         </select>
@@ -138,11 +153,15 @@ import { CONTROL_STYLES } from "./native-styles";
 })
 export class SelectComponent
   extends BaseFieldComponent<FormControl, Select>
-  implements OnInit
+  implements OnInit, AfterViewChecked
 {
-  /** Bumped on every value change, so the chips (read from the control) re-render. */
+  /** Bumped on every value change, so what is read from the control re-renders. */
   private readonly changes = signal(0);
   private readonly lifetime = inject(DestroyRef);
+  /** False on the server and until the first render, when `selectedIndex` cannot be set yet. */
+  private readonly inBrowser = signal(false);
+  /** The single select; absent for a `multiple` one. */
+  private readonly single = viewChild<ElementRef<HTMLSelectElement>>("single");
 
   ngOnInit() {
     this.control.valueChanges
@@ -150,7 +169,48 @@ export class SelectComponent
       .subscribe(() => this.changes.update((n) => n + 1));
   }
 
+  constructor() {
+    super();
+    // A refresh caused by a signal alone redraws the options without the hook below.
+    afterEveryRender(() => this.syncSelection());
+    afterNextRender(() => this.inBrowser.set(true));
+  }
+
+  ngAfterViewChecked() {
+    this.syncSelection();
+  }
+
+  /**
+   * Makes the DOM selection follow the control. The `selected` attribute above only sets
+   * what server HTML shows, and a browser selects the first option of a single select by
+   * itself, which would look filled in while the control stays empty.
+   */
+  private syncSelection() {
+    const select = this.single()?.nativeElement;
+    if (!select) return;
+    const chosen = this.chosen;
+    if (chosen === undefined) {
+      select.selectedIndex = this.field.placeholder ? 0 : -1;
+      return;
+    }
+    const options = flattenOptions(this.field.options);
+    if (options[select.selectedIndex]?.value !== chosen) {
+      select.selectedIndex = options.findIndex((o) => o.value === chosen);
+    }
+  }
+
   isOptionGroup = isOptionGroup;
+
+  /**
+   * Whether a single select without a matching value holds a blank option: for the
+   * placeholder, and in server HTML, where only an option can show an empty box.
+   */
+  protected get showBlank(): boolean {
+    this.changes();
+    if (this.chosen !== undefined) return false;
+    if (this.field.placeholder) return true;
+    return !this.inBrowser() && flattenOptions(this.field.options).length > 0;
+  }
 
   /**
    * The option the single select shows: the one equal to the control's value, else the
@@ -172,7 +232,8 @@ export class SelectComponent
    */
   protected pick(event: Event) {
     const select = event.target as HTMLSelectElement;
-    const index = Array.from(select.querySelectorAll("option")).indexOf(select.selectedOptions[0]);
+    const options = Array.from(select.querySelectorAll("option:not([data-preforms-blank])"));
+    const index = options.indexOf(select.selectedOptions[0]);
     const picked = flattenOptions(this.field.options)[index];
     this.control.setValue(picked ? picked.value : select.value);
     this.control.markAsDirty();

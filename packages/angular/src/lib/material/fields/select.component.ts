@@ -56,6 +56,8 @@ import { DESCRIPTION_STYLES } from "./description-styles";
         [formControl]="control"
         [attr.aria-busy]="busy || null"
         [multiple]="!!field.multiple"
+        [compareWith]="sameValue"
+        [placeholder]="field.multiple ? '' : (field.placeholder ?? '')"
         (selectionChange)="emit('change')"
       >
         @for (item of field.options; track $index) {
@@ -85,6 +87,11 @@ export class MatSelectComponent
   implements OnInit
 {
   isOptionGroup = isOptionGroup;
+
+  /** A single select also matches a value by its text (a served `"2"` for the option `2`). */
+  protected readonly sameValue = (option: unknown, value: unknown): boolean =>
+    option === value ||
+    (!this.field.multiple && option != null && value != null && String(option) === String(value));
 
   /** Bumped on every value change, so the chips (read from the control) re-render. */
   private readonly changes = signal(0);

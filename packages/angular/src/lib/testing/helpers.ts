@@ -112,8 +112,8 @@ export async function fillField(fixture: PreformsTestFixture, key: string, value
     if (first.checked !== value) first.click();
   } else if (first instanceof HTMLSelectElement) {
     const wanted = Array.isArray(value) ? value.map(String) : [String(value)];
-    // A single select always has one option selected, so check the values, not the result.
-    if (!first.multiple && !Array.from(first.options).some((o) => wanted.includes(o.value))) {
+    // Check the values first, not the result; the hidden blank option is not a choice.
+    if (!first.multiple && !Array.from(first.options).some((o) => !o.hidden && wanted.includes(o.value))) {
       throw new Error(`The field "${key}" has no option with the value "${String(value)}".`);
     }
     for (const option of Array.from(first.options)) option.selected = wanted.includes(option.value);
