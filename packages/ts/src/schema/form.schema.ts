@@ -41,6 +41,18 @@ export interface FormSchemaConfig {
   /** Disable native browser validation */
   novalidate?: boolean;
 
+  /**
+   * Disable every field, so a server can send a form that cannot be used yet.
+   * `<preforms [disabled]>` disables it too: either one is enough.
+   */
+  disabled?: boolean;
+
+  /**
+   * Lock the whole form against edits while its values still submit, so a server can send
+   * a form to be viewed. `<preforms [readonly]>` locks it too: either one is enough.
+   */
+  readonly?: boolean;
+
   /** Name attribute (HTML forms) */
   name?: string;
 
@@ -89,6 +101,8 @@ export class FormSchema {
   readonly target?: string;
   readonly autocomplete?: "on" | "off";
   readonly novalidate?: boolean;
+  readonly readonly?: boolean;
+  readonly disabled?: boolean;
   readonly name?: string;
   readonly rel?: string;
   readonly enctype?: FormEnctype;
@@ -103,6 +117,8 @@ export class FormSchema {
     this.target = config.target;
     this.autocomplete = config.autocomplete;
     this.novalidate = config.novalidate;
+    this.readonly = config.readonly;
+    this.disabled = config.disabled;
     this.name = config.name;
     this.rel = config.rel;
     this.enctype = config.enctype;

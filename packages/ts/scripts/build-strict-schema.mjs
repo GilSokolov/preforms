@@ -166,7 +166,7 @@ export function buildStrictSchema() {
       {
         id: str, title: str, action: str,
         method: { enum: ["get", "post", "patch", "delete", "dialog"] },
-        target: str, autocomplete: { enum: ["on", "off"] }, novalidate: bool, name: str, rel: str,
+        target: str, autocomplete: { enum: ["on", "off"] }, novalidate: bool, readonly: bool, disabled: bool, name: str, rel: str,
         enctype: { enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"] },
         triggers: { type: "array", items: ref("trigger") },
         fields: ref("elements"),

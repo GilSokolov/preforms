@@ -35,6 +35,12 @@
     "novalidate": {
       "type": "boolean"
     },
+    "readonly": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
     "name": {
       "type": "string"
     },

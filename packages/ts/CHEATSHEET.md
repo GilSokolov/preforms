@@ -48,7 +48,7 @@ from `key`; pass `""` for none.
 `key`, `id`, `name`, `label`, `placeholder`, `description` (text with the label), `hint` (small
 text under the control), `className`, `value`, `order`, `tabIndex`, `form`, `aria`, `icons`,
 `triggers`.
-State flags: `hidden`, `disabled`, `required`, `readonly`, `autofocus`, `focused`.
+State flags: `hidden`, `disabled`, `required`, `readonly`, `autofocus`, `focused`. A form takes `readonly` and `disabled` too, next to `fields`, to lock or disable all of it.
 
 Value controls (inputs, selects and the like) add: `type`, `autocomplete`, `options`,
 `multiple`, `min`, `max`, `step`, `minLength`, `maxLength`, `pattern`.

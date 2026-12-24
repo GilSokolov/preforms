@@ -38,6 +38,12 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
     "novalidate": {
       "type": "boolean"
     },
+    "readonly": {
+      "type": "boolean"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
     "name": {
       "type": "string"
     },
@@ -6866,6 +6872,8 @@ export type Form = {
   target?: string;
   autocomplete?: "on" | "off";
   novalidate?: boolean;
+  readonly?: boolean;
+  disabled?: boolean;
   name?: string;
   rel?: string;
   enctype?: "application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain";

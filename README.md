@@ -267,11 +267,21 @@ different and the form is replaced with it, clean, as with a plain `[value]`.
 disabled when the form is enabled again. Angular reports all values while every control is
 disabled, but leaves a disabled control out once the others are enabled.
 
+A server can disable the form itself with `"disabled": true` next to `fields`, for
+`[schema]`, even when the `[disabled]` input is off.
+
 `readonly` keeps the values and the submit, and stops edits: text fields become
 read-only, and checkboxes, radios and selects ignore clicks and keys (they carry
 `aria-readonly` where the role allows it). Each field host also gets `data-readonly`
-for styling. This covers the native fields; of the Material fields only a text input
-that already supported `readonly` is covered, so lock a Material form with `disabled`.
+for styling. Material select, radio, checkbox and toggle are `inert` instead, so they
+cannot be focused. A repeating list (`array`) disables its add, remove and move buttons.
+
+A server can lock the form itself with `readonly` next to `fields`, for `[schema]`. It
+locks even when the `[readonly]` input is off:
+
+```json
+{ "readonly": true, "fields": [{ "component": "input", "type": "text", "key": "name" }] }
+```
 
 ## Why It Feels Different
 

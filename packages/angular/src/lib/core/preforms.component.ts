@@ -201,15 +201,16 @@ export class Preforms<
    * still reports all its values, but once some fields are enabled again the ones
    * disabled in their own config are left out of the submitted data. A field disabled
    * in its own config stays disabled when this turns off. Use `readonly` to lock a form
-   * so that nothing can be edited.
+   * so that nothing can be edited. A schema with `disabled: true` disables the form too,
+   * whatever this input says.
    */
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /**
    * Locks the form against edits while its values still submit: text fields become
    * read-only, and checkboxes, radios and selects ignore clicks and keys (marked with
-   * `aria-readonly` where the role allows it). Native fields only; Material fields
-   * other than text inputs are not covered yet.
+   * `aria-readonly` where the role allows it). A schema with `readonly: true` locks the
+   * form too, whatever this input says.
    */
   readonly readonly = input(false, { transform: booleanAttribute });
 
@@ -298,7 +299,9 @@ export class Preforms<
 
   protected readonly isEmbedded = computed(() => this.embedded() || this.embeddedByControl());
 
-  private readonly isDisabled = computed(() => this.disabledByControl() ?? this.disabled());
+  private readonly isDisabled = computed(
+    () => (this.disabledByControl() ?? this.disabled()) || !!this.formSchema().disabled,
+  );
 
   get form() {
     return this.formService.form;
@@ -415,7 +418,7 @@ export class Preforms<
   private applySettings() {
     const timing = this.errorTiming();
     const hold = this.disableSubmitWhilePending();
-    const readOnly = this.readonly();
+    const readOnly = this.readonly() || !!this.formSchema().readonly;
     const debug = this.debug();
     const untrusted = !this.trusted();
     untracked(() => {

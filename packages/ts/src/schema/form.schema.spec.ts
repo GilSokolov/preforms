@@ -138,4 +138,18 @@ describe("form.schema.json", () => {
     expect(form.fields[0].pattern[0].rule).toBe(String.raw`^\d+$`);
     expect(errorsOf(form)).toEqual([]);
   });
+
+  it("accepts a form-level disabled, as a boolean", () => {
+    const fields = [new TextField({ key: "name" })];
+    expect(errorsOf(wire(new FormSchema({ disabled: true, fields })))).toEqual([]);
+    expect(wire(new FormSchema({ disabled: true, fields })).disabled).toBe(true);
+    expect(errorsOf({ ...wire({ fields }), disabled: "yes" })).not.toEqual([]);
+  });
+
+  it("accepts a form-level readonly, as a boolean", () => {
+    const fields = [new TextField({ key: "name" })];
+    expect(errorsOf(wire(new FormSchema({ readonly: true, fields })))).toEqual([]);
+    expect(wire(new FormSchema({ readonly: true, fields })).readonly).toBe(true);
+    expect(errorsOf({ ...wire({ fields }), readonly: "yes" })).not.toEqual([]);
+  });
 });

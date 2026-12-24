@@ -8,6 +8,7 @@ import {
 import { Preforms } from "@preforms/angular/core";
 import {
   Checkbox,
+  FieldArray,
   Radio,
   Select,
   Submit,
@@ -42,6 +43,13 @@ class HostComponent {
     new Checkbox({ key: "agree", label: "Agree", value: false }),
     new Radio({ key: "size", options: ["s", "m"], value: "s" }),
     new Select({ key: "color", options: ["red", "blue"], value: "red" }),
+    new FieldArray({
+      key: "phones",
+      addButton: true,
+      removeButton: true,
+      fields: [new TextField({ key: "number" })],
+      value: [{ number: "1" }, { number: "2" }],
+    }),
     new Submit({ label: "Send" }),
   ];
 }
@@ -154,8 +162,98 @@ describe("<preforms [readonly]>", () => {
     expect(f.blocked(f.q("select"), "mousedown")).toBe(false);
   });
 
+  it("locks the rows of a list: no add, remove or move, until it turns off", async () => {
+    const f = await render({ readonly: true });
+    const buttons = () => [
+      f.q<HTMLButtonElement>(".preforms-array-add"),
+      f.q<HTMLButtonElement>(".preforms-array-remove"),
+      f.q<HTMLButtonElement>(".preforms-array-move-down"),
+    ];
+    expect(buttons().map((b) => b.disabled)).toEqual([true, true, true]);
+    await f.set({ readonly: false });
+    expect(buttons().map((b) => b.disabled)).toEqual([false, false, false]);
+  });
+
   it("does not block a button", async () => {
     const f = await render({ readonly: true });
     expect(f.blocked(f.q('button[type="submit"]'), "click")).toBe(false);
+  });
+});
+
+@Component({
+  selector: "app-schema-host",
+  imports: [Preforms],
+  providers: [NATIVE_FORM_ELEMENTS],
+  template: `<preforms [schema]="schema" [readonly]="readonly" />`,
+})
+class SchemaHostComponent {
+  readonly = false;
+  schema = {
+    readonly: true,
+    fields: [{ component: "input", type: "text", key: "name", value: "Ada" }],
+  };
+}
+
+describe("a form schema with readonly", () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it("locks the form, also when [readonly] is off, and follows a new schema", async () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    stripExternalStyles();
+    const fixture = TestBed.createComponent(SchemaHostComponent);
+    fixture.detectChanges();
+    await settle(fixture);
+    const input = () => (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>("input")!;
+    expect(input().readOnly).toBe(true);
+
+    const host = fixture.componentInstance;
+    host.schema = { ...host.schema, readonly: false };
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await settle(fixture);
+    expect(input().readOnly).toBe(false);
+  });
+});
+
+@Component({
+  selector: "app-disabled-schema-host",
+  imports: [Preforms],
+  providers: [NATIVE_FORM_ELEMENTS],
+  template: `<preforms [schema]="schema" [disabled]="disabled" />`,
+})
+class DisabledSchemaHostComponent {
+  disabled = false;
+  schema = {
+    disabled: true,
+    fields: [{ component: "input", type: "text", key: "name", value: "Ada" }],
+  };
+}
+
+describe("a form schema with disabled", () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it("disables the form, also when [disabled] turns off, and follows a new schema", async () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    stripExternalStyles();
+    const fixture = TestBed.createComponent(DisabledSchemaHostComponent);
+    const update = async () => {
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      await settle(fixture);
+    };
+    await update();
+    const input = () => (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>("input")!;
+    const host = fixture.componentInstance;
+    expect(input().disabled).toBe(true);
+
+    host.disabled = true;
+    await update();
+    host.disabled = false;
+    await update();
+    expect(input().disabled).toBe(true);
+
+    host.schema = { ...host.schema, disabled: false };
+    await update();
+    expect(input().disabled).toBe(false);
   });
 });

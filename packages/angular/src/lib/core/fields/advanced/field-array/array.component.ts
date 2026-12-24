@@ -102,13 +102,13 @@ export class ArrayComponent
   }
 
   get addBtnDisabled() {
-    if (this.array.disabled) return true;
+    if (this.array.disabled || this.isReadonly) return true;
     if (this.field.maxItems === undefined) return false;
     return this.array.length >= this.field.maxItems;
   }
 
   get removeBtnDisabled() {
-    if (this.array.disabled) return true;
+    if (this.array.disabled || this.isReadonly) return true;
     if (this.field.minItems === undefined) return false;
     return this.array.length <= this.field.minItems;
   }
@@ -187,7 +187,7 @@ export class ArrayComponent
 
   /** Whether the row at `index` can move one place up (-1) or down (1). */
   canMove(index: number, step: -1 | 1): boolean {
-    if (this.array.disabled) return false;
+    if (this.array.disabled || this.isReadonly) return false;
     const target = index + step;
     return target >= 0 && target < this.array.length;
   }
