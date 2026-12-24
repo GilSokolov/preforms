@@ -24,6 +24,7 @@ import {
   Textarea,
   TextField,
 } from '@preforms/ts/fields';
+import { List, ListItem } from '@preforms/ts/layout';
 import { Email, Password } from '@preforms/ts/semantic';
 
 @Component({
@@ -68,6 +69,15 @@ export class FormFieldsComponent {
     new InputField({ type: 'range', key: 'volume', min: 0, max: 100 }),
     new InputField({ type: 'file', key: 'upload' }),
     new Textarea({ key: 'bio', placeholder: 'Short bio', maxLength: 280 }),
+    new List({
+      subtitle: '4 payments',
+      options: [
+        new ListItem({ icon: '💳', label: 'Gross', value: '495.00 USD' }),
+        new ListItem({ icon: '%', label: 'Fees', value: '− 25.45 USD' }),
+        new ListItem({ icon: '🛡️', label: 'Reserve', value: '− 0.00 USD' }),
+        new ListItem({ icon: '👛', label: 'Expected net', value: '469.55 USD', prominent: true }),
+      ],
+    }),
     new Submit('Save'),
   ];
 
