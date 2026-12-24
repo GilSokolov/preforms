@@ -43,6 +43,23 @@ import { FieldButton } from "@preforms/ts";
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    /* An icon is a box one text line tall that shares the label's baseline, so whatever the view
+       draws is centred on the label, as in the label and hint icon slots. */
+    .preforms-button ::ng-deep .preforms-icon-host {
+      display: inline-flex;
+      align-items: center;
+      height: 1lh;
+    }
+    /* A zero-width character that gives the box its baseline. */
+    .preforms-button ::ng-deep .preforms-icon-host::before {
+      content: attr(data-strut);
+      align-self: flex-start;
+    }
+    .preforms-button ::ng-deep .preforms-icon-host > * {
+      display: block;
+      line-height: 0;
+    }
   `,
   template: `
     <button

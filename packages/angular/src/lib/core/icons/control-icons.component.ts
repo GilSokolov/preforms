@@ -61,7 +61,7 @@ type IconViewInputs = {
     @if (view) {
       @for (icon of list; track icon) {
         @if (isVisible(icon)) {
-          <span class="preforms-icon-host" (click)="activate(icon)">
+          <span class="preforms-icon-host" data-strut="&#8203;" (click)="activate(icon)">
             <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
           </span>
         }
