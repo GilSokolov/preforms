@@ -267,6 +267,12 @@ Plain explanatory text.
 { "component": "list", "id": "l1", "options": ["One", "Two"] }
 ```
 
+With rows, a `subtitle` and a total:
+
+```json
+{ "component": "list", "id": "payout", "subtitle": "4 payments", "options": [{ "label": "Gross", "value": "495.00 USD" }, { "label": "Fees", "value": "- 25.45 USD" }, { "label": "Expected net", "value": "469.55 USD", "prominent": true }] }
+```
+
 ## `link`
 
 ```json

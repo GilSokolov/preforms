@@ -4658,8 +4658,21 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
         "options": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/listItem"
+              },
+              {
+                "$ref": "#/$defs/listGroup"
+              }
+            ]
           }
+        },
+        "subtitle": {
+          "type": "string"
         }
       },
       "required": [
@@ -5180,6 +5193,64 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
       "required": [
         "value",
         "label"
+      ],
+      "additionalProperties": false
+    },
+    "listItem": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "prominent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "listGroup": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "list"
+        },
+        "kind": {
+          "const": "decorative"
+        },
+        "id": {
+          "type": "string"
+        },
+        "className": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/listItem"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "options"
       ],
       "additionalProperties": false
     },
@@ -8045,7 +8116,8 @@ type ElementListJson = {
   aria?: AriaJson;
   icons?: Array<IconJson>;
   triggers?: Array<TriggerJson>;
-  options?: Array<string>;
+  options?: Array<string | ListItemJson | ListGroupJson>;
+  subtitle?: string;
 };
 type ElementLinkJson = {
   component: "link";
@@ -8177,6 +8249,20 @@ type OptionObjectJson = {
   label: string;
   description?: string;
   selected?: boolean;
+};
+type ListItemJson = {
+  label: string;
+  value?: string;
+  icon?: string;
+  prominent?: boolean;
+};
+type ListGroupJson = {
+  component?: "list";
+  kind?: "decorative";
+  id?: string;
+  className?: string;
+  label?: string;
+  options: Array<string | ListItemJson>;
 };
 type AriaJson = {
   "aria-label"?: string;

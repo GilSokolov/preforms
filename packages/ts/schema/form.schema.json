@@ -54,6 +54,33 @@
         "selected": { "type": "boolean" }
       }
     },
+    "listItem": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": "string" },
+        "icon": { "type": "string" },
+        "prominent": { "type": "boolean" }
+      }
+    },
+    "listEntry": {
+      "anyOf": [
+        { "type": "string" },
+        { "$ref": "#/$defs/listItem" },
+        {
+          "type": "object",
+          "required": ["options"],
+          "properties": {
+            "label": { "type": "string" },
+            "options": {
+              "type": "array",
+              "items": { "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/listItem" }] }
+            }
+          }
+        }
+      ]
+    },
     "option": {
       "oneOf": [
         { "type": ["string", "number", "boolean"] },
@@ -300,7 +327,8 @@
 
         "type": { "type": "string" },
         "autocomplete": { "type": "string" },
-        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "options": { "type": "array" },
+        "subtitle": { "type": "string" },
         "multiple": { "type": "boolean" },
         "min": { "type": "number" },
         "max": { "type": "number" },
@@ -348,6 +376,11 @@
         "optimum": { "type": "number" }
       },
       "allOf": [
+        {
+          "if": { "properties": { "component": { "const": "list" } }, "required": ["component"] },
+          "then": { "properties": { "options": { "items": { "$ref": "#/$defs/listEntry" } } } },
+          "else": { "properties": { "options": { "items": { "$ref": "#/$defs/option" } } } }
+        },
         {
           "if": { "properties": { "kind": { "enum": ["field", "group", "array"] } }, "required": ["kind"] },
           "then": { "required": ["key"] }

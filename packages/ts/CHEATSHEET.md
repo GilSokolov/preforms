@@ -88,6 +88,10 @@ A `component` no renderer registers fails at render with `Unknown field type` (t
 (`meter`) is one: no renderer draws it yet). Native and
 Material render the same names; see `docs/field-matrix.md` in the repository for gaps.
 
+A `list` takes strings (a bulleted list) or rows, drawn as a summary card: `subtitle` is its
+first line, a row is `{ "label", "value"?, "icon"?, "prominent"? }` (`prominent` marks a
+total) and `{ "label"?, "options": [rows] }` groups rows. Values are shown as written.
+
 ## Triggers
 
 A trigger is `on` (an event) plus `do` (an action), with optional settings.

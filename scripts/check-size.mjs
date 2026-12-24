@@ -16,7 +16,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = fileURLToPath(new URL("../dist/angular/fesm2022/", import.meta.url));
 
 const budgets = {
-  "preforms-angular-core.mjs": 31 * 1024, // 29.8 kB (array `deferRowsAfter`: a shared row template and an `@defer`)
+  "preforms-angular-core.mjs": 32 * 1024, // 31.1 kB (`list` rows: the summary card's template and styles)
   "preforms-angular-native.mjs": 15.5 * 1024, // 14.1 kB (native toggle, autocomplete labels)
   "preforms-angular-material.mjs": 12 * 1024, // 11.0 kB (phone, money, otp, rating, output added)
 };

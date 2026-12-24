@@ -4655,8 +4655,21 @@
         "options": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/listItem"
+              },
+              {
+                "$ref": "#/$defs/listGroup"
+              }
+            ]
           }
+        },
+        "subtitle": {
+          "type": "string"
         }
       },
       "required": [
@@ -5177,6 +5190,64 @@
       "required": [
         "value",
         "label"
+      ],
+      "additionalProperties": false
+    },
+    "listItem": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "prominent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "listGroup": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "list"
+        },
+        "kind": {
+          "const": "decorative"
+        },
+        "id": {
+          "type": "string"
+        },
+        "className": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/listItem"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "options"
       ],
       "additionalProperties": false
     },

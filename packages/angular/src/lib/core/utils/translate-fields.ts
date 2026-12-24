@@ -22,7 +22,7 @@ export type FormTranslate = (
 
 type Bag = Record<string, unknown>;
 
-const TEXT_PROPS = ["label", "placeholder", "description", "hint", "patternMessage", "title"] as const;
+const TEXT_PROPS = ["label", "placeholder", "description", "hint", "patternMessage", "title", "subtitle"] as const;
 
 /** Each translated copy remembers the object it came from, so a language change can redo it. */
 const sources = new WeakMap<object, object>();
@@ -61,7 +61,9 @@ function apply(
     target["value"] = text(fn, scope, field, "value", "value", source["value"]);
   }
   const options = source["options"];
-  if (Array.isArray(options) && Array.isArray(target["options"])) {
+  if (field.component === "list" && Array.isArray(options) && Array.isArray(target["options"])) {
+    applyList(target["options"], options, fn, scope, field);
+  } else if (Array.isArray(options) && Array.isArray(target["options"])) {
     options.forEach((opt, i) => {
       const out = (target["options"] as unknown[])[i];
       if (typeof opt === "string") {
@@ -82,6 +84,29 @@ function apply(
   }
 }
 
+/** A list's rows are known by their label; their values are data and stay as they are. */
+function applyList(
+  target: unknown[],
+  source: unknown[],
+  fn: FormTranslate,
+  scope: string | undefined,
+  field: FormElement,
+): void {
+  const option = (value: unknown) => text(fn, scope, field, "option", `option.${String(value)}`, value);
+  source.forEach((entry, i) => {
+    if (!entry || typeof entry !== "object") {
+      target[i] = option(entry);
+      return;
+    }
+    const row = entry as Bag;
+    const out = target[i] as Bag;
+    if (row["label"]) out["label"] = option(row["label"]);
+    if (Array.isArray(row["options"])) {
+      applyList(out["options"] as unknown[], row["options"], fn, scope, field);
+    }
+  });
+}
+
 function build(
   field: FormElement,
   fn: FormTranslate,
@@ -94,7 +119,7 @@ function build(
       if (!o || typeof o !== "object") return o;
       const c = copy(o as object) as Bag;
       if (Array.isArray(c["options"])) {
-        c["options"] = (c["options"] as object[]).map((i) => copy(i));
+        c["options"] = (c["options"] as unknown[]).map((i) => (i && typeof i === "object" ? copy(i) : i));
       }
       return c;
     });

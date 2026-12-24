@@ -32,6 +32,8 @@ const DESCRIPTIONS = {
   "--preforms-gap": "Space between fields and blocks.",
   "--preforms-icon-gap": "Gap between an icon and its text in a label, title or hint.",
   "--preforms-line-height": "Line height of descriptions, hints, captions and lists.",
+  "--preforms-list-prominent-bg": "Background of a list's prominent (total) row.",
+  "--preforms-list-prominent-color": "Text colour of a list's prominent (total) row.",
   "--preforms-muted": "Colour of secondary text: descriptions, hints, captions and dividers.",
   "--preforms-on-accent": "Text colour on an accent-coloured button.",
   "--preforms-pill-radius": "Corner radius of a dialog's close button and a toggle's track (fully round by default).",

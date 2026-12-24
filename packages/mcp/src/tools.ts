@@ -45,7 +45,7 @@ export const COMPONENT_SUMMARIES: Readonly<Record<string, string>> = {
   iframe: "An embedded page.",
   input: "A text input; `type` picks text, email, password, tel, url and so on.",
   link: "A link.",
-  list: "A list of text items.",
+  list: "A list of text items, or a summary of label and value rows with a subtitle and total.",
   money: "An amount with a currency.",
   number: "A number input with min, max and step.",
   otp: "A one-time-code input.",

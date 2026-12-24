@@ -116,7 +116,7 @@ const COMPONENTS = {
   divider: [{}, []],
   spacer: [{}, []],
   title: [{ level: { enum: [1, 2, 3, 4, 5, 6] } }, []],
-  list: [{ options: strings }, []],
+  list: [{ options: { type: "array", items: anyOf(str, ref("listItem"), ref("listGroup")) }, subtitle: str }, []],
   link: [{ href: str, target: { enum: ["_blank", "_self"] }, rel: str }, ["href"]],
   "form-image": [{ src: str, alt: str, width: str, height: str }, ["src"]],
   iframe: [{ src: str, width: str, height: str, title: str }, []],
@@ -193,6 +193,15 @@ export function buildStrictSchema() {
       optionObject: closed(
         { value: anyOf(str, num, bool), label: str, description: str, selected: bool },
         ["value", "label"],
+      ),
+      listItem: closed({ label: str, value: str, icon: str, prominent: bool }, ["label"]),
+      // `component`, `kind`, `id` and `className` are what a nested `List` writes to JSON.
+      listGroup: closed(
+        {
+          component: { const: "list" }, kind: { const: "decorative" }, id: str, className: str,
+          label: str, options: { type: "array", items: anyOf(str, ref("listItem")) },
+        },
+        ["options"],
       ),
       aria: closed(Object.fromEntries(ARIA.map((name) => [name, str]))),
       pattern: closed({ rule: str, message: str }, ["rule", "message"]),

@@ -55,6 +55,8 @@ token is not set.
 | `--preforms-gap` | `1rem` | Space between fields and blocks. |
 | `--preforms-icon-gap` | `0.35em` | Gap between an icon and its text in a label, title or hint. |
 | `--preforms-line-height` | `1.4` | Line height of descriptions, hints, captions and lists. |
+| `--preforms-list-prominent-bg` | `color-mix(in srgb, currentColor 8%, transparent)` | Background of a list's prominent (total) row. |
+| `--preforms-list-prominent-color` | `inherit` | Text colour of a list's prominent (total) row. |
 | `--preforms-muted` | `color-mix(in srgb, currentColor 60%, transparent)` | Colour of secondary text: descriptions, hints, captions and dividers. |
 | `--preforms-on-accent` | `AccentColorText` | Text colour on an accent-coloured button. |
 | `--preforms-pill-radius` | `999px` | Corner radius of a dialog's close button and a toggle's track (fully round by default). |
