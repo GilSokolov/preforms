@@ -37,10 +37,26 @@ import { PREFORMS_ICON_VIEW } from "../tokens";
   selector: "[preformsIconSlot]",
   imports: [NgComponentOutlet],
   styles: `
-    /* The gap between an icon and its text; a host sets --preforms-icon-gap to change it. */
+    /* A box one text line tall that shares the text's baseline, so it covers exactly the text's
+       line and whatever the view draws is centred on it. Not vertical-align: top or middle: a line
+       box can be taller than the text (mat-hint), and middle is off the text's midpoint. */
     .preforms-icon-slot-host {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      height: 1lh;
     }
+    /* A zero-width character that gives the box its baseline; an icon alone has no text one. */
+    .preforms-icon-slot-host::before {
+      content: attr(data-strut);
+      align-self: flex-start;
+    }
+    /* Without this an inline svg or image sits on a text baseline inside the view and rides high.
+       It is on a child because 1lh above reads the host's own line height. */
+    .preforms-icon-slot-view {
+      display: block;
+      line-height: 0;
+    }
+    /* The gap between an icon and its text; a host sets --preforms-icon-gap to change it. */
     .preforms-icon-slot-left {
       margin-inline-end: var(--preforms-icon-gap, 0.35em);
     }
@@ -50,14 +66,18 @@ import { PREFORMS_ICON_VIEW } from "../tokens";
   `,
   template: `
     @for (icon of left; track icon) {
-      <span class="preforms-icon-slot-host preforms-icon-slot-left">
-        <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
+      <span class="preforms-icon-slot-host preforms-icon-slot-left" data-strut="&#8203;">
+        <span class="preforms-icon-slot-view">
+          <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
+        </span>
       </span>
     }
     <ng-content />
     @for (icon of right; track icon) {
-      <span class="preforms-icon-slot-host preforms-icon-slot-right">
-        <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
+      <span class="preforms-icon-slot-host preforms-icon-slot-right" data-strut="&#8203;">
+        <span class="preforms-icon-slot-view">
+          <ng-container *ngComponentOutlet="view; inputs: inputsFor(icon)" />
+        </span>
       </span>
     }
   `,
