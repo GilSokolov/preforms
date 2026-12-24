@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0
+
+Needs `@preforms/ts` 1.2.0 or later.
+
+### Minor Changes
+
+- 3335c54: A form schema takes `disabled: true`, which disables the whole form as `<preforms [disabled]>` does.
+- 3335c54: A form schema takes `readonly: true`, which locks the whole form as `<preforms [readonly]>` does, so a server can send a form to be viewed.
+- cf49e95: A `list` can now be a summary card: rows with a `label`, `value`, `icon` and `prominent` total (`new ListItem({...})` or the plain object), groups of rows (a nested `new List({...})`, or `{ label, options }` in JSON), and a `subtitle`. A list of strings looks as before.
+
+### Patch Changes
+
+- 89eb2a4: An icon in a native button is centred on the button label instead of riding above it.
+- 2f42bce: Centre label, description and hint icons on their text line, so a custom icon view no longer rides high. No consumer CSS needed.
+- 3335c54: A readonly form, or a readonly `array` field, disables the add, remove and move buttons of its rows.
+
 ## 1.1.2
 
 ### Patch Changes

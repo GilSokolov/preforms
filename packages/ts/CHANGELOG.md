@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- 3335c54: A form schema takes `disabled: true`, which disables the whole form as `<preforms [disabled]>` does.
+- 3335c54: A form schema takes `readonly: true`, which locks the whole form as `<preforms [readonly]>` does, so a server can send a form to be viewed.
+- cf49e95: A `list` can now be a summary card: rows with a `label`, `value`, `icon` and `prominent` total (`new ListItem({...})` or the plain object), groups of rows (a nested `new List({...})`, or `{ label, options }` in JSON), and a `subtitle`. A list of strings looks as before.
+
 ## 1.1.0
 
 ### Minor Changes

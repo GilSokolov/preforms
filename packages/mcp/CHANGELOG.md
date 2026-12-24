@@ -1,5 +1,15 @@
 # @preforms/mcp
 
+## 0.2.1
+
+### Patch Changes
+
+- cf49e95: A `list` can now be a summary card: rows with a `label`, `value`, `icon` and `prominent` total (`new ListItem({...})` or the plain object), groups of rows (a nested `new List({...})`, or `{ label, options }` in JSON), and a `subtitle`. A list of strings looks as before.
+- Updated dependencies [3335c54]
+- Updated dependencies [3335c54]
+- Updated dependencies [cf49e95]
+  - @preforms/ts@1.2.0
+
 ## 0.2.0
 
 ### Minor Changes
