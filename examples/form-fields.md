@@ -13,6 +13,7 @@ import { provideNativeForms } from '@preforms/angular/native';
 import { FieldOption } from '@preforms/ts';
 import { Submit } from '@preforms/ts/buttons';
 import {
+  Autocomplete,
   CheckboxGroup,
   InputField,
   NumberField,
@@ -64,6 +65,10 @@ export class FormFieldsComponent {
       // `value` is typed as one option; a `multiple` select takes an array.
       value: ['music'] as never,
       options: ['music', 'sport', 'travel'],
+    }),
+    new Autocomplete('teams', ['design', 'engineering', 'finance', 'sales', 'support'], {
+      label: 'Teams',
+      multiple: true,
     }),
     new CheckboxGroup('notifications', ['email', 'sms'], ['email']),
     new InputField({ type: 'range', key: 'volume', min: 0, max: 100 }),

@@ -82,7 +82,7 @@ Name in `component`, with the class that sets it.
 | | `select`, `radio` | `Select`, `Radio`, `Currency`, `Gender` |
 | | `checkbox`, `toggle` | `Checkbox`, `Toggle` |
 | | `checkbox-group` | `CheckboxGroup` (a group of checkboxes; `fields`) |
-| | `autocomplete` | `Autocomplete` (`maxSuggestions`, `optionsOnly`), `Country`, `Timezone` |
+| | `autocomplete` | `Autocomplete` (`multiple`, `maxSuggestions`, `optionsOnly`), `Country`, `Timezone` |
 | | `datepicker`, `date-range` | Material datepicker; `DateRange` |
 | | `file` | `FileField` (`accept`, `maxSize`, `minSize`, `maxFiles`) |
 | | `money`, `otp`, `phone`, `rating` | `Money`, `Otp`, `Phone`, `Rating` |
@@ -248,6 +248,17 @@ An on/off switch holding a boolean.
 ```json
 { "component": "autocomplete", "key": "city", "id": "city", "label": "City", "options": ["Oslo", "Lima"] }
 ```
+
+With `multiple` it is a searchable multi-select. The value is an array that keeps each option's
+own type (numbers stay numbers), only listed options can be chosen, and chosen options show as
+removable chips. `required` fails on an empty array. `maxSuggestions` has no default here.
+
+```json
+{ "component": "autocomplete", "key": "unitIds", "id": "unitIds", "label": "Business units", "multiple": true, "value": [2], "options": [{ "value": 1, "label": "Sales" }, { "value": 2, "label": "Support" }] }
+```
+
+Multipart form data sends the array comma-separated, as it does for a multiple `select`. The
+chip area scrolls past `--preforms-chips-max-height` (8rem).
 
 ## `checkbox-group`
 
@@ -1897,7 +1908,7 @@ independent (registered by the core entry point).
 | `ImageField` | `input` | 🔁 | 🔁 | `type="image"` (a graphical submit button), not an image upload |
 | `Textarea` | `textarea` | ✅ | ✅ | |
 | `Select`, `Currency` | `select` | ✅ | ✅ | |
-| `Autocomplete`, `Country`, `Timezone` | `autocomplete` | ✅ | ✅ | |
+| `Autocomplete`, `Country`, `Timezone` | `autocomplete` | ✅ | ✅ | `multiple: true` makes it a searchable multi-select: the value is an array of option values, shown as removable chips |
 | `Radio`, `Gender` | `radio` | ✅ | ✅ | |
 | `Checkbox` | `checkbox` | ✅ | ✅ | |
 | `CheckboxGroup` | `checkbox-group` | ✅ | ✅ | |

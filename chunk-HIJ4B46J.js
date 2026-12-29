@@ -1,0 +1,1 @@
+import{a as s}from"./chunk-T4MMX4TV.js";import{a as o,b as n}from"./chunk-PGHOU3HN.js";var i=class extends s{maxSuggestions;optionsOnly;constructor(l,u,e={}){let t=e.multiple===!0;super(n(o({},e),{key:l,value:e.value??(t?[]:""),options:u,component:"autocomplete"})),this.maxSuggestions=e.maxSuggestions??(t?void 0:5),this.optionsOnly=t||e.optionsOnly}};export{i as a};
