@@ -1,6 +1,6 @@
 {
   "name": "@preforms/angular",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Angular renderer and field components for Preforms dynamic forms.",
   "type": "module",
   "schematics": "./schematics/collection.json",

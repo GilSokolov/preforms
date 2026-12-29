@@ -41,6 +41,7 @@ token is not set.
 | `--preforms-card-header-pad` | `0.7rem 1rem` | Padding of a card fieldset's header. |
 | `--preforms-chip-bg` | `#e8eaf0` | Background of a selected-option chip in a multiple select. |
 | `--preforms-chip-color` | `#1a1a1a` | Text colour of a selected-option chip. |
+| `--preforms-chips-max-height` | `8rem` | Height at which the chips of a multiple autocomplete start to scroll. |
 | `--preforms-choice-checked` | `transparent` | Background of a checkbox or radio choice while it is checked. |
 | `--preforms-choice-pad` | `0` | Padding of a checkbox or radio choice, to make the whole row a larger target. |
 | `--preforms-control-pad` | `0.5rem` | Padding inside inputs, selects, textareas and buttons. |
@@ -57,6 +58,10 @@ token is not set.
 | `--preforms-line-height` | `1.4` | Line height of descriptions, hints, captions and lists. |
 | `--preforms-list-prominent-bg` | `color-mix(in srgb, currentColor 8%, transparent)` | Background of a list's prominent (total) row. |
 | `--preforms-list-prominent-color` | `inherit` | Text colour of a list's prominent (total) row. |
+| `--preforms-listbox-active` | `color-mix(in srgb, currentColor 12%, transparent)` | Background of the option the arrow keys are on in a multiple autocomplete. |
+| `--preforms-listbox-bg` | `Canvas` or `var(--mat-sys-surface-container, Canvas)` | Background of the list of a multiple autocomplete. |
+| `--preforms-listbox-color` | `CanvasText` or `var(--mat-sys-on-surface, CanvasText)` | Text colour of the list of a multiple autocomplete. |
+| `--preforms-listbox-max-height` | `16rem` | Height at which the list of a multiple autocomplete starts to scroll. |
 | `--preforms-muted` | `color-mix(in srgb, currentColor 60%, transparent)` | Colour of secondary text: descriptions, hints, captions and dividers. |
 | `--preforms-on-accent` | `AccentColorText` | Text colour on an accent-coloured button. |
 | `--preforms-pill-radius` | `999px` | Corner radius of a dialog's close button and a toggle's track (fully round by default). |

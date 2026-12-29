@@ -110,6 +110,11 @@ export function normalizeForm<T>(form: T): T {
       if (token) out["autocomplete"] = token;
     }
 
+    // A multiple autocomplete's value is always an array, so it submits `[]` when empty.
+    if (component === "autocomplete" && out["multiple"] === true && out["value"] === undefined) {
+      out["value"] = [];
+    }
+
     // A `list` holds plain strings, not options: leave them as written.
     if (Array.isArray(out["options"]) && component !== "list") {
       const options = out["options"].map(normalizeOption);

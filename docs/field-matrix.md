@@ -30,7 +30,7 @@ independent (registered by the core entry point).
 | `ImageField` | `input` | 🔁 | 🔁 | `type="image"` (a graphical submit button), not an image upload |
 | `Textarea` | `textarea` | ✅ | ✅ | |
 | `Select`, `Currency` | `select` | ✅ | ✅ | |
-| `Autocomplete`, `Country`, `Timezone` | `autocomplete` | ✅ | ✅ | |
+| `Autocomplete`, `Country`, `Timezone` | `autocomplete` | ✅ | ✅ | `multiple: true` makes it a searchable multi-select: the value is an array of option values, shown as removable chips |
 | `Radio`, `Gender` | `radio` | ✅ | ✅ | |
 | `Checkbox` | `checkbox` | ✅ | ✅ | |
 | `CheckboxGroup` | `checkbox-group` | ✅ | ✅ | |

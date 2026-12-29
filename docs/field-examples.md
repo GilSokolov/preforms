@@ -60,6 +60,17 @@ An on/off switch holding a boolean.
 { "component": "autocomplete", "key": "city", "id": "city", "label": "City", "options": ["Oslo", "Lima"] }
 ```
 
+With `multiple` it is a searchable multi-select. The value is an array that keeps each option's
+own type (numbers stay numbers), only listed options can be chosen, and chosen options show as
+removable chips. `required` fails on an empty array. `maxSuggestions` has no default here.
+
+```json
+{ "component": "autocomplete", "key": "unitIds", "id": "unitIds", "label": "Business units", "multiple": true, "value": [2], "options": [{ "value": 1, "label": "Sales" }, { "value": 2, "label": "Support" }] }
+```
+
+Multipart form data sends the array comma-separated, as it does for a multiple `select`. The
+chip area scrolls past `--preforms-chips-max-height` (8rem).
+
 ## `checkbox-group`
 
 A group of checkboxes; each child in `fields` is one checkbox. (The permissive schema also takes

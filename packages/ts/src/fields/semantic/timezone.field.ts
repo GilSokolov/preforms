@@ -1,7 +1,7 @@
 import { FieldOption } from "../../core";
 import TIMEZONE_LIST from "../../../../data/timezones.json";
 import { TextFieldConfig } from "../inputs";
-import { Autocomplete } from "../inputs/autocomplete.field";
+import { Autocomplete, AutocompleteConfig } from "../inputs/autocomplete.field";
 
 /**
  * A pre-configured autocomplete field for choosing an IANA time zone: the user types and the
@@ -38,7 +38,7 @@ export class Timezone extends Autocomplete {
       config.key ?? "timezone",
       config.options ??
         TIMEZONE_LIST.map((id) => new FieldOption(id, id.replace(/_/g, " "))),
-      { label: "Time zone", optionsOnly: true, ...config },
+      { label: "Time zone", optionsOnly: true, ...(config as Partial<AutocompleteConfig>) },
     );
   }
 }

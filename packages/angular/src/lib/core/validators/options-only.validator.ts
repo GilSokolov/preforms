@@ -13,7 +13,8 @@ export function optionsOnlyValidator(options: () => Options): ValidatorFn {
     const value = control.value;
     if (value === null || value === undefined || value === "") return null;
     const allowed = flattenOptions(options());
-    if (allowed.some((o) => o.value === value || String(o.value) === String(value))) return null;
+    const chosen: unknown[] = Array.isArray(value) ? value : [value]; // each of a multiple's values
+    if (chosen.every((v) => allowed.some((o) => o.value === v || String(o.value) === String(v)))) return null;
     return { option: { message: "must be one of the suggestions" } };
   };
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+### Minor Changes
+
+- `Autocomplete` takes `multiple: true`: a searchable multi-select whose value is an array of the
+  chosen options' values, shown as removable chips, in both renderers. `multiple` implies
+  `optionsOnly`. `AutocompleteFieldBase` is the shared base for custom renderers, and
+  `fillField` in `@preforms/angular/testing` fills the new control.
+
 ## 1.2.0
 
 ### Minor Changes

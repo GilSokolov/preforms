@@ -68,7 +68,8 @@ export class FormValidationService {
       v.push(otpValidator(length, numeric));
     }
     if (field.component === "phone") v.push(phoneValidator());
-    if (field.component === "autocomplete" && (field as { optionsOnly?: boolean }).optionsOnly)
+    // `multiple` implies `optionsOnly`, also for a field sent as JSON without it.
+    if (field.component === "autocomplete" && (field.multiple || (field as { optionsOnly?: boolean }).optionsOnly))
       v.push(optionsOnlyValidator(() => field.options));
     if (field.type === "file") v.push(...this.getFileValidators(field as Partial<FileField>));
     if (typeof field.step === "number")

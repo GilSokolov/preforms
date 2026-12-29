@@ -80,6 +80,7 @@ export function fieldControls(
  * - select: picks the option with that value (an array for a `multiple` select)
  * - checkbox and toggle: ticks or unticks to match the boolean
  * - radio: picks the radio whose value or label is that text
+ * - multiple autocomplete: chooses exactly the options with those labels (an array)
  *
  * @example
  * import type { PreformsTestFixture } from "@preforms/angular/testing";
@@ -118,12 +119,40 @@ export async function fillField(fixture: PreformsTestFixture, key: string, value
     }
     for (const option of Array.from(first.options)) option.selected = wanted.includes(option.value);
     fire(first, "change");
+  } else if (first.getAttribute("aria-autocomplete") === "list") {
+    await chooseOptions(fixture, key, first as HTMLInputElement, Array.isArray(value) ? value : [String(value)]);
   } else {
     first.value = String(value);
     fire(first, "input");
     fire(first, "change");
   }
   await settle(fixture);
+}
+
+/** Opens a multiple autocomplete and clicks its options until exactly `labels` are chosen. */
+async function chooseOptions(
+  fixture: PreformsTestFixture,
+  key: string,
+  box: HTMLInputElement,
+  labels: readonly string[],
+): Promise<void> {
+  box.value = "";
+  box.dispatchEvent(new Event("input", { bubbles: true }));
+  box.click();
+  await settle(fixture);
+  const list = box.ownerDocument.getElementById(box.getAttribute("aria-controls")!);
+  const options = () => Array.from((list ?? root(fixture)).querySelectorAll<HTMLElement>("[role='option']"));
+  const label = (o: HTMLElement) => o.textContent!.replace("✓", "").trim();
+  const unknown = labels.find((wanted) => !options().some((o) => label(o) === wanted));
+  if (unknown !== undefined) throw new Error(`The field "${key}" has no option labelled "${unknown}".`);
+  for (let i = 0; i < options().length; i++) {
+    const option = options()[i]!;
+    if ((option.getAttribute("aria-selected") === "true") !== labels.includes(label(option))) {
+      option.click();
+      await settle(fixture);
+    }
+  }
+  box.dispatchEvent(new Event("blur"));
 }
 
 /**

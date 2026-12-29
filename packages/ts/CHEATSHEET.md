@@ -70,7 +70,7 @@ Name in `component`, with the class that sets it.
 | | `select`, `radio` | `Select`, `Radio`, `Currency`, `Gender` |
 | | `checkbox`, `toggle` | `Checkbox`, `Toggle` |
 | | `checkbox-group` | `CheckboxGroup` (a group of checkboxes; `fields`) |
-| | `autocomplete` | `Autocomplete` (`maxSuggestions`, `optionsOnly`), `Country`, `Timezone` |
+| | `autocomplete` | `Autocomplete` (`multiple`, `maxSuggestions`, `optionsOnly`), `Country`, `Timezone` |
 | | `datepicker`, `date-range` | Material datepicker; `DateRange` |
 | | `file` | `FileField` (`accept`, `maxSize`, `minSize`, `maxFiles`) |
 | | `money`, `otp`, `phone`, `rating` | `Money`, `Otp`, `Phone`, `Rating` |

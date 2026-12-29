@@ -1,4 +1,4 @@
-import { Autocomplete } from "../inputs/autocomplete.field";
+import { Autocomplete, AutocompleteConfig } from "../inputs/autocomplete.field";
 
 import COUNTRY_LIST from "../../../../data/countries.json";
 import { TextFieldConfig } from "../inputs";
@@ -37,6 +37,6 @@ export class Country extends Autocomplete {
         ? { value: configOrValue, required }
         : configOrValue;
 
-    super("country", config.options ?? COUNTRY_LIST, { optionsOnly: true, ...config, key: "country" });
+    super("country", config.options ?? COUNTRY_LIST, { optionsOnly: true, ...(config as Partial<AutocompleteConfig>), key: "country" });
   }
 }

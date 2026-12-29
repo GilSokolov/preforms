@@ -129,6 +129,8 @@ export class FormFactoryService {
     if (field.valueTransform) {
       return new TransformingFormControl(field.value, validators, field.valueTransform, this.transforms);
     }
-    return new FormControl(field.value, validators);
+    // A multiple autocomplete sent without a value still submits an array.
+    const empty = field.component === "autocomplete" && field.multiple && field.value == null;
+    return new FormControl(empty ? [] : field.value, validators);
   }
 }

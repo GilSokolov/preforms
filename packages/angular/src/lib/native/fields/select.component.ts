@@ -17,6 +17,7 @@ import { PreformsElement } from "@preforms/angular/core";
 import { BaseFieldComponent } from "@preforms/angular/core";
 import { flattenOptions, FieldEventType, isOptionGroup, Select } from "@preforms/ts";
 import { FORM_FIELD_IMPORTS } from "./form-field.component";
+import { CHIP_STYLES } from "./chip-styles";
 import { CONTROL_STYLES } from "./native-styles";
 
 /**
@@ -42,32 +43,7 @@ import { CONTROL_STYLES } from "./native-styles";
   selector: "preforms-select",
   styles: [
     CONTROL_STYLES,
-    `
-      .preforms-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem;
-        margin: 0 0 0.25rem;
-        padding: 0;
-        list-style: none;
-      }
-      .preforms-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        padding-inline: 0.5rem;
-        border-radius: 1rem;
-        background: var(--preforms-chip-bg, #e8eaf0);
-        color: var(--preforms-chip-color, #1a1a1a);
-      }
-      .preforms-chip-remove {
-        border: 0;
-        background: none;
-        cursor: pointer;
-        font: inherit;
-        color: inherit;
-      }
-    `,
+    CHIP_STYLES,
   ],
   template: `
     <preforms-form-field [field]="field" [control]="control" [error]="error">
