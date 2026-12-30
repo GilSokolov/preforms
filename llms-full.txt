@@ -119,10 +119,10 @@ A trigger is `on` (an event) plus `do` (an action), with optional settings.
 |---|---|---|
 | `update` | `state` | Patch the target's `value`, `label`, `options`, `hidden`... |
 | `toggle` | `toggle` (a list of `checked`, `disabled`, `hidden`, `multiple`, `readonly`, `required`, `autofocus`) | Flip those flags on the target |
-| `fetch` | `fetchUrl`, `mode` (`patch`, `replace`, `merge`), `projection` | Request data and put it in fields |
+| `fetch` | `fetchUrl`, `mode` (`patch`, `replace`, `merge`, `values`), `projection` | Request data and put it in fields |
 | `validate` | `validation`: `{ "compareTo": "password", "operator": "eq", "message": "..." }` | Cross-field check |
 | `validateAsync` | `fetchUrl` | Ask a server whether the value is valid |
-| `load` | `protocol` (`http`, `graphql`, `websocket`, `storage`, `memory`), `url` or `key`, `transform` | Load data from a source |
+| `load` | `protocol` (`http`, `graphql`, `websocket`, `storage`, `memory`), `url` or `key`, `mode`, `transform` | Load data from a source |
 | `submit` | `skipValidation` | Submit the form (with `on: "change"` and `debounce` this is autosave) |
 | `reset` | none | Reset the form |
 | `openDialog`, `closeDialog` | `target` (a dialog id) | Open or close a dialog |
@@ -158,6 +158,21 @@ A `fetch` patches the field that owns the trigger, shaped by `projection`:
 `{ "target": "options", "source": "results", "select": { "value": "id", "label": "name" } }`
 sets that field's `options` from `response.results` (`target` is the property to set;
 `source` is optional; a string `select` gives a plain array).
+
+**Form triggers** (`schema.triggers`) belong to no field. On `init`, one without a `source` runs
+once for the whole form, in the browser.
+
+**`"mode": "values"`** takes plain data and only sets the values of the fields its keys name;
+other keys are ignored. With a form `load` it feeds live data, here quotes such as
+`{ "bid": 1.1, "ask": 1.2, "id": "t1" }` into `bid`, `ask` and a hidden `id` field:
+
+```json
+{ "on": "init", "do": "load", "protocol": "websocket", "url": "wss://quotes.example.com/EURUSD",
+  "mode": "values" }
+```
+
+You supply the websocket adapter (`providePreformsLoadAdapter`). `transform` renames keys, and
+must then list every key you want.
 
 ## Groups and paths
 

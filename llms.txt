@@ -43,6 +43,7 @@ Complete Angular components from the live site, each with all of its files.
 - [Check the value on the server](https://preforms.dev/examples/server-validation.md): The server owns the form definition, so it can check a submitted value against it with validateValue: required, type, options, min and max, and unknown keys.
 - [Fetch Form](https://preforms.dev/examples/dynamic-select-fetch.md): Pick a product and the rest of the form changes to match it.
 - [Autocomplete with Server Search](https://preforms.dev/examples/autocomplete-search.md): Suggestions come from the server as the user types.
+- [Live Quotes](https://preforms.dev/examples/live-quotes.md): A EUR/USD order ticket whose prices follow a stream.
 - [Describe a form](https://preforms.dev/examples/generate-form.md): A model writes the form as JSON from a description.
 - [Custom Fields](https://preforms.dev/examples/extensibility.md): Shows custom fields like PasswordStrengthField and how to use the event system.
 - [Lazy Loaded Fields](https://preforms.dev/examples/lazy-loading-fields.md): Demonstrates lazy-loading custom fields.
