@@ -73,17 +73,18 @@ function copyValue(value: unknown): unknown {
 
 /** A form trigger on `init` with no `source`: it runs once for the form, not per field. */
 function runsOnFormInit(trigger: FieldTrigger): boolean {
-  return !trigger.source && [trigger.on].flat().includes(FieldEventType.INIT);
+  // `concat`, not `flat`: the library builds against ES2018.
+  return !trigger.source && ([] as unknown[]).concat(trigger.on).includes(FieldEventType.INIT);
 }
 
 /** `value` without its `undefined` entries, which a `transform` leaves for absent data. */
 function withoutUndefined(value: unknown): unknown {
   if (!value || Object.getPrototypeOf(value) !== Object.prototype) return value;
-  return Object.fromEntries(
-    Object.entries(value as object)
-      .filter(([, entry]) => entry !== undefined)
-      .map(([key, entry]) => [key, withoutUndefined(entry)]),
-  );
+  const result: Record<string, unknown> = {};
+  for (const [key, entry] of Object.entries(value as object)) {
+    if (entry !== undefined) result[key] = withoutUndefined(entry);
+  }
+  return result;
 }
 
 /** The error key `setServerErrors` uses. */
