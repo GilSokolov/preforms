@@ -1,6 +1,7 @@
-import { ChangeDetectorRef, computed, DestroyRef, inject, Injectable, signal } from "@angular/core";
+import { ChangeDetectorRef, computed, DestroyRef, inject, Injectable, PLATFORM_ID, signal } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { defer, finalize, Observable, Subscription } from "rxjs";
-import { AbstractControl, FormArray, FormGroup } from "@angular/forms";
+import { AbstractControl, FormArray, FormControl, FormGroup } from "@angular/forms";
 import {
   BaseTrigger,
   CrossFieldValidation,
@@ -68,6 +69,21 @@ function copyValue(value: unknown): unknown {
   } catch {
     return value;
   }
+}
+
+/** A form trigger on `init` with no `source`: it runs once for the form, not per field. */
+function runsOnFormInit(trigger: FieldTrigger): boolean {
+  return !trigger.source && [trigger.on].flat().includes(FieldEventType.INIT);
+}
+
+/** `value` without its `undefined` entries, which a `transform` leaves for absent data. */
+function withoutUndefined(value: unknown): unknown {
+  if (!value || Object.getPrototypeOf(value) !== Object.prototype) return value;
+  return Object.fromEntries(
+    Object.entries(value as object)
+      .filter(([, entry]) => entry !== undefined)
+      .map(([key, entry]) => [key, withoutUndefined(entry)]),
+  );
 }
 
 /** The error key `setServerErrors` uses. */
@@ -173,6 +189,10 @@ export class FormService implements TriggerContext {
   private triggerEngine = new TriggerEngine(this);
   /** The form's own `schema.triggers` (see `setFormTriggers`). */
   private formTriggers: FieldTrigger[] = [];
+  /** `load` subscriptions the form's own triggers opened; closed when they are replaced. */
+  private formLoads: Subscription[] = [];
+  private formInit?: ReturnType<typeof setTimeout>;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly appDebug = inject(PREFORMS_DEBUG, { optional: true });
   private readonly fetcher = inject(PREFORMS_FETCHER, { optional: true });
   private readonly fetchPolicy = inject(PREFORMS_FETCH_POLICY, { optional: true });
@@ -184,7 +204,10 @@ export class FormService implements TriggerContext {
     this.handleEvents();
     this.handleFormEvents();
     // Drop pending `debounce` timers, so a trigger cannot fire after the form is gone.
-    inject(DestroyRef).onDestroy(() => this.triggerEngine.destroy());
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.formInit);
+      this.triggerEngine.destroy();
+    });
   }
 
   /**
@@ -193,6 +216,9 @@ export class FormService implements TriggerContext {
    * (`source` narrows which fields). A trigger that would act on a field needs a `target`:
    * with no owning field there is no "self". A `submit` that runs on `submit` would loop.
    * Both are dropped with a warning in development.
+   *
+   * On `init`, a trigger without a `source` runs once, when the form is ready (in the
+   * browser only). Calling this again closes the `load` subscriptions of the earlier ones.
    */
   setFormTriggers(triggers: BaseTrigger[] | undefined) {
     const needsTarget = ["update", "toggle", "validate"];
@@ -208,6 +234,20 @@ export class FormService implements TriggerContext {
       }
       return !problem;
     });
+
+    clearTimeout(this.formInit);
+    this.formLoads.splice(0).forEach((load) => load.unsubscribe());
+    // `once` is left out: the run is already once, and a rebuilt form has to load again.
+    const onInit = this.formTriggers.filter(runsOnFormInit).map((t) => ({ ...t, once: false }));
+    if (!onInit.length || !this.isBrowser) return;
+    this.formInit = setTimeout(() =>
+      this.triggerEngine.runFieldTriggers(onInit, {
+        type: FieldEventType.INIT,
+        id: "",
+        name: "",
+        value: undefined,
+      }),
+    );
   }
 
   /** Runs the form's triggers for the form events no field event stands for. */
@@ -467,7 +507,7 @@ export class FormService implements TriggerContext {
       .subscribe({
         next: (res: unknown) => {
           const mapFn = mapper ? (r: unknown) => fetchProjection(r, mapper) : undefined;
-          this.onDataReady(this.normalizeResponse(res, mapFn, id), mode);
+          this.applyResponse(res, mode, mapFn, id);
         },
         error: (err) => console.error(`Preforms request to "${url}" failed.`, err),
       });
@@ -513,12 +553,46 @@ export class FormService implements TriggerContext {
     // A websocket stays open, so it never "finishes loading": only one-shot loads are busy.
     const tracked = trigger.protocol === "websocket" ? request : this.trackBusy([id], request);
 
-    tracked
+    const subscription = tracked
       .pipe(this.untilDestroyed())
       .subscribe((res: unknown) => {
         const mapFn = trigger.transform ? (r: unknown) => transform(trigger.transform!, r) : undefined;
-        this.onDataReady(this.normalizeResponse(res, mapFn, id), trigger.mode || "replace");
+        this.applyResponse(res, trigger.mode || "replace", mapFn, id);
       });
+    // No id: one of the form's own triggers asked.
+    if (!id) this.formLoads.push(subscription);
+  }
+
+  private applyResponse(
+    res: unknown,
+    mode: FetchMode,
+    mapFn?: (res: unknown) => unknown,
+    id?: string,
+  ): void {
+    if (mode === "values") {
+      this.applyValues(withoutUndefined(mapFn ? mapFn(res) : res));
+    } else {
+      this.onDataReady(this.normalizeResponse(res, mapFn, id), mode);
+    }
+  }
+
+  /** `mode: "values"`: sets the values `value` names, and nothing else about the fields. */
+  private applyValues(value: unknown): void {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      console.error('Preforms mode "values" needs an object of field values, got:', value);
+      return;
+    }
+    this.syncRows(this.form, value);
+    this.form.patchValue(value);
+
+    for (const { field, control } of this.stateService.entries()) {
+      if (!(control instanceof FormControl)) continue;
+      let entry: any = value;
+      for (const key of this.pathOf(control) ?? [""]) entry = entry?.[key];
+      // As `update` does, so triggers that follow a value see it change.
+      if (entry !== undefined) this.emitFieldEvent(FieldEventType.INPUT, field, entry);
+    }
+    this.cd.detectChanges();
   }
 
   validate(id: string, validation: CrossFieldValidation): void {
@@ -823,7 +897,11 @@ export class FormService implements TriggerContext {
         this.emitFormLevel(e);
 
         if (this.formTriggers.length) {
-          this.triggerEngine.runFieldTriggers(this.formTriggers, e, e.id);
+          const triggers =
+            e.type === FieldEventType.INIT
+              ? this.formTriggers.filter((t) => !runsOnFormInit(t))
+              : this.formTriggers;
+          this.triggerEngine.runFieldTriggers(triggers, e, e.id);
         }
 
         const listeners = this.stateService.getListeners(e.id);

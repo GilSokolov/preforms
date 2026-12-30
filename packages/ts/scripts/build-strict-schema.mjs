@@ -250,7 +250,7 @@ export function buildStrictSchema() {
           triggerVariant(
             "fetch",
             {
-              fetchUrl: str, mode: { enum: ["patch", "replace", "merge"] },
+              fetchUrl: str, mode: { enum: ["patch", "replace", "merge", "values"] },
               // `select` is a path (a plain list) or a map of option fields to paths in each item. A closed
               // object cannot hold arbitrary names, so the map lists the option fields.
               projection: closed({
@@ -267,6 +267,7 @@ export function buildStrictSchema() {
             {
               protocol: { enum: ["http", "graphql", "websocket", "storage", "memory"] },
               url: str, key: str, query: str, event: str,
+              mode: { enum: ["patch", "replace", "merge", "values"] },
             },
             ["protocol"],
           ),

@@ -103,7 +103,12 @@ export interface BaseTrigger<T = any> {
   once?: boolean; // optional, true = fire only once
 }
 
-export type FetchMode = "patch" | "replace" | "merge";
+/**
+ * What a `fetch` or `load` does with the answer. `patch`, `replace` and `merge` take field
+ * definitions. `values` takes plain data, such as `{ bid: 1.1, ask: 1.2 }`, and only sets the
+ * values of the fields its keys name; other keys are ignored.
+ */
+export type FetchMode = "patch" | "replace" | "merge" | "values";
 
 export type FetchProjection =
   | {

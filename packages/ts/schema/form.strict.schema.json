@@ -6096,7 +6096,8 @@
               "enum": [
                 "patch",
                 "replace",
-                "merge"
+                "merge",
+                "values"
               ]
             },
             "projection": {
@@ -6356,6 +6357,14 @@
             },
             "event": {
               "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "patch",
+                "replace",
+                "merge",
+                "values"
+              ]
             }
           },
           "required": [

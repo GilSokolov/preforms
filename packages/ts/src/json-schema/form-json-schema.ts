@@ -6099,7 +6099,8 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
               "enum": [
                 "patch",
                 "replace",
-                "merge"
+                "merge",
+                "values"
               ]
             },
             "projection": {
@@ -6359,6 +6360,14 @@ export const FORM_JSON_SCHEMA: Record<string, unknown> = {
             },
             "event": {
               "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "patch",
+                "replace",
+                "merge",
+                "values"
+              ]
             }
           },
           "required": [
@@ -8413,7 +8422,7 @@ type TriggerJson = {
   once?: boolean;
   do: "fetch";
   fetchUrl: string;
-  mode?: "patch" | "replace" | "merge";
+  mode?: "patch" | "replace" | "merge" | "values";
   projection?: {
     target: string;
     select: string | {
@@ -8449,6 +8458,7 @@ type TriggerJson = {
   key?: string;
   query?: string;
   event?: string;
+  mode?: "patch" | "replace" | "merge" | "values";
 } | {
   on: "click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string | Array<"click" | "change" | "input" | "blur" | "focus" | "init" | "select" | "check" | "uncheck" | string>;
   target?: string | Array<string>;

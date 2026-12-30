@@ -222,7 +222,7 @@
         "once": { "type": "boolean" },
         "skipValidation": { "type": "boolean", "description": "For `submit`: submit without validating, e.g. to autosave." },
         "fetchUrl": { "type": "string" },
-        "mode": { "enum": ["patch", "replace", "merge"] },
+        "mode": { "enum": ["patch", "replace", "merge", "values"] },
         "projection": {
           "type": "object",
           "required": ["target", "select"],
