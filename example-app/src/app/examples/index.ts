@@ -24,6 +24,7 @@ import { JSON_FORM_EXAMPLE } from './json-form';
 import { SERVER_VALIDATION_EXAMPLE } from './server-validation';
 import { NORMALIZE_FORM_EXAMPLE } from './normalize-form';
 import { MODEL_TO_JSON_EXAMPLE } from './model-to-json';
+import { LIVE_QUOTES_EXAMPLE } from './live-quotes';
 
 /** In sidebar order: groups follow `CATEGORIES`, examples keep this order inside their group. */
 export const EXAMPLES: ExampleDefinition[] = [
@@ -49,6 +50,7 @@ export const EXAMPLES: ExampleDefinition[] = [
   SERVER_VALIDATION_EXAMPLE,
   DYNAMIC_SELECT_FETCH_EXAMPLE,
   AUTOCOMPLETE_SEARCH_EXAMPLE,
+  LIVE_QUOTES_EXAMPLE,
   GENERATE_FORM_EXAMPLE,
   // Customising
   EXTENSIBILITY_EXAMPLE,
